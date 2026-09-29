@@ -1,0 +1,24 @@
+# MIMIC / patient-level data
+data/
+
+# Sensitive or local outputs
+results/patient_level/
+
+# Environment
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
