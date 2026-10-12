@@ -1,0 +1,311 @@
+component,component_size,code,description,category,occurrence_count,principal_count
+XC-0001,31,C711,Malignant neoplasm of frontal lobe,C71,128,92
+XC-0001,31,C712,Malignant neoplasm of temporal lobe,C71,114,71
+XC-0001,31,C7931,Secondary malignant neoplasm of brain,C79,1211,391
+XC-0001,31,D320,Benign neoplasm of cerebral meninges,D32,414,183
+XC-0001,31,E854,Organ-limited amyloidosis,E85,466,59
+XC-0001,31,G8191,"Hemiplegia, unspecified affecting right dominant side",G81,878,2
+XC-0001,31,G8194,"Hemiplegia, unspecified affecting left nondominant side",G81,917,7
+XC-0001,31,G935,Compression of brain,G93,689,41
+XC-0001,31,G936,Cerebral edema,G93,1707,18
+XC-0001,31,I610,"Nontraumatic intracerebral hemorrhage in hemisphere, subcortical",I61,124,84
+XC-0001,31,I611,"Nontraumatic intracerebral hemorrhage in hemisphere, cortical",I61,304,151
+XC-0001,31,I614,Nontraumatic intracerebral hemorrhage in cerebellum,I61,97,55
+XC-0001,31,I615,"Nontraumatic intracerebral hemorrhage, intraventricular",I61,314,96
+XC-0001,31,I618,Other nontraumatic intracerebral hemorrhage,I61,351,185
+XC-0001,31,I6201,Nontraumatic acute subdural hemorrhage,I62,161,109
+XC-0001,31,I63311,Cerebral infarction due to thrombosis of right middle cerebral artery,I63,43,34
+XC-0001,31,I6340,Cerebral infarction due to embolism of unspecified cerebral artery,I63,331,169
+XC-0001,31,I63411,Cerebral infarction due to embolism of right middle cerebral artery,I63,262,209
+XC-0001,31,I63412,Cerebral infarction due to embolism of left middle cerebral artery,I63,323,260
+XC-0001,31,I63511,Cerebral infarction due to unspecified occlusion or stenosis of right middle cerebral artery,I63,64,40
+XC-0001,31,I63512,Cerebral infarction due to unspecified occlusion or stenosis of left middle cerebral artery,I63,60,42
+XC-0001,31,I638,Other cerebral infarction,I63,216,135
+XC-0001,31,I639,"Cerebral infarction, unspecified",I63,651,343
+XC-0001,31,I672,Cerebral atherosclerosis,I67,366,1
+XC-0001,31,I680,Cerebral amyloid angiopathy,I68,318,0
+XC-0001,31,R29810,Facial weakness,R29,1675,13
+XC-0001,31,R414,Neurologic neglect syndrome,R41,396,0
+XC-0001,31,R4701,Aphasia,R47,1373,24
+XC-0001,31,R471,Dysarthria and anarthria,R47,1293,11
+XC-0001,31,R4781,Slurred speech,R47,337,8
+XC-0001,31,Z9282,Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility,Z92,335,0
+XC-0002,21,C220,Liver cell carcinoma,C22,935,242
+XC-0002,21,D684,Acquired coagulation factor deficiency,D68,2018,7
+XC-0002,21,E282,Polycystic ovarian syndrome,E28,354,1
+XC-0002,21,E6601,Morbid (severe) obesity due to excess calories,E66,3691,379
+XC-0002,21,F1020,"Alcohol dependence, uncomplicated",F10,832,9
+XC-0002,21,I8510,Secondary esophageal varices without bleeding,I85,1916,1
+XC-0002,21,I8511,Secondary esophageal varices with bleeding,I85,232,4
+XC-0002,21,K3189,Other diseases of stomach and duodenum,K31,1523,30
+XC-0002,21,K652,Spontaneous bacterial peritonitis,K65,389,98
+XC-0002,21,K7011,Alcoholic hepatitis with ascites,K70,353,123
+XC-0002,21,K7030,Alcoholic cirrhosis of liver without ascites,K70,1587,103
+XC-0002,21,K7031,Alcoholic cirrhosis of liver with ascites,K70,1706,476
+XC-0002,21,K7040,Alcoholic hepatic failure without coma,K70,422,101
+XC-0002,21,K7290,"Hepatic failure, unspecified without coma",K72,1381,292
+XC-0002,21,K7460,Unspecified cirrhosis of liver,K74,1543,80
+XC-0002,21,K7469,Other cirrhosis of liver,K74,1766,248
+XC-0002,21,K7581,Nonalcoholic steatohepatitis (NASH),K75,1371,34
+XC-0002,21,K766,Portal hypertension,K76,3076,55
+XC-0002,21,K767,Hepatorenal syndrome,K76,377,34
+XC-0002,21,R188,Other ascites,R18,2074,43
+XC-0002,21,Z7682,Awaiting organ transplant status,Z76,903,1
+XC-0003,19,E1022,Type 1 diabetes mellitus with diabetic chronic kidney disease,E10,894,42
+XC-0003,19,E1122,Type 2 diabetes mellitus with diabetic chronic kidney disease,E11,9205,139
+XC-0003,19,I120,Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease,I12,2889,283
+XC-0003,19,I132,"Hypertensive heart and chronic kidney disease with heart failure and with stage 5 chronic kidney disease, or end stage renal disease",I13,1741,365
+XC-0003,19,I953,Hypotension of hemodialysis,I95,224,26
+XC-0003,19,K9186,Retained cholelithiasis following cholecystectomy,K91,133,108
+XC-0003,19,K9189,Other postprocedural complications and disorders of digestive system,K91,669,246
+XC-0003,19,N185,"Chronic kidney disease, stage 5",N18,565,5
+XC-0003,19,N186,End stage renal disease,N18,4685,45
+XC-0003,19,N2581,Secondary hyperparathyroidism of renal origin,N25,653,18
+XC-0003,19,T82330A,"Leakage of aortic (bifurcation) graft (replacement), initial encounter",T82,65,48
+XC-0003,19,T82838A,"Hemorrhage due to vascular prosthetic devices, implants and grafts, initial encounter",T82,111,47
+XC-0003,19,T82858A,"Stenosis of other vascular prosthetic devices, implants and grafts, initial encounter",T82,333,113
+XC-0003,19,T82868A,"Thrombosis due to vascular prosthetic devices, implants and grafts, initial encounter",T82,858,357
+XC-0003,19,T82898A,"Other specified complication of vascular prosthetic devices, implants and grafts, initial encounter",T82,305,102
+XC-0003,19,T8571XA,"Infection and inflammatory reaction due to peritoneal dialysis catheter, initial encounter",T85,37,26
+XC-0003,19,Y832,"Surgical operation with anastomosis, bypass or graft as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",Y83,2251,0
+XC-0003,19,Y836,"Removal of other organ (partial) (total) as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",Y83,920,0
+XC-0003,19,Z992,Dependence on renal dialysis,Z99,3911,0
+XC-0004,18,B9562,Methicillin resistant Staphylococcus aureus infection as the cause of diseases classified elsewhere,B95,763,0
+XC-0004,18,E1151,Type 2 diabetes mellitus with diabetic peripheral angiopathy without gangrene,E11,2372,190
+XC-0004,18,E1152,Type 2 diabetes mellitus with diabetic peripheral angiopathy with gangrene,E11,615,315
+XC-0004,18,E11621,Type 2 diabetes mellitus with foot ulcer,E11,1334,193
+XC-0004,18,E1169,Type 2 diabetes mellitus with other specified complication,E11,740,231
+XC-0004,18,I70235,Atherosclerosis of native arteries of right leg with ulceration of other part of foot,I70,112,50
+XC-0004,18,I70245,Atherosclerosis of native arteries of left leg with ulceration of other part of foot,I70,107,40
+XC-0004,18,I70261,"Atherosclerosis of native arteries of extremities with gangrene, right leg",I70,148,69
+XC-0004,18,I70262,"Atherosclerosis of native arteries of extremities with gangrene, left leg",I70,152,66
+XC-0004,18,I96,"Gangrene, not elsewhere classified",I96,544,30
+XC-0004,18,L97419,Non-pressure chronic ulcer of right heel and midfoot with unspecified severity,L97,347,5
+XC-0004,18,L97429,Non-pressure chronic ulcer of left heel and midfoot with unspecified severity,L97,376,7
+XC-0004,18,L97519,Non-pressure chronic ulcer of other part of right foot with unspecified severity,L97,706,11
+XC-0004,18,L97529,Non-pressure chronic ulcer of other part of left foot with unspecified severity,L97,719,10
+XC-0004,18,M86171,"Other acute osteomyelitis, right ankle and foot",M86,203,37
+XC-0004,18,M86172,"Other acute osteomyelitis, left ankle and foot",M86,208,30
+XC-0004,18,M868X7,"Other osteomyelitis, ankle and foot",M86,302,36
+XC-0004,18,M869,"Osteomyelitis, unspecified",M86,377,36
+XC-0005,12,C9000,Multiple myeloma not having achieved remission,C90,887,168
+XC-0005,12,C9200,"Acute myeloblastic leukemia, not having achieved remission",C92,423,159
+XC-0005,12,D6481,Anemia due to antineoplastic chemotherapy,D64,1064,21
+XC-0005,12,D701,Agranulocytosis secondary to cancer chemotherapy,D70,483,107
+XC-0005,12,D703,Neutropenia due to infection,D70,138,42
+XC-0005,12,D709,"Neutropenia, unspecified",D70,1012,222
+XC-0005,12,K521,Toxic gastroenteritis and colitis,K52,895,122
+XC-0005,12,L270,Generalized skin eruption due to drugs and medicaments taken internally,L27,671,62
+XC-0005,12,R502,Drug induced fever,R50,173,51
+XC-0005,12,R5081,Fever presenting with conditions classified elsewhere,R50,1203,0
+XC-0005,12,T451X5A,"Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter",T45,3467,7
+XC-0005,12,Z5112,Encounter for antineoplastic immunotherapy,Z51,67,63
+XC-0006,12,F3181,Bipolar II disorder,F31,142,55
+XC-0006,12,F319,"Bipolar disorder, unspecified",F31,2875,100
+XC-0006,12,F329,"Major depressive disorder, single episode, unspecified",F32,23231,372
+XC-0006,12,F332,"Major depressive disorder, recurrent severe without psychotic features",F33,373,283
+XC-0006,12,F339,"Major depressive disorder, recurrent, unspecified",F33,220,75
+XC-0006,12,F39,Unspecified mood [affective] disorder,F39,810,134
+XC-0006,12,F411,Generalized anxiety disorder,F41,620,26
+XC-0006,12,F4321,Adjustment disorder with depressed mood,F43,232,42
+XC-0006,12,F603,Borderline personality disorder,F60,432,45
+XC-0006,12,R45851,Suicidal ideations,R45,1778,7
+XC-0006,12,Z818,Family history of other mental and behavioral disorders,Z81,395,0
+XC-0006,12,Z915,Personal history of self-harm,Z91,906,0
+XC-0007,10,A4101,Sepsis due to Methicillin susceptible Staphylococcus aureus,A41,377,196
+XC-0007,10,B954,Other streptococcus as the cause of diseases classified elsewhere,B95,516,0
+XC-0007,10,B957,Other staphylococcus as the cause of diseases classified elsewhere,B95,607,1
+XC-0007,10,G061,Intraspinal abscess and granuloma,G06,195,57
+XC-0007,10,I330,Acute and subacute infective endocarditis,I33,475,108
+XC-0007,10,I76,Septic arterial embolism,I76,127,0
+XC-0007,10,R7881,Bacteremia,R78,1536,136
+XC-0007,10,T80211A,"Bloodstream infection due to central venous catheter, initial encounter",T80,415,212
+XC-0007,10,T826XXA,"Infection and inflammatory reaction due to cardiac valve prosthesis, initial encounter",T82,93,72
+XC-0007,10,T827XXA,"Infection and inflammatory reaction due to other cardiac and vascular devices, implants and grafts, initial encounter",T82,360,202
+XC-0008,7,N12,"Tubulo-interstitial nephritis, not specified as acute or chronic",N12,525,145
+XC-0008,7,T8612,Kidney transplant failure,T86,464,54
+XC-0008,7,T8613,Kidney transplant infection,T86,84,63
+XC-0008,7,T8619,Other complication of kidney transplant,T86,430,122
+XC-0008,7,T8641,Liver transplant rejection,T86,163,84
+XC-0008,7,T8649,Other complications of liver transplant,T86,196,64
+XC-0008,7,Y830,"Surgical operation with transplant of whole organ as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",Y83,1226,0
+XC-0009,6,B965,Pseudomonas (aeruginosa) (mallei) (pseudomallei) as the cause of diseases classified elsewhere,B96,858,1
+XC-0009,6,N319,"Neuromuscular dysfunction of bladder, unspecified",N31,838,4
+XC-0009,6,T83511A,"Infection and inflammatory reaction due to indwelling urethral catheter, initial encounter",T83,430,170
+XC-0009,6,T83518A,"Infection and inflammatory reaction due to other urinary catheter, initial encounter",T83,80,45
+XC-0009,6,T8351XA,"Infection and inflammatory reaction due to indwelling urinary catheter, initial encounter",T83,185,70
+XC-0009,6,Y846,"Urinary catheterization as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",Y84,761,0
+XC-0010,6,C7951,Secondary malignant neoplasm of bone,C79,2190,266
+XC-0010,6,G893,Neoplasm related pain (acute) (chronic),G89,2075,204
+XC-0010,6,G9529,Other cord compression,G95,217,12
+XC-0010,6,K5903,Drug induced constipation,K59,860,46
+XC-0010,6,M8458XA,"Pathological fracture in neoplastic disease, other specified site, initial encounter for fracture",M84,233,62
+XC-0010,6,T402X5A,"Adverse effect of other opioids, initial encounter",T40,1264,1
+XC-0011,6,M4316,"Spondylolisthesis, lumbar region",M43,245,40
+XC-0011,6,M4806,"Spinal stenosis, lumbar region",M48,755,211
+XC-0011,6,M48061,"Spinal stenosis, lumbar region without neurogenic claudication",M48,630,94
+XC-0011,6,M48062,"Spinal stenosis, lumbar region with neurogenic claudication",M48,319,250
+XC-0011,6,M5116,"Intervertebral disc disorders with radiculopathy, lumbar region",M51,410,179
+XC-0011,6,M5416,"Radiculopathy, lumbar region",M54,570,36
+XC-0012,6,S72001A,"Fracture of unspecified part of neck of right femur, initial encounter for closed fracture",S72,117,98
+XC-0012,6,S72002A,"Fracture of unspecified part of neck of left femur, initial encounter for closed fracture",S72,140,125
+XC-0012,6,S72141A,"Displaced intertrochanteric fracture of right femur, initial encounter for closed fracture",S72,179,167
+XC-0012,6,S72142A,"Displaced intertrochanteric fracture of left femur, initial encounter for closed fracture",S72,205,184
+XC-0012,6,W010XXA,"Fall on same level from slipping, tripping and stumbling without subsequent striking against object, initial encounter",W01,1068,0
+XC-0012,6,W1830XA,"Fall on same level, unspecified, initial encounter",W18,1050,0
+XC-0013,5,C221,Intrahepatic bile duct carcinoma,C22,349,88
+XC-0013,5,C240,Malignant neoplasm of extrahepatic bile duct,C24,109,49
+XC-0013,5,C250,Malignant neoplasm of head of pancreas,C25,631,251
+XC-0013,5,K831,Obstruction of bile duct,K83,1571,387
+XC-0013,5,T85590A,"Other mechanical complication of bile duct prosthesis, initial encounter",T85,116,66
+XC-0014,5,C3411,"Malignant neoplasm of upper lobe, right bronchus or lung",C34,468,176
+XC-0014,5,C3490,Malignant neoplasm of unspecified part of unspecified bronchus or lung,C34,560,71
+XC-0014,5,C771,Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes,C77,609,14
+XC-0014,5,C782,Secondary malignant neoplasm of pleura,C78,263,41
+XC-0014,5,J910,Malignant pleural effusion,J91,736,3
+XC-0015,5,J441,Chronic obstructive pulmonary disease with (acute) exacerbation,J44,2051,754
+XC-0015,5,J9602,Acute respiratory failure with hypercapnia,J96,917,84
+XC-0015,5,J9621,Acute and chronic respiratory failure with hypoxia,J96,1104,152
+XC-0015,5,J9622,Acute and chronic respiratory failure with hypercapnia,J96,477,83
+XC-0015,5,Z9981,Dependence on supplemental oxygen,Z99,2821,0
+XC-0016,5,N138,Other obstructive and reflux uropathy,N13,465,10
+XC-0016,5,N210,Calculus in bladder,N21,123,14
+XC-0016,5,N3289,Other specified disorders of bladder,N32,414,23
+XC-0016,5,N401,Benign prostatic hyperplasia with lower urinary tract symptoms,N40,2550,305
+XC-0016,5,R338,Other retention of urine,R33,2344,9
+XC-0017,5,R402142,"Coma scale, eyes open, spontaneous, at arrival to emergency department",R40,317,0
+XC-0017,5,R402362,"Coma scale, best motor response, obeys commands, at arrival to emergency department",R40,377,0
+XC-0017,5,S065X0A,"Traumatic subdural hemorrhage without loss of consciousness, initial encounter",S06,515,379
+XC-0017,5,S065X9A,"Traumatic subdural hemorrhage with loss of consciousness of unspecified duration, initial encounter",S06,356,197
+XC-0017,5,W19XXXA,"Unspecified fall, initial encounter",W19,1716,0
+XC-0018,4,C562,Malignant neoplasm of left ovary,C56,156,69
+XC-0018,4,C569,Malignant neoplasm of unspecified ovary,C56,210,55
+XC-0018,4,C786,Secondary malignant neoplasm of retroperitoneum and peritoneum,C78,1251,190
+XC-0018,4,R180,Malignant ascites,R18,423,3
+XC-0019,4,E43,Unspecified severe protein-calorie malnutrition,E43,4166,134
+XC-0019,4,F5001,"Anorexia nervosa, restricting type",F50,101,48
+XC-0019,4,R627,Adult failure to thrive,R62,1731,74
+XC-0019,4,Z681,"Body mass index (BMI) 19.9 or less, adult",Z68,2587,0
+XC-0020,4,I472,Ventricular tachycardia,I47,1704,307
+XC-0020,4,I4901,Ventricular fibrillation,I49,302,50
+XC-0020,4,Z4502,Encounter for adjustment and management of automatic implantable cardiac defibrillator,Z45,492,7
+XC-0020,4,Z95810,Presence of automatic (implantable) cardiac defibrillator,Z95,1458,0
+XC-0021,4,K859,"Acute pancreatitis, unspecified",K85,212,115
+XC-0021,4,K8590,"Acute pancreatitis without necrosis or infection, unspecified",K85,542,256
+XC-0021,4,K861,Other chronic pancreatitis,K86,1072,118
+XC-0021,4,K8689,Other specified diseases of pancreas,K86,560,42
+XC-0022,4,S2241XA,"Multiple fractures of ribs, right side, initial encounter for closed fracture",S22,518,181
+XC-0022,4,S2242XA,"Multiple fractures of ribs, left side, initial encounter for closed fracture",S22,522,171
+XC-0022,4,S270XXA,"Traumatic pneumothorax, initial encounter",S27,302,158
+XC-0022,4,S272XXA,"Traumatic hemopneumothorax, initial encounter",S27,124,73
+XC-0023,4,T8451XA,"Infection and inflammatory reaction due to internal right hip prosthesis, initial encounter",T84,74,55
+XC-0023,4,T8453XA,"Infection and inflammatory reaction due to internal right knee prosthesis, initial encounter",T84,115,87
+XC-0023,4,T8454XA,"Infection and inflammatory reaction due to internal left knee prosthesis, initial encounter",T84,114,85
+XC-0023,4,Y831,"Surgical operation with implant of artificial internal device as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",Y83,1597,0
+XC-0024,3,A4151,Sepsis due to Escherichia coli [E. coli],A41,794,585
+XC-0024,3,A4159,Other Gram-negative sepsis,A41,300,187
+XC-0024,3,R6520,Severe sepsis without septic shock,R65,1160,6
+XC-0025,3,C50911,Malignant neoplasm of unspecified site of right female breast,C50,280,73
+XC-0025,3,C50912,Malignant neoplasm of unspecified site of left female breast,C50,304,71
+XC-0025,3,Z170,Estrogen receptor positive status [ER+],Z17,615,0
+XC-0026,3,C541,Malignant neoplasm of endometrium,C54,382,198
+XC-0026,3,D259,"Leiomyoma of uterus, unspecified",D25,596,163
+XC-0026,3,N920,Excessive and frequent menstruation with regular cycle,N92,253,20
+XC-0027,3,D6832,Hemorrhagic disorder due to extrinsic circulating anticoagulants,D68,734,79
+XC-0027,3,M7981,Nontraumatic hematoma of soft tissue,M79,380,96
+XC-0027,3,T45515A,"Adverse effect of anticoagulants, initial encounter",T45,1331,0
+XC-0028,3,E1010,Type 1 diabetes mellitus with ketoacidosis without coma,E10,436,285
+XC-0028,3,E1165,Type 2 diabetes mellitus with hyperglycemia,E11,4965,205
+XC-0028,3,T383X6A,"Underdosing of insulin and oral hypoglycemic [antidiabetic] drugs, initial encounter",T38,230,0
+XC-0029,3,E1043,Type 1 diabetes mellitus with diabetic autonomic (poly)neuropathy,E10,596,92
+XC-0029,3,E1143,Type 2 diabetes mellitus with diabetic autonomic (poly)neuropathy,E11,663,107
+XC-0029,3,K3184,Gastroparesis,K31,1697,106
+XC-0030,3,I2109,ST elevation (STEMI) myocardial infarction involving other coronary artery of anterior wall,I21,203,173
+XC-0030,3,I5021,Acute systolic (congestive) heart failure,I50,822,90
+XC-0030,3,R570,Cardiogenic shock,R57,1098,8
+XC-0031,3,K432,Incisional hernia without obstruction or gangrene,K43,396,251
+XC-0031,3,K660,Peritoneal adhesions (postprocedural) (postinfection),K66,792,11
+XC-0031,3,Z433,Encounter for attention to colostomy,Z43,88,59
+XC-0032,3,K5731,Diverticulosis of large intestine without perforation or abscess with bleeding,K57,337,282
+XC-0032,3,K635,Polyp of colon,K63,431,17
+XC-0032,3,K648,Other hemorrhoids,K64,711,93
+XC-0033,3,K651,Peritoneal abscess,K65,531,56
+XC-0033,3,T8143XA,"Infection following a procedure, organ and space surgical site, initial encounter",T81,114,63
+XC-0033,3,T814XXA,"Infection following a procedure, initial encounter",T81,1277,792
+XC-0034,3,K8010,Calculus of gallbladder with chronic cholecystitis without obstruction,K80,209,147
+XC-0034,3,K8012,Calculus of gallbladder with acute and chronic cholecystitis without obstruction,K80,218,193
+XC-0034,3,K828,Other specified diseases of gallbladder,K82,260,11
+XC-0035,3,M4712,"Other spondylosis with myelopathy, cervical region",M47,250,116
+XC-0035,3,M4802,"Spinal stenosis, cervical region",M48,852,228
+XC-0035,3,M5412,"Radiculopathy, cervical region",M54,334,17
+XC-0036,3,O114,"Pre-existing hypertension with pre-eclampsia, complicating childbirth",O11,63,52
+XC-0036,3,O1414,Severe pre-eclampsia complicating childbirth,O14,65,46
+XC-0036,3,Z370,Single live birth,Z37,573,0
+XC-0037,3,T8743,"Infection of amputation stump, right lower extremity",T87,102,59
+XC-0037,3,T8744,"Infection of amputation stump, left lower extremity",T87,110,72
+XC-0037,3,Y835,"Amputation of limb(s) as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",Y83,299,0
+XC-0038,3,Z1501,Genetic susceptibility to malignant neoplasm of breast,Z15,103,1
+XC-0038,3,Z4001,Encounter for prophylactic removal of breast,Z40,54,45
+XC-0038,3,Z803,Family history of malignant neoplasm of breast,Z80,1176,0
+XC-0039,2,A403,Sepsis due to Streptococcus pneumoniae,A40,52,45
+XC-0039,2,J13,Pneumonia due to Streptococcus pneumoniae,J13,119,22
+XC-0040,2,A4150,"Gram-negative sepsis, unspecified",A41,84,55
+XC-0040,2,R6521,Severe sepsis with septic shock,R65,2968,7
+XC-0041,2,C73,Malignant neoplasm of thyroid gland,C73,161,105
+XC-0041,2,C770,"Secondary and unspecified malignant neoplasm of lymph nodes of head, face and neck",C77,241,21
+XC-0042,2,C8339,"Diffuse large B-cell lymphoma, extranodal and solid organ sites",C83,522,91
+XC-0042,2,Z5111,Encounter for antineoplastic chemotherapy,Z51,2181,2163
+XC-0043,2,F0281,Dementia in other diseases classified elsewhere with behavioral disturbance,F02,325,0
+XC-0043,2,G309,"Alzheimer's disease, unspecified",G30,1128,58
+XC-0044,2,F10229,"Alcohol dependence with intoxication, unspecified",F10,393,69
+XC-0044,2,Z590,Homelessness,Z59,1426,0
+XC-0045,2,F10239,"Alcohol dependence with withdrawal, unspecified",F10,1268,364
+XC-0045,2,K7010,Alcoholic hepatitis without ascites,K70,537,128
+XC-0046,2,G8929,Other chronic pain,G89,7535,95
+XC-0046,2,R109,Unspecified abdominal pain,R10,1724,308
+XC-0047,2,G931,"Anoxic brain damage, not elsewhere classified",G93,311,15
+XC-0047,2,I469,"Cardiac arrest, cause unspecified",I46,372,59
+XC-0048,2,G9782,Other postprocedural complications and disorders of nervous system,G97,129,47
+XC-0048,2,Y838,"Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",Y83,5006,1
+XC-0049,2,I25110,Atherosclerotic heart disease of native coronary artery with unstable angina pectoris,I25,1260,830
+XC-0049,2,T82855A,"Stenosis of coronary artery stent, initial encounter",T82,328,67
+XC-0050,2,I420,Dilated cardiomyopathy,I42,794,19
+XC-0050,2,I5023,Acute on chronic systolic (congestive) heart failure,I50,3232,548
+XC-0051,2,I712,"Thoracic aortic aneurysm, without rupture",I71,583,121
+XC-0051,2,Q231,Congenital insufficiency of aortic valve,Q23,456,198
+XC-0052,2,I714,"Abdominal aortic aneurysm, without rupture",I71,1190,261
+XC-0052,2,I723,Aneurysm of iliac artery,I72,160,31
+XC-0053,2,J069,"Acute upper respiratory infection, unspecified",J06,895,189
+XC-0053,2,J45901,Unspecified asthma with (acute) exacerbation,J45,721,286
+XC-0054,2,J1008,Influenza due to other identified influenza virus with other specified pneumonia,J10,83,41
+XC-0054,2,J159,Unspecified bacterial pneumonia,J15,671,197
+XC-0055,2,J398,Other specified diseases of upper respiratory tract,J39,710,220
+XC-0055,2,J9809,"Other diseases of bronchus, not elsewhere classified",J98,522,62
+XC-0056,2,K289,"Gastrojejunal ulcer, unspecified as acute or chronic, without hemorrhage or perforation",K28,101,29
+XC-0056,2,Z9884,Bariatric surgery status,Z98,2002,0
+XC-0057,2,K5730,Diverticulosis of large intestine without perforation or abscess without bleeding,K57,762,15
+XC-0057,2,K625,Hemorrhage of anus and rectum,K62,438,118
+XC-0058,2,K8520,Alcohol induced acute pancreatitis without necrosis or infection,K85,132,90
+XC-0058,2,K860,Alcohol-induced chronic pancreatitis,K86,262,32
+XC-0059,2,K91840,Postprocedural hemorrhage of a digestive system organ or structure following a digestive system procedure,K91,356,202
+XC-0059,2,Z86010,Personal history of colonic polyps,Z86,1187,0
+XC-0060,2,M1611,"Unilateral primary osteoarthritis, right hip",M16,395,269
+XC-0060,2,Z96642,Presence of left artificial hip joint,Z96,866,0
+XC-0061,2,M1612,"Unilateral primary osteoarthritis, left hip",M16,363,249
+XC-0061,2,Z96641,Presence of right artificial hip joint,Z96,1224,0
+XC-0062,2,M47896,"Other spondylosis, lumbar region",M47,221,47
+XC-0062,2,M5136,"Other intervertebral disc degeneration, lumbar region",M51,336,15
+XC-0063,2,N132,Hydronephrosis with renal and ureteral calculous obstruction,N13,368,201
+XC-0063,2,Z87442,Personal history of urinary calculi,Z87,815,0
+XC-0064,2,R791,Abnormal coagulation profile,R79,2190,76
+XC-0064,2,Z952,Presence of prosthetic heart valve,Z95,2060,0
+XC-0065,2,T18128A,"Food in esophagus causing other injury, initial encounter",T18,73,45
+XC-0065,2,X58XXXA,"Exposure to other specified factors, initial encounter",X58,1469,0
+XC-0066,2,T464X5A,"Adverse effect of angiotensin-converting-enzyme inhibitors, initial encounter",T46,223,0
+XC-0066,2,T783XXA,"Angioneurotic edema, initial encounter",T78,152,74
+XC-0067,2,Z421,Encounter for breast reconstruction following mastectomy,Z42,55,51
+XC-0067,2,Z853,Personal history of malignant neoplasm of breast,Z85,3886,1
+XC-0068,2,Z432,Encounter for attention to ileostomy,Z43,282,222
+XC-0068,2,Z85048,"Personal history of other malignant neoplasm of rectum, rectosigmoid junction, and anus",Z85,554,0
+XC-0069,2,Z516,Encounter for desensitization to allergens,Z51,132,37
+XC-0069,2,Z888,"Allergy status to other drugs, medicaments and biological substances status",Z88,415,0

@@ -1,5 +1,5 @@
-# MIMIC / patient-level data
-data/
+# MIMIC / patient-level data (root only; do not ignore src/data/)
+/data/
 
 # Sensitive or local outputs
 results/patient_level/

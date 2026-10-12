@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540">
+<rect width="100%" height="100%" fill="#fbfaf7"/>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #18212b; }
+.title { font-size: 24px; font-weight: 700; } .subtitle { font-size: 13px; fill: #56616c; }
+.label { font-size: 12px; } .value { font-size: 11px; fill: #3f4a54; }
+</style>
+<text x="36" y="38" class="title">Principal-code frequency distribution</text>
+<text x="36" y="61" class="subtitle">Number of distinct ICD-10-CM codes in each admission-frequency bin</text>
+<line x1="80" y1="445" x2="960" y2="445" stroke="#7b8792"/>
+<rect x="90.6" y="90.0" width="66.9" height="355.0" rx="3" fill="#c65f3d"/>
+<text x="124.0" y="83.0" text-anchor="middle" class="value">2,408</text>
+<text x="124.0" y="467" text-anchor="middle" class="label">1</text>
+<rect x="178.6" y="159.1" width="66.9" height="285.9" rx="3" fill="#c65f3d"/>
+<text x="212.0" y="152.1" text-anchor="middle" class="value">1,939</text>
+<text x="212.0" y="467" text-anchor="middle" class="label">2-4</text>
+<rect x="266.6" y="310.7" width="66.9" height="134.3" rx="3" fill="#c65f3d"/>
+<text x="300.0" y="303.7" text-anchor="middle" class="value">911</text>
+<text x="300.0" y="467" text-anchor="middle" class="label">5-9</text>
+<rect x="354.6" y="324.0" width="66.9" height="121.0" rx="3" fill="#c65f3d"/>
+<text x="388.0" y="317.0" text-anchor="middle" class="value">821</text>
+<text x="388.0" y="467" text-anchor="middle" class="label">10-24</text>
+<rect x="442.6" y="384.7" width="66.9" height="60.3" rx="3" fill="#c65f3d"/>
+<text x="476.0" y="377.7" text-anchor="middle" class="value">409</text>
+<text x="476.0" y="467" text-anchor="middle" class="label">25-49</text>
+<rect x="530.6" y="412.0" width="66.9" height="33.0" rx="3" fill="#c65f3d"/>
+<text x="564.0" y="405.0" text-anchor="middle" class="value">224</text>
+<text x="564.0" y="467" text-anchor="middle" class="label">50-99</text>
+<rect x="618.6" y="420.8" width="66.9" height="24.2" rx="3" fill="#c65f3d"/>
+<text x="652.0" y="413.8" text-anchor="middle" class="value">164</text>
+<text x="652.0" y="467" text-anchor="middle" class="label">100-249</text>
+<rect x="706.6" y="437.0" width="66.9" height="8.0" rx="3" fill="#c65f3d"/>
+<text x="740.0" y="430.0" text-anchor="middle" class="value">54</text>
+<text x="740.0" y="467" text-anchor="middle" class="label">250-499</text>
+<rect x="794.6" y="443.2" width="66.9" height="1.8" rx="3" fill="#c65f3d"/>
+<text x="828.0" y="436.2" text-anchor="middle" class="value">12</text>
+<text x="828.0" y="467" text-anchor="middle" class="label">500-999</text>
+<rect x="882.6" y="443.8" width="66.9" height="1.2" rx="3" fill="#c65f3d"/>
+<text x="916.0" y="436.8" text-anchor="middle" class="value">8</text>
+<text x="916.0" y="467" text-anchor="middle" class="label">1,000+</text>
+</svg>
