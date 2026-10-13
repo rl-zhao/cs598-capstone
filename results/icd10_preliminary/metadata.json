@@ -1,32 +1,155 @@
 {
-  "generated_at_utc": "2026-10-02T18:48:04.728394+00:00",
-  "cohort": "admissions_with_discharge_summary",
+  "generated_at_utc": "2026-10-13T09:27:57.472036+00:00",
+  "cohort": "notebook cohort",
+  "cohort_definition": "admissions with in_cohort == True in the notebook's admissions.csv: all-ICD-10 coding, adult, discharge note, principal diagnosis and exactly one observed MS-DRG",
   "counts": {
-    "icd10_rows_before_cohort_filter": 1989449,
-    "icd10_rows": 1765415,
-    "principal_rows": 122300,
-    "admissions": 122300,
-    "unique_codes": 16156,
-    "principal_codes": 6950
+    "cohort_admissions": 105859,
+    "icd10_rows": 1595735,
+    "principal_rows": 105859,
+    "admissions": 105859,
+    "unique_codes": 15593,
+    "principal_codes": 6360
   },
   "dictionary_icd10_codes": 95109,
-  "similarity_clusters": 5520,
-  "non_singleton_clusters": 1808,
-  "candidate_pairs_written": 500,
-  "cross_category": {
-    "admissions_scanned": 122300,
-    "qualifying_principal_codes": 871,
-    "qualifying_secondary_codes": 1667,
-    "raw_code_pairs": 285854,
-    "reported_code_pairs": 22127,
-    "reported_category_pairs": 24937
+  "ms_drg_table": {
+    "file": "CMS-1833-F Table 5.xlsx",
+    "fiscal_year": 2026,
+    "weight_column": "Weights - 10% Cap Applied",
+    "drgs": 772,
+    "drgs_with_weight": 770
   },
-  "strong_cross_category_components": 69,
+  "drg_join": {
+    "cohort_admissions": 105859,
+    "distinct_cohort_drgs": 754,
+    "admissions_matched_with_weight": 102395,
+    "admissions_matched_without_weight": 1,
+    "admissions_unmatched": 3463,
+    "distinct_unmatched_drgs": 42,
+    "unmatched_drgs": {
+      "247": 818,
+      "246": 433,
+      "460": 388,
+      "781": 268,
+      "765": 202,
+      "454": 147,
+      "774": 116,
+      "455": 89,
+      "459": 79,
+      "453": 67,
+      "775": 59,
+      "226": 56,
+      "227": 55,
+      "132": 51,
+      "133": 51,
+      "766": 46,
+      "131": 45,
+      "343": 45,
+      "767": 45,
+      "249": 37,
+      "778": 34,
+      "342": 31,
+      "248": 30,
+      "224": 29,
+      "225": 26,
+      "340": 26,
+      "134": 25,
+      "339": 25,
+      "782": 23,
+      "780": 19,
+      "129": 17,
+      "222": 16,
+      "777": 14,
+      "338": 11,
+      "130": 8,
+      "223": 8,
+      "078": 6,
+      "294": 5,
+      "341": 5,
+      "077": 4,
+      "685": 3,
+      "230": 1
+    },
+    "admissions_title_drift": 9189,
+    "title_drift_jaccard_threshold": 0.5
+  },
+  "similarity_clusters": 5427,
+  "non_singleton_clusters": 1762,
+  "candidate_pairs_written": 500,
+  "candidate_pairs": {
+    "similar_pairs": 1410,
+    "excluded_missing_weight": 70,
+    "excluded_out_of_scope": 623,
+    "qualifying_pairs": 717,
+    "qualifying_pairs_nonzero_delta": 347
+  },
+  "cross_category": {
+    "admissions_scanned": 105859,
+    "qualifying_principal_codes": 750,
+    "qualifying_secondary_codes": 1399,
+    "raw_code_pairs": 243908,
+    "reported_code_pairs": 19803,
+    "reported_category_pairs": 22631
+  },
+  "strong_cross_category_components": 59,
+  "cc_mcc_lists": {
+    "mcc_list": {
+      "file": "CMS-1833-F Table 6I - Complete MCC List - FY 2026.txt",
+      "title": "TABLE 6I - COMPLETE MCC LIST",
+      "fiscal_year": 2026,
+      "codes": 3354
+    },
+    "cc_list": {
+      "file": "CMS-1833-F Table 6J - Complete CC List - FY 2026.txt",
+      "title": "TABLE 6J - COMPLETE CC LIST",
+      "fiscal_year": 2026,
+      "codes": 15065
+    },
+    "codes_on_both_lists": 0,
+    "cc_exclusions_applied": false,
+    "matches_ms_drg_fiscal_year": true
+  },
+  "severity": {
+    "admissions": 105859,
+    "computed_tier": {
+      "MCC": 37750,
+      "CC": 47193,
+      "none": 20916
+    },
+    "fragile_admissions": 40734,
+    "fragile_share_of_cc_mcc_admissions": 0.4795,
+    "tier_agreement": {
+      "agree": 87792,
+      "unsplit_family": 8149,
+      "observed_drg_lighter_than_codes": 3147,
+      "observed_drg_heavier_than_codes": 3307,
+      "drg_without_fy_weight": 3464
+    },
+    "tier_agreement_rate": 0.9315,
+    "cc_mcc_codes_seen_as_secondary": 4649,
+    "families_with_exposure": 252,
+    "total_exposure_weight": 53669.85
+  },
+  "rare_codes": {
+    "threshold": 10,
+    "distinct_codes": 15593,
+    "codes_below_threshold": 10134,
+    "share_of_codes": 0.6499,
+    "share_of_diagnosis_rows": 0.0176,
+    "admissions_with_a_rare_code": 20305,
+    "share_of_admissions_with_a_rare_code": 0.1918,
+    "principal_codes": 6360,
+    "principal_codes_below_threshold": 4853,
+    "share_of_principal_admissions_with_rare_principal": 0.118,
+    "rare_codes_that_are_mcc": 675,
+    "rare_codes_that_are_cc": 2483
+  },
   "parameters": {
     "lexical_cluster_threshold": 0.55,
     "candidate_lexical_threshold": 0.5,
     "minimum_principal_count": 10,
     "candidate_limit": 500,
+    "rank_by": "weight-delta",
+    "pair_scope": "family",
     "cross_minimum_principal_count": 25,
     "cross_minimum_secondary_count": 100,
     "cross_minimum_pair_count": 10,
@@ -35,10 +158,12 @@
     "component_minimum_confidence": 0.1
   },
   "sources": {
-    "diagnoses": "/Users/rafay/Desktop/Capstone/mimic4/hosp/diagnoses_icd.csv.gz",
-    "dictionary": "/Users/rafay/Desktop/Capstone/mimic4/hosp/d_icd_diagnoses.csv.gz",
-    "drgcodes": "/Users/rafay/Desktop/Capstone/mimic4/hosp/drgcodes.csv.gz",
-    "discharge_notes": "/Users/rafay/Desktop/Capstone/mimic4-notes/note/discharge.csv.gz"
+    "cohort_admissions": "../data/derived/mimic4_icd10_upcoding/admissions.csv",
+    "cohort_diagnoses": "../data/derived/mimic4_icd10_upcoding/diagnoses.csv",
+    "dictionary": "../mimic4/hosp/d_icd_diagnoses.csv.gz",
+    "ms_drg_table": "reference/CMS-1833-F Table 5.xlsx",
+    "mcc_list": "reference/CMS-1833-F Table 6I - Complete MCC List - FY 2026.txt",
+    "cc_list": "reference/CMS-1833-F Table 6J - Complete CC List - FY 2026.txt"
   },
   "privacy": "Aggregate code-level output only; no hadm_id, subject_id, or note text is written."
 }

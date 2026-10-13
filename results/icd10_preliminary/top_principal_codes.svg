@@ -6,80 +6,81 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; f
 .label { font-size: 12px; } .value { font-size: 11px; fill: #3f4a54; }
 </style>
 <text x="36" y="38" class="title">Most frequent principal ICD-10-CM codes</text>
-<text x="36" y="61" class="subtitle">Discharge-summary cohort; counts are admissions where the code is principal</text>
+<text x="36" y="61" class="subtitle">Notebook cohort (105,859 admissions); counts are admissions where the code is principal</text>
 <text x="305" y="105" text-anchor="end" class="label">A41.9  Sepsis, unspecified organism</text>
 <rect x="315" y="90" width="690.0" height="18" rx="3" fill="#417b8d"/>
-<text x="1012.0" y="104" class="value">3,069</text>
-<text x="305" y="132" text-anchor="end" class="label">Z51.11  Encounter for antineoplastic chemother</text>
-<rect x="315" y="117" width="486.3" height="18" rx="3" fill="#417b8d"/>
-<text x="808.3" y="131" class="value">2,163</text>
-<text x="305" y="159" text-anchor="end" class="label">I21.4  Non-ST elevation (NSTEMI) myocardial i</text>
-<rect x="315" y="144" width="447.0" height="18" rx="3" fill="#417b8d"/>
-<text x="769.0" y="158" class="value">1,988</text>
+<text x="1012.0" y="104" class="value">3,062</text>
+<text x="305" y="132" text-anchor="end" class="label">I21.4  Non-ST elevation (NSTEMI) myocardial i</text>
+<rect x="315" y="117" width="439.6" height="18" rx="3" fill="#417b8d"/>
+<text x="761.6" y="131" class="value">1,951</text>
+<text x="305" y="159" text-anchor="end" class="label">Z51.11  Encounter for antineoplastic chemother</text>
+<rect x="315" y="144" width="418.5" height="18" rx="3" fill="#417b8d"/>
+<text x="740.5" y="158" class="value">1,857</text>
 <text x="305" y="186" text-anchor="end" class="label">I13.0  Hypertensive heart and chronic kidney </text>
-<rect x="315" y="171" width="390.3" height="18" rx="3" fill="#417b8d"/>
-<text x="712.3" y="185" class="value">1,736</text>
+<rect x="315" y="171" width="384.2" height="18" rx="3" fill="#417b8d"/>
+<text x="706.2" y="185" class="value">1,705</text>
 <text x="305" y="213" text-anchor="end" class="label">N17.9  Acute kidney failure, unspecified</text>
-<rect x="315" y="198" width="358.8" height="18" rx="3" fill="#417b8d"/>
-<text x="680.8" y="212" class="value">1,596</text>
+<rect x="315" y="198" width="336.4" height="18" rx="3" fill="#417b8d"/>
+<text x="658.4" y="212" class="value">1,493</text>
 <text x="305" y="240" text-anchor="end" class="label">J18.9  Pneumonia, unspecified organism</text>
-<rect x="315" y="225" width="321.1" height="18" rx="3" fill="#417b8d"/>
-<text x="643.1" y="239" class="value">1,428</text>
-<text x="305" y="267" text-anchor="end" class="label">N39.0  Urinary tract infection, site not spec</text>
-<rect x="315" y="252" width="285.1" height="18" rx="3" fill="#417b8d"/>
-<text x="607.1" y="266" class="value">1,268</text>
-<text x="305" y="294" text-anchor="end" class="label">I11.0  Hypertensive heart disease with heart </text>
-<rect x="315" y="279" width="262.8" height="18" rx="3" fill="#417b8d"/>
-<text x="584.8" y="293" class="value">1,169</text>
+<rect x="315" y="225" width="287.3" height="18" rx="3" fill="#417b8d"/>
+<text x="609.3" y="239" class="value">1,275</text>
+<text x="305" y="267" text-anchor="end" class="label">I11.0  Hypertensive heart disease with heart </text>
+<rect x="315" y="252" width="255.3" height="18" rx="3" fill="#417b8d"/>
+<text x="577.3" y="266" class="value">1,133</text>
+<text x="305" y="294" text-anchor="end" class="label">N39.0  Urinary tract infection, site not spec</text>
+<rect x="315" y="279" width="255.3" height="18" rx="3" fill="#417b8d"/>
+<text x="577.3" y="293" class="value">1,133</text>
 <text x="305" y="321" text-anchor="end" class="label">I25.10  Atherosclerotic heart disease of nativ</text>
-<rect x="315" y="306" width="198.7" height="18" rx="3" fill="#417b8d"/>
-<text x="520.7" y="320" class="value">884</text>
-<text x="305" y="348" text-anchor="end" class="label">I25.110  Atherosclerotic heart disease of nativ</text>
-<rect x="315" y="333" width="186.6" height="18" rx="3" fill="#417b8d"/>
-<text x="508.6" y="347" class="value">830</text>
-<text x="305" y="375" text-anchor="end" class="label">I35.0  Nonrheumatic aortic (valve) stenosis</text>
-<rect x="315" y="360" width="185.3" height="18" rx="3" fill="#417b8d"/>
-<text x="507.3" y="374" class="value">824</text>
-<text x="305" y="402" text-anchor="end" class="label">T81.4XXA  Infection following a procedure, initi</text>
-<rect x="315" y="387" width="178.1" height="18" rx="3" fill="#417b8d"/>
-<text x="500.1" y="401" class="value">792</text>
-<text x="305" y="429" text-anchor="end" class="label">J44.1  Chronic obstructive pulmonary disease </text>
-<rect x="315" y="414" width="169.5" height="18" rx="3" fill="#417b8d"/>
-<text x="491.5" y="428" class="value">754</text>
-<text x="305" y="456" text-anchor="end" class="label">I26.99  Other pulmonary embolism without acute</text>
-<rect x="315" y="441" width="167.9" height="18" rx="3" fill="#417b8d"/>
-<text x="489.9" y="455" class="value">747</text>
+<rect x="315" y="306" width="192.9" height="18" rx="3" fill="#417b8d"/>
+<text x="514.9" y="320" class="value">856</text>
+<text x="305" y="348" text-anchor="end" class="label">I35.0  Nonrheumatic aortic (valve) stenosis</text>
+<rect x="315" y="333" width="181.6" height="18" rx="3" fill="#417b8d"/>
+<text x="503.6" y="347" class="value">806</text>
+<text x="305" y="375" text-anchor="end" class="label">T81.4XXA  Infection following a procedure, initi</text>
+<rect x="315" y="360" width="170.1" height="18" rx="3" fill="#417b8d"/>
+<text x="492.1" y="374" class="value">755</text>
+<text x="305" y="402" text-anchor="end" class="label">I25.110  Atherosclerotic heart disease of nativ</text>
+<rect x="315" y="387" width="165.4" height="18" rx="3" fill="#417b8d"/>
+<text x="487.4" y="401" class="value">734</text>
+<text x="305" y="429" text-anchor="end" class="label">I26.99  Other pulmonary embolism without acute</text>
+<rect x="315" y="414" width="156.6" height="18" rx="3" fill="#417b8d"/>
+<text x="478.6" y="428" class="value">695</text>
+<text x="305" y="456" text-anchor="end" class="label">J44.1  Chronic obstructive pulmonary disease </text>
+<rect x="315" y="441" width="149.4" height="18" rx="3" fill="#417b8d"/>
+<text x="471.4" y="455" class="value">663</text>
 <text x="305" y="483" text-anchor="end" class="label">I67.1  Cerebral aneurysm, nonruptured</text>
-<rect x="315" y="468" width="153.8" height="18" rx="3" fill="#417b8d"/>
-<text x="475.8" y="482" class="value">684</text>
-<text x="305" y="510" text-anchor="end" class="label">R07.89  Other chest pain</text>
-<rect x="315" y="495" width="135.3" height="18" rx="3" fill="#417b8d"/>
-<text x="457.3" y="509" class="value">602</text>
-<text x="305" y="537" text-anchor="end" class="label">R55  Syncope and collapse</text>
-<rect x="315" y="522" width="135.1" height="18" rx="3" fill="#417b8d"/>
-<text x="457.1" y="536" class="value">601</text>
-<text x="305" y="564" text-anchor="end" class="label">A41.51  Sepsis due to Escherichia coli [E. col</text>
-<rect x="315" y="549" width="131.5" height="18" rx="3" fill="#417b8d"/>
-<text x="453.5" y="563" class="value">585</text>
-<text x="305" y="591" text-anchor="end" class="label">I50.33  Acute on chronic diastolic (congestive</text>
-<rect x="315" y="576" width="126.4" height="18" rx="3" fill="#417b8d"/>
-<text x="448.4" y="590" class="value">562</text>
-<text x="305" y="618" text-anchor="end" class="label">I50.23  Acute on chronic systolic (congestive)</text>
-<rect x="315" y="603" width="123.2" height="18" rx="3" fill="#417b8d"/>
-<text x="445.2" y="617" class="value">548</text>
-<text x="305" y="645" text-anchor="end" class="label">K70.31  Alcoholic cirrhosis of liver with asci</text>
-<rect x="315" y="630" width="107.0" height="18" rx="3" fill="#417b8d"/>
-<text x="429.0" y="644" class="value">476</text>
-<text x="305" y="672" text-anchor="end" class="label">J69.0  Pneumonitis due to inhalation of food </text>
-<rect x="315" y="657" width="106.6" height="18" rx="3" fill="#417b8d"/>
-<text x="428.6" y="671" class="value">474</text>
-<text x="305" y="699" text-anchor="end" class="label">K92.1  Melena</text>
-<rect x="315" y="684" width="105.2" height="18" rx="3" fill="#417b8d"/>
-<text x="427.2" y="698" class="value">468</text>
-<text x="305" y="726" text-anchor="end" class="label">K35.80  Unspecified acute appendicitis</text>
-<rect x="315" y="711" width="100.0" height="18" rx="3" fill="#417b8d"/>
-<text x="422.0" y="725" class="value">445</text>
-<text x="305" y="753" text-anchor="end" class="label">I48.0  Paroxysmal atrial fibrillation</text>
-<rect x="315" y="738" width="93.8" height="18" rx="3" fill="#417b8d"/>
-<text x="415.8" y="752" class="value">417</text>
+<rect x="315" y="468" width="148.1" height="18" rx="3" fill="#417b8d"/>
+<text x="470.1" y="482" class="value">657</text>
+<text x="305" y="510" text-anchor="end" class="label">A41.51  Sepsis due to Escherichia coli [E. col</text>
+<rect x="315" y="495" width="131.4" height="18" rx="3" fill="#417b8d"/>
+<text x="453.4" y="509" class="value">583</text>
+<text x="305" y="537" text-anchor="end" class="label">I50.33  Acute on chronic diastolic (congestive</text>
+<rect x="315" y="522" width="122.6" height="18" rx="3" fill="#417b8d"/>
+<text x="444.6" y="536" class="value">544</text>
+<text x="305" y="564" text-anchor="end" class="label">I50.23  Acute on chronic systolic (congestive)</text>
+<rect x="315" y="549" width="121.0" height="18" rx="3" fill="#417b8d"/>
+<text x="443.0" y="563" class="value">537</text>
+<text x="305" y="591" text-anchor="end" class="label">J69.0  Pneumonitis due to inhalation of food </text>
+<rect x="315" y="576" width="103.2" height="18" rx="3" fill="#417b8d"/>
+<text x="425.2" y="590" class="value">458</text>
+<text x="305" y="618" text-anchor="end" class="label">K70.31  Alcoholic cirrhosis of liver with asci</text>
+<rect x="315" y="603" width="99.8" height="18" rx="3" fill="#417b8d"/>
+<text x="421.8" y="617" class="value">443</text>
+<text x="305" y="645" text-anchor="end" class="label">K92.1  Melena</text>
+<rect x="315" y="630" width="95.1" height="18" rx="3" fill="#417b8d"/>
+<text x="417.1" y="644" class="value">422</text>
+<text x="305" y="672" text-anchor="end" class="label">J96.01  Acute respiratory failure with hypoxia</text>
+<rect x="315" y="657" width="88.1" height="18" rx="3" fill="#417b8d"/>
+<text x="410.1" y="671" class="value">391</text>
+<text x="305" y="699" text-anchor="end" class="label">M17.11  Unilateral primary osteoarthritis, rig</text>
+<rect x="315" y="684" width="87.4" height="18" rx="3" fill="#417b8d"/>
+<text x="409.4" y="698" class="value">388</text>
+<text x="305" y="726" text-anchor="end" class="label">C79.31  Secondary malignant neoplasm of brain</text>
+<rect x="315" y="711" width="86.8" height="18" rx="3" fill="#417b8d"/>
+<text x="408.8" y="725" class="value">385</text>
+<text x="305" y="753" text-anchor="end" class="label">E66.01  Morbid (severe) obesity due to excess </text>
+<rect x="315" y="738" width="84.7" height="18" rx="3" fill="#417b8d"/>
+<text x="406.7" y="752" class="value">376</text>
+
 </svg>

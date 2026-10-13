@@ -1,0 +1,16 @@
+computed_tier,observed_drg_tier,admissions
+MCC,W MCC,31569
+MCC,W CC/MCC,315
+MCC,W CC,1402
+MCC,W/O MCC,354
+MCC,W/O CC/MCC,371
+CC,W MCC,2098
+CC,W CC/MCC,966
+CC,W CC,26157
+CC,W/O MCC,11914
+CC,W/O CC/MCC,1013
+none,W MCC,271
+none,W CC/MCC,37
+none,W CC,908
+none,W/O MCC,5763
+none,W/O CC/MCC,11108

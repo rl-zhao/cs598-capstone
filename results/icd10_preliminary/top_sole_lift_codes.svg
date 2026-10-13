@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="675" viewBox="0 0 1100 675">
+<rect width="100%" height="100%" fill="#fbfaf7"/>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #18212b; }
+.title { font-size: 24px; font-weight: 700; } .subtitle { font-size: 13px; fill: #56616c; }
+.label { font-size: 12px; } .value { font-size: 11px; fill: #3f4a54; }
+</style>
+<text x="36" y="38" class="title">Secondary codes most often the sole CC/MCC lifting an admission&#x27;s tier</text>
+<text x="36" y="61" class="subtitle">Admissions where the code is the only MCC (or only CC); label: mean weight uplift (FY 2026 CMS lists and weights, no CC exclusions)</text>
+<text x="305" y="105" text-anchor="end" class="label">N18.6 End stage renal disease (MCC, +0.9739)</text>
+<rect x="315" y="90" width="690.0" height="18" rx="3" fill="#417b8d"/>
+<text x="1012.0" y="104" class="value">2,350</text>
+<text x="305" y="132" text-anchor="end" class="label">E43 Unspecified severe protein (MCC, +0.9453)</text>
+<rect x="315" y="117" width="558.8" height="18" rx="3" fill="#417b8d"/>
+<text x="880.8" y="131" class="value">1,903</text>
+<text x="305" y="159" text-anchor="end" class="label">I50.33 Acute on chronic diastolic (MCC, +0.7579)</text>
+<rect x="315" y="144" width="537.3" height="18" rx="3" fill="#417b8d"/>
+<text x="859.3" y="158" class="value">1,830</text>
+<text x="305" y="186" text-anchor="end" class="label">D62 Acute posthemorrhagic anem (CC, +0.2676)</text>
+<rect x="315" y="171" width="377.6" height="18" rx="3" fill="#417b8d"/>
+<text x="699.6" y="185" class="value">1,286</text>
+<text x="305" y="213" text-anchor="end" class="label">J18.9 Pneumonia, unspecified org (MCC, +0.9982)</text>
+<rect x="315" y="198" width="377.6" height="18" rx="3" fill="#417b8d"/>
+<text x="699.6" y="212" class="value">1,286</text>
+<text x="305" y="240" text-anchor="end" class="label">I50.23 Acute on chronic systolic  (MCC, +0.8158)</text>
+<rect x="315" y="225" width="347.9" height="18" rx="3" fill="#417b8d"/>
+<text x="669.9" y="239" class="value">1,185</text>
+<text x="305" y="267" text-anchor="end" class="label">N17.9 Acute kidney failure, unsp (CC, +0.1988)</text>
+<rect x="315" y="252" width="340.3" height="18" rx="3" fill="#417b8d"/>
+<text x="662.3" y="266" class="value">1,159</text>
+<text x="305" y="294" text-anchor="end" class="label">J96.01 Acute respiratory failure  (MCC, +0.9449)</text>
+<rect x="315" y="279" width="251.6" height="18" rx="3" fill="#417b8d"/>
+<text x="573.6" y="293" class="value">857</text>
+<text x="305" y="321" text-anchor="end" class="label">R45.851 Suicidal ideations (CC, +0.0902)</text>
+<rect x="315" y="306" width="241.9" height="18" rx="3" fill="#417b8d"/>
+<text x="563.9" y="320" class="value">824</text>
+<text x="305" y="348" text-anchor="end" class="label">G93.6 Cerebral edema (MCC, +1.1364)</text>
+<rect x="315" y="333" width="211.4" height="18" rx="3" fill="#417b8d"/>
+<text x="533.4" y="347" class="value">720</text>
+<text x="305" y="375" text-anchor="end" class="label">N39.0 Urinary tract infection, s (CC, +0.2341)</text>
+<rect x="315" y="360" width="204.7" height="18" rx="3" fill="#417b8d"/>
+<text x="526.7" y="374" class="value">697</text>
+<text x="305" y="402" text-anchor="end" class="label">Z68.41 Body mass index (BMI) 40.0 (CC, +0.2454)</text>
+<rect x="315" y="387" width="197.6" height="18" rx="3" fill="#417b8d"/>
+<text x="519.6" y="401" class="value">673</text>
+<text x="305" y="429" text-anchor="end" class="label">K83.1 Obstruction of bile duct (MCC, +1.0614)</text>
+<rect x="315" y="414" width="164.4" height="18" rx="3" fill="#417b8d"/>
+<text x="486.4" y="428" class="value">560</text>
+<text x="305" y="456" text-anchor="end" class="label">E87.1 Hypo-osmolality and hypona (CC, +0.2030)</text>
+<rect x="315" y="441" width="161.8" height="18" rx="3" fill="#417b8d"/>
+<text x="483.8" y="455" class="value">551</text>
+<text x="305" y="483" text-anchor="end" class="label">I50.32 Chronic diastolic (congest (CC, +0.2186)</text>
+<rect x="315" y="468" width="132.1" height="18" rx="3" fill="#417b8d"/>
+<text x="454.1" y="482" class="value">450</text>
+<text x="305" y="510" text-anchor="end" class="label">I26.99 Other pulmonary embolism w (MCC, +1.0026)</text>
+<rect x="315" y="495" width="116.6" height="18" rx="3" fill="#417b8d"/>
+<text x="438.6" y="509" class="value">397</text>
+<text x="305" y="537" text-anchor="end" class="label">I81 Portal vein thrombosis (MCC, +1.0452)</text>
+<rect x="315" y="522" width="113.9" height="18" rx="3" fill="#417b8d"/>
+<text x="435.9" y="536" class="value">388</text>
+<text x="305" y="564" text-anchor="end" class="label">I21.4 Non-ST elevation (NSTEMI)  (MCC, +1.1007)</text>
+<rect x="315" y="549" width="112.7" height="18" rx="3" fill="#417b8d"/>
+<text x="434.7" y="563" class="value">384</text>
+<text x="305" y="591" text-anchor="end" class="label">J69.0 Pneumonitis due to inhalat (MCC, +1.0338)</text>
+<rect x="315" y="576" width="106.0" height="18" rx="3" fill="#417b8d"/>
+<text x="428.0" y="590" class="value">361</text>
+<text x="305" y="618" text-anchor="end" class="label">Z68.42 Body mass index (BMI) 45.0 (CC, +0.2184)</text>
+<rect x="315" y="603" width="101.3" height="18" rx="3" fill="#417b8d"/>
+<text x="423.3" y="617" class="value">345</text>
+<text x="660" y="661" text-anchor="middle" class="label">Admissions where the code is the sole tier-lifting CC/MCC</text>
+</svg>

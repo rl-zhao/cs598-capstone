@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+DERIVED_DIR = ROOT.parent / "data" / "derived"
 sys.path.insert(0, str(ROOT))
 
 from src.llm.lumen_client import code_encounter
@@ -14,12 +15,14 @@ def main():
 
     parser.add_argument(
         "--input",
-        default="data/pilot_encounters.jsonl",
+        type=Path,
+        default=DERIVED_DIR / "pilot_encounters.jsonl",
     )
 
     parser.add_argument(
         "--output",
-        default="data/derived/glm_5_3_outputs.jsonl",
+        type=Path,
+        default=DERIVED_DIR / "glm_5_3_outputs.jsonl",
     )
 
     parser.add_argument(
@@ -30,8 +33,8 @@ def main():
 
     args = parser.parse_args()
 
-    input_path = Path(args.input)
-    output_path = Path(args.output)
+    input_path = args.input
+    output_path = args.output
 
     if not input_path.exists():
         raise FileNotFoundError(input_path)

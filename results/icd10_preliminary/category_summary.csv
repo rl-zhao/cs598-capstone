@@ -1,1533 +1,1516 @@
 category,category_description,code_count,occurrence_count,principal_count,similarity_cluster_count,distinct_hcfa_drgs
-A41,Other sepsis,14,7430,4830,7,12
-I21,Acute myocardial infarction,12,5735,2722,4,49
-Z51,Encounter for other aftercare and medical care,7,6919,2370,6,17
-I25,Chronic ischemic heart disease,29,38157,2302,9,44
-I13,Hypertensive heart and chronic kidney disease,4,8366,2114,1,41
-I63,Cerebral infarction,84,3194,1960,2,24
-N17,Acute kidney failure,5,22356,1807,2,19
-E11,Type 2 diabetes mellitus,73,46889,1773,1,53
-K80,Cholelithiasis,38,2907,1597,2,24
-T81,"Complications of procedures, not elsewhere classified",45,3730,1541,10,37
-J18,"Pneumonia, unspecified organism",5,6116,1526,2,19
-I50,Heart failure,23,23841,1427,2,40
-T82,"Complications of cardiac and vascular prosthetic devices, implants and grafts",96,3541,1397,11,64
-N39,Other disorders of urinary system,12,10534,1290,10,19
-S72,Fracture of femur,159,1675,1273,1,26
-I48,Atrial fibrillation and flutter,11,24045,1220,5,38
-S06,Intracranial injury,114,2510,1218,3,39
-K56,Paralytic ileus and intestinal obstruction without hernia,19,3155,1203,7,25
-K57,Diverticular disease of intestine,20,3112,1187,1,19
-I11,Hypertensive heart disease,2,7590,1173,1,43
-L03,Cellulitis and acute lymphangitis,28,4404,1110,7,19
-M17,Osteoarthritis of knee,10,2348,1055,2,11
-G40,Epilepsy and recurrent seizures,38,5340,1034,4,14
-S82,"Fracture of lower leg, including ankle",290,1801,974,1,32
-K92,Other diseases of digestive system,6,3240,965,6,18
-K70,Alcoholic liver disease,9,4810,957,6,19
-K85,Acute pancreatitis,23,1727,955,1,24
-I35,Nonrheumatic aortic valve disorders,5,3524,943,2,28
-M48,Other spondylopathies,45,4294,913,7,29
-J44,Other chronic obstructive pulmonary disease,3,12996,908,2,12
-R10,Abdominal and pelvic pain,22,4335,907,7,13
-R07,Pain in throat and chest,7,3808,881,5,18
-T84,"Complications of internal orthopedic prosthetic devices, implants and grafts",126,1393,870,5,66
-I26,Pulmonary embolism,7,2072,861,1,14
-C79,Secondary malignant neoplasm of other and unspecified sites,23,5918,842,3,76
-K91,"Intraoperative and postprocedural complications and disorders of digestive system, not elsewhere classified",24,2192,829,13,40
-J96,"Respiratory failure, not elsewhere classified",12,11683,822,1,13
-I67,Other cerebrovascular diseases,16,1932,796,13,20
-K35,Acute appendicitis,11,857,778,1,19
-K83,Other diseases of biliary tract,9,3174,756,7,19
-C34,Malignant neoplasm of bronchus and lung,15,2327,733,1,17
-E10,Type 1 diabetes mellitus,64,6810,722,1,37
-E87,"Other disorders of fluid, electrolyte and acid-base balance",11,35064,709,10,14
-I61,Nontraumatic intracerebral hemorrhage,9,1507,684,1,17
-C78,Secondary malignant neoplasm of respiratory and digestive organs,13,7100,683,5,44
-I70,Atherosclerosis,108,2670,658,6,27
-I71,Aortic aneurysm and dissection,12,2310,645,3,24
-F10,Alcohol related disorders,40,8407,644,1,9
-I95,Hypotension,7,11392,643,6,25
-S22,"Fracture of rib(s), sternum and thoracic spine",103,2771,634,1,37
-T85,"Complications of other internal prosthetic devices, implants and grafts",84,1366,624,16,39
-K43,Ventral hernia,9,1150,603,1,23
-R55,Syncope and collapse,1,1971,601,1,16
-M16,Osteoarthritis of hip,13,1050,581,2,8
-T86,Complications of transplanted organs and tissue,34,2128,562,12,45
-K50,Crohn's disease [regional enteritis],26,1830,518,1,18
-K52,Other and unspecified noninfective gastroenteritis and colitis,12,2448,494,7,15
-I47,Paroxysmal tachycardia,4,3903,491,4,35
-T83,"Complications of genitourinary prosthetic devices, implants and grafts",64,1222,486,7,20
-A08,Viral and other specified intestinal infections,6,937,478,6,8
-J69,Pneumonitis due to solids and liquids,3,2632,476,3,14
-A04,Other bacterial intestinal infections,9,2300,475,7,8
-C25,Malignant neoplasm of pancreas,8,1518,469,3,20
-I82,Other venous embolism and thrombosis,117,4850,469,6,23
-F32,"Major depressive disorder, single episode",10,23521,464,4,5
-K72,"Hepatic failure, not elsewhere classified",6,2593,456,1,18
-G89,"Pain, not elsewhere classified",10,11399,443,3,11
-F33,"Major depressive disorder, recurrent",9,772,436,3,2
-I08,Multiple valve diseases,6,2680,435,3,20
-S02,Fracture of skull and facial bones,125,2051,427,2,40
-K31,Other diseases of stomach and duodenum,13,4710,426,11,24
-D70,Neutropenia,7,1954,415,7,11
-J45,Asthma,16,12109,408,3,11
-G92,Toxic encephalopathy,1,4967,404,1,11
-S32,Fracture of lumbar spine and pelvis,165,1691,404,2,33
-F31,Bipolar disorder,17,3371,401,3,2
-M51,"Thoracic, thoracolumbar, and lumbosacral intervertebral disc disorders",21,1456,396,3,17
-R50,Fever of other and unknown origin,6,3950,395,5,8
-E66,Overweight and obesity,7,16583,392,6,8
-N13,Obstructive and reflux uropathy,14,2752,392,9,14
-G93,Other disorders of brain,13,6731,363,10,26
-C22,Malignant neoplasm of liver and intrahepatic bile ducts,5,1396,358,5,20
-C50,Malignant neoplasm of breast,25,1176,348,1,13
-K74,Fibrosis and cirrhosis of liver,7,3656,348,6,14
-K51,Ulcerative colitis,35,1078,346,4,14
-M47,Spondylosis,30,2138,345,2,18
-Z43,Encounter for attention to artificial openings,9,689,344,7,27
-I65,"Occlusion and stenosis of precerebral arteries, not resulting in cerebral infarction",10,1951,343,3,13
-S27,Injury of other and unspecified intrathoracic organs,35,829,339,4,27
-I12,Hypertensive chronic kidney disease,2,12321,332,1,13
-S42,Fracture of shoulder and upper arm,169,994,332,1,22
-I44,Atrioventricular and left bundle-branch block,10,3262,328,5,25
-C92,Myeloid leukemia,24,1292,325,2,11
-K59,Other functional intestinal disorders,14,9370,325,7,10
-I16,Hypertensive crisis,3,1243,322,3,13
-C18,Malignant neoplasm of colon,10,710,321,5,15
-D25,Leiomyoma of uterus,4,975,321,4,7
-T80,"Complications following infusion, transfusion and therapeutic injection",25,941,321,5,25
-C71,Malignant neoplasm of brain,10,505,318,6,12
-G45,Transient cerebral ischemic attacks and related syndromes,6,523,317,6,12
-M54,Dorsalgia,21,7801,316,10,18
-L02,"Cutaneous abscess, furuncle and carbuncle",48,1418,315,7,13
-N40,Benign prostatic hyperplasia,4,9378,315,2,9
-K22,Other diseases of esophagus,15,3056,308,11,21
-K86,Other diseases of pancreas,8,3062,307,7,17
-C83,Non-follicular lymphoma,40,1874,305,1,15
-I34,Nonrheumatic mitral valve disorders,5,3200,295,2,18
-J15,"Bacterial pneumonia, not elsewhere classified",13,1579,293,11,15
-E86,Volume depletion,3,9743,292,3,7
-J95,"Intraoperative and postprocedural complications and disorders of respiratory system, not elsewhere classified",27,1914,290,14,28
-R11,Nausea and vomiting,8,5018,290,4,6
-S12,Fracture of cervical vertebra and other parts of neck,77,901,284,2,21
-S52,Fracture of forearm,145,778,279,1,23
-O99,"Other maternal diseases classifiable elsewhere but complicating pregnancy, childbirth and the puerperium",81,2524,276,10,24
-I31,Other diseases of pericardium,7,1554,267,7,14
-K25,Gastric ulcer,9,878,265,1,17
-K55,Vascular disorders of intestine,24,1029,264,5,21
-N20,Calculus of kidney and ureter,4,910,261,4,9
-I60,Nontraumatic subarachnoid hemorrhage,18,451,260,2,10
-J39,Other diseases of upper respiratory tract,5,855,254,5,21
-G43,Migraine,23,3598,250,3,4
-J10,Influenza due to other identified influenza virus,8,438,244,1,9
-K81,Cholecystitis,4,534,240,4,18
-K29,Gastritis and duodenitis,17,2142,238,2,11
+A41,Other sepsis,14,7403,4819,7,12
+I21,Acute myocardial infarction,12,5635,2676,4,49
+I25,Chronic ischemic heart disease,29,34592,2140,9,44
+I13,Hypertensive heart and chronic kidney disease,4,7877,2057,1,41
+Z51,Encounter for other aftercare and medical care,7,6458,2018,6,17
+I63,Cerebral infarction,84,3056,1846,2,24
+N17,Acute kidney failure,5,21425,1704,2,19
+E11,Type 2 diabetes mellitus,72,42251,1583,1,53
+T81,"Complications of procedures, not elsewhere classified",45,3551,1414,10,37
+I50,Heart failure,23,22273,1380,2,40
+J18,"Pneumonia, unspecified organism",4,5876,1365,2,19
+S72,Fracture of femur,158,1662,1266,1,26
+T82,"Complications of cardiac and vascular prosthetic devices, implants and grafts",94,3285,1227,11,64
+K80,Cholelithiasis,38,2333,1149,2,24
+N39,Other disorders of urinary system,12,9838,1141,10,19
+I11,Hypertensive heart disease,2,7052,1137,1,43
+K56,Paralytic ileus and intestinal obstruction without hernia,19,3040,1122,7,25
+S06,Intracranial injury,114,2360,1117,3,39
+K57,Diverticular disease of intestine,20,2768,1114,1,19
+I48,Atrial fibrillation and flutter,11,22259,1069,5,38
+M17,Osteoarthritis of knee,10,2129,1034,2,11
+L03,Cellulitis and acute lymphangitis,28,4176,1008,7,19
+I35,Nonrheumatic aortic valve disorders,5,3278,924,2,28
+G40,Epilepsy and recurrent seizures,37,4848,919,4,14
+K70,Alcoholic liver disease,9,4482,910,6,19
+K85,Acute pancreatitis,23,1641,907,1,24
+M48,Other spondylopathies,44,3810,841,7,29
+K92,Other diseases of digestive system,6,2961,839,6,18
+T84,"Complications of internal orthopedic prosthetic devices, implants and grafts",121,1327,836,4,66
+C79,Secondary malignant neoplasm of other and unspecified sites,23,5561,821,3,76
+I26,Pulmonary embolism,7,1980,804,1,14
+S82,"Fracture of lower leg, including ankle",279,1567,801,1,32
+J44,Other chronic obstructive pulmonary disease,3,11899,800,2,12
+J96,"Respiratory failure, not elsewhere classified",12,11534,800,1,13
+I67,Other cerebrovascular diseases,16,1808,759,13,20
+C34,Malignant neoplasm of bronchus and lung,15,2176,703,1,17
+E10,Type 1 diabetes mellitus,63,6177,671,1,37
+C78,Secondary malignant neoplasm of respiratory and digestive organs,13,6617,664,5,44
+I61,Nontraumatic intracerebral hemorrhage,9,1473,659,1,17
+K91,"Intraoperative and postprocedural complications and disorders of digestive system, not elsewhere classified",24,1924,648,13,40
+I71,Aortic aneurysm and dissection,12,2106,630,3,24
+F10,Alcohol related disorders,40,7911,617,1,9
+E87,"Other disorders of fluid, electrolyte and acid-base balance",11,33900,609,10,14
+K83,Other diseases of biliary tract,9,2695,578,7,19
+M16,Osteoarthritis of hip,13,985,576,2,8
+T85,"Complications of other internal prosthetic devices, implants and grafts",77,1278,565,16,39
+T86,Complications of transplanted organs and tissue,34,2056,554,12,45
+I70,Atherosclerosis,107,2325,529,6,27
+I95,Hypotension,7,10856,524,6,25
+K43,Ventral hernia,9,984,492,1,23
+K50,Crohn's disease [regional enteritis],26,1649,487,1,18
+R10,Abdominal and pelvic pain,21,2841,474,7,13
+R07,Pain in throat and chest,7,2784,461,5,18
+J69,Pneumonitis due to solids and liquids,3,2605,460,3,14
+T83,"Complications of genitourinary prosthetic devices, implants and grafts",59,1168,455,7,20
+S22,"Fracture of rib(s), sternum and thoracic spine",103,2443,453,1,37
+K72,"Hepatic failure, not elsewhere classified",6,2498,452,1,18
+A04,Other bacterial intestinal infections,9,2237,451,7,8
+F32,"Major depressive disorder, single episode",10,20578,450,4,5
+I47,Paroxysmal tachycardia,4,3683,450,4,35
+C25,Malignant neoplasm of pancreas,8,1383,437,3,20
+I08,Multiple valve diseases,6,2545,433,3,20
+F33,"Major depressive disorder, recurrent",9,744,430,3,2
+I82,Other venous embolism and thrombosis,117,4641,409,6,23
+F31,Bipolar disorder,17,2988,401,3,2
+D70,Neutropenia,7,1885,400,7,11
+K31,Other diseases of stomach and duodenum,13,4262,392,11,24
+E66,Overweight and obesity,7,14262,389,6,8
+A08,Viral and other specified intestinal infections,6,825,385,6,8
+S32,Fracture of lumbar spine and pelvis,163,1609,375,2,33
+K52,Other and unspecified noninfective gastroenteritis and colitis,12,2196,370,7,15
+G92,Toxic encephalopathy,1,4877,367,1,11
+K51,Ulcerative colitis,34,960,340,4,14
+K35,Acute appendicitis,10,391,330,1,19
+I65,"Occlusion and stenosis of precerebral arteries, not resulting in cerebral infarction",10,1674,327,3,13
+J45,Asthma,16,10325,325,3,11
+M47,Spondylosis,30,1906,325,2,18
+S02,Fracture of skull and facial bones,121,1797,324,2,40
+R55,Syncope and collapse,1,1477,323,1,16
+K74,Fibrosis and cirrhosis of liver,7,3169,318,6,14
+Z43,Encounter for attention to artificial openings,9,601,317,7,27
+C92,Myeloid leukemia,24,1204,312,2,11
+T80,"Complications following infusion, transfusion and therapeutic injection",25,919,311,5,25
+C71,Malignant neoplasm of brain,10,483,307,6,12
+S27,Injury of other and unspecified intrathoracic organs,35,739,305,4,27
+C18,Malignant neoplasm of colon,10,602,303,5,15
+I44,Atrioventricular and left bundle-branch block,10,3014,302,5,25
+G93,Other disorders of brain,13,6504,301,10,26
+R50,Fever of other and unknown origin,6,3592,300,5,8
+I12,Hypertensive chronic kidney disease,2,10921,299,1,13
+C83,Non-follicular lymphoma,40,1806,293,1,15
+G89,"Pain, not elsewhere classified",10,9506,293,3,11
+I34,Nonrheumatic mitral valve disorders,5,2958,291,2,18
+L02,"Cutaneous abscess, furuncle and carbuncle",48,1353,287,7,13
+M51,"Thoracic, thoracolumbar, and lumbosacral intervertebral disc disorders",19,1228,287,3,17
+J15,"Bacterial pneumonia, not elsewhere classified",13,1563,285,11,15
+I16,Hypertensive crisis,3,1146,274,3,13
+S12,Fracture of cervical vertebra and other parts of neck,76,850,263,2,21
+C22,Malignant neoplasm of liver and intrahepatic bile ducts,5,1102,258,5,20
+K22,Other diseases of esophagus,15,2658,257,11,21
+J95,"Intraoperative and postprocedural complications and disorders of respiratory system, not elsewhere classified",26,1836,253,14,28
+I31,Other diseases of pericardium,7,1485,251,7,14
+I60,Nontraumatic subarachnoid hemorrhage,18,434,249,2,10
+K55,Vascular disorders of intestine,24,975,246,5,21
+N13,Obstructive and reflux uropathy,14,2373,246,9,14
+K59,Other functional intestinal disorders,14,8549,242,7,10
+E86,Volume depletion,3,9363,241,3,7
+K25,Gastric ulcer,9,804,241,1,17
 A40,Streptococcal sepsis,5,322,237,3,8
-D50,Iron deficiency anemia,3,6387,237,3,5
-M79,"Other and unspecified soft tissue disorders, not elsewhere classified",48,5018,234,16,16
-M86,Osteomyelitis,54,1783,234,1,33
-F20,Schizophrenia,8,1066,231,8,2
-K62,Other diseases of anus and rectum,12,1120,230,12,23
-R56,"Convulsions, not elsewhere classified",3,1511,230,3,4
-C61,Malignant neoplasm of prostate,1,1120,226,1,9
-C90,Multiple myeloma and malignant plasma cell neoplasms,8,1181,225,3,9
-J90,"Pleural effusion, not elsewhere classified",1,2690,224,1,11
-I62,Other and unspecified nontraumatic intracranial hemorrhage,6,596,222,2,15
-D62,Acute posthemorrhagic anemia,1,10132,221,1,9
-I49,Other cardiac arrhythmias,9,1964,220,5,24
-M84,Disorder of continuity of bone,105,822,219,2,29
-K26,Duodenal ulcer,8,708,218,1,19
-T87,Complications peculiar to reattachment and amputation,9,489,216,2,26
-K94,Complications of artificial openings of the digestive system,15,576,215,4,20
-N99,"Intraoperative and postprocedural complications and disorders of genitourinary system, not elsewhere classified",29,724,213,10,26
-H81,Disorders of vestibular function,28,696,212,6,2
-J11,Influenza due to unidentified influenza virus,6,403,212,1,11
-I97,"Intraoperative and postprocedural complications and disorders of circulatory system, not elsewhere classified",39,2239,211,8,47
-C64,"Malignant neoplasm of kidney, except renal pelvis",3,585,210,1,9
-C54,Malignant neoplasm of corpus uteri,6,399,209,4,13
-E22,Hyperfunction of pituitary gland,5,1295,204,4,9
-Q23,Congenital malformations of aortic and mitral valves,4,474,204,3,14
-R00,Abnormalities of heart beat,6,6061,198,4,19
-I72,Other aneurysm,9,746,196,8,16
-T40,"Poisoning by, adverse effect of and underdosing of narcotics and psychodysleptics [hallucinogens]",44,2282,195,3,6
-D32,Benign neoplasm of meninges,3,486,194,1,10
-C16,Malignant neoplasm of stomach,9,467,192,5,14
-C67,Malignant neoplasm of bladder,10,546,189,5,13
-J06,Acute upper respiratory infections of multiple and unspecified sites,2,896,189,2,3
-K65,Peritonitis,7,1343,183,7,19
-R06,Abnormalities of breathing,15,2163,179,13,7
-C56,Malignant neoplasm of ovary,3,521,178,1,12
-O14,Pre-eclampsia,18,255,178,2,18
-R53,Malaise and fatigue,6,2413,178,5,5
-M50,Cervical disc disorders,36,691,175,1,11
-K63,Other diseases of intestine,9,1374,171,9,15
-D69,Purpura and other hemorrhagic conditions,11,10384,166,11,6
-M46,Other inflammatory spondylopathies,39,919,166,7,23
-N30,Cystitis,13,771,165,2,11
-J84,Other interstitial pulmonary diseases,17,1244,164,14,11
-R19,Other symptoms and signs involving the digestive system and abdomen,12,4183,162,6,10
-F25,Schizoaffective disorders,4,780,161,3,2
-M25,"Other joint disorder, not elsewhere classified",108,3773,161,42,15
-S36,Injury of intra-abdominal organs,74,503,160,4,38
-B34,Viral infection of unspecified site,7,441,159,7,5
-F43,"Reaction to severe stress, and adjustment disorders",13,3423,158,5,3
-K21,Gastro-esophageal reflux disease,2,31120,158,1,5
-M96,"Intraoperative and postprocedural complications and disorders of musculoskeletal system, not elsewhere classified",18,468,157,7,32
-L76,Intraoperative and postprocedural complications of skin and subcutaneous tissue,11,902,154,4,9
-M19,Other and unspecified osteoarthritis,31,5180,153,1,14
-N81,Female genital prolapse,12,299,153,10,8
-I74,Arterial embolism and thrombosis,11,664,152,4,17
-J93,Pneumothorax and air leak,7,451,150,5,11
-K75,Other inflammatory liver diseases,8,2193,148,8,14
-K64,Hemorrhoids and perianal venous thrombosis,8,1614,147,8,7
-N12,"Tubulo-interstitial nephritis, not specified as acute or chronic",1,525,145,1,8
-R42,Dizziness and giddiness,1,1383,144,1,5
-R91,Abnormal findings on diagnostic imaging of lung,2,3227,144,2,10
-A09,"Infectious gastroenteritis and colitis, unspecified",1,252,142,1,4
-J98,Other respiratory disorders,12,3975,141,10,20
-K40,Inguinal hernia,10,373,141,1,12
-O26,Maternal care for other conditions predominantly related to pregnancy,34,425,141,12,11
-D64,Other anemias,6,14053,140,6,5
-R78,"Findings of drugs and other substances, not normally found in blood",6,1567,140,5,6
-I77,Other disorders of arteries and arterioles,19,1178,139,10,22
-D57,Sickle-cell disorders,13,687,138,2,2
-M00,Pyogenic arthritis,51,506,136,6,36
-K44,Diaphragmatic hernia,3,1647,135,1,9
-E43,Unspecified severe protein-calorie malnutrition,1,4166,134,1,11
-F39,Unspecified mood [affective] disorder,1,810,134,1,2
-R41,Other symptoms and signs involving cognitive functions and awareness,14,3220,133,11,10
-C20,Malignant neoplasm of rectum,1,353,129,1,11
-I30,Acute pericarditis,4,209,128,4,9
-K42,Umbilical hernia,3,557,127,1,12
-M62,Other disorders of muscle,42,1377,127,14,11
-K76,Other diseases of liver,10,6191,125,10,15
-F29,Unspecified psychosis not due to a substance or known physiological condition,1,272,122,1,2
-R51,Headache,1,2064,122,1,4
-D61,Other aplastic anemias and other bone marrow failure syndromes,11,2914,121,9,5
-T39,"Poisoning by, adverse effect of and underdosing of nonopioid analgesics, antipyretics and antirheumatics",39,695,121,5,3
-D12,"Benign neoplasm of colon, rectum, anus and anal canal",9,833,120,5,8
-G20,Parkinson's disease,1,1352,119,1,7
-C15,Malignant neoplasm of esophagus,5,287,118,3,16
-B20,Human immunodeficiency virus [HIV] disease,1,826,117,1,7
-I69,Sequelae of cerebrovascular disease,142,5235,117,2,7
-N83,"Noninflammatory disorders of ovary, fallopian tube and broad ligament",29,679,114,7,5
-R04,Hemorrhage from respiratory passages,4,1421,114,4,15
-I33,Acute and subacute endocarditis,2,495,111,1,16
-N10,Acute pyelonephritis,1,313,111,1,6
-E83,Disorders of mineral metabolism,23,8209,110,14,12
-C49,Malignant neoplasm of other connective and soft tissue,17,247,107,3,25
-C91,Lymphoid leukemia,19,945,107,2,11
-F50,Eating disorders,9,450,107,5,4
-G35,Multiple sclerosis,1,746,106,1,3
-T78,"Adverse effects, not elsewhere classified",18,267,106,5,7
-C73,Malignant neoplasm of thyroid gland,1,161,105,1,9
-B02,Zoster [herpes zoster],14,537,103,9,14
-C85,Other specified and unspecified types of non-Hodgkin lymphoma,30,706,103,1,13
-D35,Benign neoplasm of other and unspecified endocrine glands,6,434,103,2,13
-C77,Secondary and unspecified malignant neoplasm of lymph nodes,8,2556,102,1,9
-D68,Other coagulation defects,16,6574,102,15,8
-D13,Benign neoplasm of other and ill-defined parts of digestive system,9,296,101,7,22
-C24,Malignant neoplasm of other and unspecified parts of biliary tract,4,212,100,3,11
-F41,Other anxiety disorders,5,21306,99,5,1
-C7A,Malignant neuroendocrine tumors,12,264,98,4,21
-K61,Abscess of anal and rectal regions,8,231,98,6,14
-Q28,Other congenital malformations of circulatory system,6,220,98,5,8
-T18,Foreign body in alimentary tract,11,189,97,3,8
-F03,Unspecified dementia,2,3650,95,1,1
-I81,Portal vein thrombosis,1,971,94,1,9
-I87,Other disorders of veins,17,2506,94,5,12
-K58,Irritable bowel syndrome,5,1595,94,1,2
-T42,"Poisoning by, adverse effect of and underdosing of antiepileptic, sedative- hypnotic and antiparkinsonism drugs",40,1431,93,6,5
-O60,Preterm labor,11,180,92,1,18
-G97,"Intraoperative and postprocedural complications and disorders of nervous system, not elsewhere classified",15,481,90,6,20
-N28,"Other disorders of kidney and ureter, not elsewhere classified",7,1295,90,7,7
-M10,Gout,28,6356,88,6,5
-T43,"Poisoning by, adverse effect of and underdosing of psychotropic drugs, not elsewhere classified",70,965,87,2,3
-B37,Candidiasis,13,2665,86,11,23
-J86,Pyothorax,2,338,86,2,11
-R31,Hematuria,6,2269,86,4,7
-K12,Stomatitis and related lesions,8,681,85,4,7
-O42,Premature rupture of membranes,10,129,85,2,18
-G61,Inflammatory polyneuropathy,5,171,84,5,8
-K28,Gastrojejunal ulcer,6,195,84,1,15
-F44,Dissociative and conversion disorders,9,196,83,8,4
-I27,Other pulmonary heart diseases,12,5859,83,6,9
-R79,Other abnormal findings of blood chemistry,6,3105,83,4,6
-K20,Esophagitis,3,941,82,3,7
-S92,"Fracture of foot and toe, except ankle",161,484,82,1,15
-R13,Aphagia and dysphagia,7,4271,81,2,7
-R20,Disturbances of skin sensation,6,1290,79,5,4
-D49,Neoplasms of unspecified behavior,13,174,78,7,27
-O34,Maternal care for abnormality of pelvic organs,21,384,77,6,14
-I10,Essential (primary) hypertension,1,43574,76,1,8
-K66,Other disorders of peritoneum,4,1170,76,4,11
-Z42,Encounter for plastic and reconstructive surgery following medical procedure or healed injury,2,83,76,2,13
-G06,Intracranial and intraspinal abscess and granuloma,3,276,75,3,12
-G30,Alzheimer's disease,4,1258,75,2,3
-E05,Thyrotoxicosis [hyperthyroidism],10,874,74,1,7
-K71,Toxic liver disease,10,290,74,3,5
-M65,Synovitis and tenosynovitis,43,310,74,12,9
-M80,Osteoporosis with current pathological fracture,40,299,74,1,18
-R62,Lack of expected normal physiological development in childhood and adults,4,1840,74,3,5
-S14,Injury of nerves and spinal cord at neck level,56,271,74,6,12
-E27,Other disorders of adrenal gland,7,1475,73,5,5
-I51,Complications and ill-defined descriptions of heart disease,9,1010,73,9,16
-J94,Other pleural conditions,5,501,73,5,9
-L97,"Non-pressure chronic ulcer of lower limb, not elsewhere classified",95,4175,73,1,16
-M24,Other specific joint derangements,54,348,73,20,16
-M31,Other necrotizing vasculopathies,10,413,73,9,14
-K95,Complications of bariatric procedures,4,127,72,2,16
-R74,Abnormal serum enzyme levels,3,4400,72,3,3
-G03,Meningitis due to other and unspecified causes,5,137,71,5,9
-G70,Myasthenia gravis and other myoneural disorders,6,311,71,5,7
-J47,Bronchiectasis,3,625,71,3,8
-O21,Excessive vomiting in pregnancy,5,105,71,5,8
-J09,Influenza due to certain identified influenza viruses,4,104,70,1,4
-L27,Dermatitis due to substances taken internally,3,867,70,2,3
-O11,Pre-existing hypertension with pre-eclampsia,4,89,70,1,15
-S62,Fracture at wrist and hand level,182,400,70,1,12
-J20,Acute bronchitis,5,227,69,5,3
-S01,Open wound of head,52,1126,69,5,13
-G91,Hydrocephalus,7,644,68,7,9
-I42,Cardiomyopathy,9,3881,68,8,20
-I73,Other peripheral vascular diseases,6,3862,68,5,14
-N80,Endometriosis,9,408,68,9,9
-E04,Other nontoxic goiter,4,1447,67,4,7
-I20,Angina pectoris,4,263,66,4,6
-L89,Pressure ulcer,123,3157,66,1,13
-G44,Other headache syndromes,25,495,65,10,2
-R26,Abnormalities of gait and mobility,7,1597,65,5,5
-S76,"Injury of muscle, fascia and tendon at hip and thigh level",21,115,65,2,10
-E85,Amyloidosis,10,541,64,6,6
-B17,Other acute viral hepatitis,5,132,63,3,5
-D27,Benign neoplasm of ovary,3,138,63,1,2
-G90,Disorders of autonomic nervous system,18,616,63,9,12
-O86,Other puerperal infections,14,140,63,6,2
-C19,Malignant neoplasm of rectosigmoid junction,1,139,62,1,9
-I46,Cardiac arrest,3,644,62,2,12
-M43,Other deforming dorsopathies,27,450,62,9,10
-N93,Other abnormal uterine and vaginal bleeding,3,339,62,2,6
-D05,Carcinoma in situ of breast,10,116,60,1,5
-J38,"Diseases of vocal cords and larynx, not elsewhere classified",9,610,60,7,10
-T79,"Certain early complications of trauma, not elsewhere classified",18,361,60,7,21
-Z12,Encounter for screening for malignant neoplasms,4,90,60,1,1
-M60,Myositis,36,300,59,2,10
-H53,Visual disturbances,45,1627,58,18,3
-K11,Diseases of salivary glands,13,237,58,10,5
-N52,Male erectile dysfunction,10,462,58,4,2
-O00,Ectopic pregnancy,11,60,58,1,5
-R47,"Speech disturbances, not elsewhere classified",7,3229,58,5,3
-E13,Other specified diabetes mellitus,19,281,57,3,8
-G31,"Other degenerative diseases of nervous system, not elsewhere classified",8,1123,57,8,5
-Z40,Encounter for prophylactic surgery,5,92,57,2,9
-D46,Myelodysplastic syndromes,9,690,56,7,6
-M94,Other disorders of cartilage,12,252,56,7,5
-O13,Gestational [pregnancy-induced] hypertension without significant proteinuria,5,131,56,1,13
-Z47,Orthopedic aftercare,7,116,56,4,13
-Z48,Encounter for other postprocedural aftercare,18,222,56,6,5
-J12,"Viral pneumonia, not elsewhere classified",6,144,55,5,7
-S68,"Traumatic amputation of wrist, hand and fingers",33,89,55,3,5
-F60,Specific personality disorders,10,729,54,10,3
-N18,Chronic kidney disease (CKD),7,23472,54,2,10
-O47,False labor,4,68,54,2,5
-F11,Opioid related disorders,24,3219,53,1,3
-G62,Other and unspecified polyneuropathies,7,3798,53,7,4
-G95,Other and unspecified diseases of spinal cord,8,563,53,7,8
-N32,Other disorders of bladder,6,1104,52,5,12
-N70,Salpingitis and oophoritis,6,113,52,3,8
-E21,Hyperparathyroidism and other disorders of parathyroid gland,5,988,51,5,6
-G25,Other extrapyramidal and movement disorders,13,2424,51,11,8
-J85,Abscess of lung and mediastinum,4,162,51,3,8
-M32,Systemic lupus erythematosus (SLE),9,793,51,2,5
-O24,"Diabetes mellitus in pregnancy, childbirth, and the puerperium",22,209,51,2,11
-R29,Other symptoms and signs involving the nervous and musculoskeletal systems,49,3492,51,10,3
-I89,Other noninfective disorders of lymphatic vessels and lymph nodes,4,635,50,3,9
-N62,Hypertrophy of breast,1,128,50,1,2
-O10,"Pre-existing hypertension complicating pregnancy, childbirth and the puerperium",16,210,50,2,13
-M06,Other rheumatoid arthritis,28,2309,49,4,12
-Q27,Other congenital malformations of peripheral vascular system,10,242,49,5,12
-S37,Injury of urinary and pelvic organs,39,278,49,3,16
-D73,Diseases of spleen,9,464,48,9,10
-I05,Rheumatic mitral valve diseases,5,203,48,3,14
-R33,Retention of urine,3,6607,48,2,3
-A87,Viral meningitis,4,62,47,3,2
-K04,Diseases of pulp and periapical tissues,9,227,47,7,7
-N73,Other female pelvic inflammatory diseases,8,353,47,5,6
-O03,Spontaneous abortion,14,64,47,1,2
-T88,"Other complications of surgical and medical care, not elsewhere classified",13,206,47,10,11
-C53,Malignant neoplasm of cervix uteri,4,129,46,3,12
-M87,Osteonecrosis,49,340,46,5,10
-R18,Ascites,2,2497,46,2,6
-D59,Acquired hemolytic anemia,8,368,45,7,9
-A69,Other spirochetal infections,5,129,44,1,4
-D72,Other disorders of white blood cells,14,6914,44,10,4
-G36,Other acute disseminated demyelination,1,78,44,1,3
-F23,Brief psychotic disorder,1,80,43,1,2
-M75,Shoulder lesions,27,372,43,7,6
-R09,Other symptoms and signs involving the circulatory and respiratory system,8,4694,43,8,7
-F45,Somatoform disorders,8,250,42,7,2
-I86,Varicose veins of other sites,4,414,42,4,9
-S61,"Open wound of wrist, hand and fingers",71,356,42,2,10
-S70,Superficial injury of hip and thigh,22,235,42,3,4
-O36,Maternal care for other fetal problems,25,143,41,3,14
-B00,Herpesviral [herpes simplex] infections,13,589,40,9,12
-J70,Respiratory conditions due to other external agents,8,209,40,5,9
-T50,"Poisoning by, adverse effect of and underdosing of diuretics and other and unspecified drugs, medicaments and biological substances",55,2474,40,8,2
-G51,Facial nerve disorders,8,259,39,6,4
-J43,Emphysema,5,1265,39,5,8
-O44,Placenta previa,9,61,39,1,9
-O45,Premature separation of placenta [abruptio placentae],8,82,39,1,9
-T45,"Poisoning by, adverse effect of and underdosing of primarily systemic and hematological agents, not elsewhere classified",40,5959,39,6,4
-B25,Cytomegaloviral disease,4,299,38,4,6
-C17,Malignant neoplasm of small intestine,5,92,38,5,12
-F19,Other psychoactive substance related disorders,31,681,38,1,3
-K30,Functional dyspepsia,1,244,38,1,3
-M95,Other acquired deformities of musculoskeletal system and connective tissue,5,60,38,5,6
-R60,"Edema, not elsewhere classified",3,1664,38,3,2
-C81,Hodgkin lymphoma,32,203,37,1,9
-E16,Other disorders of pancreatic internal secretion,4,755,37,4,6
-J02,Acute pharyngitis,3,343,37,3,2
-M71,Other bursopathies,29,225,37,9,7
-O90,"Complications of the puerperium, not elsewhere classified",9,279,37,9,2
-S30,"Superficial injury of abdomen, lower back, pelvis and external genitals",25,337,37,6,7
-B27,Infectious mononucleosis,9,105,36,1,2
-C7B,Secondary neuroendocrine tumors,7,228,36,3,13
-D3A,Benign neuroendocrine tumors,10,75,36,3,12
-F01,Vascular dementia,2,738,36,1,1
-M11,Other crystal arthropathies,29,286,36,12,3
-Q61,Cystic kidney disease,9,420,36,6,6
-F12,Cannabis related disorders,23,1738,35,2,4
-G04,"Encephalitis, myelitis and encephalomyelitis",8,99,35,4,12
-I22,Subsequent ST elevation (STEMI) and non-ST elevation (NSTEMI) myocardial infarction,5,95,35,1,14
-O98,"Maternal infectious and parasitic diseases classifiable elsewhere but complicating pregnancy, childbirth and the puerperium",31,219,35,6,9
-S31,"Open wound of abdomen, lower back, pelvis and external genitals",68,131,35,4,17
-M41,Scoliosis,20,549,34,2,7
-S80,Superficial injury of knee and lower leg,29,460,34,1,8
-S81,Open wound of knee and lower leg,30,235,34,2,12
-C43,Malignant melanoma of skin,13,158,33,5,9
-C48,Malignant neoplasm of retroperitoneum and peritoneum,4,72,33,4,14
-G72,Other and unspecified myopathies,8,237,33,8,11
-J40,"Bronchitis, not specified as acute or chronic",1,158,33,1,3
-K68,Disorders of retroperitoneum,4,165,33,2,10
-M13,Other arthritis,30,263,33,4,6
-M70,"Soft tissue disorders related to use, overuse and pressure",19,168,33,4,4
-N61,Inflammatory disorders of breast,3,118,33,3,5
-T17,Foreign body in respiratory tract,32,562,33,2,6
-T44,"Poisoning by, adverse effect of and underdosing of drugs primarily affecting the autonomic nervous system",30,702,33,9,4
-T46,"Poisoning by, adverse effect of and underdosing of agents primarily affecting the cardiovascular system",36,1280,33,8,4
-B19,Unspecified viral hepatitis,6,3401,32,1,9
-C80,Malignant neoplasm without specification of site,3,316,32,2,6
-D15,Benign neoplasm of other and unspecified intrathoracic organs,2,62,32,2,10
-D17,Benign lipomatous neoplasm,14,201,32,3,10
-J01,Acute sinusitis,9,156,32,2,4
-N85,"Other noninflammatory disorders of uterus, except cervix",8,194,32,8,4
-T38,"Poisoning by, adverse effect of and underdosing of hormones and their synthetic substitutes and antagonists, not elsewhere classified",34,2598,32,10,3
-C57,Malignant neoplasm of other and unspecified female genital organs,8,71,31,5,8
-C82,Follicular lymphoma,41,255,31,2,10
-D33,Benign neoplasm of brain and other parts of central nervous system,6,73,31,4,8
-D48,Neoplasm of uncertain behavior of other and unspecified sites,7,61,31,6,16
-E03,Other hypothyroidism,6,15531,31,6,4
-E88,Other and unspecified metabolic disorders,11,1159,31,8,13
-H49,Paralytic strabismus,19,252,31,6,1
-J04,Acute laryngitis and tracheitis,6,130,31,4,7
-M35,Other systemic involvement of connective tissue,11,1295,31,7,9
-N45,Orchitis and epididymitis,4,75,31,4,5
-O23,Infections of genitourinary tract in pregnancy,11,90,31,3,3
-I96,"Gangrene, not elsewhere classified",1,544,30,1,13
-M21,Other acquired deformities of limbs,58,761,30,13,10
-Z45,Encounter for adjustment and management of implanted device,12,1275,30,5,13
-K82,Other diseases of gallbladder,9,519,29,7,12
-R59,Enlarged lymph nodes,3,827,29,1,6
+S42,Fracture of shoulder and upper arm,151,852,234,1,22
+J10,Influenza due to other identified influenza virus,8,421,230,1,9
+F20,Schizophrenia,8,980,227,8,2
+K86,Other diseases of pancreas,8,2662,227,7,17
+C50,Malignant neoplasm of breast,22,951,223,1,13
+K81,Cholecystitis,4,498,219,4,18
+M86,Osteomyelitis,54,1721,219,1,33
+D25,Leiomyoma of uterus,4,665,216,4,7
+T87,Complications peculiar to reattachment and amputation,9,483,212,2,26
+I62,Other and unspecified nontraumatic intracranial hemorrhage,6,565,209,2,15
+M84,Disorder of continuity of bone,104,786,209,2,29
+K26,Duodenal ulcer,7,663,208,1,19
+C64,"Malignant neoplasm of kidney, except renal pelvis",3,549,206,1,9
+C90,Multiple myeloma and malignant plasma cell neoplasms,8,1059,204,3,9
+E22,Hyperfunction of pituitary gland,5,1253,204,4,9
+Q23,Congenital malformations of aortic and mitral valves,4,454,204,3,14
+I49,Other cardiac arrhythmias,9,1804,202,5,24
+O99,"Other maternal diseases classifiable elsewhere but complicating pregnancy, childbirth and the puerperium",76,2102,202,10,24
+I97,"Intraoperative and postprocedural complications and disorders of circulatory system, not elsewhere classified",39,2175,199,8,47
+D62,Acute posthemorrhagic anemia,1,9966,196,1,9
+K29,Gastritis and duodenitis,17,1917,196,2,11
+J90,"Pleural effusion, not elsewhere classified",1,2556,195,1,11
+D32,Benign neoplasm of meninges,3,459,191,1,10
+M54,Dorsalgia,21,6198,189,10,18
+R56,"Convulsions, not elsewhere classified",3,1367,189,3,4
+T40,"Poisoning by, adverse effect of and underdosing of narcotics and psychodysleptics [hallucinogens]",43,2235,188,3,6
+J39,Other diseases of upper respiratory tract,5,693,187,5,21
+D50,Iron deficiency anemia,3,5735,184,3,5
+C16,Malignant neoplasm of stomach,9,430,182,5,14
+K94,Complications of artificial openings of the digestive system,15,537,182,4,20
+S52,Fracture of forearm,137,612,182,1,23
+C61,Malignant neoplasm of prostate,1,975,181,1,9
+K65,Peritonitis,7,1313,178,7,19
+O14,Pre-eclampsia,18,253,176,2,18
+G45,Transient cerebral ischemic attacks and related syndromes,6,363,172,6,12
+R11,Nausea and vomiting,8,4047,171,4,6
+I72,Other aneurysm,9,659,165,8,16
+N99,"Intraoperative and postprocedural complications and disorders of genitourinary system, not elsewhere classified",29,601,161,10,26
+F25,Schizoaffective disorders,4,701,160,3,2
+M46,Other inflammatory spondylopathies,38,877,160,7,23
+M79,"Other and unspecified soft tissue disorders, not elsewhere classified",47,4081,160,15,16
+M50,Cervical disc disorders,34,618,159,1,11
+C56,Malignant neoplasm of ovary,3,429,158,1,12
+J11,Influenza due to unidentified influenza virus,6,337,158,1,11
+J84,Other interstitial pulmonary diseases,17,1157,157,14,11
+D69,Purpura and other hemorrhagic conditions,11,9758,156,11,6
+K63,Other diseases of intestine,9,1238,155,9,15
+F43,"Reaction to severe stress, and adjustment disorders",13,3043,149,5,3
+K62,Other diseases of anus and rectum,12,891,148,12,23
+I74,Arterial embolism and thrombosis,11,637,146,4,17
+N30,Cystitis,13,694,143,2,11
+S36,Injury of intra-abdominal organs,73,466,143,4,38
+M96,"Intraoperative and postprocedural complications and disorders of musculoskeletal system, not elsewhere classified",18,440,140,7,32
+K75,Other inflammatory liver diseases,8,1979,139,8,14
+N12,"Tubulo-interstitial nephritis, not specified as acute or chronic",1,509,139,1,8
+C67,Malignant neoplasm of bladder,10,451,137,5,13
+M19,Other and unspecified osteoarthritis,29,4367,136,1,14
+C54,Malignant neoplasm of corpus uteri,6,289,135,4,13
+F39,Unspecified mood [affective] disorder,1,731,133,1,2
+G43,Migraine,22,2776,133,3,4
+M00,Pyogenic arthritis,51,493,132,6,36
+R00,Abnormalities of heart beat,6,5377,132,4,19
+R78,"Findings of drugs and other substances, not normally found in blood",5,1525,132,4,6
+R91,Abnormal findings on diagnostic imaging of lung,2,2880,131,2,10
+J93,Pneumothorax and air leak,7,417,130,5,11
+B34,Viral infection of unspecified site,7,396,129,7,5
+D57,Sickle-cell disorders,12,595,129,2,2
+J06,Acute upper respiratory infections of multiple and unspecified sites,2,764,127,2,3
+E43,Unspecified severe protein-calorie malnutrition,1,4074,126,1,11
+K21,Gastro-esophageal reflux disease,2,27084,123,1,5
+A09,"Infectious gastroenteritis and colitis, unspecified",1,230,122,1,4
+T39,"Poisoning by, adverse effect of and underdosing of nonopioid analgesics, antipyretics and antirheumatics",38,680,121,5,3
+F29,Unspecified psychosis not due to a substance or known physiological condition,1,256,120,1,2
+I30,Acute pericarditis,4,199,119,4,9
+C20,Malignant neoplasm of rectum,1,309,118,1,11
+N20,Calculus of kidney and ureter,4,700,118,4,9
+J98,Other respiratory disorders,12,3701,115,10,20
+K76,Other diseases of liver,10,5651,115,10,15
+B20,Human immunodeficiency virus [HIV] disease,1,783,114,1,7
+D61,Other aplastic anemias and other bone marrow failure syndromes,11,2754,114,9,5
+K44,Diaphragmatic hernia,3,1424,113,1,9
+K64,Hemorrhoids and perianal venous thrombosis,8,1401,113,8,7
+L76,Intraoperative and postprocedural complications of skin and subcutaneous tissue,11,803,113,4,9
+H81,Disorders of vestibular function,27,515,111,6,2
+M62,Other disorders of muscle,42,1275,111,14,11
+C15,Malignant neoplasm of esophagus,5,265,110,3,16
+I33,Acute and subacute endocarditis,2,493,110,1,16
+F50,Eating disorders,9,417,107,5,4
+G20,Parkinson's disease,1,1220,107,1,7
+N40,Benign prostatic hyperplasia,4,8240,107,2,9
+C91,Lymphoid leukemia,18,860,105,2,11
+N10,Acute pyelonephritis,1,306,105,1,6
+I69,Sequelae of cerebrovascular disease,136,4717,104,3,7
+D64,Other anemias,6,12463,102,6,5
+E83,Disorders of mineral metabolism,23,7866,102,14,12
+D68,Other coagulation defects,16,6334,101,15,8
+R19,Other symptoms and signs involving the digestive system and abdomen,12,3758,99,6,10
+B02,Zoster [herpes zoster],14,493,96,9,14
+C85,Other specified and unspecified types of non-Hodgkin lymphoma,30,649,96,1,13
+D12,"Benign neoplasm of colon, rectum, anus and anal canal",9,661,94,5,8
+C7A,Malignant neuroendocrine tumors,11,244,93,4,21
+D35,Benign neoplasm of other and unspecified endocrine glands,6,374,93,2,13
+C49,Malignant neoplasm of other connective and soft tissue,17,225,92,3,25
+R06,Abnormalities of breathing,15,1679,92,13,7
+I77,Other disorders of arteries and arterioles,19,998,91,10,22
+Q28,Other congenital malformations of circulatory system,6,200,90,5,8
+T42,"Poisoning by, adverse effect of and underdosing of antiepileptic, sedative- hypnotic and antiparkinsonism drugs",39,1398,90,8,5
+K42,Umbilical hernia,3,461,89,1,12
+R53,Malaise and fatigue,6,1800,89,5,5
+M25,"Other joint disorder, not elsewhere classified",99,3034,88,41,15
+I81,Portal vein thrombosis,1,892,86,1,9
+T43,"Poisoning by, adverse effect of and underdosing of psychotropic drugs, not elsewhere classified",70,953,86,2,3
+F03,Unspecified dementia,2,3373,84,1,1
+J86,Pyothorax,2,333,83,2,11
+R04,Hemorrhage from respiratory passages,4,1354,83,4,15
+O42,Premature rupture of membranes,10,122,82,2,18
+C77,Secondary and unspecified malignant neoplasm of lymph nodes,8,2357,81,1,9
+D13,Benign neoplasm of other and ill-defined parts of digestive system,9,259,81,7,22
+G61,Inflammatory polyneuropathy,5,161,81,5,8
+B37,Candidiasis,13,2583,80,11,23
+G97,"Intraoperative and postprocedural complications and disorders of nervous system, not elsewhere classified",15,456,80,6,20
+O60,Preterm labor,11,164,80,1,18
+C24,Malignant neoplasm of other and unspecified parts of biliary tract,4,175,79,3,11
+G35,Multiple sclerosis,1,632,79,1,3
+N28,"Other disorders of kidney and ureter, not elsewhere classified",7,1149,79,7,7
+K12,Stomatitis and related lesions,8,650,78,4,7
+M10,Gout,28,5762,78,6,5
+R41,Other symptoms and signs involving cognitive functions and awareness,14,2960,78,11,10
+I87,Other disorders of veins,16,2327,77,5,12
+K58,Irritable bowel syndrome,5,1318,77,1,2
+G06,Intracranial and intraspinal abscess and granuloma,3,272,74,3,12
+I27,Other pulmonary heart diseases,12,5532,74,6,9
+T78,"Adverse effects, not elsewhere classified",18,223,73,5,7
+F41,Other anxiety disorders,5,18651,72,5,1
+M80,Osteoporosis with current pathological fracture,40,287,72,1,18
+Z42,Encounter for plastic and reconstructive surgery following medical procedure or healed injury,2,75,72,2,13
+F44,Dissociative and conversion disorders,9,173,71,8,4
+K71,Toxic liver disease,10,274,71,3,5
+K95,Complications of bariatric procedures,4,123,71,2,16
+D49,Neoplasms of unspecified behavior,13,153,70,7,27
+I51,Complications and ill-defined descriptions of heart disease,9,928,70,9,16
+N81,Female genital prolapse,9,171,70,8,8
+S14,Injury of nerves and spinal cord at neck level,53,257,70,6,12
+J94,Other pleural conditions,5,474,69,5,9
+K61,Abscess of anal and rectal regions,7,190,69,5,14
+R79,Other abnormal findings of blood chemistry,6,2824,69,4,6
+G30,Alzheimer's disease,4,1163,68,2,3
+M31,Other necrotizing vasculopathies,10,376,68,9,14
+G91,Hydrocephalus,7,624,67,7,9
+O11,Pre-existing hypertension with pre-eclampsia,4,86,67,1,15
+E27,Other disorders of adrenal gland,7,1365,66,5,5
+K20,Esophagitis,3,847,66,3,7
+J47,Bronchiectasis,3,573,64,3,8
+G70,Myasthenia gravis and other myoneural disorders,6,279,63,5,7
+K40,Inguinal hernia,10,264,63,1,12
+M65,Synovitis and tenosynovitis,43,278,63,12,9
+T18,Foreign body in alimentary tract,11,149,63,3,8
+G03,Meningitis due to other and unspecified causes,5,124,62,5,9
+K28,Gastrojejunal ulcer,6,164,62,1,15
+M43,Other deforming dorsopathies,27,422,62,9,10
+R62,Lack of expected normal physiological development in childhood and adults,3,1755,62,2,5
+E85,Amyloidosis,10,516,61,6,6
+K66,Other disorders of peritoneum,4,1029,61,4,11
+L97,"Non-pressure chronic ulcer of lower limb, not elsewhere classified",95,3889,61,1,16
+R31,Hematuria,6,2043,61,4,7
+C19,Malignant neoplasm of rectosigmoid junction,1,125,60,1,9
+G90,Disorders of autonomic nervous system,18,564,60,9,12
+L27,Dermatitis due to substances taken internally,3,838,59,2,3
+L89,Pressure ulcer,123,3055,59,1,13
+O21,Excessive vomiting in pregnancy,5,79,58,5,8
+I46,Cardiac arrest,3,637,57,2,12
+M60,Myositis,36,293,57,2,10
+T79,"Certain early complications of trauma, not elsewhere classified",16,346,57,7,21
+E13,Other specified diabetes mellitus,19,273,56,3,8
+I42,Cardiomyopathy,9,3585,56,8,20
+J12,"Viral pneumonia, not elsewhere classified",6,142,55,5,7
+F60,Specific personality disorders,10,666,54,10,3
+I20,Angina pectoris,4,208,54,4,6
+J09,Influenza due to certain identified influenza viruses,4,86,54,1,4
+J20,Acute bronchitis,5,204,54,5,3
+O86,Other puerperal infections,12,126,54,6,2
+B17,Other acute viral hepatitis,5,115,53,3,5
+I73,Other peripheral vascular diseases,6,3424,53,5,14
+Z47,Orthopedic aftercare,6,109,53,4,13
+D05,Carcinoma in situ of breast,10,98,51,1,5
+O26,Maternal care for other conditions predominantly related to pregnancy,31,244,51,11,11
+S92,"Fracture of foot and toe, except ankle",152,401,51,1,15
+D46,Myelodysplastic syndromes,9,657,50,7,6
+G31,"Other degenerative diseases of nervous system, not elsewhere classified",8,1020,50,8,5
+J85,Abscess of lung and mediastinum,4,159,50,3,8
+K11,Diseases of salivary glands,13,213,50,10,5
+R51,Headache,1,1527,50,1,4
+O34,Maternal care for abnormality of pelvic organs,21,313,49,6,14
+F11,Opioid related disorders,24,2979,48,1,3
+I05,Rheumatic mitral valve diseases,5,191,48,3,14
+I10,Essential (primary) hypertension,1,37854,48,1,8
+N70,Salpingitis and oophoritis,6,96,48,3,8
+O24,"Diabetes mellitus in pregnancy, childbirth, and the puerperium",22,184,48,2,11
+M06,Other rheumatoid arthritis,27,2045,46,4,12
+N18,Chronic kidney disease (CKD),7,21345,46,2,10
+S01,Open wound of head,50,998,46,5,13
+S76,"Injury of muscle, fascia and tendon at hip and thigh level",20,91,46,2,10
+A87,Viral meningitis,4,59,44,3,2
+G95,Other and unspecified diseases of spinal cord,8,535,44,7,8
+M24,Other specific joint derangements,47,299,44,19,16
+M32,Systemic lupus erythematosus (SLE),9,694,44,2,5
+R13,Aphagia and dysphagia,7,4049,44,2,7
+R42,Dizziness and giddiness,1,953,44,1,5
+Z40,Encounter for prophylactic surgery,5,71,44,2,9
+D59,Acquired hemolytic anemia,8,362,43,7,9
+G25,Other extrapyramidal and movement disorders,13,2173,43,11,8
+I86,Varicose veins of other sites,4,396,42,4,9
+N32,Other disorders of bladder,6,903,42,5,12
+C53,Malignant neoplasm of cervix uteri,4,115,41,3,12
+F23,Brief psychotic disorder,1,77,41,1,2
+M87,Osteonecrosis,47,316,41,5,10
+N80,Endometriosis,9,251,41,9,9
+O36,Maternal care for other fetal problems,24,136,41,3,14
+R26,Abnormalities of gait and mobility,7,1333,41,5,5
+T88,"Other complications of surgical and medical care, not elsewhere classified",13,191,41,10,11
+A69,Other spirochetal infections,5,115,40,1,4
+D73,Diseases of spleen,9,427,40,9,10
+G36,Other acute disseminated demyelination,1,69,40,1,3
+S37,Injury of urinary and pelvic organs,37,257,40,3,16
+K04,Diseases of pulp and periapical tissues,9,211,39,7,7
+N83,"Noninflammatory disorders of ovary, fallopian tube and broad ligament",23,395,39,8,5
+O13,Gestational [pregnancy-induced] hypertension without significant proteinuria,5,106,39,1,13
+S62,Fracture at wrist and hand level,149,303,39,2,12
+J70,Respiratory conditions due to other external agents,8,200,38,5,9
+M95,Other acquired deformities of musculoskeletal system and connective tissue,5,57,38,5,6
+N73,Other female pelvic inflammatory diseases,8,277,38,5,6
+O45,Premature separation of placenta [abruptio placentae],8,80,38,1,9
+Q27,Other congenital malformations of peripheral vascular system,10,215,38,5,12
+S68,"Traumatic amputation of wrist, hand and fingers",29,65,38,3,5
+C17,Malignant neoplasm of small intestine,5,86,37,5,12
+G44,Other headache syndromes,21,401,37,9,2
+G62,Other and unspecified polyneuropathies,7,3397,37,7,4
+J38,"Diseases of vocal cords and larynx, not elsewhere classified",9,518,37,7,10
+T50,"Poisoning by, adverse effect of and underdosing of diuretics and other and unspecified drugs, medicaments and biological substances",55,2428,37,8,2
+B00,Herpesviral [herpes simplex] infections,13,526,36,9,12
+M94,Other disorders of cartilage,10,203,36,7,5
+O44,Placenta previa,8,56,36,1,9
+R74,Abnormal serum enzyme levels,3,3916,36,3,3
+T45,"Poisoning by, adverse effect of and underdosing of primarily systemic and hematological agents, not elsewhere classified",40,5825,36,6,4
+C81,Hodgkin lymphoma,32,193,35,1,9
+F19,Other psychoactive substance related disorders,31,624,35,1,3
+G04,"Encephalitis, myelitis and encephalomyelitis",8,92,35,4,12
+B25,Cytomegaloviral disease,4,276,34,4,6
+C7B,Secondary neuroendocrine tumors,7,213,34,3,13
+D27,Benign neoplasm of ovary,3,73,34,1,2
+E05,Thyrotoxicosis [hyperthyroidism],10,741,34,1,7
+F01,Vascular dementia,2,698,34,1,1
+F45,Somatoform disorders,8,222,34,7,2
+I22,Subsequent ST elevation (STEMI) and non-ST elevation (NSTEMI) myocardial infarction,5,94,34,1,14
+J43,Emphysema,5,1169,34,5,8
+M11,Other crystal arthropathies,29,266,34,12,3
+M41,Scoliosis,20,488,34,2,7
+O10,"Pre-existing hypertension complicating pregnancy, childbirth and the puerperium",16,172,34,2,13
+D3A,Benign neuroendocrine tumors,8,64,33,3,12
+D72,Other disorders of white blood cells,14,6170,33,10,4
+F12,Cannabis related disorders,23,1667,33,2,4
+I89,Other noninfective disorders of lymphatic vessels and lymph nodes,4,582,33,3,9
+K68,Disorders of retroperitoneum,4,159,33,2,10
+S70,Superficial injury of hip and thigh,20,202,33,2,4
+T46,"Poisoning by, adverse effect of and underdosing of agents primarily affecting the cardiovascular system",36,1248,33,8,4
+K30,Functional dyspepsia,1,216,32,1,3
+T44,"Poisoning by, adverse effect of and underdosing of drugs primarily affecting the autonomic nervous system",30,697,32,9,4
+Z48,Encounter for other postprocedural aftercare,18,192,32,6,5
+B27,Infectious mononucleosis,9,93,31,1,2
+C48,Malignant neoplasm of retroperitoneum and peritoneum,4,68,31,4,14
+G72,Other and unspecified myopathies,8,222,31,8,11
+M75,Shoulder lesions,27,324,31,7,6
+O47,False labor,4,39,31,2,5
+O98,"Maternal infectious and parasitic diseases classifiable elsewhere but complicating pregnancy, childbirth and the puerperium",29,199,31,6,9
+Q61,Cystic kidney disease,9,373,31,6,6
+M71,Other bursopathies,29,209,30,9,7
+S61,"Open wound of wrist, hand and fingers",64,279,30,2,10
+C73,Malignant neoplasm of thyroid gland,1,78,29,1,9
+C82,Follicular lymphoma,38,229,29,2,10
+D15,Benign neoplasm of other and unspecified intrathoracic organs,2,58,29,2,10
+D33,Benign neoplasm of brain and other parts of central nervous system,6,63,29,4,8
+E16,Other disorders of pancreatic internal secretion,4,718,29,4,6
+E88,Other and unspecified metabolic disorders,11,1113,29,8,13
+H53,Visual disturbances,45,1404,29,18,3
+N61,Inflammatory disorders of breast,3,106,29,3,5
+O03,Spontaneous abortion,13,41,29,1,2
+S81,Open wound of knee and lower leg,29,204,29,2,12
 A02,Other salmonella infections,5,52,28,5,6
 A86,Unspecified viral encephalitis,1,30,28,1,5
-C44,Other and unspecified malignant neoplasm of skin,50,220,28,3,7
-C65,Malignant neoplasm of renal pelvis,2,42,28,1,6
-D47,"Other neoplasms of uncertain behavior of lymphoid, hematopoietic and related tissue",12,1735,28,9,10
-G56,Mononeuropathies of upper limb,22,342,28,6,4
-H34,Retinal vascular occlusions,23,134,28,2,1
-J81,Pulmonary edema,2,1366,28,2,4
-M97,Periprosthetic fracture around internal prosthetic joint,12,258,28,1,10
-N41,Inflammatory diseases of prostate,5,194,28,5,2
-N76,Other inflammation of vagina and vulva,7,179,28,7,5
-O72,Postpartum hemorrhage,4,255,28,4,6
-R21,Rash and other nonspecific skin eruption,1,935,28,1,2
-B15,Acute hepatitis A,2,67,27,1,4
-C23,Malignant neoplasm of gallbladder,1,78,27,1,11
-D86,Sarcoidosis,12,645,27,7,6
-E46,Unspecified protein-calorie malnutrition,1,2705,27,1,3
-F22,Delusional disorders,1,216,27,1,2
-K46,Unspecified abdominal hernia,3,123,27,1,11
-N49,"Inflammatory disorders of male genital organs, not elsewhere classified",5,89,27,5,7
-O46,"Antepartum hemorrhage, not elsewhere classified",5,42,27,1,4
-S39,"Other and unspecified injuries of abdomen, lower back, pelvis and external genitals",13,95,27,2,7
-G50,Disorders of trigeminal nerve,4,233,26,4,5
-M72,Fibroblastic disorders,5,227,26,5,6
-B60,"Other protozoal diseases, not elsewhere classified",2,46,25,2,4
-C21,Malignant neoplasm of anus and anal canal,3,87,25,3,6
-C32,Malignant neoplasm of larynx,6,73,25,6,6
-D37,Neoplasm of uncertain behavior of oral cavity and digestive organs,11,55,25,6,15
-G12,Spinal muscular atrophy and related syndromes,8,93,25,5,3
-L73,Other follicular disorders,5,334,25,5,4
-L98,"Other disorders of skin and subcutaneous tissue, not elsewhere classified",17,675,25,8,8
-N02,Recurrent and persistent hematuria,7,209,25,3,4
-N65,Deformity and disproportion of reconstructed breast,2,42,25,2,6
-S83,Dislocation and sprain of joints and ligaments of knee,34,156,25,5,6
-I40,Acute myocarditis,4,50,24,3,11
-J36,Peritonsillar abscess,1,31,24,1,4
-N92,"Excessive, frequent and irregular menstruation",5,294,24,4,5
-R22,"Localized swelling, mass and lump of skin and subcutaneous tissue",12,317,24,1,3
-S13,Dislocation and sprain of joints and ligaments at neck level,17,111,24,4,6
-B44,Aspergillosis,6,184,23,4,11
-F30,Manic episode,4,46,23,4,1
-I45,Other conduction disorders,10,2422,23,9,9
-I83,Varicose veins of lower extremities,43,334,23,1,3
-L40,Psoriasis,11,1352,23,7,8
-N25,Disorders resulting from impaired renal tubular function,4,823,23,4,6
-O9A,"Maternal malignant neoplasms, traumatic injuries and abuse classifiable elsewhere but complicating pregnancy, childbirth and the puerperium",11,43,23,4,7
-R94,Abnormal results of function studies,10,960,23,5,9
-S00,Superficial injury of head,34,655,23,8,5
-T51,Toxic effect of alcohol,16,143,23,1,3
-H93,"Other disorders of ear, not elsewhere classified",16,229,22,5,3
+B19,Unspecified viral hepatitis,6,2889,28,1,9
+C80,Malignant neoplasm without specification of site,3,292,28,2,6
+J01,Acute sinusitis,9,139,28,2,4
+M97,Periprosthetic fracture around internal prosthetic joint,12,256,28,1,10
+R09,Other symptoms and signs involving the circulatory and respiratory system,8,4377,28,8,7
+T17,Foreign body in respiratory tract,32,548,28,2,6
+T38,"Poisoning by, adverse effect of and underdosing of hormones and their synthetic substitutes and antagonists, not elsewhere classified",34,2556,28,10,3
+D48,Neoplasm of uncertain behavior of other and unspecified sites,7,53,27,6,16
+N41,Inflammatory diseases of prostate,5,173,27,5,2
+O90,"Complications of the puerperium, not elsewhere classified",9,250,27,9,2
+S30,"Superficial injury of abdomen, lower back, pelvis and external genitals",24,302,27,6,7
+S80,Superficial injury of knee and lower leg,29,378,27,1,8
+C65,Malignant neoplasm of renal pelvis,2,39,26,1,6
+D86,Sarcoidosis,12,579,26,7,6
+E21,Hyperparathyroidism and other disorders of parathyroid gland,5,859,26,5,6
+F22,Delusional disorders,1,200,26,1,2
+K46,Unspecified abdominal hernia,3,117,26,1,11
+N45,Orchitis and epididymitis,4,70,26,4,5
+R29,Other symptoms and signs involving the nervous and musculoskeletal systems,49,3343,26,10,3
+S31,"Open wound of abdomen, lower back, pelvis and external genitals",60,111,26,4,17
+B15,Acute hepatitis A,2,59,25,1,4
+C21,Malignant neoplasm of anus and anal canal,3,81,25,3,6
+C23,Malignant neoplasm of gallbladder,1,71,25,1,11
+C57,Malignant neoplasm of other and unspecified female genital organs,8,59,25,5,8
+E03,Other hypothyroidism,6,13781,25,6,4
+G51,Facial nerve disorders,7,225,25,5,4
+I96,"Gangrene, not elsewhere classified",1,523,25,1,13
+J04,Acute laryngitis and tracheitis,6,116,25,4,7
+J81,Pulmonary edema,2,1337,25,2,4
+M35,Other systemic involvement of connective tissue,11,1142,25,7,9
+M72,Fibroblastic disorders,5,211,25,5,6
+R18,Ascites,2,2323,25,2,6
+R47,"Speech disturbances, not elsewhere classified",7,3031,25,5,3
+B60,"Other protozoal diseases, not elsewhere classified",1,43,24,1,4
+G50,Disorders of trigeminal nerve,4,195,24,4,5
+M70,"Soft tissue disorders related to use, overuse and pressure",19,145,24,4,4
+R20,Disturbances of skin sensation,6,953,24,5,4
+R33,Retention of urine,3,6078,24,2,3
+B44,Aspergillosis,6,175,23,4,11
+J02,Acute pharyngitis,3,279,23,3,2
+N49,"Inflammatory disorders of male genital organs, not elsewhere classified",4,84,23,4,7
+D37,Neoplasm of uncertain behavior of oral cavity and digestive organs,11,48,22,6,15
+D47,"Other neoplasms of uncertain behavior of lymphoid, hematopoietic and related tissue",12,1567,22,9,10
+E46,Unspecified protein-calorie malnutrition,1,2611,22,1,3
+I40,Acute myocarditis,4,45,22,3,11
+I45,Other conduction disorders,10,2275,22,9,9
 J13,Pneumonia due to Streptococcus pneumoniae,1,119,22,1,4
-J32,Chronic sinusitis,7,571,22,2,4
-K36,Other appendicitis,1,45,22,1,4
-R05,Cough,1,1052,22,1,2
-R93,Abnormal findings on diagnostic imaging of other body structures,16,474,22,4,5
-A48,"Other bacterial diseases, not elsewhere classified",4,93,21,4,8
+J36,Peritonsillar abscess,1,29,22,1,4
+J40,"Bronchitis, not specified as acute or chronic",1,133,22,1,3
+K82,Other diseases of gallbladder,9,393,22,7,12
+M13,Other arthritis,27,215,22,4,6
+N76,Other inflammation of vagina and vulva,7,155,22,7,5
+N93,Other abnormal uterine and vaginal bleeding,3,254,22,2,6
+O00,Ectopic pregnancy,11,24,22,1,5
+O72,Postpartum hemorrhage,4,246,22,4,6
+S13,Dislocation and sprain of joints and ligaments at neck level,17,104,22,4,6
+T51,Toxic effect of alcohol,16,141,22,1,3
+A48,"Other bacterial diseases, not elsewhere classified",4,89,21,4,8
 B59,Pneumocystosis,1,49,21,1,7
-D36,Benign neoplasm of other and unspecified sites,9,54,21,3,12
-G37,Other demyelinating diseases of central nervous system,7,69,21,5,5
-G54,Nerve root and plexus disorders,10,183,21,7,7
-J80,Acute respiratory distress syndrome,1,221,21,1,7
-L08,Other local infections of skin and subcutaneous tissue,4,240,21,4,5
-L88,Pyoderma gangrenosum,1,91,21,1,6
-M45,Ankylosing spondylitis,9,187,21,3,4
-N04,Nephrotic syndrome,6,90,21,4,3
-N82,Fistulae involving female genital tract,7,112,21,3,7
-G08,Intracranial and intraspinal phlebitis and thrombophlebitis,1,63,20,1,3
-I09,Other rheumatic heart diseases,6,128,20,5,9
-I24,Other acute ischemic heart diseases,4,987,20,3,10
-L95,"Vasculitis limited to skin, not elsewhere classified",4,69,20,3,3
-R45,Symptoms and signs involving emotional state,12,2730,20,11,3
-A77,Spotted fever [tick-borne rickettsioses],5,36,19,3,3
+C32,Malignant neoplasm of larynx,6,61,21,6,6
+C44,Other and unspecified malignant neoplasm of skin,47,196,21,4,7
+F30,Manic episode,4,44,21,4,1
+O23,Infections of genitourinary tract in pregnancy,10,65,21,2,3
+D36,Benign neoplasm of other and unspecified sites,9,49,20,3,12
+G37,Other demyelinating diseases of central nervous system,7,59,20,5,5
+J80,Acute respiratory distress syndrome,1,217,20,1,7
+L40,Psoriasis,11,1209,20,7,8
+N02,Recurrent and persistent hematuria,7,185,20,3,4
+C43,Malignant melanoma of skin,12,128,19,5,9
 D43,Neoplasm of uncertain behavior of brain and central nervous system,5,31,19,3,7
-F15,Other stimulant related disorders,26,420,19,1,3
-G24,Dystonia,9,209,19,7,6
-H60,Otitis externa,22,74,19,3,3
-K37,Unspecified appendicitis,1,49,19,1,3
-N11,Chronic tubulo-interstitial nephritis,4,53,19,3,8
-N48,Other disorders of penis,15,177,19,10,5
-R57,"Shock, not elsewhere classified",4,2525,19,4,10
-S43,Dislocation and sprain of joints and ligaments of shoulder girdle,26,99,19,3,5
-E51,Thiamine deficiency,5,150,18,4,3
-G60,Hereditary and idiopathic neuropathy,5,202,18,5,4
-G96,Other disorders of central nervous system,6,239,18,6,8
-J82,"Pulmonary eosinophilia, not elsewhere classified",1,55,18,1,6
-M27,Other diseases of jaws,7,65,18,6,9
-N95,Menopausal and other perimenopausal disorders,5,149,18,5,5
-S64,Injury of nerves at wrist and hand level,19,121,18,2,2
-C09,Malignant neoplasm of tonsil,3,39,17,3,9
+H34,Retinal vascular occlusions,22,114,19,2,1
+H49,Paralytic strabismus,19,225,19,6,1
+I09,Other rheumatic heart diseases,6,119,19,5,9
+I83,Varicose veins of lower extremities,41,289,19,1,3
+L88,Pyoderma gangrenosum,1,87,19,1,6
+N82,Fistulae involving female genital tract,7,104,19,3,7
+N85,"Other noninflammatory disorders of uterus, except cervix",8,145,19,8,4
+R57,"Shock, not elsewhere classified",4,2522,19,4,10
+R59,Enlarged lymph nodes,3,691,19,1,6
+S39,"Other and unspecified injuries of abdomen, lower back, pelvis and external genitals",13,80,19,2,7
+A77,Spotted fever [tick-borne rickettsioses],5,34,18,3,3
+E51,Thiamine deficiency,5,148,18,4,3
+G08,Intracranial and intraspinal phlebitis and thrombophlebitis,1,59,18,1,3
+G12,Spinal muscular atrophy and related syndromes,8,81,18,5,3
+J82,"Pulmonary eosinophilia, not elsewhere classified",1,53,18,1,6
+L73,Other follicular disorders,5,296,18,5,4
+M21,Other acquired deformities of limbs,56,679,18,13,10
+M27,Other diseases of jaws,7,64,18,6,9
 C66,Malignant neoplasm of ureter,3,35,17,1,7
-E09,Drug or chemical induced diabetes mellitus,15,334,17,2,5
-E23,Hypofunction and other disorders of the pituitary gland,6,330,17,6,7
-G47,Sleep disorders,34,20366,17,16,5
-J34,Other and unspecified disorders of nose and nasal sinuses,7,183,17,7,5
-L30,Other and unspecified dermatitis,7,756,17,7,2
+G96,Other disorders of central nervous system,6,226,17,6,8
+H60,Otitis externa,22,68,17,3,3
+I24,Other acute ischemic heart diseases,4,976,17,3,10
+L08,Other local infections of skin and subcutaneous tissue,4,225,17,4,5
+L95,"Vasculitis limited to skin, not elsewhere classified",4,63,17,3,3
+L98,"Other disorders of skin and subcutaneous tissue, not elsewhere classified",17,609,17,8,8
+N11,Chronic tubulo-interstitial nephritis,4,50,17,3,8
+N48,Other disorders of penis,15,156,17,10,5
 O48,Late pregnancy,1,28,17,1,8
-Q04,Other congenital malformations of brain,7,72,17,7,6
-Q21,Congenital malformations of cardiac septa,5,833,17,5,4
-R65,Symptoms and signs specifically associated with systemic inflammation and infection,4,4292,17,2,4
-S20,Superficial injury of thorax,29,147,17,1,3
-S67,"Crushing injury of wrist, hand and fingers",14,45,17,1,5
-A31,Infection due to other mycobacteria,5,111,16,5,7
-C45,Mesothelioma,4,30,16,4,8
-C84,Mature T/NK-cell lymphomas,26,91,16,4,8
-D18,"Hemangioma and lymphangioma, any site",6,276,16,3,11
+A31,Infection due to other mycobacteria,5,105,16,5,7
+C84,Mature T/NK-cell lymphomas,24,82,16,4,8
 D44,Neoplasm of uncertain behavior of endocrine glands,6,25,16,3,11
-D80,Immunodeficiency with predominantly antibody defects,6,624,16,4,1
-F05,Delirium due to known physiological condition,1,2910,16,1,2
-G57,Mononeuropathies of lower limb,33,181,16,5,5
-H05,Disorders of orbit,15,107,16,9,4
-K60,Fissure and fistula of anal and rectal regions,6,194,16,6,5
-K90,Intestinal malabsorption,10,565,16,8,3
-M12,Other and unspecified arthropathy,19,75,16,8,7
-O02,Other abnormal products of conception,3,24,16,3,2
-R44,Other symptoms and signs involving general sensations and perceptions,6,449,16,5,3
-A52,Late syphilis,7,71,15,7,6
+E04,Other nontoxic goiter,4,1207,16,4,7
+E09,Drug or chemical induced diabetes mellitus,15,314,16,2,5
+E23,Hypofunction and other disorders of the pituitary gland,6,305,16,6,7
+F05,Delirium due to known physiological condition,1,2893,16,1,2
+F15,Other stimulant related disorders,26,393,16,1,3
+G54,Nerve root and plexus disorders,10,163,16,7,7
+G56,Mononeuropathies of upper limb,22,268,16,6,4
+G60,Hereditary and idiopathic neuropathy,5,179,16,5,4
+H05,Disorders of orbit,15,97,16,9,4
+M45,Ankylosing spondylitis,8,161,16,3,4
+N04,Nephrotic syndrome,6,77,16,4,3
+Q04,Other congenital malformations of brain,7,63,16,7,6
+R60,"Edema, not elsewhere classified",3,1411,16,3,2
+Z45,Encounter for adjustment and management of implanted device,12,1194,16,5,13
+A52,Late syphilis,7,67,15,7,6
 B01,Varicella [chickenpox],7,31,15,5,3
-B45,Cryptococcosis,5,49,15,5,5
-D53,Other nutritional anemias,3,1532,15,3,2
-F64,Gender identity disorders,4,91,15,4,1
+C45,Mesothelioma,4,29,15,4,8
 G00,"Bacterial meningitis, not elsewhere classified",6,67,15,5,5
-H66,Suppurative and unspecified otitis media,12,116,15,2,2
-I07,Rheumatic tricuspid valve diseases,5,672,15,3,6
-J03,Acute tonsillitis,4,32,15,2,1
-K41,Femoral hernia,4,24,15,1,4
-N21,Calculus of lower urinary tract,3,125,15,3,2
-N71,"Inflammatory disease of uterus, except cervix",3,72,15,1,4
-O32,Maternal care for malpresentation of fetus,14,159,15,2,7
-O76,Abnormality in fetal heart rate and rhythm complicating labor and delivery,1,225,15,1,4
-S46,"Injury of muscle, fascia and tendon at shoulder and upper arm level",29,93,15,2,7
-S91,"Open wound of ankle, foot and toes",39,100,15,3,9
-S93,"Dislocation and sprain of joints and ligaments at ankle, foot and toe level",36,166,15,2,8
-Z01,"Encounter for other special examination without complaint, suspected or reported diagnosis",2,20,15,1,1
-Z03,Encounter for medical observation for suspected diseases and conditions ruled out,1,19,15,1,1
-Z33,Pregnant state,3,43,15,3,2
+J32,Chronic sinusitis,7,481,15,2,4
+K60,Fissure and fistula of anal and rectal regions,6,169,15,6,5
+N25,Disorders resulting from impaired renal tubular function,4,759,15,4,6
+O46,"Antepartum hemorrhage, not elsewhere classified",3,26,15,2,4
+R65,Symptoms and signs specifically associated with systemic inflammation and infection,4,4284,15,2,4
+S00,Superficial injury of head,34,560,15,8,5
+S43,Dislocation and sprain of joints and ligaments of shoulder girdle,24,82,15,3,5
 Z39,Encounter for maternal postpartum care and examination,2,17,15,2,1
-Z52,Donors of organs and tissues,4,19,15,3,2
-A54,Gonococcal infection,13,37,14,10,9
-C40,Malignant neoplasm of bone and articular cartilage of limbs,5,57,14,2,10
-C41,Malignant neoplasm of bone and articular cartilage of other and unspecified sites,6,64,14,6,10
-C51,Malignant neoplasm of vulva,4,35,14,3,5
-C55,"Malignant neoplasm of uterus, part unspecified",1,53,14,1,6
-D89,"Other disorders involving the immune mechanism, not elsewhere classified",14,620,14,9,6
-E44,Protein-calorie malnutrition of moderate and mild degree,2,1423,14,1,2
-E65,Localized adiposity,1,91,14,1,5
-F13,"Sedative, hypnotic, or anxiolytic related disorders",27,316,14,1,3
-G58,Other mononeuropathies,4,93,14,4,4
-I66,"Occlusion and stenosis of cerebral arteries, not resulting in cerebral infarction",13,85,14,1,2
-I75,Atheroembolism,6,46,14,2,7
-N50,Other and unspecified disorders of male genital organs,10,228,14,6,3
-O04,Complications following (induced) termination of pregnancy,4,20,14,3,2
-S11,Open wound of neck,18,50,14,2,7
-S51,Open wound of elbow and forearm,23,142,14,2,7
-B18,Chronic viral hepatitis,4,1874,13,2,6
-C76,Malignant neoplasm of other and ill-defined sites,11,67,13,6,9
-C88,Malignant immunoproliferative diseases and certain other B-cell lymphomas,2,119,13,2,7
-D11,Benign neoplasm of major salivary glands,3,23,13,2,3
-E89,"Postprocedural endocrine and metabolic complications and disorders, not elsewhere classified",11,1622,13,9,8
-F07,Personality and behavioral disorders due to known physiological condition,3,75,13,2,2
-F14,Cocaine related disorders,26,1526,13,1,3
-M89,Other disorders of bone,26,282,13,11,8
-O41,Other disorders of amniotic fluid and membranes,16,114,13,2,7
-O43,Placental disorders,15,57,13,4,4
-O91,"Infections of breast associated with pregnancy, the puerperium and lactation",5,21,13,3,2
-Q25,Congenital malformations of great arteries,13,102,13,7,8
-R25,Abnormal involuntary movements,6,730,13,5,2
-S05,Injury of eye and orbit,28,227,13,5,5
-S26,Injury of heart,11,31,13,1,5
-S66,"Injury of muscle, fascia and tendon at wrist and hand level",38,146,13,1,5
+B45,Cryptococcosis,5,48,14,5,5
+C41,Malignant neoplasm of bone and articular cartilage of other and unspecified sites,6,58,14,6,10
+D17,Benign lipomatous neoplasm,14,157,14,3,10
+D18,"Hemangioma and lymphangioma, any site",6,242,14,3,11
+G24,Dystonia,9,180,14,7,6
+H66,Suppurative and unspecified otitis media,12,96,14,2,2
+I07,Rheumatic tricuspid valve diseases,5,638,14,3,6
+K41,Femoral hernia,4,21,14,1,4
+O32,Maternal care for malpresentation of fetus,14,152,14,2,7
+R45,Symptoms and signs involving emotional state,11,2618,14,10,3
+S64,Injury of nerves at wrist and hand level,19,80,14,2,2
+Z03,Encounter for medical observation for suspected diseases and conditions ruled out,1,18,14,1,1
+A54,Gonococcal infection,12,33,13,9,9
+C09,Malignant neoplasm of tonsil,3,31,13,3,9
+C40,Malignant neoplasm of bone and articular cartilage of limbs,5,54,13,2,10
+C55,"Malignant neoplasm of uterus, part unspecified",1,48,13,1,6
+D53,Other nutritional anemias,3,1428,13,3,2
+F13,"Sedative, hypnotic, or anxiolytic related disorders",27,298,13,1,3
+F14,Cocaine related disorders,25,1443,13,1,3
+H93,"Other disorders of ear, not elsewhere classified",15,183,13,5,3
+I75,Atheroembolism,6,44,13,2,7
+K90,Intestinal malabsorption,9,490,13,7,3
+O76,Abnormality in fetal heart rate and rhythm complicating labor and delivery,1,222,13,1,4
+Q21,Congenital malformations of cardiac septa,5,748,13,5,4
+Q25,Congenital malformations of great arteries,12,93,13,7,8
+R22,"Localized swelling, mass and lump of skin and subcutaneous tissue",12,273,13,1,3
+R94,Abnormal results of function studies,10,780,13,5,9
+Z52,Donors of organs and tissues,3,17,13,3,2
 B16,Acute hepatitis B,1,30,12,1,4
-D39,Neoplasm of uncertain behavior of female genital organs,6,24,12,3,7
-D63,Anemia in chronic diseases classified elsewhere,3,7884,12,3,2
-G21,Secondary parkinsonism,8,100,12,6,3
-G83,Other paralytic syndromes,19,495,12,9,5
-I85,Esophageal varices,4,2360,12,1,3
+B18,Chronic viral hepatitis,4,1683,12,2,6
+C88,Malignant immunoproliferative diseases and certain other B-cell lymphomas,2,104,12,2,7
+E44,Protein-calorie malnutrition of moderate and mild degree,2,1397,12,1,2
+E89,"Postprocedural endocrine and metabolic complications and disorders, not elsewhere classified",11,1420,12,9,8
+G21,Secondary parkinsonism,8,95,12,6,3
+G57,Mononeuropathies of lower limb,29,149,12,5,5
 J05,Acute obstructive laryngitis [croup] and epiglottitis,2,20,12,1,2
-L12,Pemphigoid,5,92,12,4,3
-N36,Other disorders of urethra,7,168,12,6,3
-O75,"Other complications of labor and delivery, not elsewhere classified",6,152,12,5,6
-R40,"Somnolence, stupor and coma",83,3119,12,6,4
-R63,Symptoms and signs concerning food and fluid intake,8,2132,12,8,1
-S35,"Injury of blood vessels at abdomen, lower back and pelvis level",18,37,12,8,5
-C06,Malignant neoplasm of other and unspecified parts of mouth,5,24,11,4,3
-C62,Malignant neoplasm of testis,5,38,11,1,7
-C93,Monocytic leukemia,4,52,11,2,4
-D06,Carcinoma in situ of cervix uteri,3,14,11,2,2
-D84,Other immunodeficiencies,3,47,11,3,2
-E06,Thyroiditis,6,322,11,6,2
-H40,Glaucoma,56,3844,11,12,4
-I80,Phlebitis and thrombophlebitis,8,378,11,3,5
-K27,"Peptic ulcer, site unspecified",6,337,11,1,4
-M22,Disorder of patella,11,29,11,3,3
-M34,Systemic sclerosis [scleroderma],7,261,11,3,4
-N64,Other disorders of breast,10,105,11,7,2
-N98,Complications associated with artificial fertilization,1,20,11,1,2
-R14,Flatulence and related conditions,4,233,11,4,3
-S09,Other and unspecified injuries of head,14,146,11,6,5
-T54,Toxic effect of corrosive substances,8,17,11,1,4
-T65,Toxic effect of other and unspecified substances,12,33,11,2,2
-Z41,Encounter for procedures for purposes other than remedying health state,4,25,11,3,2
-A15,Respiratory tuberculosis,6,41,10,4,4
-C02,Malignant neoplasm of other and unspecified parts of tongue,6,25,10,5,5
-C70,Malignant neoplasm of meninges,2,13,10,1,5
-D21,Other benign neoplasms of connective and other soft tissue,7,27,10,2,4
-D38,Neoplasm of uncertain behavior of middle ear and respiratory and intrathoracic organs,5,23,10,2,8
-D75,Other and unspecified diseases of blood and blood-forming organs,6,593,10,6,4
-D78,Intraoperative and postprocedural complications of the spleen,8,21,10,4,5
-H83,Other diseases of inner ear,8,34,10,4,1
-M1A,Chronic gout,13,583,10,1,2
-M20,Acquired deformities of fingers and toes,24,97,10,5,3
-M23,Internal derangement of knee,20,53,10,6,5
-N31,"Neuromuscular dysfunction of bladder, not elsewhere classified",5,1051,10,2,5
-O62,Abnormalities of forces of labor,7,87,10,6,4
-Q44,"Congenital malformations of gallbladder, bile ducts and liver",7,97,10,7,6
-R68,Other general symptoms and signs,8,564,10,8,4
-S16,"Injury of muscle, fascia and tendon at neck level",3,33,10,1,4
-S56,"Injury of muscle, fascia and tendon at forearm level",21,37,10,1,4
-A93,"Other arthropod-borne viral fevers, not elsewhere classified",1,17,9,1,2
-C52,Malignant neoplasm of vagina,1,25,9,1,5
-C86,Other specified types of T/NK-cell lymphoma,6,43,9,6,5
-D76,Other specified diseases with participation of lymphoreticular and reticulohistiocytic tissue,3,63,9,3,5
-E78,Disorders of lipoprotein metabolism and other lipidemias,14,50246,9,11,3
-E80,Disorders of porphyrin and bilirubin metabolism,6,646,9,5,3
-G81,Hemiplegia and hemiparesis,11,2003,9,1,2
-H46,Optic neuritis,5,78,9,3,1
-L23,Allergic contact dermatitis,8,68,9,5,2
-M05,Rheumatoid arthritis with rheumatoid factor,18,103,9,2,2
-M33,Dermatopolymyositis,13,80,9,1,4
-O87,Venous complications and hemorrhoids in the puerperium,6,24,9,6,4
-Q85,"Phakomatoses, not elsewhere classified",8,87,9,5,5
+K37,Unspecified appendicitis,1,39,12,1,3
+L30,Other and unspecified dermatitis,7,662,12,7,2
+O41,Other disorders of amniotic fluid and membranes,14,108,12,2,7
+O43,Placental disorders,14,53,12,4,4
+S11,Open wound of neck,17,46,12,2,7
+S91,"Open wound of ankle, foot and toes",38,90,12,3,9
+C76,Malignant neoplasm of other and ill-defined sites,11,58,11,6,9
+F07,Personality and behavioral disorders due to known physiological condition,3,67,11,2,2
+G58,Other mononeuropathies,4,83,11,4,4
+J34,Other and unspecified disorders of nose and nasal sinuses,7,137,11,7,5
+L12,Pemphigoid,5,86,11,4,3
+M89,Other disorders of bone,26,259,11,11,8
+N65,Deformity and disproportion of reconstructed breast,2,18,11,2,6
+N92,"Excessive, frequent and irregular menstruation",5,201,11,4,5
+S35,"Injury of blood vessels at abdomen, lower back and pelvis level",15,32,11,7,5
+S93,"Dislocation and sprain of joints and ligaments at ankle, foot and toe level",31,119,11,1,8
+A15,Respiratory tuberculosis,6,40,10,4,4
+C02,Malignant neoplasm of other and unspecified parts of tongue,6,23,10,5,5
+C06,Malignant neoplasm of other and unspecified parts of mouth,5,23,10,4,3
+C51,Malignant neoplasm of vulva,4,29,10,3,5
+C62,Malignant neoplasm of testis,5,35,10,1,7
+C70,Malignant neoplasm of meninges,2,12,10,1,5
+D38,Neoplasm of uncertain behavior of middle ear and respiratory and intrathoracic organs,4,22,10,2,8
+D89,"Other disorders involving the immune mechanism, not elsewhere classified",14,556,10,9,6
+I66,"Occlusion and stenosis of cerebral arteries, not resulting in cerebral infarction",12,76,10,1,2
+I85,Esophageal varices,4,2207,10,1,3
+J03,Acute tonsillitis,4,26,10,2,1
+M12,Other and unspecified arthropathy,19,56,10,8,7
+M34,Systemic sclerosis [scleroderma],7,233,10,3,4
+O9A,"Maternal malignant neoplasms, traumatic injuries and abuse classifiable elsewhere but complicating pregnancy, childbirth and the puerperium",8,26,10,3,7
+Q44,"Congenital malformations of gallbladder, bile ducts and liver",7,86,10,7,6
+R21,Rash and other nonspecific skin eruption,1,808,10,1,2
+R44,Other symptoms and signs involving general sensations and perceptions,6,419,10,5,3
+S66,"Injury of muscle, fascia and tendon at wrist and hand level",30,84,10,2,5
+T54,Toxic effect of corrosive substances,8,15,10,1,4
+C52,Malignant neoplasm of vagina,1,24,9,1,5
+C93,Monocytic leukemia,4,49,9,2,4
+D11,Benign neoplasm of major salivary glands,2,18,9,2,3
+D39,Neoplasm of uncertain behavior of female genital organs,6,18,9,3,7
+D76,Other specified diseases with participation of lymphoreticular and reticulohistiocytic tissue,3,60,9,3,5
+D78,Intraoperative and postprocedural complications of the spleen,8,20,9,4,5
+D84,Other immunodeficiencies,3,41,9,3,2
+E78,Disorders of lipoprotein metabolism and other lipidemias,14,44424,9,11,3
+E80,Disorders of porphyrin and bilirubin metabolism,6,624,9,5,3
+G83,Other paralytic syndromes,19,470,9,9,5
+I80,Phlebitis and thrombophlebitis,8,365,9,3,5
+K27,"Peptic ulcer, site unspecified",6,292,9,1,4
+K36,Other appendicitis,1,19,9,1,4
+M1A,Chronic gout,12,551,9,1,2
+M22,Disorder of patella,11,23,9,3,3
+M33,Dermatopolymyositis,13,70,9,1,4
+N31,"Neuromuscular dysfunction of bladder, not elsewhere classified",5,960,9,2,5
+N71,"Inflammatory disease of uterus, except cervix",3,57,9,1,4
+N95,Menopausal and other perimenopausal disorders,5,114,9,5,5
+O87,Venous complications and hemorrhoids in the puerperium,6,21,9,6,4
+O91,"Infections of breast associated with pregnancy, the puerperium and lactation",4,17,9,3,2
+Q85,"Phakomatoses, not elsewhere classified",8,72,9,5,5
+R05,Cough,1,809,9,1,2
+R14,Flatulence and related conditions,4,174,9,4,3
+S20,Superficial injury of thorax,28,124,9,1,3
+S26,Injury of heart,10,26,9,1,5
+S51,Open wound of elbow and forearm,21,120,9,2,7
 T71,Asphyxiation,2,9,9,2,2
 A03,Shigellosis,5,11,8,5,3
-C01,Malignant neoplasm of base of tongue,1,22,8,1,4
+A93,"Other arthropod-borne viral fevers, not elsewhere classified",1,16,8,1,2
 C37,Malignant neoplasm of thymus,1,18,8,1,6
-D51,Vitamin B12 deficiency anemia,5,497,8,3,2
+D51,Vitamin B12 deficiency anemia,5,426,8,3,2
 D65,Disseminated intravascular coagulation [defibrination syndrome],1,228,8,1,2
-D66,Hereditary factor VIII deficiency,1,56,8,1,1
-E53,Deficiency of other B group vitamins,4,1263,8,4,1
-K13,Other diseases of lip and oral mucosa,9,129,8,6,3
-K45,Other abdominal hernia,2,24,8,1,4
-L50,Urticaria,6,225,8,6,1
-L51,Erythema multiforme,4,22,8,3,2
-M02,Postinfective and reactive arthropathies,10,34,8,5,4
-N35,Urethral stricture,10,160,8,1,3
-N94,Pain and other conditions associated with female genital organs and menstrual cycle,13,158,8,9,2
-R23,Other skin changes,7,294,8,5,2
-R82,Other and unspecified abnormal findings in urine,14,1166,8,11,2
-R90,Abnormal findings on diagnostic imaging of central nervous system,3,47,8,3,2
-S63,Dislocation and sprain of joints and ligaments at wrist and hand level,42,68,8,6,6
-S65,Injury of blood vessels at wrist and hand level,27,59,8,4,2
-S86,"Injury of muscle, fascia and tendon at lower leg level",18,37,8,2,4
-Z04,Encounter for examination and observation for other reasons,6,12,8,3,2
-B50,Plasmodium falciparum malaria,1,8,7,1,2
-B96,Other bacterial agents as the cause of diseases classified elsewhere,16,8632,7,8,2
-C10,Malignant neoplasm of oropharynx,4,28,7,4,4
-C31,Malignant neoplasm of accessory sinuses,3,12,7,2,2
-C68,Malignant neoplasm of other and unspecified urinary organs,3,34,7,3,5
-C94,Other leukemias of specified cell type,6,66,7,4,3
-C95,Leukemia of unspecified cell type,4,32,7,2,2
-D29,Benign neoplasm of male genital organs,3,17,7,3,3
-D34,Benign neoplasm of thyroid gland,1,14,7,1,1
-H47,Other disorders of optic [2nd] nerve and visual pathways,26,102,7,12,2
-H70,Mastoiditis and related conditions,15,36,7,2,2
-J21,Acute bronchiolitis,4,35,7,4,1
-K05,Gingivitis and periodontal diseases,9,110,7,4,4
-K38,Other diseases of appendix,5,99,7,5,4
-L01,Impetigo,5,53,7,2,2
-L29,Pruritus,6,866,7,5,1
-M30,Polyarteritis nodosa and related conditions,4,77,7,4,4
-M40,Kyphosis and lordosis,20,168,7,3,5
-M85,Other disorders of bone density and structure,33,1860,7,9,6
-N15,Other renal tubulo-interstitial diseases,3,46,7,3,2
+D75,Other and unspecified diseases of blood and blood-forming organs,6,540,8,6,4
+G47,Sleep disorders,34,18095,8,16,5
+G81,Hemiplegia and hemiparesis,11,1944,8,1,2
+L23,Allergic contact dermatitis,8,65,8,5,2
+N50,Other and unspecified disorders of male genital organs,10,202,8,6,3
+O75,"Other complications of labor and delivery, not elsewhere classified",6,144,8,5,6
+R93,Abnormal findings on diagnostic imaging of other body structures,16,305,8,4,5
+S05,Injury of eye and orbit,27,190,8,5,5
+S16,"Injury of muscle, fascia and tendon at neck level",3,29,8,1,4
+S46,"Injury of muscle, fascia and tendon at shoulder and upper arm level",26,73,8,2,7
+S67,"Crushing injury of wrist, hand and fingers",14,29,8,1,5
+S83,Dislocation and sprain of joints and ligaments of knee,30,111,8,7,6
+T65,Toxic effect of other and unspecified substances,11,29,8,2,2
+C10,Malignant neoplasm of oropharynx,4,25,7,4,4
+C86,Other specified types of T/NK-cell lymphoma,6,37,7,6,5
+C94,Other leukemias of specified cell type,6,64,7,4,3
+D66,Hereditary factor VIII deficiency,1,45,7,1,1
+H40,Glaucoma,49,3385,7,12,4
+H46,Optic neuritis,5,71,7,3,1
+K05,Gingivitis and periodontal diseases,9,106,7,4,4
+K45,Other abdominal hernia,2,22,7,1,4
+L51,Erythema multiforme,4,19,7,3,2
+M23,Internal derangement of knee,18,41,7,5,5
+M30,Polyarteritis nodosa and related conditions,4,62,7,4,4
+M40,Kyphosis and lordosis,20,161,7,3,5
+M85,Other disorders of bone density and structure,33,1564,7,9,6
+N15,Other renal tubulo-interstitial diseases,3,45,7,3,2
+O62,Abnormalities of forces of labor,7,77,7,6,4
 O69,Labor and delivery complicated by umbilical cord complications,14,157,7,1,6
-O70,Perineal laceration during delivery,6,165,7,1,4
-Q43,Other congenital malformations of intestine,6,81,7,6,4
-R27,Other lack of coordination,3,557,7,2,2
-S24,Injury of nerves and spinal cord at thorax level,23,91,7,2,5
+O70,Perineal laceration during delivery,6,164,7,1,4
+R25,Abnormal involuntary movements,6,628,7,5,2
+R40,"Somnolence, stupor and coma",83,3090,7,6,4
+S24,Injury of nerves and spinal cord at thorax level,23,90,7,2,5
 S25,Injury of blood vessels of thorax,11,21,7,6,6
-S33,Dislocation and sprain of joints and ligaments of lumbar spine and pelvis,11,26,7,4,5
-S50,Superficial injury of elbow and forearm,17,162,7,3,3
-S71,Open wound of hip and thigh,16,55,7,2,4
-S89,Other and unspecified injuries of lower leg,19,35,7,2,4
-T76,"Adult and child abuse, neglect and other maltreatment, suspected",7,45,7,3,2
+S33,Dislocation and sprain of joints and ligaments of lumbar spine and pelvis,10,23,7,4,5
+Z33,Pregnant state,3,35,7,3,2
 A28,"Other zoonotic bacterial diseases, not elsewhere classified",2,16,6,2,3
-A56,Other sexually transmitted chlamydial diseases,6,17,6,5,4
-B48,"Other mycoses, not elsewhere classified",1,78,6,1,5
+B48,"Other mycoses, not elsewhere classified",1,77,6,1,5
+C01,Malignant neoplasm of base of tongue,1,18,6,1,4
 C04,Malignant neoplasm of floor of mouth,3,7,6,1,3
-C13,Malignant neoplasm of hypopharynx,3,10,6,3,2
-C33,Malignant neoplasm of trachea,1,13,6,1,3
-D16,Benign neoplasm of bone and articular cartilage,11,30,6,8,6
-D45,Polycythemia vera,1,167,6,1,3
-E34,Other endocrine disorders,4,46,6,4,2
-F42,Obsessive-compulsive disorder,6,366,6,4,1
-F63,Impulse disorders,5,52,6,5,4
-H02,Other disorders of eyelid,44,328,6,6,2
-H04,Disorders of lacrimal system,18,268,6,8,3
-H16,Keratitis,27,81,6,10,3
-H57,Other disorders of eye and adnexa,14,353,6,9,2
-I36,Nonrheumatic tricuspid valve disorders,5,219,6,2,4
-I78,Diseases of capillaries,4,57,6,4,3
-I99,Other and unspecified disorders of circulatory system,2,120,6,1,3
-J42,Unspecified chronic bronchitis,1,120,6,1,3
-J67,Hypersensitivity pneumonitis due to organic dust,3,37,6,3,4
-L20,Atopic dermatitis,2,53,6,1,1
-M66,Spontaneous rupture of synovium and tendon,11,25,6,3,4
-N75,Diseases of Bartholin's gland,3,16,6,3,3
-O16,Unspecified maternal hypertension,5,26,6,2,3
-O22,Venous complications and hemorrhoids in pregnancy,14,25,6,5,4
-O40,Polyhydramnios,5,28,6,1,6
+C68,Malignant neoplasm of other and unspecified urinary organs,3,28,6,3,5
+C95,Leukemia of unspecified cell type,4,29,6,2,2
+D16,Benign neoplasm of bone and articular cartilage,11,29,6,8,6
+D21,Other benign neoplasms of connective and other soft tissue,4,19,6,2,4
+D29,Benign neoplasm of male genital organs,3,13,6,3,3
+E06,Thyroiditis,6,250,6,6,2
+E34,Other endocrine disorders,4,41,6,4,2
+F63,Impulse disorders,5,44,6,5,4
+H16,Keratitis,27,78,6,10,3
+H70,Mastoiditis and related conditions,13,32,6,3,2
+H83,Other diseases of inner ear,6,24,6,3,1
+I36,Nonrheumatic tricuspid valve disorders,5,216,6,2,4
+I78,Diseases of capillaries,4,53,6,4,3
+J21,Acute bronchiolitis,4,33,6,4,1
+K38,Other diseases of appendix,4,56,6,4,4
+L01,Impetigo,5,49,6,2,2
+M02,Postinfective and reactive arthropathies,10,31,6,5,4
+M05,Rheumatoid arthritis with rheumatoid factor,18,90,6,2,2
+N52,Male erectile dysfunction,8,344,6,4,2
+N64,Other disorders of breast,10,77,6,7,2
+O02,Other abnormal products of conception,2,14,6,2,2
+O04,Complications following (induced) termination of pregnancy,4,9,6,3,2
+O22,Venous complications and hemorrhoids in pregnancy,13,22,6,5,4
+O40,Polyhydramnios,5,24,6,1,6
 O88,Obstetric embolism,9,20,6,7,4
-Q24,Other congenital malformations of heart,7,75,6,7,5
-Q65,Congenital deformities of hip,1,48,6,1,3
-Q89,"Other congenital malformations, not elsewhere classified",7,61,6,6,3
-R58,"Hemorrhage, not elsewhere classified",1,112,6,1,3
-S21,Open wound of thorax,23,57,6,3,3
-S34,"Injury of lumbar and sacral spinal cord and nerves at abdomen, lower back and pelvis level",17,36,6,7,4
-S60,"Superficial injury of wrist, hand and fingers",34,125,6,4,1
-T36,"Poisoning by, adverse effect of and underdosing of systemic antibiotics",32,1940,6,2,2
-T37,"Poisoning by, adverse effect of and underdosing of other systemic anti-infectives and antiparasitics",22,569,6,6,2
-Z00,"Encounter for general examination without complaint, suspected or reported diagnosis",4,3499,6,3,1
-Z09,Encounter for follow-up examination after completed treatment for conditions other than malignant neoplasm,1,155,6,1,0
-A05,"Other bacterial foodborne intoxications, not elsewhere classified",2,8,5,2,2
-A07,Other protozoal intestinal diseases,3,20,5,3,2
-A18,Tuberculosis of other organs,9,26,5,9,5
-A42,Actinomycosis,5,13,5,5,3
-C07,Malignant neoplasm of parotid gland,1,13,5,1,4
-C26,Malignant neoplasm of other and ill-defined digestive organs,3,23,5,3,5
-C38,"Malignant neoplasm of heart, mediastinum and pleura",6,40,5,5,5
+Q24,Other congenital malformations of heart,7,67,6,7,5
+Q43,Other congenital malformations of intestine,6,68,6,6,4
+Q65,Congenital deformities of hip,1,46,6,1,3
+S34,"Injury of lumbar and sacral spinal cord and nerves at abdomen, lower back and pelvis level",16,35,6,7,4
+S63,Dislocation and sprain of joints and ligaments at wrist and hand level,39,56,6,7,6
+S71,Open wound of hip and thigh,15,51,6,2,4
+S86,"Injury of muscle, fascia and tendon at lower leg level",18,34,6,2,4
+T37,"Poisoning by, adverse effect of and underdosing of other systemic anti-infectives and antiparasitics",22,563,6,6,2
+T76,"Adult and child abuse, neglect and other maltreatment, suspected",6,42,6,3,2
+A18,Tuberculosis of other organs,9,24,5,9,5
+A42,Actinomycosis,4,12,5,4,3
+A56,Other sexually transmitted chlamydial diseases,6,14,5,5,4
+B50,Plasmodium falciparum malaria,1,6,5,1,2
+B96,Other bacterial agents as the cause of diseases classified elsewhere,16,8364,5,8,2
+C07,Malignant neoplasm of parotid gland,1,12,5,1,4
+C13,Malignant neoplasm of hypopharynx,3,9,5,3,2
+C26,Malignant neoplasm of other and ill-defined digestive organs,3,22,5,3,5
+C31,Malignant neoplasm of accessory sinuses,3,7,5,2,2
+C38,"Malignant neoplasm of heart, mediastinum and pleura",6,38,5,5,5
 C60,Malignant neoplasm of penis,5,11,5,3,3
 C75,Malignant neoplasm of other endocrine glands and related structures,3,6,5,2,4
-D30,Benign neoplasm of urinary organs,4,14,5,2,3
-D41,Neoplasm of uncertain behavior of urinary organs,7,25,5,2,5
-D56,Thalassemia,4,489,5,4,2
+D30,Benign neoplasm of urinary organs,3,9,5,1,3
+D41,Neoplasm of uncertain behavior of urinary organs,7,22,5,2,5
+D45,Polycythemia vera,1,144,5,1,3
+D56,Thalassemia,4,433,5,4,2
 D74,Methemoglobinemia,2,13,5,2,2
-F09,Unspecified mental disorder due to known physiological condition,1,136,5,1,1
-F16,Hallucinogen related disorders,15,41,5,3,3
-F28,Other psychotic disorder not due to a substance or known physiological condition,1,26,5,1,1
-F34,Persistent mood [affective] disorders,4,88,5,4,1
-F91,Conduct disorders,4,57,5,4,1
-G10,Huntington's disease,1,20,5,1,1
-G71,Primary disorders of muscles,10,101,5,7,1
-H54,Blindness and low vision,20,1655,5,6,2
-I88,Nonspecific lymphadenitis,3,15,5,3,3
+E53,Deficiency of other B group vitamins,4,1112,5,4,1
+E65,Localized adiposity,1,51,5,1,5
+F16,Hallucinogen related disorders,15,38,5,3,3
+F28,Other psychotic disorder not due to a substance or known physiological condition,1,25,5,1,1
+F42,Obsessive-compulsive disorder,6,326,5,4,1
+F64,Gender identity disorders,4,60,5,4,1
+F91,Conduct disorders,4,52,5,4,1
+H04,Disorders of lacrimal system,18,241,5,8,3
+I99,Other and unspecified disorders of circulatory system,2,104,5,1,3
 J14,Pneumonia due to Hemophilus influenzae,1,73,5,1,2
-J22,Unspecified acute lower respiratory infection,1,15,5,1,1
-K02,Dental caries,3,295,5,3,3
-L05,Pilonidal cyst and sinus,3,28,5,1,2
-L25,Unspecified contact dermatitis,4,151,5,3,2
-L53,Other erythematous conditions,4,219,5,4,2
-L72,Follicular cysts of skin and subcutaneous tissue,5,64,5,4,0
-M53,"Other and unspecified dorsopathies, not elsewhere classified",16,105,5,5,4
-N14,Drug- and heavy-metal-induced tubulo-interstitial and tubular conditions,5,614,5,5,3
-N60,Benign mammary dysplasia,17,103,5,6,2
-N84,Polyp of female genital tract,3,78,5,3,1
-N87,Dysplasia of cervix uteri,3,22,5,3,2
-Q32,Congenital malformations of trachea and bronchus,5,56,5,5,3
-R16,"Hepatomegaly and splenomegaly, not elsewhere classified",3,513,5,1,4
-R73,Elevated blood glucose level,5,2304,5,3,3
+J42,Unspecified chronic bronchitis,1,97,5,1,3
+J67,Hypersensitivity pneumonitis due to organic dust,3,33,5,3,4
+K02,Dental caries,3,284,5,3,3
+L50,Urticaria,6,184,5,6,1
+M66,Spontaneous rupture of synovium and tendon,9,23,5,4,4
+N14,Drug- and heavy-metal-induced tubulo-interstitial and tubular conditions,5,605,5,5,3
+N35,Urethral stricture,10,138,5,1,3
+N98,Complications associated with artificial fertilization,1,8,5,1,2
+R27,Other lack of coordination,2,517,5,2,2
+R68,Other general symptoms and signs,8,469,5,8,4
+R73,Elevated blood glucose level,5,2090,5,3,3
 S04,Injury of cranial nerve,8,20,5,3,2
-S15,Injury of blood vessels at neck level,13,20,5,5,4
-S29,Other and unspecified injuries of thorax,6,37,5,3,2
-S40,Superficial injury of shoulder and upper arm,21,162,5,1,2
-S41,Open wound of shoulder and upper arm,17,61,5,2,4
-S45,Injury of blood vessels at shoulder and upper arm level,13,16,5,3,4
-S73,Dislocation and sprain of joint and ligaments of hip,13,31,5,2,1
+S09,Other and unspecified injuries of head,12,121,5,6,5
+S45,Injury of blood vessels at shoulder and upper arm level,12,14,5,3,4
 S75,Injury of blood vessels at hip and thigh level,10,12,5,1,3
-S97,Crushing injury of ankle and foot,8,13,5,1,4
-T14,Injury of unspecified body region,9,156,5,3,2
-T47,"Poisoning by, adverse effect of and underdosing of agents primarily affecting the gastrointestinal system",24,276,5,4,2
+S89,Other and unspecified injuries of lower leg,19,32,5,2,4
+T47,"Poisoning by, adverse effect of and underdosing of agents primarily affecting the gastrointestinal system",24,273,5,4,2
 T52,Toxic effect of organic solvents,5,7,5,2,3
-T62,Toxic effect of other noxious substances eaten as food,3,17,5,2,2
-Z46,Encounter for fitting and adjustment of other devices,7,49,5,3,1
-Z49,Encounter for care involving renal dialysis,3,9,5,2,1
-Z90,"Acquired absence of organs, not elsewhere classified",23,6268,5,10,2
+Z90,"Acquired absence of organs, not elsewhere classified",23,5665,5,10,2
+A05,"Other bacterial foodborne intoxications, not elsewhere classified",2,7,4,2,2
+A07,Other protozoal intestinal diseases,3,17,4,3,2
 A19,Miliary tuberculosis,1,14,4,1,3
-A46,Erysipelas,1,22,4,1,1
-A81,Atypical virus infections of central nervous system,3,14,4,3,3
+A81,Atypical virus infections of central nervous system,3,13,4,3,3
 B10,Other human herpesviruses,3,20,4,2,2
-B33,"Other viral diseases, not elsewhere classified",5,30,4,4,2
+B33,"Other viral diseases, not elsewhere classified",5,28,4,4,2
 B46,Zygomycosis,5,8,4,5,1
-B58,Toxoplasmosis,5,28,4,5,2
-B97,Viral agents as the cause of diseases classified elsewhere,12,264,4,3,2
-B99,Other and unspecified infectious diseases,2,81,4,1,3
-C05,Malignant neoplasm of palate,4,9,4,2,2
-C74,Malignant neoplasm of adrenal gland,4,6,4,1,2
-D09,Carcinoma in situ of other and unspecified sites,4,20,4,4,1
+B58,Toxoplasmosis,5,26,4,5,2
+B97,Viral agents as the cause of diseases classified elsewhere,12,254,4,3,2
+B99,Other and unspecified infectious diseases,2,73,4,1,3
+C33,Malignant neoplasm of trachea,1,8,4,1,3
+D06,Carcinoma in situ of cervix uteri,3,5,4,2,2
 D42,Neoplasm of uncertain behavior of meninges,2,5,4,1,3
-D58,Other hereditary hemolytic anemias,5,122,4,5,2
-E20,Hypoparathyroidism,4,56,4,4,3
-E24,Cushing's syndrome,6,68,4,5,3
-E26,Hyperaldosteronism,6,93,4,6,3
-G11,Hereditary ataxia,4,51,4,4,3
-G52,Disorders of other cranial nerves,7,24,4,6,2
-G82,Paraplegia (paraparesis) and quadriplegia (quadriparesis),8,697,4,3,3
-H26,Other cataract,9,589,4,5,1
-H35,Other retinal disorders,53,995,4,17,1
-I06,Rheumatic aortic valve diseases,3,16,4,1,3
-I23,Certain current complications following ST elevation (STEMI) and non-ST elevation (NSTEMI) myocardial infarction (within the 28 day period),5,80,4,5,3
-J35,Chronic diseases of tonsils and adenoids,5,27,4,5,0
-L04,Acute lymphadenitis,5,16,4,4,2
-L24,Irritant contact dermatitis,6,71,4,5,2
-L52,Erythema nodosum,1,26,4,1,1
-L57,Skin changes due to chronic exposure to nonionizing radiation,3,158,4,3,1
-M67,Other disorders of synovium and tendon,24,60,4,12,2
-M76,"Enthesopathies, lower limb, excluding foot",18,54,4,7,3
-N01,Rapidly progressive nephritic syndrome,3,11,4,2,3
-N05,Unspecified nephritic syndrome,7,137,4,4,3
-N43,Hydrocele and spermatocele,6,94,4,5,2
-N89,Other noninflammatory disorders of vagina,5,68,4,5,3
-N90,Other noninflammatory disorders of vulva and perineum,7,42,4,7,1
-O07,Failed attempted termination of pregnancy,2,4,4,2,1
-O20,Hemorrhage in early pregnancy,3,11,4,2,1
-Q18,Other congenital malformations of face and neck,3,10,4,3,2
+D58,Other hereditary hemolytic anemias,4,113,4,4,2
+E24,Cushing's syndrome,6,63,4,5,3
+E26,Hyperaldosteronism,6,82,4,6,3
+F09,Unspecified mental disorder due to known physiological condition,1,125,4,1,1
+F34,Persistent mood [affective] disorders,4,78,4,4,1
+G10,Huntington's disease,1,15,4,1,1
+G11,Hereditary ataxia,4,47,4,4,3
+G71,Primary disorders of muscles,8,89,4,6,1
+H47,Other disorders of optic [2nd] nerve and visual pathways,24,91,4,11,2
+I06,Rheumatic aortic valve diseases,3,13,4,1,3
+J22,Unspecified acute lower respiratory infection,1,13,4,1,1
+K13,Other diseases of lip and oral mucosa,9,110,4,6,3
+L04,Acute lymphadenitis,5,15,4,4,2
+M53,"Other and unspecified dorsopathies, not elsewhere classified",13,95,4,4,4
+N01,Rapidly progressive nephritic syndrome,3,9,4,2,3
+N05,Unspecified nephritic syndrome,7,124,4,4,3
+N21,Calculus of lower urinary tract,3,66,4,3,2
+N36,Other disorders of urethra,7,113,4,6,3
+N75,Diseases of Bartholin's gland,3,12,4,3,3
+N89,Other noninflammatory disorders of vagina,5,48,4,5,3
 Q34,Other congenital malformations of respiratory system,1,5,4,1,3
-Q64,Other congenital malformations of urinary system,12,22,4,7,1
-Q76,Congenital malformations of spine and bony thorax,5,32,4,5,4
-Q82,Other congenital malformations of skin,5,37,4,5,1
-R30,Pain associated with micturition,2,527,4,2,1
-R61,Generalized hyperhidrosis,1,233,4,1,2
-R76,Other abnormal immunological findings in serum,5,503,4,4,3
-S38,"Crushing injury and traumatic amputation of abdomen, lower back, pelvis and external genitals",3,8,4,2,3
-S55,Injury of blood vessels at forearm level,11,17,4,1,2
-S87,Crushing injury of lower leg,6,9,4,1,2
-S90,"Superficial injury of ankle, foot and toes",33,123,4,3,2
-T41,"Poisoning by, adverse effect of and underdosing of anesthetics and therapeutic gases",11,295,4,4,2
-T56,Toxic effect of metals,7,15,4,1,2
-T66,"Radiation sickness, unspecified",2,62,4,1,2
+Q76,Congenital malformations of spine and bony thorax,5,31,4,5,4
+R16,"Hepatomegaly and splenomegaly, not elsewhere classified",3,451,4,1,4
+R58,"Hemorrhage, not elsewhere classified",1,106,4,1,3
+R76,Other abnormal immunological findings in serum,5,446,4,4,3
+R82,Other and unspecified abnormal findings in urine,13,1031,4,10,2
+R90,Abnormal findings on diagnostic imaging of central nervous system,3,33,4,3,2
+S15,Injury of blood vessels at neck level,12,19,4,5,4
+S21,Open wound of thorax,22,54,4,3,3
+S29,Other and unspecified injuries of thorax,6,33,4,3,2
+S40,Superficial injury of shoulder and upper arm,21,143,4,1,2
+S41,Open wound of shoulder and upper arm,16,53,4,2,4
+S50,Superficial injury of elbow and forearm,17,126,4,3,3
+S56,"Injury of muscle, fascia and tendon at forearm level",11,17,4,1,4
+S73,Dislocation and sprain of joint and ligaments of hip,10,28,4,1,1
+S97,Crushing injury of ankle and foot,8,12,4,1,4
+T36,"Poisoning by, adverse effect of and underdosing of systemic antibiotics",32,1918,4,2,2
+T41,"Poisoning by, adverse effect of and underdosing of anesthetics and therapeutic gases",10,291,4,3,2
+T62,Toxic effect of other noxious substances eaten as food,3,14,4,2,2
+T66,"Radiation sickness, unspecified",2,59,4,1,2
 T67,Effects of heat and light,2,10,4,2,2
-T68,Hypothermia,1,55,4,1,2
-T74,"Adult and child abuse, neglect and other maltreatment, confirmed",6,25,4,2,3
-T75,Other and unspecified effects of other external causes,5,15,4,4,2
+T74,"Adult and child abuse, neglect and other maltreatment, confirmed",6,22,4,2,3
+Z00,"Encounter for general examination without complaint, suspected or reported diagnosis",3,3340,4,2,1
 A32,Listeriosis,3,7,3,3,2
 A39,Meningococcal infection,4,8,3,4,2
-A43,Nocardiosis,4,30,3,4,3
-A51,Early syphilis,3,13,3,3,3
-B35,Dermatophytosis,8,415,3,8,0
-B69,Cysticercosis,1,12,3,1,3
-B86,Scabies,1,30,3,1,2
-B95,"Streptococcus, Staphylococcus, and Enterococcus as the cause of diseases classified elsewhere",10,5385,3,1,3
+A43,Nocardiosis,4,29,3,4,3
+A46,Erysipelas,1,20,3,1,1
+A51,Early syphilis,3,12,3,3,3
+B69,Cysticercosis,1,9,3,1,3
+B95,"Streptococcus, Staphylococcus, and Enterococcus as the cause of diseases classified elsewhere",10,5310,3,1,3
+C05,Malignant neoplasm of palate,4,8,3,2,2
 C72,"Malignant neoplasm of spinal cord, cranial nerves and other parts of central nervous system",5,9,3,5,3
-C96,"Other and unspecified malignant neoplasms of lymphoid, hematopoietic and related tissue",7,32,3,6,2
+C74,Malignant neoplasm of adrenal gland,4,5,3,1,2
+C96,"Other and unspecified malignant neoplasms of lymphoid, hematopoietic and related tissue",7,31,3,6,2
 D02,Carcinoma in situ of middle ear and respiratory system,3,7,3,2,3
-D67,Hereditary factor IX deficiency,1,7,3,1,1
-E07,Other disorders of thyroid,3,197,3,3,1
-F06,Other mental disorders due to known physiological condition,9,267,3,3,1
-F89,Unspecified disorder of psychological development,1,21,3,1,1
-G23,Other degenerative diseases of basal ganglia,2,34,3,2,1
-H00,Hordeolum and chalazion,22,54,3,1,2
-H20,Iridocyclitis,8,60,3,5,2
-H43,Disorders of vitreous body,18,143,3,5,2
-H59,"Intraoperative and postprocedural complications and disorders of eye and adnexa, not elsewhere classified",6,12,3,3,2
-I15,Secondary hypertension,5,105,3,3,2
-I28,Other diseases of pulmonary vessels,3,44,3,3,2
-J16,"Pneumonia due to other infectious organisms, not elsewhere classified",1,22,3,1,2
-J68,"Respiratory conditions due to inhalation of chemicals, gases, fumes and vapors",5,26,3,3,2
-J91,Pleural effusion in conditions classified elsewhere,2,1301,3,2,3
-K06,Other disorders of gingiva and edentulous alveolar ridge,5,27,3,5,1
-K08,Other disorders of teeth and supporting structures,14,194,3,6,1
-K14,Diseases of tongue,8,122,3,8,2
-L59,Other disorders of skin and subcutaneous tissue related to radiation,3,43,3,2,3
-L94,Other localized connective tissue disorders,6,44,3,6,2
-N19,Unspecified kidney failure,1,31,3,1,2
-N26,Unspecified contracted kidney,3,101,3,3,2
-N47,Disorders of prepuce,3,76,3,3,0
-O09,Supervision of high risk pregnancy,27,277,3,5,2
-O12,Gestational [pregnancy-induced] edema and proteinuria without hypertension,6,10,3,1,1
+D63,Anemia in chronic diseases classified elsewhere,3,7541,3,3,2
+D67,Hereditary factor IX deficiency,1,4,3,1,1
+D80,Immunodeficiency with predominantly antibody defects,6,553,3,4,1
+E20,Hypoparathyroidism,4,49,3,4,3
+F06,Other mental disorders due to known physiological condition,9,248,3,3,1
+F89,Unspecified disorder of psychological development,1,17,3,1,1
+G82,Paraplegia (paraparesis) and quadriplegia (quadriparesis),8,645,3,3,3
+H00,Hordeolum and chalazion,21,51,3,1,2
+H02,Other disorders of eyelid,41,290,3,5,2
+H35,Other retinal disorders,50,900,3,17,1
+H54,Blindness and low vision,20,1512,3,6,2
+H57,Other disorders of eye and adnexa,14,302,3,9,2
+H59,"Intraoperative and postprocedural complications and disorders of eye and adnexa, not elsewhere classified",5,11,3,3,2
+I23,Certain current complications following ST elevation (STEMI) and non-ST elevation (NSTEMI) myocardial infarction (within the 28 day period),5,76,3,5,3
+I88,Nonspecific lymphadenitis,3,13,3,3,3
+J16,"Pneumonia due to other infectious organisms, not elsewhere classified",1,21,3,1,2
+J68,"Respiratory conditions due to inhalation of chemicals, gases, fumes and vapors",5,25,3,3,2
+J91,Pleural effusion in conditions classified elsewhere,2,1267,3,2,3
+L20,Atopic dermatitis,2,47,3,1,1
+L24,Irritant contact dermatitis,6,70,3,5,2
+L25,Unspecified contact dermatitis,4,139,3,3,2
+L52,Erythema nodosum,1,23,3,1,1
+L53,Other erythematous conditions,4,184,3,4,2
+L59,Other disorders of skin and subcutaneous tissue related to radiation,3,41,3,2,3
+L94,Other localized connective tissue disorders,6,36,3,6,2
+M20,Acquired deformities of fingers and toes,23,73,3,4,3
+M76,"Enthesopathies, lower limb, excluding foot",18,51,3,7,3
+N26,Unspecified contracted kidney,3,82,3,3,2
+N94,Pain and other conditions associated with female genital organs and menstrual cycle,12,110,3,9,2
 O15,Eclampsia,3,12,3,3,3
-O30,Multiple gestation,10,104,3,3,2
+O16,Unspecified maternal hypertension,5,19,3,2,3
 O66,Other obstructed labor,4,15,3,4,2
 Q01,Encephalocele,2,5,3,2,2
-Q33,Congenital malformations of lung,4,7,3,4,3
-Q62,Congenital obstructive defects of renal pelvis and congenital malformations of ureter,7,36,3,7,1
-Q79,"Congenital malformations of musculoskeletal system, not elsewhere classified",12,174,3,8,1
-R01,Cardiac murmurs and other cardiac sounds,2,302,3,2,2
-R17,Unspecified jaundice,1,106,3,1,2
-R35,Polyuria,3,753,3,3,1
-S10,Superficial injury of neck,8,30,3,2,1
-S19,Other specified and unspecified injuries of neck,6,20,3,4,2
+Q18,Other congenital malformations of face and neck,3,8,3,3,2
+Q32,Congenital malformations of trachea and bronchus,5,41,3,5,3
+Q33,Congenital malformations of lung,4,6,3,4,3
+Q82,Other congenital malformations of skin,5,29,3,5,1
+Q89,"Other congenital malformations, not elsewhere classified",7,52,3,6,3
+R61,Generalized hyperhidrosis,1,151,3,1,2
+R63,Symptoms and signs concerning food and fluid intake,8,1731,3,8,1
 S28,"Crushing injury of thorax, and traumatic amputation of part of thorax",1,4,3,1,3
-S57,Crushing injury of elbow and forearm,5,8,3,2,2
-T23,Burn and corrosion of wrist and hand,18,21,3,1,2
-T48,"Poisoning by, adverse effect of and underdosing of agents primarily acting on smooth and skeletal muscles and the respiratory system",14,153,3,6,2
+S38,"Crushing injury and traumatic amputation of abdomen, lower back, pelvis and external genitals",3,7,3,2,3
+S57,Crushing injury of elbow and forearm,5,7,3,2,2
+T14,Injury of unspecified body region,9,144,3,3,2
+T23,Burn and corrosion of wrist and hand,17,19,3,2,2
+T56,Toxic effect of metals,5,11,3,3,2
 T60,Toxic effect of pesticides,3,4,3,3,2
-Z02,Encounter for administrative examination,3,4,3,3,1
-Z15,Genetic susceptibility to disease,5,166,3,2,1
-A17,Tuberculosis of nervous system,3,8,2,3,2
+T68,Hypothermia,1,52,3,1,2
+T75,Other and unspecified effects of other external causes,5,14,3,4,2
+Z41,Encounter for procedures for purposes other than remedying health state,4,8,3,3,2
+Z49,Encounter for care involving renal dialysis,3,7,3,2,1
+A17,Tuberculosis of nervous system,3,7,2,3,2
 A84,Tick-borne viral encephalitis,2,3,2,1,2
-A90,Dengue fever [classical dengue],1,3,2,1,1
-B09,Unspecified viral infection characterized by skin and mucous membrane lesions,1,15,2,1,2
+B09,Unspecified viral infection characterized by skin and mucous membrane lesions,1,14,2,1,2
 B38,Coccidioidomycosis,2,3,2,2,2
 B53,Other specified malaria,2,3,2,2,2
 B54,Unspecified malaria,1,4,2,1,2
 B78,Strongyloidiasis,2,15,2,2,1
-C00,Malignant neoplasm of lip,4,6,2,2,2
-C08,Malignant neoplasm of other and unspecified major salivary glands,2,4,2,2,1
-C14,"Malignant neoplasm of other and ill-defined sites in the lip, oral cavity and pharynx",2,13,2,2,1
-C47,Malignant neoplasm of peripheral nerves and autonomic nervous system,3,12,2,3,2
+B86,Scabies,1,28,2,1,2
+C00,Malignant neoplasm of lip,4,5,2,2,2
+C47,Malignant neoplasm of peripheral nerves and autonomic nervous system,3,11,2,3,2
 C4A,Merkel cell carcinoma,4,8,2,4,2
-D00,"Carcinoma in situ of oral cavity, esophagus and stomach",2,3,2,2,1
 D20,Benign neoplasm of soft tissue of retroperitoneum and peritoneum,1,2,2,1,2
-D23,Other benign neoplasms of skin,9,28,2,3,1
-D28,Benign neoplasm of other and unspecified female genital organs,2,15,2,2,1
-D55,Anemia due to enzyme disorders,4,159,2,4,2
-D83,Common variable immunodeficiency,4,153,2,4,0
-E32,Diseases of thymus,3,12,2,3,2
-E55,Vitamin D deficiency,2,3328,2,2,1
-E72,Other disorders of amino-acid metabolism,10,90,2,10,1
-E84,Cystic fibrosis,4,87,2,2,2
-F04,Amnestic disorder due to known physiological condition,1,35,2,1,1
+D55,Anemia due to enzyme disorders,4,120,2,4,2
+E07,Other disorders of thyroid,3,164,2,3,1
+E32,Diseases of thymus,3,11,2,3,2
+E72,Other disorders of amino-acid metabolism,10,86,2,10,1
+E84,Cystic fibrosis,4,81,2,2,2
 F48,Other nonpsychotic mental disorders,3,25,2,3,1
-F53,"Mental and behavioral disorders associated with the puerperium, not elsewhere classified",2,22,2,2,1
-F68,Other disorders of adult personality and behavior,3,42,2,2,1
-F84,Pervasive developmental disorders,4,210,2,4,1
-H10,Conjunctivitis,16,242,2,5,1
-H15,Disorders of sclera,13,34,2,4,1
-H44,Disorders of globe,16,39,2,8,2
-H50,Other strabismus,20,94,2,14,1
-H51,Other disorders of binocular movement,7,63,2,4,0
-H52,Disorders of refraction and accommodation,12,59,2,7,1
-H65,Nonsuppurative otitis media,6,7,2,2,1
-H92,Otalgia and effusion of ear,9,85,2,3,1
-I38,"Endocarditis, valve unspecified",1,72,2,1,2
-J30,Vasomotor and allergic rhinitis,6,1009,2,2,1
-L10,Pemphigus,7,17,2,6,1
+F53,"Mental and behavioral disorders associated with the puerperium, not elsewhere classified",2,18,2,2,1
+F68,Other disorders of adult personality and behavior,3,39,2,2,1
+F84,Pervasive developmental disorders,4,194,2,4,1
+G23,Other degenerative diseases of basal ganglia,2,28,2,2,1
+G52,Disorders of other cranial nerves,7,22,2,6,2
+H20,Iridocyclitis,7,51,2,5,2
+H26,Other cataract,8,541,2,4,1
+H43,Disorders of vitreous body,16,125,2,4,2
+H44,Disorders of globe,15,37,2,7,2
+H50,Other strabismus,19,83,2,13,1
+H52,Disorders of refraction and accommodation,11,54,2,7,1
+I15,Secondary hypertension,5,97,2,3,2
+I28,Other diseases of pulmonary vessels,3,39,2,3,2
+I38,"Endocarditis, valve unspecified",1,63,2,1,2
+K06,Other disorders of gingiva and edentulous alveolar ridge,4,22,2,4,1
+K08,Other disorders of teeth and supporting structures,13,181,2,6,1
+K14,Diseases of tongue,8,115,2,8,2
+L05,Pilonidal cyst and sinus,3,22,2,1,2
+L10,Pemphigus,7,16,2,6,1
+L29,Pruritus,6,781,2,5,1
 L56,Other acute skin changes due to ultraviolet radiation,5,9,2,5,1
-M07,Enteropathic arthropathies,8,22,2,3,2
-M08,Juvenile arthritis,9,40,2,3,2
-M14,Arthropathies in other diseases classified elsewhere,7,45,2,4,2
-M15,Polyosteoarthritis,7,114,2,6,2
-M18,Osteoarthritis of first carpometacarpal joint,5,13,2,2,0
-M26,Dentofacial anomalies [including malocclusion],18,111,2,7,2
-M77,Other enthesopathies,15,91,2,6,2
-M83,Adult osteomalacia,2,18,2,1,2
-M99,"Biomechanical lesions, not elsewhere classified",5,7,2,5,1
+L57,Skin changes due to chronic exposure to nonionizing radiation,3,128,2,3,1
+M07,Enteropathic arthropathies,8,21,2,3,2
+M08,Juvenile arthritis,9,36,2,3,2
+M14,Arthropathies in other diseases classified elsewhere,7,41,2,4,2
+M15,Polyosteoarthritis,7,99,2,6,2
+M26,Dentofacial anomalies [including malocclusion],17,93,2,7,2
+M67,Other disorders of synovium and tendon,21,46,2,10,2
+M77,Other enthesopathies,14,77,2,6,2
+M83,Adult osteomalacia,2,16,2,1,2
 N00,Acute nephritic syndrome,4,22,2,3,1
-N23,Unspecified renal colic,1,10,2,1,0
-N42,Other and unspecified disorders of prostate,6,27,2,5,1
-O63,Long labor,4,13,2,3,1
-O67,"Labor and delivery complicated by intrapartum hemorrhage, not elsewhere classified",3,19,2,2,1
+N19,Unspecified kidney failure,1,29,2,1,2
+N42,Other and unspecified disorders of prostate,6,21,2,5,1
+N43,Hydrocele and spermatocele,6,79,2,5,2
+N60,Benign mammary dysplasia,13,34,2,4,2
+N62,Hypertrophy of breast,1,59,2,1,2
+N87,Dysplasia of cervix uteri,3,11,2,3,2
+O09,Supervision of high risk pregnancy,24,174,2,5,2
+O30,Multiple gestation,9,88,2,3,2
 O73,"Retained placenta and membranes, without hemorrhage",2,14,2,1,1
 O77,Other fetal stress complicating labor and delivery,2,49,2,2,1
 O85,Puerperal sepsis,1,12,2,1,1
 Q07,Other congenital malformations of nervous system,6,31,2,3,2
-Q39,Congenital malformations of esophagus,8,33,2,8,2
-Q66,Congenital deformities of feet,6,19,2,6,1
-Q74,Other congenital malformations of limb(s),3,10,2,2,0
-Q87,Other specified congenital malformation syndromes affecting multiple systems,10,110,2,8,2
-R15,Fecal incontinence,4,510,2,4,2
-R32,Unspecified urinary incontinence,1,1557,2,1,0
-R39,Other and unspecified symptoms and signs involving the genitourinary system,14,506,2,10,1
-R46,Symptoms and signs involving appearance and behavior,5,26,2,5,1
-R80,Proteinuria,4,242,2,3,0
-R89,"Abnormal findings in specimens from other organs, systems and tissues",6,16,2,2,0
-S44,Injury of nerves at shoulder and upper arm level,9,14,2,1,2
-S53,Dislocation and sprain of joints and ligaments of elbow,20,29,2,2,1
-S85,Injury of blood vessels at lower leg level,11,14,2,2,2
+Q39,Congenital malformations of esophagus,8,31,2,8,2
+Q87,Other specified congenital malformation syndromes affecting multiple systems,10,96,2,8,2
+R01,Cardiac murmurs and other cardiac sounds,2,260,2,2,2
+R15,Fecal incontinence,4,469,2,4,2
+R17,Unspecified jaundice,1,81,2,1,2
+R23,Other skin changes,7,243,2,5,2
+R46,Symptoms and signs involving appearance and behavior,5,25,2,5,1
+S19,Other specified and unspecified injuries of neck,6,18,2,4,2
+S44,Injury of nerves at shoulder and upper arm level,9,12,2,1,2
+S55,Injury of blood vessels at forearm level,11,14,2,1,2
+S60,"Superficial injury of wrist, hand and fingers",31,93,2,4,1
+S65,Injury of blood vessels at wrist and hand level,25,44,2,3,2
+S85,Injury of blood vessels at lower leg level,10,13,2,1,2
+S87,Crushing injury of lower leg,6,7,2,1,2
 S88,Traumatic amputation of lower leg,3,3,2,2,2
-S96,Injury of muscle and tendon at ankle and foot level,8,11,2,2,1
-S99,Other and unspecified injuries of ankle and foot,10,22,2,2,1
-T21,Burn and corrosion of trunk,18,24,2,1,1
-T63,Toxic effect of contact with venomous animals and plants,4,8,2,1,1
-Z14,Genetic carrier,3,106,2,3,1
-Z21,Asymptomatic human immunodeficiency virus [HIV] infection status,1,1304,2,1,1
-Z30,Encounter for contraceptive management,12,100,2,4,0
-Z68,Body mass index [BMI],29,23971,2,2,1
-Z75,Problems related to medical facilities and other health care,6,106,2,6,1
-Z76,Persons encountering health services in other circumstances,3,954,2,3,1
-Z85,Personal history of malignant neoplasm,57,24754,2,4,2
-Z86,Personal history of certain other diseases,29,25663,2,12,1
+S90,"Superficial injury of ankle, foot and toes",33,112,2,3,2
+T21,Burn and corrosion of trunk,17,23,2,1,1
+T48,"Poisoning by, adverse effect of and underdosing of agents primarily acting on smooth and skeletal muscles and the respiratory system",14,145,2,6,2
+Z04,Encounter for examination and observation for other reasons,5,6,2,3,2
+Z14,Genetic carrier,3,90,2,3,1
+Z15,Genetic susceptibility to disease,5,113,2,2,1
+Z85,Personal history of malignant neoplasm,57,21836,2,4,2
+Z86,Personal history of certain other diseases,28,22408,2,12,1
 A01,Typhoid and paratyphoid fevers,1,2,1,1,1
 A21,Tularemia,2,2,1,2,1
 A22,Anthrax,1,1,1,1,1
 A26,Erysipeloid,1,3,1,1,1
 A27,Leptospirosis,1,1,1,1,1
 A35,Other tetanus,1,1,1,1,1
-A49,Bacterial infection of unspecified site,6,72,1,5,1
-A53,Other and unspecified syphilis,2,24,1,2,1
-A59,Trichomoniasis,3,7,1,2,1
-A63,"Other predominantly sexually transmitted diseases, not elsewhere classified",1,59,1,1,0
-A68,Relapsing fevers,1,1,1,1,0
+A49,Bacterial infection of unspecified site,6,68,1,5,1
+A53,Other and unspecified syphilis,2,18,1,2,1
+A59,Trichomoniasis,3,6,1,2,1
 A70,Chlamydia psittaci infections,1,1,1,1,1
 A75,Typhus fever,1,1,1,1,1
 A79,Other rickettsioses,1,1,1,1,1
-B08,"Other viral infections characterized by skin and mucous membrane lesions, not elsewhere classified",4,6,1,4,0
+A90,Dengue fever [classical dengue],1,2,1,1,1
 B26,Mumps,1,3,1,1,1
-B30,Viral conjunctivitis,4,42,1,3,1
-B36,Other superficial mycoses,3,153,1,3,1
+B30,Viral conjunctivitis,4,38,1,3,1
+B36,Other superficial mycoses,3,149,1,3,1
 B39,Histoplasmosis,2,3,1,2,1
-B49,Unspecified mycosis,1,73,1,1,1
+B49,Unspecified mycosis,1,72,1,1,1
 B82,Unspecified intestinal parasitism,1,2,1,1,1
-B85,Pediculosis and phthiriasis,3,15,1,2,0
 C03,Malignant neoplasm of gum,3,4,1,1,1
+C08,Malignant neoplasm of other and unspecified major salivary glands,2,2,1,2,1
 C11,Malignant neoplasm of nasopharynx,3,11,1,3,1
 C12,Malignant neoplasm of pyriform sinus,1,1,1,1,1
+C14,"Malignant neoplasm of other and ill-defined sites in the lip, oral cavity and pharynx",2,12,1,2,1
 C58,Malignant neoplasm of placenta,1,10,1,1,1
+D00,"Carcinoma in situ of oral cavity, esophagus and stomach",2,2,1,2,1
 D01,Carcinoma in situ of other and unspecified digestive organs,4,9,1,4,1
+D09,Carcinoma in situ of other and unspecified sites,3,13,1,3,1
 D10,Benign neoplasm of mouth and pharynx,3,3,1,3,1
-D14,Benign neoplasm of middle ear and respiratory system,3,7,1,3,1
-D24,Benign neoplasm of breast,3,41,1,1,0
-D26,Other benign neoplasms of uterus,3,6,1,2,0
-D71,Functional disorders of polymorphonuclear neutrophils,1,8,1,1,1
-E28,Ovarian dysfunction,5,377,1,4,0
-E29,Testicular dysfunction,4,192,1,3,1
-E31,Polyglandular dysfunction,3,13,1,2,1
-E60,Dietary zinc deficiency,1,58,1,1,0
-E61,Deficiency of other nutrient elements,4,223,1,4,1
-E71,Disorders of branched-chain amino-acid metabolism and fatty-acid metabolism,7,27,1,7,1
-E74,Other disorders of carbohydrate metabolism,9,161,1,4,1
-E75,Disorders of sphingolipid metabolism and other lipid storage disorders,5,44,1,4,0
-E79,Disorders of purine and pyrimidine metabolism,2,268,1,2,0
-F40,Phobic anxiety disorders,14,326,1,12,1
+D14,Benign neoplasm of middle ear and respiratory system,3,6,1,3,1
+D23,Other benign neoplasms of skin,6,19,1,3,1
+D28,Benign neoplasm of other and unspecified female genital organs,2,13,1,2,1
+D34,Benign neoplasm of thyroid gland,1,3,1,1,1
+D71,Functional disorders of polymorphonuclear neutrophils,1,6,1,1,1
+E29,Testicular dysfunction,3,174,1,2,1
+E31,Polyglandular dysfunction,3,11,1,2,1
+E55,Vitamin D deficiency,2,2927,1,2,1
+E61,Deficiency of other nutrient elements,4,192,1,4,1
+E71,Disorders of branched-chain amino-acid metabolism and fatty-acid metabolism,7,19,1,7,1
+E74,Other disorders of carbohydrate metabolism,9,146,1,4,1
+F04,Amnestic disorder due to known physiological condition,1,30,1,1,1
+F40,Phobic anxiety disorders,14,291,1,12,1
 F65,Paraphilias,2,2,1,2,1
 F94,Disorders of social functioning with onset specific to childhood and adolescence,2,5,1,2,1
-G13,Systemic atrophies primarily affecting central nervous system in diseases classified elsewhere,3,50,1,2,1
-G80,Cerebral palsy,7,343,1,2,1
-G98,Other disorders of nervous system not elsewhere classified,2,7,1,2,0
-H01,Other inflammation of eyelid,13,60,1,3,1
-H11,Other disorders of conjunctiva,17,144,1,6,0
-H27,Other disorders of lens,4,6,1,3,1
-H33,Retinal detachments and breaks,16,63,1,7,1
-H55,Nystagmus and other irregular eye movements,7,209,1,2,1
-H61,Other disorders of external ear,13,81,1,6,1
-H71,Cholesteatoma of middle ear,3,6,1,1,0
-H72,Perforation of tympanic membrane,5,19,1,1,1
+G13,Systemic atrophies primarily affecting central nervous system in diseases classified elsewhere,3,49,1,2,1
+G80,Cerebral palsy,7,300,1,2,1
+H01,Other inflammation of eyelid,13,58,1,3,1
+H10,Conjunctivitis,16,223,1,5,1
+H15,Disorders of sclera,12,29,1,3,1
+H27,Other disorders of lens,3,4,1,3,1
+H33,Retinal detachments and breaks,15,57,1,6,1
+H55,Nystagmus and other irregular eye movements,7,191,1,2,1
+H61,Other disorders of external ear,12,75,1,5,1
+H65,Nonsuppurative otitis media,5,6,1,1,1
+H72,Perforation of tympanic membrane,5,17,1,1,1
+H92,Otalgia and effusion of ear,9,73,1,3,1
 I00,Rheumatic fever without heart involvement,1,7,1,1,1
 I01,Rheumatic fever with heart involvement,2,3,1,2,1
-I37,Nonrheumatic pulmonary valve disorders,5,28,1,2,0
-J41,Simple and mucopurulent chronic bronchitis,2,11,1,2,1
-J61,Pneumoconiosis due to asbestos and other mineral fibers,1,51,1,1,1
+J30,Vasomotor and allergic rhinitis,6,801,1,2,1
+J41,Simple and mucopurulent chronic bronchitis,2,10,1,2,1
+J61,Pneumoconiosis due to asbestos and other mineral fibers,1,49,1,1,1
 J62,Pneumoconiosis due to dust containing silica,1,4,1,1,1
-L13,Other bullous disorders,4,13,1,4,0
-L21,Seborrheic dermatitis,2,114,1,1,1
-L28,Lichen simplex chronicus and prurigo,3,79,1,3,1
+L21,Seborrheic dermatitis,2,99,1,1,1
+L28,Lichen simplex chronicus and prurigo,3,70,1,3,1
 L44,Other papulosquamous disorders,1,5,1,1,1
-L71,Rosacea,3,162,1,3,0
-L81,Other disorders of pigmentation,7,41,1,7,1
-L84,Corns and callosities,1,29,1,1,0
-L90,Atrophic disorders of skin,6,121,1,6,0
-L92,Granulomatous disorders of skin and subcutaneous tissue,4,59,1,3,1
-L93,Lupus erythematosus,3,88,1,3,0
-M61,Calcification and ossification of muscle,6,9,1,4,0
-M88,Osteitis deformans [Paget's disease of bone],10,50,1,7,1
-M92,Other juvenile osteochondrosis,5,10,1,2,0
+L81,Other disorders of pigmentation,7,39,1,7,1
+L92,Granulomatous disorders of skin and subcutaneous tissue,4,43,1,3,1
+M88,Osteitis deformans [Paget's disease of bone],10,44,1,7,1
+M99,"Biomechanical lesions, not elsewhere classified",5,6,1,5,1
 N07,"Hereditary nephropathy, not elsewhere classified",1,1,1,1,1
-N34,Urethritis and urethral syndrome,3,26,1,3,0
-N44,Noninflammatory disorders of testis,4,11,1,3,1
-N63,Unspecified lump in breast,10,138,1,1,0
-N88,Other noninflammatory disorders of cervix uteri,4,28,1,4,0
-O31,Complications specific to multiple gestation,7,14,1,3,1
+N44,Noninflammatory disorders of testis,4,10,1,3,1
+N84,Polyp of female genital tract,3,30,1,3,1
+N90,Other noninflammatory disorders of vulva and perineum,6,27,1,6,1
+O07,Failed attempted termination of pregnancy,1,1,1,1,1
+O12,Gestational [pregnancy-induced] edema and proteinuria without hypertension,6,8,1,1,1
+O20,Hemorrhage in early pregnancy,3,7,1,2,1
+O31,Complications specific to multiple gestation,5,11,1,3,1
 O33,Maternal care for disproportion,2,2,1,2,1
+O63,Long labor,4,12,1,3,1
 O65,Obstructed labor due to maternal pelvic abnormality,2,4,1,1,1
-O71,Other obstetric trauma,10,60,1,9,1
+O67,"Labor and delivery complicated by intrapartum hemorrhage, not elsewhere classified",3,18,1,2,1
+O71,Other obstetric trauma,10,59,1,9,1
 O74,Complications of anesthesia during labor and delivery,2,4,1,2,1
-P27,Chronic respiratory disease originating in the perinatal period,1,25,1,1,1
+P27,Chronic respiratory disease originating in the perinatal period,1,11,1,1,1
 Q06,Other congenital malformations of spinal cord,4,6,1,4,1
-Q20,Congenital malformations of cardiac chambers and connections,3,3,1,3,1
-Q22,Congenital malformations of pulmonary and tricuspid valves,4,9,1,3,1
-Q26,Congenital malformations of great veins,5,25,1,4,1
-Q31,Congenital malformations of larynx,5,12,1,5,1
-Q42,"Congenital absence, atresia and stenosis of large intestine",2,3,1,1,1
-Q45,Other congenital malformations of digestive system,3,71,1,3,0
-Q51,Congenital malformations of uterus and cervix,8,19,1,7,1
+Q20,Congenital malformations of cardiac chambers and connections,2,2,1,2,1
+Q22,Congenital malformations of pulmonary and tricuspid valves,3,6,1,3,1
+Q26,Congenital malformations of great veins,4,22,1,3,1
+Q31,Congenital malformations of larynx,4,8,1,4,1
+Q42,"Congenital absence, atresia and stenosis of large intestine",2,2,1,1,1
+Q51,Congenital malformations of uterus and cervix,7,14,1,6,1
 Q53,Undescended and ectopic testicle,3,5,1,2,1
-Q63,Other congenital malformations of kidney,5,58,1,5,1
-Q67,"Congenital musculoskeletal deformities of head, face, spine and chest",6,23,1,6,1
-Q71,Reduction defects of upper limb,7,15,1,4,0
-Q78,Other osteochondrodysplasias,7,39,1,7,1
-R48,"Dyslexia and other symbolic dysfunctions, not elsewhere classified",5,135,1,5,1
-R52,"Pain, unspecified",1,80,1,1,1
-R64,Cachexia,1,1214,1,1,1
-R83,Abnormal findings in cerebrospinal fluid,4,19,1,2,1
-R84,Abnormal findings in specimens from respiratory organs and thorax,3,13,1,1,1
+Q62,Congenital obstructive defects of renal pelvis and congenital malformations of ureter,7,26,1,7,1
+Q63,Other congenital malformations of kidney,5,52,1,5,1
+Q64,Other congenital malformations of urinary system,10,16,1,6,1
+Q66,Congenital deformities of feet,5,11,1,5,1
+Q67,"Congenital musculoskeletal deformities of head, face, spine and chest",6,21,1,6,1
+Q78,Other osteochondrodysplasias,6,32,1,6,1
+Q79,"Congenital malformations of musculoskeletal system, not elsewhere classified",11,141,1,8,1
+R30,Pain associated with micturition,2,435,1,2,1
+R35,Polyuria,3,599,1,3,1
+R39,Other and unspecified symptoms and signs involving the genitourinary system,13,395,1,10,1
+R48,"Dyslexia and other symbolic dysfunctions, not elsewhere classified",5,126,1,5,1
+R52,"Pain, unspecified",1,63,1,1,1
+R64,Cachexia,1,1195,1,1,1
+R83,Abnormal findings in cerebrospinal fluid,4,15,1,2,1
+R84,Abnormal findings in specimens from respiratory organs and thorax,2,10,1,1,1
 R85,Abnormal findings in specimens from digestive organs and abdominal cavity,2,4,1,2,1
-R97,Abnormal tumor markers,6,225,1,5,0
-S03,Dislocation and sprain of joints and ligaments of head,6,24,1,2,1
+S03,Dislocation and sprain of joints and ligaments of head,6,23,1,2,1
+S10,Superficial injury of neck,7,27,1,2,1
 S17,Crushing injury of neck,2,2,1,1,1
 S23,Dislocation and sprain of joints and ligaments of thorax,6,11,1,4,1
-S49,Other and unspecified injuries of shoulder and upper arm,7,18,1,2,1
-S54,Injury of nerves at forearm level,10,20,1,1,1
-S59,Other and unspecified injuries of elbow and forearm,5,5,1,3,1
-S69,"Other and unspecified injuries of wrist, hand and finger(s)",4,12,1,1,0
-S74,Injury of nerves at hip and thigh level,3,3,1,1,0
+S49,Other and unspecified injuries of shoulder and upper arm,7,17,1,2,1
+S53,Dislocation and sprain of joints and ligaments of elbow,14,16,1,3,1
+S54,Injury of nerves at forearm level,10,14,1,1,1
+S59,Other and unspecified injuries of elbow and forearm,4,4,1,3,1
 S77,Crushing injury of hip and thigh,2,2,1,1,1
-S79,Other and unspecified injuries of hip and thigh,3,3,1,3,0
-S84,Injury of nerves at lower leg level,5,8,1,1,0
+S96,Injury of muscle and tendon at ankle and foot level,5,7,1,2,1
 S98,Traumatic amputation of ankle and foot,1,1,1,1,1
+S99,Other and unspecified injuries of ankle and foot,10,21,1,2,1
 T20,"Burn and corrosion of head, face, and neck",5,5,1,4,1
 T24,"Burn and corrosion of lower limb, except ankle and foot",15,19,1,3,1
-T25,Burn and corrosion of ankle and foot,7,8,1,2,0
-T27,Burn and corrosion of respiratory tract,1,2,1,1,0
-T28,Burn and corrosion of other internal organs,6,7,1,3,0
 T34,Frostbite with tissue necrosis,5,7,1,2,1
-T49,"Poisoning by, adverse effect of and underdosing of topical agents primarily affecting skin and mucous membrane and by ophthalmological, otorhinorlaryngological and dental drugs",18,54,1,8,1
+T49,"Poisoning by, adverse effect of and underdosing of topical agents primarily affecting skin and mucous membrane and by ophthalmological, otorhinorlaryngological and dental drugs",18,53,1,8,1
 T55,Toxic effect of soaps and detergents,1,1,1,1,1
 T59,"Toxic effect of other gases, fumes and vapors",4,8,1,2,1
 T61,Toxic effect of noxious substances eaten as seafood,2,2,1,1,1
+T63,Toxic effect of contact with venomous animals and plants,4,7,1,1,1
 T70,Effects of air pressure and water pressure,1,2,1,1,1
-T73,Effects of other deprivation,4,26,1,3,1
-Y83,"Surgical operation and other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",9,12290,1,1,0
-Z20,Contact with and (suspected) exposure to communicable diseases,10,137,1,3,0
-Z22,Carrier of infectious disease,14,401,1,8,0
-Z59,Problems related to housing and economic circumstances,8,1554,1,7,0
-Z63,"Other problems related to primary support group, including family circumstances",9,155,1,9,1
-Z66,Do not resuscitate,1,10744,1,1,1
-Z72,Problems related to lifestyle,10,3418,1,8,0
-Z91,"Personal risk factors, not elsewhere classified",28,9568,1,12,0
+T73,Effects of other deprivation,4,25,1,3,1
+Z01,"Encounter for other special examination without complaint, suspected or reported diagnosis",1,1,1,1,1
+Z02,Encounter for administrative examination,2,2,1,2,1
+Z12,Encounter for screening for malignant neoplasms,3,19,1,1,1
+Z21,Asymptomatic human immunodeficiency virus [HIV] infection status,1,1075,1,1,1
+Z46,Encounter for fitting and adjustment of other devices,7,38,1,3,1
+Z63,"Other problems related to primary support group, including family circumstances",9,142,1,9,1
+Z66,Do not resuscitate,1,10324,1,1,1
+Z68,Body mass index [BMI],29,21283,1,2,1
+Z75,Problems related to medical facilities and other health care,6,94,1,6,1
+Z76,Persons encountering health services in other circumstances,3,837,1,3,1
 A06,Amebiasis,1,1,0,1,0
 A24,Glanders and melioidosis,2,2,0,2,0
 A36,Diphtheria,2,5,0,2,0
 A37,Whooping cough,1,2,0,1,0
-A44,Bartonellosis,1,1,0,1,0
 A50,Congenital syphilis,1,1,0,1,0
 A55,Chlamydial lymphogranuloma (venereum),1,1,0,1,0
 A57,Chancroid,1,1,0,1,0
-A60,Anogenital herpesviral [herpes simplex] infections,7,183,0,3,0
+A60,Anogenital herpesviral [herpes simplex] infections,7,166,0,3,0
+A63,"Other predominantly sexually transmitted diseases, not elsewhere classified",1,55,0,1,0
 A64,Unspecified sexually transmitted disease,1,1,0,1,0
-A74,Other diseases caused by chlamydiae,3,12,0,2,0
+A74,Other diseases caused by chlamydiae,3,10,0,2,0
 A80,Acute poliomyelitis,1,1,0,1,0
 A83,Mosquito-borne viral encephalitis,1,1,0,1,0
 A85,"Other viral encephalitis, not elsewhere classified",2,4,0,2,0
 A92,Other mosquito-borne viral fevers,1,1,0,1,0
 B07,Viral warts,3,9,0,3,0
+B08,"Other viral infections characterized by skin and mucous membrane lesions, not elsewhere classified",3,5,0,3,0
+B35,Dermatophytosis,8,385,0,8,0
 B40,Blastomycosis,2,2,0,2,0
 B42,Sporotrichosis,1,1,0,1,0
 B43,Chromomycosis and pheomycotic abscess,1,2,0,1,0
-B47,Mycetoma,3,5,0,3,0
+B47,Mycetoma,3,4,0,3,0
 B56,African trypanosomiasis,1,1,0,1,0
 B57,Chagas' disease,1,6,0,1,0
 B65,Schistosomiasis [bilharziasis],2,8,0,2,0
 B67,Echinococcosis,1,1,0,1,0
 B76,Hookworm diseases,1,1,0,1,0
-B83,Other helminthiases,2,2,0,2,0
+B83,Other helminthiases,1,1,0,1,0
+B85,Pediculosis and phthiriasis,3,14,0,2,0
 B87,Myiasis,3,9,0,3,0
-B88,Other infestations,3,6,0,3,0
+B88,Other infestations,2,5,0,2,0
 B90,Sequelae of tuberculosis,2,5,0,2,0
-B91,Sequelae of poliomyelitis,1,64,0,1,0
-B94,Sequelae of other and unspecified infectious and parasitic diseases,4,96,0,4,0
+B91,Sequelae of poliomyelitis,1,60,0,1,0
+B94,Sequelae of other and unspecified infectious and parasitic diseases,4,95,0,4,0
 C30,Malignant neoplasm of nasal cavity and middle ear,2,2,0,2,0
-C46,Kaposi's sarcoma,7,48,0,6,0
+C46,Kaposi's sarcoma,7,41,0,6,0
 C63,Malignant neoplasm of other and unspecified male genital organs,1,1,0,1,0
 C69,Malignant neoplasm of eye and adnexa,2,3,0,2,0
-D03,Melanoma in situ,3,4,0,3,0
-D04,Carcinoma in situ of skin,9,15,0,5,0
-D07,Carcinoma in situ of other and unspecified genital organs,3,4,0,3,0
-D22,Melanocytic nevi,7,28,0,5,0
+D03,Melanoma in situ,2,2,0,2,0
+D04,Carcinoma in situ of skin,7,10,0,5,0
+D07,Carcinoma in situ of other and unspecified genital organs,3,3,0,3,0
+D22,Melanocytic nevi,7,25,0,5,0
+D24,Benign neoplasm of breast,3,9,0,1,0
+D26,Other benign neoplasms of uterus,2,3,0,2,0
 D31,Benign neoplasm of eye and adnexa,5,6,0,3,0
 D40,Neoplasm of uncertain behavior of male genital organs,2,2,0,2,0
 D52,Folate deficiency anemia,4,59,0,3,0
-D60,Acquired pure red cell aplasia [erythroblastopenia],1,9,0,1,0
+D60,Acquired pure red cell aplasia [erythroblastopenia],1,7,0,1,0
 D81,Combined immunodeficiencies,1,3,0,1,0
 D82,Immunodeficiency associated with other major defects,3,7,0,3,0
+D83,Common variable immunodeficiency,4,122,0,4,0
 E00,Congenital iodine-deficiency syndrome,1,1,0,1,0
-E01,Iodine-deficiency related thyroid disorders and allied conditions,2,14,0,2,0
-E02,Subclinical iodine-deficiency hypothyroidism,1,87,0,1,0
-E08,Diabetes mellitus due to underlying condition,12,85,0,2,0
-E25,Adrenogenital disorders,2,9,0,2,0
+E01,Iodine-deficiency related thyroid disorders and allied conditions,2,12,0,2,0
+E02,Subclinical iodine-deficiency hypothyroidism,1,83,0,1,0
+E08,Diabetes mellitus due to underlying condition,12,77,0,2,0
+E25,Adrenogenital disorders,1,6,0,1,0
+E28,Ovarian dysfunction,5,303,0,4,0
 E41,Nutritional marasmus,1,9,0,1,0
-E50,Vitamin A deficiency,2,30,0,2,0
+E50,Vitamin A deficiency,2,27,0,2,0
 E52,Niacin deficiency [pellagra],1,4,0,1,0
 E54,Ascorbic acid deficiency,1,7,0,1,0
 E56,Other vitamin deficiencies,4,102,0,2,0
 E58,Dietary calcium deficiency,1,4,0,1,0
 E59,Dietary selenium deficiency,1,2,0,1,0
-E63,Other nutritional deficiencies,3,66,0,3,0
-E64,Sequelae of malnutrition and other nutritional deficiencies,3,7,0,3,0
+E60,Dietary zinc deficiency,1,55,0,1,0
+E63,Other nutritional deficiencies,3,64,0,3,0
+E64,Sequelae of malnutrition and other nutritional deficiencies,3,6,0,3,0
 E67,Other hyperalimentation,1,5,0,1,0
 E68,Sequelae of hyperalimentation,1,1,0,1,0
-E70,Disorders of aromatic amino-acid metabolism,5,22,0,4,0
-E73,Lactose intolerance,2,160,0,1,0
+E70,Disorders of aromatic amino-acid metabolism,5,19,0,4,0
+E73,Lactose intolerance,2,132,0,1,0
+E75,Disorders of sphingolipid metabolism and other lipid storage disorders,5,40,0,4,0
 E76,Disorders of glycosaminoglycan metabolism,2,2,0,2,0
 E77,Disorders of glycoprotein metabolism,1,3,0,1,0
-F02,Dementia in other diseases classified elsewhere,2,1887,0,1,0
-F17,Nicotine dependence,15,13495,0,1,0
+E79,Disorders of purine and pyrimidine metabolism,2,259,0,2,0
+F02,Dementia in other diseases classified elsewhere,2,1761,0,1,0
+F17,Nicotine dependence,13,11486,0,1,0
 F18,Inhalant related disorders,4,8,0,1,0
-F21,Schizotypal disorder,1,15,0,1,0
-F51,Sleep disorders not due to a substance or known physiological condition,10,198,0,6,0
-F54,Psychological and behavioral factors associated with disorders or diseases classified elsewhere,1,19,0,1,0
-F55,Abuse of non-psychoactive substances,4,57,0,4,0
+F21,Schizotypal disorder,1,13,0,1,0
+F51,Sleep disorders not due to a substance or known physiological condition,10,153,0,6,0
+F54,Psychological and behavioral factors associated with disorders or diseases classified elsewhere,1,18,0,1,0
+F55,Abuse of non-psychoactive substances,4,54,0,4,0
 F59,Unspecified behavioral syndromes associated with physiological disturbances and physical factors,1,1,0,1,0
 F69,Unspecified disorder of adult personality and behavior,1,3,0,1,0
-F70,Mild intellectual disabilities,1,118,0,1,0
-F71,Moderate intellectual disabilities,1,11,0,1,0
-F72,Severe intellectual disabilities,1,37,0,1,0
+F70,Mild intellectual disabilities,1,104,0,1,0
+F71,Moderate intellectual disabilities,1,10,0,1,0
+F72,Severe intellectual disabilities,1,33,0,1,0
 F73,Profound intellectual disabilities,1,3,0,1,0
-F78,Other intellectual disabilities,1,10,0,1,0
-F79,Unspecified intellectual disabilities,1,211,0,1,0
-F80,Specific developmental disorders of speech and language,5,46,0,4,0
-F81,Specific developmental disorders of scholastic skills,5,117,0,5,0
+F78,Other intellectual disabilities,1,8,0,1,0
+F79,Unspecified intellectual disabilities,1,180,0,1,0
+F80,Specific developmental disorders of speech and language,5,43,0,4,0
+F81,Specific developmental disorders of scholastic skills,5,107,0,5,0
 F82,Specific developmental disorder of motor function,1,6,0,1,0
-F88,Other disorders of psychological development,1,27,0,1,0
-F90,Attention-deficit hyperactivity disorders,5,1286,0,1,0
-F95,Tic disorder,3,50,0,3,0
-F98,Other behavioral and emotional disorders with onset usually occurring in childhood and adolescence,4,62,0,4,0
-F99,"Mental disorder, not otherwise specified",1,38,0,1,0
+F88,Other disorders of psychological development,1,22,0,1,0
+F90,Attention-deficit hyperactivity disorders,5,1082,0,1,0
+F95,Tic disorder,3,44,0,3,0
+F98,Other behavioral and emotional disorders with onset usually occurring in childhood and adolescence,3,45,0,3,0
+F99,"Mental disorder, not otherwise specified",1,31,0,1,0
 G05,"Encephalitis, myelitis and encephalomyelitis in diseases classified elsewhere",2,8,0,2,0
 G09,Sequelae of inflammatory diseases of central nervous system,1,18,0,1,0
-G14,Postpolio syndrome,1,33,0,1,0
+G14,Postpolio syndrome,1,29,0,1,0
 G26,Extrapyramidal and movement disorders in diseases classified elsewhere,1,4,0,1,0
 G32,Other degenerative disorders of nervous system in diseases classified elsewhere,3,8,0,2,0
-G46,Vascular syndromes of brain in cerebrovascular diseases,7,111,0,5,0
+G46,Vascular syndromes of brain in cerebrovascular diseases,7,110,0,5,0
 G53,Cranial nerve disorders in diseases classified elsewhere,1,2,0,1,0
 G55,Nerve root and plexus compressions in diseases classified elsewhere,1,7,0,1,0
 G59,Mononeuropathy in diseases classified elsewhere,1,2,0,1,0
-G63,Polyneuropathy in diseases classified elsewhere,1,43,0,1,0
-G65,Sequelae of inflammatory and toxic polyneuropathies,3,24,0,3,0
-G73,Disorders of myoneural junction and muscle in diseases classified elsewhere,2,9,0,2,0
-G94,Other disorders of brain in diseases classified elsewhere,1,25,0,1,0
-G99,Other disorders of nervous system in diseases classified elsewhere,2,75,0,2,0
+G63,Polyneuropathy in diseases classified elsewhere,1,42,0,1,0
+G65,Sequelae of inflammatory and toxic polyneuropathies,3,22,0,3,0
+G73,Disorders of myoneural junction and muscle in diseases classified elsewhere,2,8,0,2,0
+G94,Other disorders of brain in diseases classified elsewhere,1,24,0,1,0
+G98,Other disorders of nervous system not elsewhere classified,2,5,0,2,0
+G99,Other disorders of nervous system in diseases classified elsewhere,2,72,0,2,0
+H11,Other disorders of conjunctiva,15,134,0,5,0
 H17,Corneal scars and opacities,1,3,0,1,0
-H18,Other disorders of cornea,16,51,0,9,0
-H21,Other disorders of iris and ciliary body,11,18,0,6,0
-H25,Age-related cataract,13,50,0,1,0
-H30,Chorioretinal inflammation,9,25,0,2,0
-H31,Other disorders of choroid,9,11,0,6,0
+H18,Other disorders of cornea,15,43,0,9,0
+H21,Other disorders of iris and ciliary body,10,17,0,6,0
+H25,Age-related cataract,13,49,0,1,0
+H30,Chorioretinal inflammation,9,24,0,2,0
+H31,Other disorders of choroid,7,8,0,5,0
 H36,Retinal disorders in diseases classified elsewhere,1,5,0,1,0
-H42,Glaucoma in diseases classified elsewhere,1,32,0,1,0
+H42,Glaucoma in diseases classified elsewhere,1,28,0,1,0
+H51,Other disorders of binocular movement,6,58,0,4,0
 H62,Disorders of external ear in diseases classified elsewhere,3,4,0,1,0
 H67,Otitis media in diseases classified elsewhere,1,1,0,1,0
-H68,Eustachian salpingitis and obstruction,2,2,0,2,0
-H69,Other and unspecified disorders of Eustachian tube,6,12,0,1,0
-H73,Other disorders of tympanic membrane,5,26,0,2,0
-H74,Other disorders of middle ear mastoid,5,7,0,3,0
+H68,Eustachian salpingitis and obstruction,1,1,0,1,0
+H69,Other and unspecified disorders of Eustachian tube,5,10,0,1,0
+H71,Cholesteatoma of middle ear,3,5,0,1,0
+H73,Other disorders of tympanic membrane,5,20,0,2,0
+H74,Other disorders of middle ear mastoid,5,5,0,3,0
 H75,Other disorders of middle ear and mastoid in diseases classified elsewhere,1,1,0,1,0
-H80,Otosclerosis,2,7,0,1,0
-H90,Conductive and sensorineural hearing loss,11,371,0,2,0
-H91,Other and unspecified hearing loss,15,1421,0,3,0
+H80,Otosclerosis,2,4,0,1,0
+H90,Conductive and sensorineural hearing loss,11,349,0,2,0
+H91,Other and unspecified hearing loss,15,1354,0,3,0
 H94,Other disorders of ear in diseases classified elsewhere,1,1,0,1,0
 H95,"Intraoperative and postprocedural complications and disorders of ear and mastoid process, not elsewhere classified",4,4,0,3,0
 I32,Pericarditis in diseases classified elsewhere,1,10,0,1,0
+I37,Nonrheumatic pulmonary valve disorders,5,23,0,2,0
 I39,Endocarditis and heart valve disorders in diseases classified elsewhere,1,1,0,1,0
-I43,Cardiomyopathy in diseases classified elsewhere,1,207,0,1,0
-I68,Cerebrovascular disorders in diseases classified elsewhere,3,327,0,3,0
+I43,Cardiomyopathy in diseases classified elsewhere,1,194,0,1,0
+I68,Cerebrovascular disorders in diseases classified elsewhere,3,310,0,3,0
 I76,Septic arterial embolism,1,127,0,1,0
-J00,Acute nasopharyngitis [common cold],1,13,0,1,0
+J00,Acute nasopharyngitis [common cold],1,12,0,1,0
 J17,Pneumonia in diseases classified elsewhere,1,4,0,1,0
-J31,"Chronic rhinitis, nasopharyngitis and pharyngitis",2,136,0,2,0
-J33,Nasal polyp,3,39,0,3,0
-J37,Chronic laryngitis and laryngotracheitis,1,7,0,1,0
-J60,Coalworker's pneumoconiosis,1,2,0,1,0
-J63,Pneumoconiosis due to other inorganic dusts,3,5,0,3,0
-J64,Unspecified pneumoconiosis,1,2,0,1,0
+J31,"Chronic rhinitis, nasopharyngitis and pharyngitis",2,113,0,2,0
+J33,Nasal polyp,3,32,0,3,0
+J35,Chronic diseases of tonsils and adenoids,5,15,0,5,0
+J37,Chronic laryngitis and laryngotracheitis,1,3,0,1,0
+J60,Coalworker's pneumoconiosis,1,1,0,1,0
+J63,Pneumoconiosis due to other inorganic dusts,3,4,0,3,0
+J64,Unspecified pneumoconiosis,1,1,0,1,0
 J66,Airway disease due to specific organic dust,2,3,0,2,0
-J92,Pleural plaque,2,57,0,2,0
+J92,Pleural plaque,2,55,0,2,0
 J99,Respiratory disorders in diseases classified elsewhere,1,13,0,1,0
-K00,Disorders of tooth development and eruption,4,10,0,4,0
-K01,Embedded and impacted teeth,1,21,0,1,0
-K03,Other diseases of hard tissues of teeth,3,36,0,3,0
-K73,"Chronic hepatitis, not elsewhere classified",1,13,0,1,0
+K00,Disorders of tooth development and eruption,4,9,0,4,0
+K01,Embedded and impacted teeth,1,20,0,1,0
+K03,Other diseases of hard tissues of teeth,3,35,0,3,0
+K73,"Chronic hepatitis, not elsewhere classified",1,12,0,1,0
 K77,Liver disorders in diseases classified elsewhere,1,4,0,1,0
 K87,"Disorders of gallbladder, biliary tract and pancreas in diseases classified elsewhere",1,1,0,1,0
-L11,Other acantholytic disorders,1,34,0,1,0
+L11,Other acantholytic disorders,1,30,0,1,0
+L13,Other bullous disorders,4,12,0,4,0
 L22,Diaper dermatitis,1,3,0,1,0
-L26,Exfoliative dermatitis,1,2,0,1,0
+L26,Exfoliative dermatitis,1,1,0,1,0
 L41,Parapsoriasis,2,2,0,2,0
 L42,Pityriasis rosea,1,2,0,1,0
-L43,Lichen planus,2,31,0,1,0
+L43,Lichen planus,1,26,0,1,0
 L54,Erythema in diseases classified elsewhere,1,7,0,1,0
 L55,Sunburn,1,1,0,1,0
 L58,Radiodermatitis,1,1,0,1,0
-L60,Nail disorders,5,63,0,5,0
-L63,Alopecia areata,4,13,0,3,0
-L64,Androgenic alopecia,1,9,0,1,0
-L65,Other nonscarring hair loss,3,75,0,2,0
+L60,Nail disorders,5,62,0,5,0
+L63,Alopecia areata,4,12,0,3,0
+L64,Androgenic alopecia,1,7,0,1,0
+L65,Other nonscarring hair loss,3,57,0,2,0
 L66,Cicatricial alopecia [scarring hair loss],1,1,0,1,0
-L68,Hypertrichosis,1,15,0,1,0
-L70,Acne,5,112,0,5,0
+L68,Hypertrichosis,1,14,0,1,0
+L70,Acne,5,95,0,5,0
+L71,Rosacea,3,136,0,3,0
+L72,Follicular cysts of skin and subcutaneous tissue,5,55,0,4,0
 L74,Eccrine sweat disorders,5,60,0,5,0
 L75,Apocrine sweat disorders,1,1,0,1,0
-L80,Vitiligo,1,40,0,1,0
-L82,Seborrheic keratosis,2,125,0,1,0
-L83,Acanthosis nigricans,1,15,0,1,0
-L85,Other epidermal thickening,4,94,0,4,0
+L80,Vitiligo,1,32,0,1,0
+L82,Seborrheic keratosis,2,102,0,1,0
+L83,Acanthosis nigricans,1,14,0,1,0
+L84,Corns and callosities,1,25,0,1,0
+L85,Other epidermal thickening,4,87,0,4,0
 L86,Keratoderma in diseases classified elsewhere,1,1,0,1,0
 L87,Transepidermal elimination disorders,2,3,0,2,0
-L91,Hypertrophic disorders of skin,2,32,0,2,0
+L90,Atrophic disorders of skin,6,83,0,6,0
+L91,Hypertrophic disorders of skin,2,26,0,2,0
+L93,Lupus erythematosus,3,78,0,3,0
 L99,Other disorders of skin and subcutaneous tissue in diseases classified elsewhere,1,2,0,1,0
 M01,Direct infections of joint in infectious and parasitic diseases classified elsewhere,2,2,0,1,0
-M04,Autoinflammatory syndromes,2,14,0,2,0
-M36,Systemic disorders of connective tissue in diseases classified elsewhere,3,8,0,3,0
+M04,Autoinflammatory syndromes,2,13,0,2,0
+M18,Osteoarthritis of first carpometacarpal joint,4,8,0,2,0
+M36,Systemic disorders of connective tissue in diseases classified elsewhere,3,7,0,3,0
 M42,Spinal osteochondrosis,1,1,0,1,0
+M61,Calcification and ossification of muscle,5,8,0,3,0
 M63,Disorders of muscle in diseases classified elsewhere,2,3,0,1,0
-M81,Osteoporosis without current pathological fracture,3,5026,0,2,0
-M90,Osteopathies in diseases classified elsewhere,12,31,0,2,0
+M81,Osteoporosis without current pathological fracture,3,4375,0,2,0
+M90,Osteopathies in diseases classified elsewhere,12,30,0,2,0
 M91,Juvenile osteochondrosis of hip and pelvis,3,3,0,2,0
+M92,Other juvenile osteochondrosis,5,9,0,2,0
 M93,Other osteochondropathies,4,4,0,4,0
-N03,Chronic nephritic syndrome,3,16,0,2,0
-N06,Isolated proteinuria with specified morphological lesion,2,2,0,2,0
-N08,Glomerular disorders in diseases classified elsewhere,1,26,0,1,0
-N16,Renal tubulo-interstitial disorders in diseases classified elsewhere,1,11,0,1,0
+N03,Chronic nephritic syndrome,3,14,0,2,0
+N06,Isolated proteinuria with specified morphological lesion,1,1,0,1,0
+N08,Glomerular disorders in diseases classified elsewhere,1,25,0,1,0
+N16,Renal tubulo-interstitial disorders in diseases classified elsewhere,1,10,0,1,0
+N23,Unspecified renal colic,1,6,0,1,0
 N27,Small kidney of unknown cause,2,2,0,2,0
-N29,Other disorders of kidney and ureter in diseases classified elsewhere,1,13,0,1,0
+N29,Other disorders of kidney and ureter in diseases classified elsewhere,1,11,0,1,0
 N33,Bladder disorders in diseases classified elsewhere,1,1,0,1,0
+N34,Urethritis and urethral syndrome,2,21,0,2,0
 N46,Male infertility,1,1,0,1,0
-N53,Other male sexual dysfunction,1,3,0,1,0
+N47,Disorders of prepuce,3,66,0,3,0
+N53,Other male sexual dysfunction,1,2,0,1,0
+N63,Unspecified lump in breast,10,129,0,1,0
 N72,Inflammatory disease of cervix uteri,1,3,0,1,0
 N74,Female pelvic inflammatory disorders in diseases classified elsewhere,1,3,0,1,0
-N91,"Absent, scanty and rare menstruation",5,36,0,5,0
-N97,Female infertility,4,39,0,2,0
-O01,Hydatidiform mole,1,1,0,1,0
-O08,Complications following ectopic and molar pregnancy,9,23,0,3,0
-O25,"Malnutrition in pregnancy, childbirth and the puerperium",4,5,0,2,0
-O28,Abnormal findings on antenatal screening of mother,4,9,0,1,0
-O29,Complications of anesthesia during pregnancy,1,1,0,1,0
-O35,Maternal care for known or suspected fetal abnormality and damage,8,38,0,2,0
+N88,Other noninflammatory disorders of cervix uteri,3,15,0,3,0
+N91,"Absent, scanty and rare menstruation",4,33,0,4,0
+N97,Female infertility,4,26,0,2,0
+O08,Complications following ectopic and molar pregnancy,8,16,0,4,0
+O25,"Malnutrition in pregnancy, childbirth and the puerperium",3,4,0,2,0
+O28,Abnormal findings on antenatal screening of mother,3,5,0,1,0
+O35,Maternal care for known or suspected fetal abnormality and damage,7,32,0,1,0
 O61,Failed induction of labor,2,20,0,1,0
 O64,Obstructed labor due to malposition and malpresentation of fetus,6,15,0,2,0
 O68,Labor and delivery complicated by abnormality of fetal acid-base balance,1,4,0,1,0
 O89,Complications of anesthesia during the puerperium,1,6,0,1,0
-O92,Other disorders of breast and disorders of lactation associated with pregnancy and the puerperium,2,8,0,2,0
+O92,Other disorders of breast and disorders of lactation associated with pregnancy and the puerperium,2,7,0,2,0
 P04,Newborn affected by noxious substances transmitted via placenta or breast milk,1,1,0,1,0
 P83,Other conditions of integument specific to newborn,1,1,0,1,0
 P96,Other conditions originating in the perinatal period,1,1,0,1,0
-Q02,Microcephaly,1,24,0,1,0
-Q03,Congenital hydrocephalus,3,18,0,2,0
-Q05,Spina bifida,4,78,0,2,0
-Q10,"Congenital malformations of eyelid, lacrimal apparatus and orbit",2,6,0,2,0
-Q11,"Anophthalmos, microphthalmos and macrophthalmos",2,3,0,2,0
+Q02,Microcephaly,1,20,0,1,0
+Q03,Congenital hydrocephalus,3,15,0,2,0
+Q05,Spina bifida,4,69,0,2,0
+Q10,"Congenital malformations of eyelid, lacrimal apparatus and orbit",2,5,0,2,0
+Q11,"Anophthalmos, microphthalmos and macrophthalmos",1,2,0,1,0
 Q12,Congenital lens malformations,2,8,0,2,0
-Q13,Congenital malformations of anterior segment of eye,2,13,0,2,0
+Q13,Congenital malformations of anterior segment of eye,2,12,0,2,0
 Q14,Congenital malformations of posterior segment of eye,3,4,0,3,0
-Q15,Other congenital malformations of eye,1,9,0,1,0
+Q15,Other congenital malformations of eye,1,6,0,1,0
 Q35,Cleft palate,1,1,0,1,0
-Q38,"Other congenital malformations of tongue, mouth and pharynx",5,11,0,5,0
-Q40,Other congenital malformations of upper alimentary tract,5,9,0,5,0
+Q38,"Other congenital malformations of tongue, mouth and pharynx",5,9,0,5,0
+Q40,Other congenital malformations of upper alimentary tract,3,7,0,3,0
 Q41,"Congenital absence, atresia and stenosis of small intestine",2,2,0,1,0
+Q45,Other congenital malformations of digestive system,3,62,0,3,0
 Q50,"Congenital malformations of ovaries, fallopian tubes and broad ligaments",1,1,0,1,0
 Q52,Other congenital malformations of female genitalia,4,6,0,4,0
-Q54,Hypospadias,3,17,0,3,0
-Q55,Other congenital malformations of male genital organs,3,8,0,2,0
+Q54,Hypospadias,3,16,0,3,0
+Q55,Other congenital malformations of male genital organs,1,2,0,1,0
 Q56,Indeterminate sex and pseudohermaphroditism,1,1,0,1,0
-Q60,Renal agenesis and other reduction defects of kidney,5,136,0,5,0
-Q68,Other congenital musculoskeletal deformities,3,11,0,3,0
-Q72,Reduction defects of lower limb,5,6,0,5,0
-Q75,Other congenital malformations of skull and face bones,2,4,0,2,0
-Q77,Osteochondrodysplasia with defects of growth of tubular bones and spine,1,5,0,1,0
-Q80,Congenital ichthyosis,2,4,0,2,0
+Q60,Renal agenesis and other reduction defects of kidney,5,118,0,5,0
+Q68,Other congenital musculoskeletal deformities,3,9,0,3,0
+Q71,Reduction defects of upper limb,6,10,0,3,0
+Q72,Reduction defects of lower limb,3,4,0,3,0
+Q74,Other congenital malformations of limb(s),3,8,0,2,0
+Q75,Other congenital malformations of skull and face bones,1,3,0,1,0
+Q77,Osteochondrodysplasia with defects of growth of tubular bones and spine,1,4,0,1,0
+Q80,Congenital ichthyosis,2,3,0,2,0
 Q81,Epidermolysis bullosa,2,2,0,1,0
-Q83,Congenital malformations of breast,1,1,0,1,0
 Q86,"Congenital malformation syndromes due to known exogenous causes, not elsewhere classified",2,12,0,2,0
-Q90,Down syndrome,2,77,0,2,0
-Q92,"Other trisomies and partial trisomies of the autosomes, not elsewhere classified",1,6,0,1,0
-Q93,"Monosomies and deletions from the autosomes, not elsewhere classified",3,6,0,3,0
-Q95,"Balanced rearrangements and structural markers, not elsewhere classified",2,2,0,2,0
-Q96,Turner's syndrome,3,29,0,3,0
-Q98,"Other sex chromosome abnormalities, male phenotype, not elsewhere classified",1,15,0,1,0
-Q99,"Other chromosome abnormalities, not elsewhere classified",3,24,0,3,0
-R03,"Abnormal blood-pressure reading, without diagnosis",2,232,0,2,0
-R12,Heartburn,1,108,0,1,0
-R34,Anuria and oliguria,1,514,0,1,0
-R36,Urethral discharge,3,13,0,3,0
-R43,Disturbances of smell and taste,5,54,0,4,0
-R49,Voice and resonance disorders,5,236,0,5,0
-R54,Age-related physical debility,1,123,0,1,0
-R70,Elevated erythrocyte sedimentation rate and abnormality of plasma viscosity,2,21,0,2,0
-R71,Abnormality of red blood cells,2,160,0,2,0
+Q90,Down syndrome,1,67,0,1,0
+Q92,"Other trisomies and partial trisomies of the autosomes, not elsewhere classified",1,5,0,1,0
+Q93,"Monosomies and deletions from the autosomes, not elsewhere classified",2,3,0,2,0
+Q95,"Balanced rearrangements and structural markers, not elsewhere classified",1,1,0,1,0
+Q96,Turner's syndrome,3,26,0,3,0
+Q98,"Other sex chromosome abnormalities, male phenotype, not elsewhere classified",1,12,0,1,0
+Q99,"Other chromosome abnormalities, not elsewhere classified",3,22,0,3,0
+R03,"Abnormal blood-pressure reading, without diagnosis",2,172,0,2,0
+R12,Heartburn,1,100,0,1,0
+R32,Unspecified urinary incontinence,1,1420,0,1,0
+R34,Anuria and oliguria,1,502,0,1,0
+R36,Urethral discharge,2,9,0,2,0
+R43,Disturbances of smell and taste,5,46,0,4,0
+R49,Voice and resonance disorders,5,208,0,5,0
+R54,Age-related physical debility,1,121,0,1,0
+R70,Elevated erythrocyte sedimentation rate and abnormality of plasma viscosity,2,12,0,2,0
+R71,Abnormality of red blood cells,2,149,0,2,0
 R75,Inconclusive laboratory evidence of human immunodeficiency virus [HIV],1,2,0,1,0
-R77,Other abnormalities of plasma proteins,4,35,0,4,0
-R81,Glycosuria,1,21,0,1,0
+R77,Other abnormalities of plasma proteins,4,32,0,4,0
+R80,Proteinuria,3,191,0,3,0
+R81,Glycosuria,1,17,0,1,0
 R86,Abnormal findings in specimens from male genital organs,1,2,0,1,0
-R87,Abnormal findings in specimens from female genital organs,2,4,0,2,0
-R92,Abnormal and inconclusive findings on diagnostic imaging of breast,4,11,0,3,0
+R87,Abnormal findings in specimens from female genital organs,2,2,0,2,0
+R89,"Abnormal findings in specimens from other organs, systems and tissues",5,10,0,2,0
+R92,Abnormal and inconclusive findings on diagnostic imaging of breast,3,7,0,3,0
+R97,Abnormal tumor markers,5,180,0,4,0
 R99,Ill-defined and unknown cause of mortality,1,1,0,1,0
 S08,Avulsion and traumatic amputation of part of head,1,1,0,1,0
 S47,Crushing injury of shoulder and upper arm,1,1,0,1,0
 S48,Traumatic amputation of shoulder and upper arm,1,1,0,1,0
-S94,Injury of nerves at ankle and foot level,5,5,0,1,0
-T15,Foreign body on external eye,5,5,0,2,0
+S69,"Other and unspecified injuries of wrist, hand and finger(s)",4,11,0,1,0
+S74,Injury of nerves at hip and thigh level,2,2,0,1,0
+S79,Other and unspecified injuries of hip and thigh,2,2,0,2,0
+S84,Injury of nerves at lower leg level,5,7,0,1,0
+S94,Injury of nerves at ankle and foot level,4,4,0,1,0
+T15,Foreign body on external eye,4,4,0,2,0
 T16,Foreign body in ear,1,1,0,1,0
 T19,Foreign body in genitourinary tract,3,7,0,3,0
 T22,"Burn and corrosion of shoulder and upper limb, except wrist and hand",9,9,0,1,0
+T25,Burn and corrosion of ankle and foot,5,6,0,3,0
+T27,Burn and corrosion of respiratory tract,1,1,0,1,0
+T28,Burn and corrosion of other internal organs,5,5,0,3,0
 T30,"Burn and corrosion, body region unspecified",1,2,0,1,0
-T31,Burns classified according to extent of body surface involved,2,13,0,2,0
+T31,Burns classified according to extent of body surface involved,1,12,0,1,0
 T32,Corrosions classified according to extent of body surface involved,1,1,0,1,0
 T33,Superficial frostbite,7,12,0,2,0
 T58,Toxic effect of carbon monoxide,2,2,0,2,0
 T69,Other effects of reduced temperature,5,9,0,3,0
-V00,Pedestrian conveyance accident,13,50,0,9,0
+V00,Pedestrian conveyance accident,11,43,0,9,0
 V01,Pedestrian injured in collision with pedal cycle,2,2,0,1,0
 V02,Pedestrian injured in collision with two- or three-wheeled motor vehicle,2,4,0,1,0
-V03,"Pedestrian injured in collision with car, pick-up truck or van",12,136,0,1,0
+V03,"Pedestrian injured in collision with car, pick-up truck or van",12,132,0,1,0
 V04,Pedestrian injured in collision with heavy transport vehicle or bus,4,4,0,1,0
-V05,Pedestrian injured in collision with railway train or railway vehicle,4,7,0,1,0
-V09,Pedestrian injured in other and unspecified transport accidents,9,70,0,1,0
+V05,Pedestrian injured in collision with railway train or railway vehicle,3,6,0,1,0
+V09,Pedestrian injured in other and unspecified transport accidents,8,53,0,2,0
 V10,Pedal cycle rider injured in collision with pedestrian or animal,1,1,0,1,0
 V11,Pedal cycle rider injured in collision with other pedal cycle,2,4,0,1,0
-V13,"Pedal cycle rider injured in collision with car, pick-up truck or van",3,45,0,1,0
+V13,"Pedal cycle rider injured in collision with car, pick-up truck or van",3,33,0,1,0
 V14,Pedal cycle rider injured in collision with heavy transport vehicle or bus,2,3,0,1,0
-V17,Pedal cycle rider injured in collision with fixed or stationary object,2,12,0,1,0
-V18,Pedal cycle rider injured in noncollision transport accident,7,62,0,1,0
-V19,Pedal cycle rider injured in other and unspecified transport accidents,9,73,0,3,0
+V17,Pedal cycle rider injured in collision with fixed or stationary object,2,7,0,1,0
+V18,Pedal cycle rider injured in noncollision transport accident,7,45,0,1,0
+V19,Pedal cycle rider injured in other and unspecified transport accidents,9,51,0,3,0
 V20,Motorcycle rider injured in collision with pedestrian or animal,2,4,0,1,0
 V21,Motorcycle rider injured in collision with pedal cycle,1,1,0,1,0
 V22,Motorcycle rider injured in collision with two- or three-wheeled motor vehicle,2,2,0,1,0
-V23,"Motorcycle rider injured in collision with car, pick-up truck or van",5,55,0,1,0
+V23,"Motorcycle rider injured in collision with car, pick-up truck or van",5,51,0,1,0
 V24,Motorcycle rider injured in collision with heavy transport vehicle or bus,3,5,0,1,0
-V27,Motorcycle rider injured in collision with fixed or stationary object,6,20,0,1,0
-V28,Motorcycle rider injured in noncollision transport accident,5,29,0,1,0
-V29,Motorcycle rider injured in other and unspecified transport accidents,14,95,0,1,0
+V27,Motorcycle rider injured in collision with fixed or stationary object,5,18,0,1,0
+V28,Motorcycle rider injured in noncollision transport accident,5,27,0,1,0
+V29,Motorcycle rider injured in other and unspecified transport accidents,14,85,0,1,0
 V37,Occupant of three-wheeled motor vehicle injured in collision with fixed or stationary object,1,1,0,1,0
 V38,Occupant of three-wheeled motor vehicle injured in noncollision transport accident,1,2,0,1,0
 V40,Car occupant injured in collision with pedestrian or animal,2,2,0,1,0
 V42,Car occupant injured in collision with two- or three-wheeled motor vehicle,1,1,0,1,0
-V43,"Car occupant injured in collision with car, pick-up truck or van",12,165,0,2,0
+V43,"Car occupant injured in collision with car, pick-up truck or van",12,136,0,2,0
 V44,Car occupant injured in collision with heavy transport vehicle or bus,3,10,0,1,0
-V46,Car occupant injured in collision with other nonmotor vehicle,2,2,0,1,0
-V47,Car occupant injured in collision with fixed or stationary object,13,170,0,1,0
-V48,Car occupant injured in noncollision transport accident,8,56,0,1,0
-V49,Car occupant injured in other and unspecified transport accidents,18,232,0,2,0
+V46,Car occupant injured in collision with other nonmotor vehicle,1,1,0,1,0
+V47,Car occupant injured in collision with fixed or stationary object,13,143,0,1,0
+V48,Car occupant injured in noncollision transport accident,8,52,0,1,0
+V49,Car occupant injured in other and unspecified transport accidents,17,201,0,2,0
 V50,Occupant of pick-up truck or van injured in collision with pedestrian or animal,1,1,0,1,0
 V53,"Occupant of pick-up truck or van injured in collision with car, pick-up truck or van",1,1,0,1,0
 V54,Occupant of pick-up truck or van injured in collision with heavy transport vehicle or bus,1,1,0,1,0
-V57,Occupant of pick-up truck or van injured in collision with fixed or stationary object,5,12,0,1,0
-V58,Occupant of pick-up truck or van injured in noncollision transport accident,5,8,0,1,0
-V59,Occupant of pick-up truck or van injured in other and unspecified transport accidents,6,9,0,1,0
+V57,Occupant of pick-up truck or van injured in collision with fixed or stationary object,5,11,0,1,0
+V58,Occupant of pick-up truck or van injured in noncollision transport accident,5,6,0,1,0
+V59,Occupant of pick-up truck or van injured in other and unspecified transport accidents,4,6,0,1,0
 V63,"Occupant of heavy transport vehicle injured in collision with car, pick-up truck or van",1,1,0,1,0
 V68,Occupant of heavy transport vehicle injured in noncollision transport accident,2,4,0,1,0
-V69,Occupant of heavy transport vehicle injured in other and unspecified transport accidents,3,3,0,2,0
+V69,Occupant of heavy transport vehicle injured in other and unspecified transport accidents,2,2,0,2,0
 V73,"Bus occupant injured in collision with car, pick-up truck or van",1,1,0,1,0
 V74,Bus occupant injured in collision with heavy transport vehicle or bus,1,1,0,1,0
 V77,Bus occupant injured in collision with fixed or stationary object,1,1,0,1,0
-V78,Bus occupant injured in noncollision transport accident,3,3,0,1,0
+V78,Bus occupant injured in noncollision transport accident,2,2,0,1,0
 V79,Bus occupant injured in other and unspecified transport accidents,1,1,0,1,0
-V80,Animal-rider or occupant of animal-drawn vehicle injured in transport accident,2,26,0,2,0
+V80,Animal-rider or occupant of animal-drawn vehicle injured in transport accident,1,16,0,1,0
 V81,Occupant of railway train or railway vehicle injured in transport accident,4,6,0,3,0
 V83,Occupant of special vehicle mainly used on industrial premises injured in transport accident,1,1,0,1,0
 V84,Occupant of special vehicle mainly used in agriculture injured in transport accident,2,3,0,1,0
 V85,Occupant of special construction vehicle injured in transport accident,2,2,0,1,0
-V86,"Occupant of special all-terrain or other off-road motor vehicle, injured in transport accident",14,42,0,4,0
-V87,Traffic accident of specified type but victim's mode of transport unknown,3,9,0,3,0
-V88,Nontraffic accident of specified type but victim's mode of transport unknown,2,4,0,2,0
-V89,"Motor- or nonmotor-vehicle accident, type of vehicle unspecified",9,270,0,1,0
-V91,Other injury due to accident to watercraft,1,1,0,1,0
-V92,"Drowning and submersion due to accident on board watercraft, without accident to watercraft",3,4,0,2,0
+V86,"Occupant of special all-terrain or other off-road motor vehicle, injured in transport accident",13,32,0,4,0
+V87,Traffic accident of specified type but victim's mode of transport unknown,3,8,0,3,0
+V88,Nontraffic accident of specified type but victim's mode of transport unknown,1,2,0,1,0
+V89,"Motor- or nonmotor-vehicle accident, type of vehicle unspecified",9,209,0,1,0
+V92,"Drowning and submersion due to accident on board watercraft, without accident to watercraft",2,2,0,1,0
 V93,"Other injury due to accident on board watercraft, without accident to watercraft",2,2,0,2,0
-V94,Other and unspecified water transport accidents,3,4,0,2,0
+V94,Other and unspecified water transport accidents,2,3,0,2,0
 V98,Other specified transport accidents,2,2,0,1,0
 V99,Unspecified transport accident,1,2,0,1,0
-W00,Fall due to ice and snow,6,226,0,1,0
-W01,"Fall on same level from slipping, tripping and stumbling",13,1424,0,1,0
-W03,Other fall on same level due to collision with another person,1,27,0,1,0
+W00,Fall due to ice and snow,6,176,0,1,0
+W01,"Fall on same level from slipping, tripping and stumbling",13,1331,0,1,0
+W03,Other fall on same level due to collision with another person,1,24,0,1,0
 W04,Fall while being carried or supported by other persons,1,6,0,1,0
-W05,"Fall from non-moving wheelchair, nonmotorized scooter and motorized mobility scooter",4,102,0,1,0
-W06,Fall from bed,3,370,0,1,0
-W07,Fall from chair,3,148,0,1,0
-W08,Fall from other furniture,2,35,0,1,0
+W05,"Fall from non-moving wheelchair, nonmotorized scooter and motorized mobility scooter",4,93,0,1,0
+W06,Fall from bed,3,341,0,1,0
+W07,Fall from chair,3,131,0,1,0
+W08,Fall from other furniture,2,32,0,1,0
 W09,Fall on and from playground equipment,3,4,0,2,0
-W10,Fall on and from stairs and steps,9,932,0,1,0
-W11,Fall on and from ladder,3,180,0,1,0
-W12,Fall on and from scaffolding,3,17,0,1,0
-W13,"Fall from, out of or through building or structure",12,84,0,1,0
-W14,Fall from tree,1,13,0,1,0
+W10,Fall on and from stairs and steps,9,822,0,1,0
+W11,Fall on and from ladder,3,148,0,1,0
+W12,Fall on and from scaffolding,2,15,0,1,0
+W13,"Fall from, out of or through building or structure",12,74,0,1,0
+W14,Fall from tree,1,11,0,1,0
 W15,Fall from cliff,1,2,0,1,0
-W16,"Fall, jump or diving into water",6,10,0,1,0
-W17,Other fall from one level to another,6,270,0,4,0
-W18,"Other slipping, tripping and stumbling and falls",23,2050,0,5,0
-W19,Unspecified fall,3,2072,0,1,0
-W20,"Struck by thrown, projected or falling object",5,63,0,3,0
-W21,Striking against or struck by sports equipment,9,12,0,6,0
-W22,Striking against or struck by other objects,10,210,0,4,0
-W23,"Caught, crushed, jammed or pinched in or between objects",3,24,0,1,0
-W24,"Contact with lifting and transmission devices, not elsewhere classified",2,7,0,1,0
-W25,Contact with sharp glass,3,25,0,1,0
-W26,Contact with other sharp objects,5,42,0,2,0
-W27,Contact with nonpowered hand tool,3,11,0,2,0
-W28,Contact with powered lawn mower,1,1,0,1,0
-W29,Contact with other powered hand tools and household machinery,5,17,0,2,0
+W16,"Fall, jump or diving into water",6,9,0,1,0
+W17,Other fall from one level to another,6,203,0,4,0
+W18,"Other slipping, tripping and stumbling and falls",23,1906,0,5,0
+W19,Unspecified fall,3,1875,0,1,0
+W20,"Struck by thrown, projected or falling object",4,54,0,2,0
+W21,Striking against or struck by sports equipment,7,8,0,5,0
+W22,Striking against or struck by other objects,10,180,0,4,0
+W23,"Caught, crushed, jammed or pinched in or between objects",3,14,0,1,0
+W24,"Contact with lifting and transmission devices, not elsewhere classified",2,5,0,1,0
+W25,Contact with sharp glass,3,20,0,1,0
+W26,Contact with other sharp objects,5,34,0,2,0
+W27,Contact with nonpowered hand tool,3,6,0,2,0
+W29,Contact with other powered hand tools and household machinery,4,13,0,2,0
 W30,Contact with agricultural machinery,3,6,0,1,0
-W31,Contact with other and unspecified machinery,10,112,0,3,0
-W32,Accidental handgun discharge and malfunction,1,10,0,1,0
-W34,Accidental discharge and malfunction from other and unspecified firearms and guns,4,50,0,2,0
-W36,Explosion and rupture of gas cylinder,1,1,0,1,0
+W31,Contact with other and unspecified machinery,10,70,0,3,0
+W32,Accidental handgun discharge and malfunction,1,8,0,1,0
+W34,Accidental discharge and malfunction from other and unspecified firearms and guns,4,37,0,2,0
 W37,"Explosion and rupture of pressurized tire, pipe or hose",1,1,0,1,0
-W39,Discharge of firework,1,1,0,1,0
-W45,Foreign body or object entering through skin,4,36,0,1,0
+W45,Foreign body or object entering through skin,4,33,0,1,0
 W46,Contact with hypodermic needle,2,3,0,1,0
 W49,Exposure to other inanimate mechanical forces,1,1,0,1,0
-W50,"Accidental hit, strike, kick, twist, bite or scratch by another person",4,21,0,1,0
-W51,Accidental striking against or bumped into by another person,1,7,0,1,0
+W50,"Accidental hit, strike, kick, twist, bite or scratch by another person",4,13,0,1,0
+W51,Accidental striking against or bumped into by another person,1,4,0,1,0
 W53,Contact with rodent,1,1,0,1,0
-W54,Contact with dog,6,42,0,2,0
-W55,Contact with other mammals,8,64,0,4,0
+W54,Contact with dog,6,35,0,2,0
+W55,Contact with other mammals,6,58,0,3,0
 W56,Contact with nonvenomous marine animal,1,1,0,1,0
-W57,Bitten or stung by nonvenomous insect and other nonvenomous arthropods,3,41,0,1,0
+W57,Bitten or stung by nonvenomous insect and other nonvenomous arthropods,3,36,0,1,0
 W60,Contact with nonvenomous plant thorns and spines and sharp leaves,1,2,0,1,0
 W67,Accidental drowning and submersion while in swimming-pool,1,1,0,1,0
 W69,Accidental drowning and submersion while in natural water,1,2,0,1,0
 W74,Unspecified cause of accidental drowning and submersion,2,3,0,1,0
 W85,Exposure to electric transmission lines,1,1,0,1,0
-W86,Exposure to other specified electric current,4,8,0,2,0
+W86,Exposure to other specified electric current,4,7,0,2,0
 W88,Exposure to ionizing radiation,5,57,0,3,0
 W89,Exposure to man-made visible and ultraviolet light,2,2,0,2,0
 W90,Exposure to other nonionizing radiation,2,8,0,2,0
@@ -1536,114 +1519,121 @@ W93,Exposure to excessive cold of man-made origin,2,2,0,2,0
 W94,Exposure to high and low air pressure and changes in air pressure,1,1,0,1,0
 X00,Exposure to uncontrolled fire in building or structure,2,2,0,1,0
 X02,Exposure to controlled fire in building or structure,1,1,0,1,0
-X08,"Exposure to other specified smoke, fire and flames",3,18,0,1,0
-X10,"Contact with hot drinks, food, fats and cooking oils",3,8,0,2,0
+X08,"Exposure to other specified smoke, fire and flames",3,17,0,1,0
+X10,"Contact with hot drinks, food, fats and cooking oils",2,6,0,2,0
 X11,Contact with hot tap-water,1,1,0,1,0
-X12,Contact with other hot fluids,2,6,0,1,0
+X12,Contact with other hot fluids,2,5,0,1,0
 X15,Contact with hot household appliances,2,5,0,1,0
 X16,"Contact with hot heating appliances, radiators and pipes",3,8,0,1,0
-X17,"Contact with hot engines, machinery and tools",1,1,0,1,0
 X18,Contact with other hot metals,1,1,0,1,0
-X19,Contact with other heat and hot substances,2,7,0,1,0
+X19,Contact with other heat and hot substances,2,6,0,1,0
 X30,Exposure to excessive natural heat,1,6,0,1,0
-X31,Exposure to excessive natural cold,2,33,0,1,0
+X31,Exposure to excessive natural cold,2,31,0,1,0
 X32,Exposure to sunlight,2,4,0,1,0
 X37,Cataclysmic storm,1,1,0,1,0
-X50,Overexertion and strenuous or repetitive movements,7,120,0,4,0
-X58,Exposure to other specified factors,3,1946,0,1,0
+X50,Overexertion and strenuous or repetitive movements,7,98,0,4,0
+X58,Exposure to other specified factors,3,1644,0,1,0
 X71,Intentional self-harm by drowning and submersion,2,4,0,1,0
 X72,Intentional self-harm by handgun discharge,2,3,0,1,0
 X74,Intentional self-harm by other and unspecified firearm and gun discharge,2,3,0,1,0
 X76,"Intentional self-harm by smoke, fire and flames",1,3,0,1,0
-X78,Intentional self-harm by sharp object,9,91,0,1,0
+X78,Intentional self-harm by sharp object,9,86,0,1,0
 X79,Intentional self-harm by blunt object,1,3,0,1,0
-X80,Intentional self-harm by jumping from a high place,2,19,0,1,0
+X80,Intentional self-harm by jumping from a high place,2,18,0,1,0
 X81,Intentional self-harm by jumping or lying in front of moving object,5,8,0,1,0
-X82,Intentional self-harm by crashing of motor vehicle,3,4,0,2,0
+X82,Intentional self-harm by crashing of motor vehicle,3,3,0,2,0
 X83,Intentional self-harm by other specified means,3,50,0,1,0
 X93,Assault by handgun discharge,2,10,0,1,0
-X95,Assault by other and unspecified firearm and gun discharge,5,65,0,1,0
-X99,Assault by sharp object,4,52,0,2,0
-Y00,Assault by blunt object,3,16,0,1,0
+X95,Assault by other and unspecified firearm and gun discharge,5,58,0,1,0
+X99,Assault by sharp object,4,48,0,2,0
+Y00,Assault by blunt object,3,14,0,1,0
 Y01,Assault by pushing from high place,2,4,0,1,0
-Y04,Assault by bodily force,7,183,0,4,0
-Y07,"Perpetrator of assault, maltreatment and neglect",8,26,0,1,0
-Y08,Assault by other specified means,6,29,0,3,0
-Y09,Assault by unspecified means,1,46,0,1,0
+Y04,Assault by bodily force,7,144,0,4,0
+Y07,"Perpetrator of assault, maltreatment and neglect",7,22,0,2,0
+Y08,Assault by other specified means,6,24,0,3,0
+Y09,Assault by unspecified means,1,38,0,1,0
 Y24,"Other and unspecified firearm discharge, undetermined intent",3,7,0,1,0
 Y27,"Contact with steam, hot vapors and hot objects, undetermined intent",1,1,0,1,0
-Y28,"Contact with sharp object, undetermined intent",2,3,0,1,0
+Y28,"Contact with sharp object, undetermined intent",2,2,0,1,0
 Y30,"Falling, jumping or pushed from a high place, undetermined intent",1,1,0,1,0
-Y33,"Other specified events, undetermined intent",2,16,0,1,0
-Y35,Legal intervention,6,7,0,1,0
+Y33,"Other specified events, undetermined intent",2,15,0,1,0
+Y35,Legal intervention,5,6,0,2,0
 Y36,Operations of war,6,15,0,4,0
 Y37,Military operations,4,5,0,4,0
 Y38,Terrorism,1,1,0,1,0
-Y63,Failure in dosage during surgical and medical care,5,21,0,5,0
+Y63,Failure in dosage during surgical and medical care,5,20,0,5,0
 Y64,Contaminated medical or biological substances,1,1,0,1,0
-Y65,Other misadventures during surgical and medical care,2,100,0,2,0
-Y69,Unspecified misadventure during surgical and medical care,1,6,0,1,0
+Y65,Other misadventures during surgical and medical care,2,81,0,2,0
+Y69,Unspecified misadventure during surgical and medical care,1,4,0,1,0
 Y70,Anesthesiology devices associated with adverse incidents,3,4,0,3,0
-Y71,Cardiovascular devices associated with adverse incidents,5,399,0,5,0
+Y71,Cardiovascular devices associated with adverse incidents,5,391,0,5,0
 Y72,Otorhinolaryngological devices associated with adverse incidents,3,4,0,3,0
-Y73,Gastroenterology and urology devices associated with adverse incidents,5,331,0,4,0
+Y73,Gastroenterology and urology devices associated with adverse incidents,5,326,0,4,0
 Y74,General hospital and personal-use devices associated with adverse incidents,4,6,0,1,0
 Y75,Neurological devices associated with adverse incidents,5,36,0,5,0
-Y76,Obstetric and gynecological devices associated with adverse incidents,3,11,0,3,0
+Y76,Obstetric and gynecological devices associated with adverse incidents,3,9,0,3,0
 Y77,Ophthalmic devices associated with adverse incidents,2,5,0,2,0
-Y78,Radiological devices associated with adverse incidents,5,26,0,5,0
-Y79,Orthopedic devices associated with adverse incidents,4,202,0,4,0
+Y78,Radiological devices associated with adverse incidents,5,25,0,5,0
+Y79,Orthopedic devices associated with adverse incidents,4,198,0,4,0
 Y80,Physical medicine devices associated with adverse incidents,1,1,0,1,0
-Y81,General- and plastic-surgery devices associated with adverse incidents,5,35,0,1,0
-Y82,Other and unspecified medical devices associated with adverse incidents,2,227,0,1,0
-Y84,"Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",10,5069,0,1,0
-Y90,Evidence of alcohol involvement determined by blood alcohol level,10,304,0,2,0
-Y92,Place of occurrence of the external cause,132,38567,0,3,0
-Y93,Activity codes,56,353,0,35,0
-Y95,Nosocomial condition,1,188,0,1,0
-Y99,External cause status,4,84,0,3,0
+Y81,General- and plastic-surgery devices associated with adverse incidents,5,32,0,1,0
+Y82,Other and unspecified medical devices associated with adverse incidents,2,215,0,1,0
+Y83,"Surgical operation and other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",9,11336,0,1,0
+Y84,"Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",10,4952,0,1,0
+Y90,Evidence of alcohol involvement determined by blood alcohol level,10,303,0,2,0
+Y92,Place of occurrence of the external cause,130,35918,0,3,0
+Y93,Activity codes,55,303,0,34,0
+Y95,Nosocomial condition,1,182,0,1,0
+Y99,External cause status,4,81,0,3,0
 Z08,Encounter for follow-up examination after completed treatment for malignant neoplasm,1,3,0,1,0
+Z09,Encounter for follow-up examination after completed treatment for conditions other than malignant neoplasm,1,148,0,1,0
 Z11,Encounter for screening for infectious and parasitic diseases,4,15,0,3,0
-Z16,Resistance to antimicrobial drugs,17,1483,0,5,0
-Z17,Estrogen receptor status,2,775,0,1,0
-Z18,Retained foreign body fragments,5,38,0,3,0
+Z16,Resistance to antimicrobial drugs,17,1436,0,5,0
+Z17,Estrogen receptor status,2,597,0,1,0
+Z18,Retained foreign body fragments,5,34,0,3,0
 Z19,Hormone sensitivity malignancy status,2,12,0,1,0
-Z23,Encounter for immunization,1,5715,0,1,0
-Z28,Immunization not carried out and underimmunization status,9,59,0,1,0
-Z29,Encounter for other prophylactic measures,1,17,0,1,0
+Z20,Contact with and (suspected) exposure to communicable diseases,10,124,0,3,0
+Z22,Carrier of infectious disease,14,382,0,8,0
+Z23,Encounter for immunization,1,4906,0,1,0
+Z28,Immunization not carried out and underimmunization status,8,56,0,1,0
+Z29,Encounter for other prophylactic measures,1,16,0,1,0
+Z30,Encounter for contraceptive management,10,84,0,4,0
 Z31,Encounter for procreative management,1,1,0,1,0
-Z37,Outcome of delivery,6,655,0,6,0
-Z3A,Weeks of gestation,37,1541,0,1,0
-Z44,Encounter for fitting and adjustment of external prosthetic device,1,2,0,1,0
-Z53,"Persons encountering health services for specific procedures and treatment, not carried out",11,1241,0,2,0
-Z55,Problems related to education and literacy,5,21,0,4,0
-Z56,Problems related to employment and unemployment,7,145,0,7,0
-Z57,Occupational exposure to risk factors,6,42,0,5,0
-Z60,Problems related to social environment,5,87,0,5,0
+Z37,Outcome of delivery,6,653,0,6,0
+Z3A,Weeks of gestation,37,1195,0,1,0
+Z44,Encounter for fitting and adjustment of external prosthetic device,1,1,0,1,0
+Z53,"Persons encountering health services for specific procedures and treatment, not carried out",11,1156,0,2,0
+Z55,Problems related to education and literacy,5,17,0,4,0
+Z56,Problems related to employment and unemployment,7,136,0,7,0
+Z57,Occupational exposure to risk factors,6,40,0,5,0
+Z59,Problems related to housing and economic circumstances,8,1409,0,7,0
+Z60,Problems related to social environment,5,83,0,5,0
 Z62,Problems related to upbringing,6,214,0,3,0
 Z64,Problems related to certain psychosocial circumstances,1,2,0,1,0
-Z65,Problems related to other psychosocial circumstances,8,48,0,8,0
+Z65,Problems related to other psychosocial circumstances,8,43,0,8,0
 Z67,Blood type,4,16,0,1,0
 Z70,"Counseling related to sexual attitude, behavior and orientation",1,1,0,1,0
-Z71,"Persons encountering health services for other counseling and medical advice, not elsewhere classified",6,95,0,6,0
-Z73,Problems related to life management difficulty,5,34,0,5,0
-Z74,Problems related to care provider dependency,6,546,0,6,0
-Z77,Other contact with and (suspected) exposures hazardous to health,14,377,0,2,0
-Z78,Other specified health status,2,4028,0,2,0
-Z79,Long term (current) drug therapy,17,48781,0,3,0
-Z80,Family history of primary malignant neoplasm,15,5710,0,4,0
-Z81,Family history of mental and behavioral disorders,6,666,0,3,0
-Z82,Family history of certain disabilities and chronic diseases (leading to disablement),12,3928,0,10,0
-Z83,Family history of other specific disorders,10,826,0,7,0
-Z84,Family history of other conditions,6,157,0,5,0
-Z87,Personal history of other diseases and conditions,37,42381,0,11,0
-Z88,"Allergy status to drugs, medicaments and biological substances",10,1040,0,7,0
-Z89,Acquired absence of limb,37,2942,0,2,0
-Z92,Personal history of medical treatment,5,5231,0,3,0
-Z93,Artificial opening status,12,3639,0,7,0
-Z94,Transplanted organ and tissue status,13,4004,0,8,0
-Z95,Presence of cardiac and vascular implants and grafts,13,22791,0,6,0
-Z96,Presence of other functional implants,32,8894,0,14,0
-Z97,Presence of other devices,5,115,0,5,0
-Z98,Other postprocedural states,20,5848,0,14,0
-Z99,"Dependence on enabling machines and devices, not elsewhere classified",5,8524,0,4,0
+Z71,"Persons encountering health services for other counseling and medical advice, not elsewhere classified",6,94,0,6,0
+Z72,Problems related to lifestyle,10,3297,0,8,0
+Z73,Problems related to life management difficulty,5,29,0,5,0
+Z74,Problems related to care provider dependency,6,517,0,6,0
+Z77,Other contact with and (suspected) exposures hazardous to health,14,353,0,2,0
+Z78,Other specified health status,2,4010,0,2,0
+Z79,Long term (current) drug therapy,17,43817,0,3,0
+Z80,Family history of primary malignant neoplasm,15,4420,0,4,0
+Z81,Family history of mental and behavioral disorders,6,602,0,3,0
+Z82,Family history of certain disabilities and chronic diseases (leading to disablement),10,3025,0,9,0
+Z83,Family history of other specific disorders,8,555,0,6,0
+Z84,Family history of other conditions,6,124,0,5,0
+Z87,Personal history of other diseases and conditions,36,37207,0,11,0
+Z88,"Allergy status to drugs, medicaments and biological substances",10,825,0,7,0
+Z89,Acquired absence of limb,37,2716,0,2,0
+Z91,"Personal risk factors, not elsewhere classified",28,8903,0,12,0
+Z92,Personal history of medical treatment,5,5119,0,3,0
+Z93,Artificial opening status,12,3255,0,7,0
+Z94,Transplanted organ and tissue status,13,3414,0,8,0
+Z95,Presence of cardiac and vascular implants and grafts,13,20192,0,6,0
+Z96,Presence of other functional implants,32,8596,0,14,0
+Z97,Presence of other devices,5,92,0,5,0
+Z98,Other postprocedural states,19,5078,0,13,0
+Z99,"Dependence on enabling machines and devices, not elsewhere classified",5,7685,0,4,0

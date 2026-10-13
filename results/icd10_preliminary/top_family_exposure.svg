@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540">
+<rect width="100%" height="100%" fill="#fbfaf7"/>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #18212b; }
+.title { font-size: 24px; font-weight: 700; } .subtitle { font-size: 13px; fill: #56616c; }
+.label { font-size: 12px; } .value { font-size: 11px; fill: #3f4a54; }
+</style>
+<text x="36" y="38" class="title">DRG families with the most weight exposure to one-tier upcoding</text>
+<text x="36" y="61" class="subtitle">Sum of weight gain if each admission below the top tier moved up one tier (FY 2026 CMS lists and weights, no CC exclusions)</text>
+<text x="380" y="105" text-anchor="end" class="label">MDC 06 Major Small And Large Bowel Procedures (n=1,776)</text>
+<rect x="390" y="90" width="615.0" height="18" rx="3" fill="#76548f"/>
+<text x="1012.0" y="104" class="value">2,157</text>
+<text x="380" y="132" text-anchor="end" class="label">MDC 08 Major Hip And Knee Joint Replacement Or Reat (n=1,964)</text>
+<rect x="390" y="117" width="568.4" height="18" rx="3" fill="#76548f"/>
+<text x="965.4" y="131" class="value">1,993</text>
+<text x="380" y="159" text-anchor="end" class="label">MDC 17 Chemotherapy Without Acute Leukemia As Secon (n=1,618)</text>
+<rect x="390" y="144" width="512.5" height="18" rx="3" fill="#76548f"/>
+<text x="909.5" y="158" class="value">1,797</text>
+<text x="380" y="186" text-anchor="end" class="label">MDC 05 Coronary Bypass Without Cardiac Catheterizat (n=1,239)</text>
+<rect x="390" y="171" width="484.3" height="18" rx="3" fill="#76548f"/>
+<text x="881.3" y="185" class="value">1,698</text>
+<text x="380" y="213" text-anchor="end" class="label">MDC 05 Cardiac Valve And Other Major Cardiothoracic (n=1,116)</text>
+<rect x="390" y="198" width="435.3" height="18" rx="3" fill="#76548f"/>
+<text x="832.3" y="212" class="value">1,527</text>
+<text x="380" y="240" text-anchor="end" class="label">MDC 01 Intracranial Hemorrhage Or Cerebral Infarcti (n=2,198)</text>
+<rect x="390" y="225" width="308.1" height="18" rx="3" fill="#76548f"/>
+<text x="705.1" y="239" class="value">1,081</text>
+<text x="380" y="267" text-anchor="end" class="label">MDC 06 Esophagitis, Gastroenteritis And Miscellaneo (n=2,817)</text>
+<rect x="390" y="252" width="307.8" height="18" rx="3" fill="#76548f"/>
+<text x="704.8" y="266" class="value">1,080</text>
+<text x="380" y="294" text-anchor="end" class="label">MDC 05 Cardiac Valve And Other Major Cardiothoracic (n=588)</text>
+<rect x="390" y="279" width="306.4" height="18" rx="3" fill="#76548f"/>
+<text x="703.4" y="293" class="value">1,075</text>
+<text x="380" y="321" text-anchor="end" class="label">MDC 06 Gastrointestinal Hemorrhage (n=1,782)</text>
+<rect x="390" y="306" width="279.5" height="18" rx="3" fill="#76548f"/>
+<text x="676.5" y="320" class="value">980</text>
+<text x="380" y="348" text-anchor="end" class="label">MDC 01 Craniotomy And Endovascular Intracranial Pro (n=1,744)</text>
+<rect x="390" y="333" width="276.1" height="18" rx="3" fill="#76548f"/>
+<text x="673.1" y="347" class="value">968</text>
+<text x="380" y="375" text-anchor="end" class="label">MDC 05 Circulatory Disorders Except Ami, With Cardi (n=1,256)</text>
+<rect x="390" y="360" width="249.9" height="18" rx="3" fill="#76548f"/>
+<text x="646.9" y="374" class="value">876</text>
+<text x="380" y="402" text-anchor="end" class="label">MDC 04 Major Chest Procedures (n=846)</text>
+<rect x="390" y="387" width="234.0" height="18" rx="3" fill="#76548f"/>
+<text x="631.0" y="401" class="value">820</text>
+<text x="380" y="429" text-anchor="end" class="label">MDC 18 Septicemia Or Severe Sepsis Without Mv &gt;96 H (n=3,872)</text>
+<rect x="390" y="414" width="226.7" height="18" rx="3" fill="#76548f"/>
+<text x="623.7" y="428" class="value">795</text>
+<text x="380" y="456" text-anchor="end" class="label">MDC 01 Seizures (n=1,075)</text>
+<rect x="390" y="441" width="215.6" height="18" rx="3" fill="#76548f"/>
+<text x="612.6" y="455" class="value">756</text>
+<text x="380" y="483" text-anchor="end" class="label">MDC 05 Coronary Bypass With Cardiac Catheterization (n=468)</text>
+<rect x="390" y="468" width="204.1" height="18" rx="3" fill="#76548f"/>
+<text x="601.1" y="482" class="value">716</text>
+<text x="698" y="526" text-anchor="middle" class="label">Exposure (sum of relative-weight gain, one tier up)</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="338" viewBox="0 0 1100 338">
+<rect width="100%" height="100%" fill="#fbfaf7"/>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #18212b; }
+.title { font-size: 24px; font-weight: 700; } .subtitle { font-size: 13px; fill: #56616c; }
+.label { font-size: 12px; } .value { font-size: 11px; fill: #3f4a54; }
+</style>
+<text x="36" y="38" class="title">Computed CC/MCC tier vs observed MS-DRG tier</text>
+<text x="36" y="61" class="subtitle">Admissions with an observed MS-DRG in a severity-split family; shading = row share (FY 2026 CMS lists and weights, no CC exclusions)</text>
+<text x="555" y="96" text-anchor="middle" class="label">Observed MS-DRG tier (FY 2026 title)</text>
+<text x="295" y="120" text-anchor="middle" class="label">W MCC</text>
+<text x="425" y="120" text-anchor="middle" class="label">W CC/MCC</text>
+<text x="555" y="120" text-anchor="middle" class="label">W CC</text>
+<text x="685" y="120" text-anchor="middle" class="label">W/O MCC</text>
+<text x="815" y="120" text-anchor="middle" class="label">W/O CC/MCC</text>
+<text x="24" y="199" class="label" transform="rotate(-90 24 199)" text-anchor="middle">Computed from secondary codes</text>
+<text x="220" y="157" text-anchor="end" class="label">MCC (n=34,011)</text>
+<rect x="230" y="130" width="128" height="44" fill="#417b8d" fill-opacity="0.895"/>
+<text x="294" y="157" text-anchor="middle" class="value" style="fill:#ffffff">31,569 (93%)</text>
+<rect x="360" y="130" width="128" height="44" fill="#417b8d" fill-opacity="0.068"/>
+<text x="424" y="157" text-anchor="middle" class="value" style="fill:#18212b">315 (1%)</text>
+<rect x="490" y="130" width="128" height="44" fill="#417b8d" fill-opacity="0.097"/>
+<text x="554" y="157" text-anchor="middle" class="value" style="fill:#18212b">1,402 (4%)</text>
+<rect x="620" y="130" width="128" height="44" fill="#417b8d" fill-opacity="0.069"/>
+<text x="684" y="157" text-anchor="middle" class="value" style="fill:#18212b">354 (1%)</text>
+<rect x="750" y="130" width="128" height="44" fill="#417b8d" fill-opacity="0.070"/>
+<text x="814" y="157" text-anchor="middle" class="value" style="fill:#18212b">371 (1%)</text>
+<text x="220" y="203" text-anchor="end" class="label">CC (n=42,148)</text>
+<rect x="230" y="176" width="128" height="44" fill="#417b8d" fill-opacity="0.105"/>
+<text x="294" y="203" text-anchor="middle" class="value" style="fill:#18212b">2,098 (5%)</text>
+<rect x="360" y="176" width="128" height="44" fill="#417b8d" fill-opacity="0.081"/>
+<text x="424" y="203" text-anchor="middle" class="value" style="fill:#18212b">966 (2%)</text>
+<rect x="490" y="176" width="128" height="44" fill="#417b8d" fill-opacity="0.619"/>
+<text x="554" y="203" text-anchor="middle" class="value" style="fill:#ffffff">26,157 (62%)</text>
+<rect x="620" y="176" width="128" height="44" fill="#417b8d" fill-opacity="0.314"/>
+<text x="684" y="203" text-anchor="middle" class="value" style="fill:#18212b">11,914 (28%)</text>
+<rect x="750" y="176" width="128" height="44" fill="#417b8d" fill-opacity="0.082"/>
+<text x="814" y="203" text-anchor="middle" class="value" style="fill:#18212b">1,013 (2%)</text>
+<text x="220" y="249" text-anchor="end" class="label">none (n=18,087)</text>
+<rect x="230" y="222" width="128" height="44" fill="#417b8d" fill-opacity="0.073"/>
+<text x="294" y="249" text-anchor="middle" class="value" style="fill:#18212b">271 (1%)</text>
+<rect x="360" y="222" width="128" height="44" fill="#417b8d" fill-opacity="0.062"/>
+<text x="424" y="249" text-anchor="middle" class="value" style="fill:#18212b">37 (0%)</text>
+<rect x="490" y="222" width="128" height="44" fill="#417b8d" fill-opacity="0.105"/>
+<text x="554" y="249" text-anchor="middle" class="value" style="fill:#18212b">908 (5%)</text>
+<rect x="620" y="222" width="128" height="44" fill="#417b8d" fill-opacity="0.347"/>
+<text x="684" y="249" text-anchor="middle" class="value" style="fill:#18212b">5,763 (32%)</text>
+<rect x="750" y="222" width="128" height="44" fill="#417b8d" fill-opacity="0.613"/>
+<text x="814" y="249" text-anchor="middle" class="value" style="fill:#ffffff">11,108 (61%)</text>
+</svg>
