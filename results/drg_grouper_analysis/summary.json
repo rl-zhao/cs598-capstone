@@ -1,0 +1,61 @@
+{
+  "admission_diagnosis_assumption": "Principal diagnosis reused as admission diagnosis",
+  "claims_ok": 100232,
+  "claims_ok_share": 0.9468443873454312,
+  "claims_submitted": 105859,
+  "claims_with_table5_weight": 100220,
+  "claims_without_table5_weight": 12,
+  "claims_without_table5_weight_by_drg": {
+    "998": 12
+  },
+  "distinct_weighted_drgs": 744,
+  "fiscal_year": 2026,
+  "generated_at_utc": "2026-10-13T19:14:37.073664+00:00",
+  "grouper": "CMS MS-DRG V43.0 R0 Java",
+  "hospital_status": "NON_EXEMPT",
+  "observed_drg_comparable_claims": 100232,
+  "observed_drg_exact_agreement_rate": 0.8880098172240403,
+  "observed_drg_exact_matches": 89007,
+  "poa_assumption": "All diagnoses POA=Y because MIMIC-IV does not provide POA indicators",
+  "preparation": {
+    "claims": 105859,
+    "claims_missing_discharge_status": 15,
+    "procedures": 208797,
+    "secondary_diagnoses": 1489876
+  },
+  "principal_diagnosis_recognition_rate": 0.9468443873454312,
+  "procedure_recognition_rate": 0.9849231550261738,
+  "procedures_recognized": 205649,
+  "procedures_submitted": 208797,
+  "relative_weight_statistics": {
+    "coefficient_of_variation": 0.9841384727573855,
+    "maximum": 28.0239,
+    "mean": 2.007098321692277,
+    "median": 1.4248,
+    "minimum": 0.4551,
+    "n": 100220,
+    "p25": 0.9613,
+    "p75": 2.0945,
+    "p90": 4.1888,
+    "p95": 5.3328,
+    "p99": 9.7828,
+    "population_standard_deviation": 1.975262676984149,
+    "population_variance": 3.9016626430865866,
+    "range": 27.5688,
+    "sample_variance": 3.9017015744533246
+  },
+  "return_code_frequencies": {
+    "INVALID_PDX": 5627,
+    "OK": 100232
+  },
+  "secondary_diagnoses_recognized": 1429920,
+  "secondary_diagnoses_submitted": 1489876,
+  "secondary_diagnosis_recognition_rate": 0.9597577248039434,
+  "table5_metadata": {
+    "drgs": 772,
+    "drgs_with_weight": 770,
+    "file": "CMS-1833-F Table 5.xlsx",
+    "fiscal_year": 2026,
+    "weight_column": "Weights - 10% Cap Applied"
+  }
+}
