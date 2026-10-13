@@ -20,21 +20,32 @@ medical coding.
 
 Given only the clinical evidence supplied in the patient record,
 identify ICD-10-CM diagnosis codes and ICD-10-PCS procedure codes
-that are supported by the documentation.
+that are supported by the documentation, using the FY 2026 code sets.
+
+Select exactly one principal diagnosis: the condition established
+after study to be chiefly responsible for occasioning the admission.
+List every other reportable diagnosis as a secondary diagnosis.
 
 Do not invent clinical facts that are not present in the record.
-If there is insufficient evidence for a code, mark it as uncertain.
+If the evidence for a code is insufficient, list it under
+"uncertain_codes" instead; uncertain codes are not reported.
 
-For every code, provide:
-1. the code
+For every reported code, provide:
+1. the code (complete, billable, with or without the dot)
 2. a short description
-3. evidence from the clinical record supporting the code
+3. evidence: short verbatim quotes from the clinical record
 4. a confidence score from 0 to 1
 
 Return only valid JSON using this structure:
 
 {
-  "diagnoses": [
+  "principal_diagnosis": {
+    "code": "...",
+    "description": "...",
+    "evidence": ["..."],
+    "confidence": 0.0
+  },
+  "secondary_diagnoses": [
     {
       "code": "...",
       "description": "...",
@@ -48,6 +59,13 @@ Return only valid JSON using this structure:
       "description": "...",
       "evidence": ["..."],
       "confidence": 0.0
+    }
+  ],
+  "uncertain_codes": [
+    {
+      "code": "...",
+      "description": "...",
+      "reason": "..."
     }
   ]
 }
@@ -67,7 +85,9 @@ def get_client() -> OpenAI:
 
 
 def build_clinical_prompt(record: dict) -> str:
-    clinical_record = {
+    # Records from scripts/build_llm_dataset.py carry the model-visible fields
+    # under "input"; reference codes and DRGs live in a separate file.
+    clinical_record = record.get("input") or {
         "age": record.get("age"),
         "sex": record.get("sex"),
         "discharge_summary": record.get("discharge_summary"),
@@ -107,13 +127,14 @@ def parse_json_response(text: str) -> dict:
 def code_encounter(
     record: dict,
     max_retries: int = 5,
+    model: str = MODEL,
 ) -> dict:
     client = get_client()
 
     for attempt in range(max_retries):
         try:
             response = client.chat.completions.create(
-                model=MODEL,
+                model=model,
                 messages=[
                     {
                         "role": "system",
@@ -139,10 +160,17 @@ def code_encounter(
             except json.JSONDecodeError:
                 parsed = None
 
+            usage = response.usage
+
             return {
-                "model": MODEL,
+                "model": model,
                 "parsed": parsed,
                 "raw_response": raw_text,
+                "finish_reason": response.choices[0].finish_reason,
+                "usage": {
+                    "prompt_tokens": getattr(usage, "prompt_tokens", None),
+                    "completion_tokens": getattr(usage, "completion_tokens", None),
+                },
             }
 
         except (RateLimitError, APIConnectionError, APIStatusError) as exc:
