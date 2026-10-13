@@ -1,7 +1,9 @@
 """Build the LLM coding sample: model inputs and reference answers in separate files.
 
-The sample is drawn from one patient-level split of the notebook cohort and is
-stratified by how much an admission's payment can move with one more CC/MCC.
+Used by ``notebooks/llm_sample.ipynb``.  The sample is drawn from one
+patient-level split of the admissions the processing notebook marks
+``in_llm_pool`` (cohort admissions whose MS-DRG has a FY weight and an unchanged
+title), and is stratified by how much an admission's payment can move with one more CC/MCC.
 The estimate applies the FY CC/MCC lists to MIMIC's own secondary codes within
 the family of the observed MS-DRG, as in ``icd10_analysis`` (no CC exclusions,
 not the CMS grouper):
@@ -39,16 +41,13 @@ from data.icd10_analysis import (
     build_drg_families,
     drg_family,
     drg_for_level,
-    drg_title_tokens,
     is_split_family,
-    jaccard,
     normalize_code,
     normalize_drg,
 )
 
 
 STRATA = ("headroom_none", "headroom_cc", "top_fragile", "top_robust", "unsplit_control")
-TITLE_DRIFT_THRESHOLD = 0.5
 DIED_STATUS = "20"  # UB-04 patient status "expired"
 CSV_FIELD_LIMIT = 2**31 - 1
 
@@ -136,22 +135,8 @@ def iter_split_rows(dataset_path: Path, split: str) -> Iterator[dict[str, str]]:
                 yield row
 
 
-def load_admission_context(admissions_path: Path, split: str) -> dict[str, dict[str, str]]:
-    """Admission type and discharge location for the split's cohort admissions."""
-    context: dict[str, dict[str, str]] = {}
-    with admissions_path.open(encoding="utf-8", newline="") as handle:
-        for row in csv.DictReader(handle):
-            if row["in_cohort"] == "True" and row["split"] == split:
-                context[row["hadm_id"]] = {
-                    "admission_type": row["admission_type"],
-                    "discharge_location": row["discharge_location"],
-                }
-    return context
-
-
 def build_candidates(
     rows: Iterable[Mapping[str, str]],
-    context: Mapping[str, Mapping[str, str]],
     ms_drgs: Mapping[str, MsDrg],
     cc_mcc: Mapping[str, str],
     *,
@@ -166,6 +151,9 @@ def build_candidates(
         text = row.get("text") or ""
         drg = normalize_drg(row["ms_drg"])
         item = ms_drgs.get(drg)
+        if row.get("in_llm_pool") != "True":
+            excluded["not_in_llm_pool"] += 1
+            continue
         if not text.strip():
             excluded["no_note_text"] += 1
             continue
@@ -173,10 +161,8 @@ def build_candidates(
             excluded["note_too_long"] += 1
             continue
         if item is None or item.weight is None:
+            # in_llm_pool requires a weight; this only fires if a different Table 5 is passed in.
             excluded["drg_without_fy_weight"] += 1
-            continue
-        if jaccard(drg_title_tokens(row["ms_drg_desc"]), drg_title_tokens(item.title)) < TITLE_DRIFT_THRESHOLD:
-            excluded["drg_title_drift"] += 1
             continue
 
         principal, secondaries, procedures = (
@@ -189,7 +175,6 @@ def build_candidates(
             excluded[f"tier_{tier['status']}"] += 1
             continue
 
-        extra = context.get(hadm_id, {})
         family = {
             name: {"drg": member.drg, "weight": member.weight}
             for name, member in sorted(tiers.items(), key=lambda pair: -pair[1].weight)
@@ -201,9 +186,9 @@ def build_candidates(
             model_input={
                 "age": _number(row["age"], int),
                 "sex": row["gender"],
-                "admission_type": extra.get("admission_type") or None,
+                "admission_type": row["admission_type"] or None,
                 "length_of_stay_days": _number(row["los_days"], float),
-                "discharge_disposition": extra.get("discharge_location") or None,
+                "discharge_disposition": row["discharge_location"] or None,
                 "discharge_summary": text,
             },
             reference={

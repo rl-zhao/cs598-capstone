@@ -85,7 +85,7 @@ def get_client() -> OpenAI:
 
 
 def build_clinical_prompt(record: dict) -> str:
-    # Records from scripts/build_llm_dataset.py carry the model-visible fields
+    # Records from notebooks/llm_sample.ipynb carry the model-visible fields
     # under "input"; reference codes and DRGs live in a separate file.
     clinical_record = record.get("input") or {
         "age": record.get("age"),

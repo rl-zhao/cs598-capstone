@@ -24,7 +24,10 @@ ground truth: it may itself contain upcoding.
 
 ## Conventions
 
-- Library code lives in `src/`; scripts add `src` to `sys.path` and import `data.*`, `evaluation.*`.
+- Library code lives in `src/`; scripts and notebooks add `src` to `sys.path` and import `data.*`,
+  `evaluation.*`. Keep reusable logic in `src/` (with tests); notebooks set parameters, call it and
+  show intermediate tables.
+- Notebooks run from `notebooks/`; paths in them are relative to it. Commit them without outputs.
   `run_lumen_pilot.py` instead imports `src.llm.lumen_client` from the repository root.
 - `src/data/icd10_analysis.py` uses only the standard library; keep it that way.
 - Scripts resolve default paths from their own location (`REPO_ROOT`), so they run from any directory.
@@ -54,13 +57,18 @@ SHA-256 checksums. Update it whenever a file is added or replaced.
 Adapted from a CAML classifier preprocessing notebook. Keeps whole admissions coded entirely in
 ICD-10 (mixed ICD-9/10 stays dropped), CM and PCS codes separate in `seq_num` order with the
 principal diagnosis marked, raw discharge notes, grouper inputs (age, sex, discharge status mapped
-to UB-04 codes), the observed MS-DRG (`drg_type = 'HCFA'`) and APR-DRG severity, and a patient-level
-80/10/10 split.
+to UB-04 codes), admission type and discharge location, the observed MS-DRG (`drg_type = 'HCFA'`)
+joined to FY 2026 Table 5 (title, weight, title word Jaccard), APR-DRG severity, and a
+patient-level 80/10/10 split.
 
-Cohort (`in_cohort`): all-ICD-10, discharge note, adult, principal diagnosis, exactly one observed
-MS-DRG. 154,049 all-ICD-10 admissions, 122,293 with a note, 105,859 with one MS-DRG (the adult
-and principal-diagnosis filters remove nothing). `eval_sample.csv` is superseded by
-`build_llm_dataset.py`.
+- `in_cohort` (aggregate analysis): discharge note, adult, principal diagnosis, exactly one
+  observed MS-DRG. 154,049 all-ICD-10 admissions, 122,293 with a note, 105,859 with one MS-DRG
+  (the adult and principal-diagnosis filters remove nothing).
+- `in_llm_pool` (LLM sample): cohort admissions whose DRG has a FY 2026 weight (102,395) and a
+  title Jaccard of at least 0.5 (93,206; 9,430 in test). The analysis reports these as caveats
+  instead of filtering on them.
+- `dataset.csv` holds both model-visible fields (`age`, `gender`, `admission_type`, `los_days`,
+  `discharge_location`, `text`) and reference fields; only the sample notebook should read it.
 
 ### 2. Aggregate analysis (`scripts/analyze_icd10.py`, `src/data/icd10_analysis.py`)
 
@@ -80,10 +88,9 @@ cohort admissions have a DRG missing from the table; 9,189 have a changed DRG ti
 families are inferred from titles. Weight-delta pair ranking favors small, confounded pairs
 (for example left/right laterality pairs).
 
-### 3. LLM sample (`scripts/build_llm_dataset.py`, `src/data/llm_dataset.py`)
+### 3. LLM sample (`notebooks/llm_sample.ipynb`, `src/data/llm_dataset.py`)
 
-From the test split; excludes DRGs without a FY 2026 weight, DRGs whose MIMIC title differs from
-the FY 2026 title (word Jaccard < 0.5), and notes over 30,000 characters. Strata, estimated from
+From the test split's `in_llm_pool` admissions, excluding notes over 30,000 characters. Strata, estimated from
 MIMIC's own secondary codes with the analysis tier logic (not the CMS grouper):
 
 | Stratum | Meaning |

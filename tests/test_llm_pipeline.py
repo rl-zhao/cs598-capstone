@@ -65,26 +65,28 @@ class ReferenceTierTests(unittest.TestCase):
         self.assertIsNone(stratum_of({"status": "tier_not_in_family"}))
 
     def test_build_candidates_filters_and_separates_inputs(self):
-        def row(hadm_id, ms_drg, desc, secondary, text="Discharge summary text.", status="01"):
+        def row(hadm_id, ms_drg, secondary, text="Discharge summary text.", pool="True"):
             return {
-                "hadm_id": hadm_id, "ms_drg": ms_drg, "ms_drg_desc": desc, "text": text, "age": "70",
-                "gender": "F", "los_days": "3.5", "discharge_status": status, "principal_dx": "I214",
-                "secondary_dx": secondary, "procedures": "", "apr_drg": "190", "apr_severity": "2.0",
-                "apr_mortality": "1.0",
+                "hadm_id": hadm_id, "in_llm_pool": pool, "ms_drg": ms_drg,
+                "ms_drg_desc": "ACUTE MYOCARDIAL INFARCTION, DISCHARGED ALIVE W/O CC/MCC", "text": text,
+                "age": "70", "gender": "F", "admission_type": "URGENT", "discharge_location": "HOME",
+                "los_days": "3.5", "discharge_status": "01", "principal_dx": "I214", "secondary_dx": secondary,
+                "procedures": "", "apr_drg": "190", "apr_severity": "2.0", "apr_mortality": "1.0",
             }
 
         rows = [
-            row("1", "282", "ACUTE MYOCARDIAL INFARCTION, DISCHARGED ALIVE W/O CC/MCC", "N179;E785"),
-            row("2", "999", "UNKNOWN DRG", ""),
-            row("3", "282", "SOMETHING ELSE ENTIRELY", ""),
-            row("4", "282", "ACUTE MYOCARDIAL INFARCTION, DISCHARGED ALIVE W/O CC/MCC", "", text="x" * 50),
+            row("1", "282", "N179;E785"),
+            row("2", "999", ""),
+            row("3", "282", "", pool="False"),
+            row("4", "282", "", text="x" * 50),
         ]
-        context = {"1": {"admission_type": "URGENT", "discharge_location": "HOME"}}
-        candidates, excluded = build_candidates(rows, context, MS_DRGS, CC_MCC, max_note_chars=40)
-        self.assertEqual(dict(excluded), {"drg_without_fy_weight": 1, "drg_title_drift": 1, "note_too_long": 1})
+        candidates, excluded = build_candidates(rows, MS_DRGS, CC_MCC, max_note_chars=40)
+        self.assertEqual(dict(excluded), {"drg_without_fy_weight": 1, "not_in_llm_pool": 1, "note_too_long": 1})
         self.assertEqual(len(candidates), 1)
         candidate = candidates[0]
         self.assertEqual(candidate.stratum, "headroom_cc")
+        self.assertEqual(candidate.model_input["admission_type"], "URGENT")
+        self.assertEqual(candidate.model_input["discharge_disposition"], "HOME")
         self.assertEqual(set(candidate.model_input), {
             "age", "sex", "admission_type", "length_of_stay_days", "discharge_disposition", "discharge_summary",
         })

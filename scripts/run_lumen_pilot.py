@@ -34,7 +34,7 @@ def main():
         "--input",
         type=Path,
         default=DERIVED_DIR / "llm_eval" / "llm_inputs.jsonl",
-        help="Written by scripts/build_llm_dataset.py; records run in sample_order.",
+        help="Written by notebooks/llm_sample.ipynb; records run in sample_order.",
     )
 
     parser.add_argument(
