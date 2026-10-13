@@ -13,9 +13,9 @@ are committed.
 cs598/
 ├── cs598-capstone/                  # this repository
 │   ├── notebooks/
-│   │   ├── mimic_iv_icd10_upcoding_dataproc.ipynb   # builds the cohort from MIMIC-IV
-│   │   ├── llm_sample.ipynb                         # stratified LLM sample (inputs + answers)
-│   │   └── playground.ipynb                         # code-frequency exploration
+│   │   ├── cohort.ipynb             # builds the cohort from MIMIC-IV
+│   │   ├── llm_sample.ipynb         # stratified LLM sample (inputs + answers)
+│   │   └── playground.ipynb         # code-frequency exploration
 │   ├── scripts/
 │   │   ├── analyze_icd10.py         # aggregate code, DRG and CC/MCC analysis
 │   │   ├── run_lumen_pilot.py       # sends the sample to an LLM on Lumen
@@ -51,7 +51,7 @@ cs598/
 pip install pandas numpy openai pytest
 ```
 
-1. Run `notebooks/mimic_iv_icd10_upcoding_dataproc.ipynb`, then `notebooks/llm_sample.ipynb`
+1. Run `notebooks/cohort.ipynb`, then `notebooks/llm_sample.ipynb`
    (both from `notebooks/`).
 2. Run the aggregate analysis:
 

@@ -4,7 +4,7 @@ The module intentionally uses only the Python standard library.  It produces
 code-level aggregates and never writes admission identifiers or note text.
 
 The cohort comes from the processing notebook
-(``notebooks/mimic_iv_icd10_upcoding_dataproc.ipynb``): admissions coded
+(``notebooks/cohort.ipynb``): admissions coded
 entirely in ICD-10, adult, with a discharge note, a principal diagnosis and
 exactly one observed MS-DRG.  MS-DRG relative weights come from a CMS IPPS
 Table 5 workbook.

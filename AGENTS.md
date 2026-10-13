@@ -52,7 +52,7 @@ SHA-256 checksums. Update it whenever a file is added or replaced.
 
 ## Pipeline
 
-### 1. Cohort (`notebooks/mimic_iv_icd10_upcoding_dataproc.ipynb`)
+### 1. Cohort (`notebooks/cohort.ipynb`)
 
 Adapted from a CAML classifier preprocessing notebook. Keeps whole admissions coded entirely in
 ICD-10 (mixed ICD-9/10 stays dropped), CM and PCS codes separate in `seq_num` order with the

@@ -25,7 +25,7 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=data_dir / "derived" / "mimic4_icd10_upcoding",
         help="Folder with admissions.csv and diagnoses.csv written by "
-        "notebooks/mimic_iv_icd10_upcoding_dataproc.ipynb.",
+        "notebooks/cohort.ipynb.",
     )
     parser.add_argument(
         "--dictionary",
@@ -96,7 +96,7 @@ def main() -> None:
     if missing:
         raise SystemExit(
             "Missing input file(s): " + ", ".join(missing)
-            + "\nRun notebooks/mimic_iv_icd10_upcoding_dataproc.ipynb first to build the cohort files."
+            + "\nRun notebooks/cohort.ipynb first to build the cohort files."
         )
 
     try:
