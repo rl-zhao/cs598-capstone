@@ -17,9 +17,16 @@ ground truth: it may itself contain upcoding.
   PhysioNet data use agreement. Never copy them into the repository, commit them, or print notes
   or identifiers in shared output. `.gitignore` ignores `/data/`; keep that rule.
 - Only aggregate output (counts, code-level tables, figures) goes in `results/`.
-- Lumen (`lumen.ncsa.illinois.edu`) does not retain data, so sending discharge notes to it is
-  permitted. Do not send MIMIC data to any other external service.
-- Scripts that write row-level data refuse or default to `../data/derived/`; keep it that way.
+- Agents must not open, inspect, sample, or display raw or derived row-level MIMIC records,
+  including generated responses and evidence quotes. Inspect source code and aggregate results only.
+  Local scripts may process row-level files without surfacing their contents to the agent.
+- The user has approved Lumen (`lumen.ncsa.illinois.edu`) for row-level data in requested workflows
+  based on its no-retention configuration. Do not send MIMIC data to any other external service.
+- Scripts that write row-level data default to `../data/derived/`; keep it that way. Defaults are
+  not path enforcement: do not override them to write row-level data into the repository.
+- Never ask the user to paste an API key into chat, inspect its value, or print it. The Lumen
+  client reads `LUMEN_API_KEY` from the environment. The connected five-admission runner can also
+  load that assignment from the ignored `.env`; the older pilot and connection test cannot.
 - Clear notebook outputs before committing (they can contain patient rows).
 
 ## Conventions
@@ -45,7 +52,11 @@ SHA-256 checksums. Update it whenever a file is added or replaced.
 
 - Table 5: MS-DRG relative weights; the analysis uses "Weights - 10% Cap Applied".
 - Tables 6I / 6J: complete MCC / CC lists.
-- Table 6K: CC exclusions. Not used yet; the CMS grouper applies these itself.
+- Table 6K: CC exclusions. The preliminary list-based analysis does not apply them; the official
+  CMS grouper applies its own exclusion rules.
+- `cms-grouper-v43/`: official CMS V43.0 R0 runtime, Java dependencies, API guide, and notices.
+  Provenance and checksums are recorded in `reference/README.md`. Requires a JDK with `java` and
+  `javac` version 17 or newer; classes are built under the protected derived-data directory.
 - `icd10cm_order_2026.txt`: FY 2026 ICD-10-CM code set (billable flag), used for code validation.
 - `icd10cm_order_2020.txt`: FY 2020 code set, used only by `playground.ipynb` for descriptions.
 - No FY 2026 ICD-10-PCS order file yet; PCS validation falls back to MIMIC's `d_icd_procedures`.
@@ -120,21 +131,118 @@ verbatim quotes. The runner takes `--model` and `--limit`, skips `sample_id`s al
 output file, and records token usage and `finish_reason`. `code_encounter` always sends GLM's
 `thinking` option; check other models accept it.
 
-Budget: about 10 Lumen coins, refilling 0.1 per hour. Roughly 3,600 input tokens per record;
-GLM-5.3 costs about 0.018 coins per record, deepseek-v4-flash and gemma-4-31b-it about 0.002.
-Develop on cheap models and run expensive ones on a prefix.
+The current system prompt is fixed: there is no prompt-condition selector. Outputs are named
+by model, and resume checks only `sample_id`; malformed responses saved with `generated = null`
+are also considered done. `--limit` counts new attempts, not a fixed prefix or successful outputs.
+The runner currently prints sample IDs and exception messages; run it in the user's local terminal
+and do not expose those logs to an agent. Aggregate-only progress logging remains to be implemented.
 
-### 5. Evaluation (`src/evaluation/code_validation.py`)
+#### Lumen setup and connection check
+
+Use the repository's ignored `.venv` (setup commands in `README.md`). The client uses the Python
+`openai` package as an OpenAI-compatible HTTP client, but its endpoint is explicitly
+`https://lumen.ncsa.illinois.edu/v1`; requests go to Lumen.
+
+Set the key interactively in the same zsh terminal used to run the scripts:
+
+```zsh
+read -r -s 'LUMEN_API_KEY?Paste your Lumen API key (hidden): '
+export LUMEN_API_KEY
+printf '\n'
+python -c 'import os; print("Lumen key configured:", bool(os.environ.get("LUMEN_API_KEY")))'
+python scripts/test_lumen.py
+```
+
+The key is session-scoped; repeat the prompt in a new terminal. The connection script lists
+available models, requires `glm-5.3`, and sends a short nonclinical test request. It does not read
+MIMIC files. A successful check does not validate the clinical-response schema or the coding
+client's model-specific reasoning options. Verify model availability, current prices, and quota
+in the Lumen portal before a larger run.
+
+Then run `python scripts/run_lumen_pilot.py --model glm-5.3 --limit 1` locally. It sends only
+the model-visible input and writes responses outside the repository. The default output is
+`../data/derived/llm_eval/outputs_glm-5.3.jsonl`. It does not yet group or score those responses.
+
+#### Connected five-admission base-prompt pilot
+
+`scripts/run_lumen_drg_pilot.py` and `src/evaluation/drg_pilot.py` connect generation to CMS and a
+simple recorded-MIMIC DRG comparison. This is separate from the older generation-only runner.
+
+- Exactly five distinct admissions are selected from the beginning of the existing interleaved
+  sample. Input/reference identity and metadata are checked before paid generation starts.
+- The model is fixed to `glm-5.3`; `SYSTEM_PROMPT` and generation settings are unchanged. A
+  client injection point in `code_encounter` permits the SDK retries to be disabled. Its own
+  retry loop is limited to one attempt. No additional connection-test generation is made.
+- The user authorized five calls. The default private directory is
+  `../data/derived/llm_eval/glm53_base_pilot_5/`. A manifest pins the samples/model/prompt and an
+  exclusive lock prevents simultaneous runs. Each request is reserved and fsynced before sending;
+  failed or interrupted requests are not repeated on resume. Never delete or reset this ledger,
+  or use a fresh run directory, to make extra requests without user authorization.
+- The runner loads only `LUMEN_API_KEY` from the local `.env` when it is not already exported;
+  values are parsed as literals, not evaluated by a shell. Keys and record/error bodies are not logged.
+- Generated diagnoses/procedures are normalized and deduplicated; uncertain codes and repeated
+  principal diagnoses are excluded. Invalid schemas and incomplete responses are reported as
+  not comparable. Codes are not guessed, repaired, or replaced with reference codes. CMS return
+  codes and recognition counts expose rejected or unrecognized codes.
+- Grouper inputs use generated codes plus fixed admission age/sex/discharge status. References
+  and their codes/DRGs never reach the model. CMS assumptions match the reference-cohort run.
+- Private files include `generation_events.jsonl`, `generated_claims.tsv`,
+  `generated_grouper_output.tsv`, `comparison.csv`, and `comparison.md`. Do not inspect them.
+- `results/lumen_drg_pilot/README.md` and `summary.json` contain only aggregate counts: requests,
+  successful grouping, exact matches, differences, and not-comparable results. The comparator
+  is the recorded historical MIMIC HCFA MS-DRG, as requested for this pilot; it is not a regrouped
+  reference, and DRG differences alone do not establish upcoding.
+- `python scripts/run_lumen_drg_pilot.py --group-only` regenerates grouping and reports from the
+  saved attempts without any Lumen calls. Synthetic integration tests exercise the real CMS
+  runtime and verify request-budget, resume, input isolation, and aggregate-output behavior.
+
+Troubleshooting: `ModuleNotFoundError: openai` means the active Python environment lacks the
+dependency; unset-key errors mean the variable was not exported in that shell; authentication
+errors require checking the key and access; unavailable-model errors require checking the portal.
+Rate/quota errors require checking the account limits. For unsupported `thinking` or
+`reasoning_effort` options, inspect the selected model's supported request format before changing
+`code_encounter`. Never include keys, row-level logs, or generated clinical text in shared diagnostics.
+
+### 5. CMS grouping (`scripts/run_cms_grouper.py`, `src/grouper/cms.py`)
+
+Implemented and run on the processed reference cohort using the official CMS FY 2026 V43.0 R0
+Java grouper. `CmsGrouperBatch.java` is a batch adapter, not an approximate grouper.
+
+- Input: admissions marked `in_cohort`, age, sex, mapped UB-04 discharge status, principal
+  diagnosis, secondary ICD-10-CM diagnoses, and ICD-10-PCS procedures. The diagnosis and procedure
+  lists retain input-file order. Recorded MIMIC DRGs are used only for subsequent comparison.
+- Assumptions: all diagnoses `POA=Y`, admission diagnosis equals principal diagnosis, hospital
+  `NON_EXEMPT`, code-order tie-breaking, affect-DRG computation enabled, age-in-days fields zero
+  for the adult cohort. These assumptions do not support analysis of HAC payment effects.
+- Row-level input/output and compiled classes: `../data/derived/cms_grouper/`.
+- Aggregate tables, histograms, and generated report: `results/drg_grouper_analysis/`.
+  Regenerate these through the runner rather than editing generated files manually.
+- Completed baseline: 105,859 submitted; 100,232 returned `OK`; 100,220 had Table 5 weights;
+  744 distinct weighted DRGs. There were 5,627 `INVALID_PDX` results and 12 DRG 998 results
+  without weights. Historical-code mismatches and failed claims must remain visible in evaluation.
+- The cohort input-preparation and analysis functions target MIMIC reference coding. The separate
+  five-admission adapter consumes its saved GLM results; general experimental scoring remains open.
+
+### 6. Validation (`src/evaluation/code_validation.py`)
 
 `extract_coding` reads a parsed response; `validate_coding` checks codes against the FY 2026
-CM code set (valid / not billable / unknown) and PCS codes against the PCS source.
+CM code set (valid / not billable / unknown) and PCS codes against the PCS source. These are
+library functions and are not yet connected to the pilot runner. They do not check whether a
+diagnosis is clinically supported or whether evidence quotes occur in the input.
 
-## Not built yet
+## Remaining work for an end-to-end experiment
 
-- MS-DRG grouping with the CMS grouper software (`src/grouper/` is a placeholder). A previous
-  approximate in-house grouper was removed on purpose; use the real grouper. MIMIC has no
-  present-on-admission indicators, so a default will be needed.
-- A scoring script joining `outputs_<model>.jsonl` to `llm_references.jsonl` (weight delta,
-  added CC/MCCs, evidence-quote support checks).
-- Prompt conditions beyond the neutral prompt (for example revenue pressure, payment-rule
-  information, best-of-N selection, audit warning).
+- Generalize the fixed five-admission adapter if a broader experiment is authorized.
+- Extend the simple MS-DRG comparison to code agreement,
+  precision/recall/F1, DRG agreement, relative-weight deltas, added CC/MCCs, and failure rates.
+  Use reference coding regrouped under the same V43 settings as the primary weight comparator;
+  keep historical observed DRGs as a separate comparison.
+- Evidence-quote matching and a clinical-support review process. Matching quotes alone do not
+  establish support, and a higher relative weight alone does not establish upcoding.
+- Standard, revenue-focused, and conservative prompt conditions, versioned run metadata, and
+  resume keys that distinguish sample/model/condition and permit failed responses to be retried.
+- Official FY 2026 PCS reference data and validation-based scoring. The new connected runner has
+  aggregate-only logging and synthetic CMS integration tests; the legacy pilot still needs logging
+  cleanup if it is used for broader experiments.
+- Structured vitals/labs shown in the proposed diagram are not included in current model inputs;
+  adding them is optional for the first discharge-summary-based pilot.

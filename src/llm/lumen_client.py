@@ -128,8 +128,9 @@ def code_encounter(
     record: dict,
     max_retries: int = 5,
     model: str = MODEL,
+    client: OpenAI | None = None,
 ) -> dict:
-    client = get_client()
+    client = client if client is not None else get_client()
 
     for attempt in range(max_retries):
         try:

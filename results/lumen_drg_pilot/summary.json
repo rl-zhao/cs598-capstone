@@ -1,0 +1,16 @@
+{
+  "model": "glm-5.3",
+  "prompt_condition": "existing_base_prompt",
+  "admissions": 5,
+  "grouped_ok": 5,
+  "exact_matches": 0,
+  "different_drgs": 5,
+  "not_comparable": 0,
+  "exact_match_rate_among_grouped": 0.0,
+  "grouped_claims_with_unrecognized_codes": 3,
+  "status_counts": {
+    "OK": 5
+  },
+  "comparator": "recorded MIMIC HCFA MS-DRG",
+  "request_attempts": 5
+}
