@@ -75,6 +75,24 @@ class PreflightTests(unittest.TestCase):
             self.assertEqual((statuses["new"], statuses["first 3 inputs"]), ("NOT RECORDED", "NOT RECORDED"))
 
 
+    def test_colors_only_when_requested_and_never_for_pipes(self):
+        import io
+        from contextlib import redirect_stdout
+        from evaluation.preflight import Check, use_color
+
+        checks = [Check("G", "a", "OK"), Check("G", "b", "MISMATCH")]
+        colored, plain = io.StringIO(), io.StringIO()
+        with redirect_stdout(colored):
+            print_report(checks, color=True)
+        with redirect_stdout(plain):
+            print_report(checks, color=False)
+        self.assertIn("\033[32mOK", colored.getvalue())
+        self.assertIn("\033[31mMISMATCH", colored.getvalue())
+        self.assertNotIn("\033[", plain.getvalue())
+        self.assertFalse(use_color(io.StringIO()))          # not a terminal
+        with patch.dict("os.environ", {"NO_COLOR": "1"}):
+            self.assertFalse(use_color())
+
     def test_standalone_parts_cover_every_recorded_prompt_and_size(self):
         with tempfile.TemporaryDirectory() as directory:
             repo = Path(directory)

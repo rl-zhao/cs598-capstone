@@ -74,8 +74,7 @@ the key or paste it into chat.
    python scripts/run_cms_grouper.py
    ```
 
-3. LLM coding on Lumen (`run_pipeline.py` runs the preflight itself; run it alone with
-   `python scripts/preflight.py`):
+3. LLM coding on Lumen (`run_pipeline.py` runs the preflight below before its first request):
 
    ```bash
    python scripts/test_lumen.py
@@ -86,6 +85,14 @@ the key or paste it into chat.
 
    Both runners skip records already saved in their output, so a rerun continues instead of
    repeating calls. Keep their output and logs local.
+
+Preflight: run this standalone any time (for example after setup or regenerating the cohort) to
+confirm that the expected MIMIC, CMS reference and sample files are in place and match the
+pinned SHA-256 checksums. It makes no Lumen requests and exits non-zero on any mismatch.
+
+```bash
+python scripts/preflight.py
+```
 
 Tests:
 

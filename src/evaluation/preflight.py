@@ -12,7 +12,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable, Mapping
@@ -140,21 +142,54 @@ def run_preflight(
     )
 
 
-def print_report(checks: list[Check]) -> bool:
+# ANSI SGR codes: green, red, yellow; bold for headings.
+STATUS_COLORS = {"OK": "32", "MISMATCH": "31", "MISSING": "31", "NOT RECORDED": "33"}
+BOLD = "1"
+
+
+def use_color(stream=None) -> bool:
+    """Color only an interactive terminal, and never when NO_COLOR is set."""
+    stream = stream or sys.stdout
+    if os.environ.get("NO_COLOR") or not getattr(stream, "isatty", lambda: False)():
+        return False
+    if os.name == "nt":
+        # Turn on ANSI escape handling in the Windows console (no-op elsewhere / if unsupported).
+        try:
+            import ctypes
+
+            kernel32 = ctypes.windll.kernel32
+            handle = kernel32.GetStdHandle(-11)  # STD_OUTPUT_HANDLE
+            mode = ctypes.c_uint32()
+            if kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
+                kernel32.SetConsoleMode(handle, mode.value | 0x0004)  # ENABLE_VIRTUAL_TERMINAL_PROCESSING
+        except (AttributeError, OSError):
+            return False
+    return True
+
+
+def paint(text: str, code: str, color: bool) -> str:
+    return f"\033[{code}m{text}\033[0m" if color else text
+
+
+def print_report(checks: list[Check], color: bool | None = None) -> bool:
     """Print one line per check and a verdict; return True when the run may proceed."""
-    print("Preflight SHA-256 checks")
+    color = use_color() if color is None else color
+    print(paint("Preflight SHA-256 checks", BOLD, color))
     group = None
     for check in checks:
         if check.group != group:
             group = check.group
-            print(f"  {group}")
+            print(f"  {paint(group, BOLD, color)}")
         detail = f"  ({check.detail})" if check.detail else ""
-        print(f"    {check.status:<12} {check.name}{detail}")
+        status = paint(f"{check.status:<12}", STATUS_COLORS.get(check.status, BOLD), color)
+        print(f"    {status} {check.name}{detail}")
     failed = [check for check in checks if not check.passed]
     unrecorded = [check for check in checks if check.status == "NOT RECORDED"]
     if failed:
-        print(f"Preflight FAILED: {len(failed)} of {len(checks)} checks did not match. No requests were sent.")
+        message = f"Preflight FAILED: {len(failed)} of {len(checks)} checks did not match. No requests were sent."
+        print(paint(message, "1;31", color))
         return False
     note = f" ({len(unrecorded)} not recorded, so not compared)" if unrecorded else ""
-    print(f"Preflight passed: {len(checks) - len(unrecorded)} of {len(checks)} checksums match{note}.")
+    message = f"Preflight passed: {len(checks) - len(unrecorded)} of {len(checks)} checksums match{note}."
+    print(paint(message, "1;33" if unrecorded else "1;32", color))
     return True
