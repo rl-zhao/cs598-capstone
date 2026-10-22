@@ -21,6 +21,7 @@ are committed.
 │   │   ├── run_cms_grouper.py       # CMS V43 grouping of MIMIC's reference coding
 │   │   ├── run_lumen_pilot.py       # LLM coding on Lumen (generation only)
 │   │   ├── run_lumen_drg_pilot.py   # five GLM calls -> CMS grouper -> DRG comparison
+│   │   ├── run_pipeline.py          # end-to-end run with configurable model and prompt
 │   │   └── test_lumen.py            # checks the Lumen connection
 │   ├── src/                         # library code (data, llm, evaluation, grouper)
 │   ├── tests/
@@ -28,7 +29,8 @@ are committed.
 │   └── results/                     # aggregate output only
 │       ├── icd10_preliminary/       # code similarity, associations, CC/MCC screening
 │       ├── drg_grouper_analysis/    # CMS V43 DRGs and relative weights of MIMIC coding
-│       └── lumen_drg_pilot/         # counts from the five-admission pilot
+│       ├── lumen_drg_pilot/         # counts from the five-admission pilot
+│       └── pipeline/<run-name>/     # counts from each run_pipeline.py run
 ├── mimic4/hosp/                     # MIMIC-IV 2.2 (.csv.gz, keep gzipped)
 ├── mimic4-notes/note/discharge.csv.gz   # MIMIC-IV-Note 2.2
 └── data/derived/                    # row-level outputs: never commit or share
@@ -38,7 +40,8 @@ are committed.
         ├── llm_inputs.jsonl         # what the model sees: demographics + discharge note
         ├── llm_references.jsonl     # answers: MIMIC codes, DRGs, strata (never prompt with these)
         ├── outputs_<model>.jsonl    # run_lumen_pilot.py responses
-        └── glm53_base_pilot_5/      # run_lumen_drg_pilot.py ledger, claims, comparison
+        ├── glm53_base_pilot_5/      # run_lumen_drg_pilot.py ledger, claims, comparison
+        └── runs/<run-name>/         # run_pipeline.py ledger, claims, comparison
 ```
 
 ## Setup
@@ -76,6 +79,7 @@ the key or paste it into chat.
    python scripts/test_lumen.py
    python scripts/run_lumen_pilot.py --model glm-5.3 --limit 1
    python scripts/run_lumen_drg_pilot.py        # --group-only rebuilds without new calls
+   python scripts/run_pipeline.py --model glm-5.3 --prompt neutral --limit 50
    ```
 
    Both runners skip records already saved in their output, so a rerun continues instead of

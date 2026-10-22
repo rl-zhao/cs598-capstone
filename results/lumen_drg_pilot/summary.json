@@ -52,5 +52,11 @@
       "OK": 5
     }
   },
+  "token_usage": {
+    "responses": 5,
+    "prompt_tokens": 22899,
+    "completion_tokens": 9202,
+    "total_tokens": 32101
+  },
   "request_attempts": 5
 }

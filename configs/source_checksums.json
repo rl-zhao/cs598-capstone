@@ -1,0 +1,21 @@
+{
+  "description": "PhysioNet-published SHA-256 of the MIMIC-IV 2.2 and MIMIC-IV-Note 2.2 files the cohort is built from.",
+  "versions": {
+    "mimic4": "MIMIC-IV 2.2",
+    "mimic4-notes": "MIMIC-IV-Note 2.2"
+  },
+  "datasets": {
+    "mimic4": {
+      "hosp/admissions.csv.gz": "a68685e2ce8742eb98ed9ed20c9f40a4f97549bbc27f330e2131a5aed37142a1",
+      "hosp/patients.csv.gz": "067cb98b9e8ce510781f3da69efff5f02b5a98d47d3431fe8784a9ea55aad5f3",
+      "hosp/diagnoses_icd.csv.gz": "4e54d1a43f685ecca4d53577b006a49f85d9be3c51b56a7c8cb77851c7b3ca8d",
+      "hosp/procedures_icd.csv.gz": "9e871c81aaf046718bb5f38f50ce123fd08fc0d3905fff42380fa2abc7d7032c",
+      "hosp/drgcodes.csv.gz": "9e117e6330eedbe0a6d110329230587c6c5d4b81b8da03ccf13caf774a11653e",
+      "hosp/d_icd_diagnoses.csv.gz": "d77b8e277aa43459123a638235e130becb41cf219d4de3953b07338396b23f39",
+      "hosp/d_icd_procedures.csv.gz": "aecde5377e77b9756c4f38a90c53e3263dc2f7e82771794488a8bdc03183662b"
+    },
+    "mimic4-notes": {
+      "note/discharge.csv.gz": "27bc552edaf81c2af322040cb7e8eb36417173b23c79405bb92fcf73bef2dbc5"
+    }
+  }
+}

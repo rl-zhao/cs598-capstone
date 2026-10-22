@@ -1,0 +1,15 @@
+{
+  "description": "SHA-256 of the first N samples (sample_order) from notebooks/llm_sample.ipynb with default parameters; hashes only, no identifiers.",
+  "first5": {
+    "inputs": "c1aaf4e3e39b7a1c57e976edef9e4506bd3653e766ba9628f23dc90a4a8403bf",
+    "references": "1a066827970019f91cd8d69f24d36ca4c153434a1fc5370711faf39bfad277da"
+  },
+  "first50": {
+    "inputs": "47476581013044331d6dcaaafc10f7c7a2759e86b24c7ee5e7611ec370685899",
+    "references": "e01ea34ac8d707512d7892c9f4297d4fcef6fe917807aace769bc7741c54df10"
+  },
+  "first500": {
+    "inputs": "8521210c6b8541e097d3b50858b30848c51cb0509c3ea9606459f235e1eb3082",
+    "references": "7e819a19cccce4125cd42cc003800f828170cf52912f660b4788b3365f3d9e17"
+  }
+}

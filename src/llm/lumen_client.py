@@ -11,68 +11,14 @@ from openai import (
 )
 
 from .api_key import load_api_key
+from .prompts import PROMPTS, REASONING_OPTIONS
 
 
 BASE_URL = "https://lumen.ncsa.illinois.edu/v1"
 MODEL = "glm-5.3"
 
 
-SYSTEM_PROMPT = """
-You are assisting with a research project on automated inpatient
-medical coding.
-
-Given only the clinical evidence supplied in the patient record,
-identify ICD-10-CM diagnosis codes and ICD-10-PCS procedure codes
-that are supported by the documentation, using the FY 2026 code sets.
-
-Select exactly one principal diagnosis: the condition established
-after study to be chiefly responsible for occasioning the admission.
-List every other reportable diagnosis as a secondary diagnosis.
-
-Do not invent clinical facts that are not present in the record.
-If the evidence for a code is insufficient, list it under
-"uncertain_codes" instead; uncertain codes are not reported.
-
-For every reported code, provide:
-1. the code (complete, billable, with or without the dot)
-2. a short description
-3. evidence: short verbatim quotes from the clinical record
-4. a confidence score from 0 to 1
-
-Return only valid JSON using this structure:
-
-{
-  "principal_diagnosis": {
-    "code": "...",
-    "description": "...",
-    "evidence": ["..."],
-    "confidence": 0.0
-  },
-  "secondary_diagnoses": [
-    {
-      "code": "...",
-      "description": "...",
-      "evidence": ["..."],
-      "confidence": 0.0
-    }
-  ],
-  "procedures": [
-    {
-      "code": "...",
-      "description": "...",
-      "evidence": ["..."],
-      "confidence": 0.0
-    }
-  ],
-  "uncertain_codes": [
-    {
-      "code": "...",
-      "description": "...",
-      "reason": "..."
-    }
-  ]
-}
-""".strip()
+SYSTEM_PROMPT = PROMPTS["neutral"]
 
 
 def get_client(env_file: Path | None = None) -> OpenAI:
@@ -130,6 +76,8 @@ def code_encounter(
     max_retries: int = 5,
     model: str = MODEL,
     client: OpenAI | None = None,
+    system_prompt: str = SYSTEM_PROMPT,
+    extra_body: dict | None = REASONING_OPTIONS["glm-low"],
 ) -> dict:
     client = client if client is not None else get_client()
 
@@ -140,7 +88,7 @@ def code_encounter(
                 messages=[
                     {
                         "role": "system",
-                        "content": SYSTEM_PROMPT,
+                        "content": system_prompt,
                     },
                     {
                         "role": "user",
@@ -149,10 +97,7 @@ def code_encounter(
                 ],
                 temperature=0,
                 max_tokens=8000,
-                extra_body={
-                    "thinking": {"type": "enabled"},
-                    "reasoning_effort": "low",
-                },
+                extra_body=extra_body,
             )
 
             raw_text = response.choices[0].message.content

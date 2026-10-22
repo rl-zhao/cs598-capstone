@@ -231,6 +231,22 @@ Rate/quota errors require checking the account limits. For unsupported `thinking
 `reasoning_effort` options, inspect the selected model's supported request format before changing
 `code_encounter`. Never include keys, row-level logs, or generated clinical text in shared diagnostics.
 
+#### Configurable end-to-end runner (`scripts/run_pipeline.py`)
+
+Same steps and safeguards as the pilot (shared `evaluate`, ledger, lock, no retries) for the
+first `--limit` admissions, any `--model`, and a prompt condition from `src/llm/prompts.py`
+(`--prompt`) or `--prompt-file`. `--reasoning none` omits GLM's `thinking` options for other
+models. Each run name (`<model>__<condition>__first<N>`) has its own ledger in
+`../data/derived/llm_eval/runs/<run-name>/` and aggregate output in `results/pipeline/<run-name>/`;
+a new name means new paid requests. Never change the `neutral` prompt text (manifests pin its
+hash; `tests/test_pipeline.py` checks it): add a new condition instead.
+
+Before any request, a preflight (`src/evaluation/preflight.py`) prints a SHA-256 check of the MIMIC
+v2.2 source files (`configs/source_checksums.json`), the CMS files (`reference/README.md`), the prompt
+(`configs/prompt_checksums.json`) and the first-N sample (`configs/sample_fingerprints.json`, N = 5,
+50, 500), and stops on any mismatch. Update a pinned value only for a deliberate change (new data
+version, new prompt condition, regenerated sample), and say so in the commit.
+
 ### 5. CMS grouping (`scripts/run_cms_grouper.py`, `src/grouper/cms.py`)
 
 Implemented and run on the processed reference cohort using the official CMS FY 2026 V43.0 R0

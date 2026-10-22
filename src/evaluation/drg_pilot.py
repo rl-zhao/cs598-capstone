@@ -1,4 +1,7 @@
-"""Local five-admission GLM-to-CMS pilot; only summaries leave derived data.
+"""LLM coding runs grouped with CMS V43; only summaries leave derived data.
+
+Used by the five-admission pilot (``scripts/run_lumen_drg_pilot.py``) and the
+configurable runner (``scripts/run_pipeline.py``).
 
 The original clinical prompt is used unchanged. Generated codes the grouper does
 not recognize are removed before regrouping. MIMIC's reference codes, regrouped
@@ -16,12 +19,13 @@ import hashlib
 import json
 import os
 from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Callable, Mapping
 
 from data.icd10_analysis import normalize_code, normalize_drg
 from evaluation.code_validation import extract_coding
-from grouper.cms import INPUT_HEADER
+from grouper.cms import INPUT_HEADER, run_grouper
 
 
 ADMISSIONS = 5
@@ -41,21 +45,23 @@ def _jsonl(path: Path):
                 yield json.loads(line)
 
 
-def load_five_samples(inputs_path: Path, references_path: Path) -> list[dict]:
-    """Read the first five interleaved samples locally, without logging rows."""
+def load_samples(inputs_path: Path, references_path: Path, count: int) -> list[dict]:
+    """Read the first ``count`` interleaved samples locally, without logging rows."""
+    if count < 1:
+        raise ValueError("A run needs at least one sample")
     inputs: list[dict] = []
     for row in _jsonl(inputs_path):
         inputs.append(row)
-        if len(inputs) == ADMISSIONS:
+        if len(inputs) == count:
             break
-    if len(inputs) != ADMISSIONS:
-        raise ValueError("The pilot requires five sample inputs")
+    if len(inputs) != count:
+        raise ValueError(f"The run requires {count} sample inputs")
     identifiers = {row.get("sample_id") for row in inputs}
     admission_ids = {str(row.get("hadm_id", "")) for row in inputs}
-    if len(identifiers) != ADMISSIONS or None in identifiers or "" in identifiers:
+    if len(identifiers) != count or None in identifiers or "" in identifiers:
         raise ValueError("Sample identifiers must be nonempty and unique")
-    if len(admission_ids) != ADMISSIONS or "" in admission_ids:
-        raise ValueError("The selected samples must represent five distinct admissions")
+    if len(admission_ids) != count or "" in admission_ids:
+        raise ValueError("The selected samples must represent distinct admissions")
     orders = [row.get("sample_order") for row in inputs]
     if any(not isinstance(order, int) for order in orders) or orders != sorted(set(orders)):
         raise ValueError("Sample inputs must be stored in unique ascending sample_order")
@@ -86,18 +92,34 @@ def load_five_samples(inputs_path: Path, references_path: Path) -> list[dict]:
     return samples
 
 
-def bind_run(run_dir: Path, samples: list[dict], model: str, prompt: str) -> None:
-    """Prevent a resumed run from silently changing records, prompt, or model."""
+def load_five_samples(inputs_path: Path, references_path: Path) -> list[dict]:
+    """The fixed five-admission pilot selection."""
+    return load_samples(inputs_path, references_path, ADMISSIONS)
+
+
+def bind_run(
+    run_dir: Path,
+    samples: list[dict],
+    model: str,
+    prompt: str,
+    condition: str = "existing_base_prompt",
+    budget: int = ADMISSIONS,
+    comparison: str = "recorded MIMIC HCFA MS-DRG",
+    settings: Mapping[str, object] | None = None,
+) -> None:
+    """Prevent a resumed run from silently changing records, prompt, model, or settings."""
     digest = lambda value: hashlib.sha256(value.encode("utf-8")).hexdigest()
     manifest = {
         "model": model,
-        "condition": "existing_base_prompt",
-        "request_budget": ADMISSIONS,
+        "condition": condition,
+        "request_budget": budget,
         "prompt_sha256": digest(prompt),
         "samples_sha256": digest(json.dumps(samples, sort_keys=True, ensure_ascii=False)),
         "automatic_request_retries": 0,
-        "comparison": "recorded MIMIC HCFA MS-DRG",
+        "comparison": comparison,
     }
+    if settings is not None:
+        manifest["settings"] = dict(settings)
     path = run_dir / "manifest.json"
     if path.exists():
         if json.loads(path.read_text(encoding="utf-8")) != manifest:
@@ -115,7 +137,7 @@ def _append_event(path: Path, event: dict) -> None:
         os.fsync(handle.fileno())
 
 
-def read_events(run_dir: Path) -> tuple[set[str], dict[str, dict]]:
+def read_events(run_dir: Path, budget: int = ADMISSIONS) -> tuple[set[str], dict[str, dict]]:
     attempts: set[str] = set()
     outcomes: dict[str, dict] = {}
     path = run_dir / "generation_events.jsonl"
@@ -132,18 +154,22 @@ def read_events(run_dir: Path) -> tuple[set[str], dict[str, dict]]:
                 outcomes[sample_id] = row
             else:
                 raise ValueError("Unknown generation ledger event")
-    if len(attempts) > ADMISSIONS:
-        raise ValueError("The five-request budget has already been exceeded")
+    if len(attempts) > budget:
+        raise ValueError("The request budget has already been exceeded")
     return attempts, outcomes
 
 
-def generate_five(
-    samples: list[dict], run_dir: Path, call: Callable[[dict], dict]
+def generate(
+    samples: list[dict], run_dir: Path, call: Callable[[dict], dict], budget: int | None = None,
 ) -> dict[str, dict]:
-    """Reserve each call durably; ambiguous or failed calls are never retried."""
-    if len(samples) != ADMISSIONS:
-        raise ValueError("Only a five-admission run is supported")
-    attempts, outcomes = read_events(run_dir)
+    """Reserve each call durably; ambiguous or failed calls are never retried.
+
+    The budget is the number of samples: each sample gets at most one request, ever.
+    """
+    budget = len(samples) if budget is None else budget
+    if len(samples) != budget:
+        raise ValueError("The run budget must equal the number of selected samples")
+    attempts, outcomes = read_events(run_dir, budget)
     selected_ids = {sample["input_record"]["sample_id"] for sample in samples}
     if not attempts.issubset(selected_ids):
         raise ValueError("Generation ledger contains other samples")
@@ -155,7 +181,7 @@ def generate_five(
             continue
         _append_event(event_path, {"event": "request_reserved", "sample_id": sample_id})
         attempts.add(sample_id)
-        print(f"Lumen request {index}/{ADMISSIONS} started.", flush=True)
+        print(f"Lumen request {index}/{budget} started.", flush=True)
         try:
             result = call({"input": record["input"]})
             event = {"event": "outcome", "sample_id": sample_id, "result": result}
@@ -169,8 +195,43 @@ def generate_five(
             }
         _append_event(event_path, event)
         outcomes[sample_id] = event
-        print(f"Lumen request {index}/{ADMISSIONS} recorded.", flush=True)
+        print(f"Lumen request {index}/{budget} recorded.", flush=True)
     return outcomes
+
+
+def generate_five(samples: list[dict], run_dir: Path, call: Callable[[dict], dict]) -> dict[str, dict]:
+    """The fixed five-admission pilot: exactly five requests."""
+    if len(samples) != ADMISSIONS:
+        raise ValueError("Only a five-admission run is supported")
+    return generate(samples, run_dir, call, ADMISSIONS)
+
+
+def usage_totals(outcomes: Mapping[str, dict]) -> dict[str, int]:
+    """Aggregate token usage of the recorded responses."""
+    totals = {"responses": 0, "prompt_tokens": 0, "completion_tokens": 0}
+    for outcome in outcomes.values():
+        usage = (outcome.get("result") or {}).get("usage") or {}
+        if outcome.get("result") is not None:
+            totals["responses"] += 1
+        totals["prompt_tokens"] += usage.get("prompt_tokens") or 0
+        totals["completion_tokens"] += usage.get("completion_tokens") or 0
+    totals["total_tokens"] = totals["prompt_tokens"] + totals["completion_tokens"]
+    return totals
+
+
+@contextmanager
+def run_lock(run_dir: Path):
+    """Exclusive lock so two processes never spend the same run's budget."""
+    lock_path = run_dir / ".run.lock"
+    try:
+        handle = os.open(lock_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    except FileExistsError:
+        raise RuntimeError("This run is locked; check for an active process before removing a stale lock") from None
+    os.close(handle)
+    try:
+        yield
+    finally:
+        lock_path.unlink()
 
 
 def prepare_generated_claims(
@@ -320,6 +381,8 @@ def compare_drgs(
     reference_path: Path | None,
     weights: Mapping[str, float | None],
     removed: Mapping[str, Mapping[str, int]] | None = None,
+    model: str = "glm-5.3",
+    condition: str = "existing_base_prompt",
 ) -> tuple[list[dict], dict]:
     """Return private admission comparisons and a strictly aggregate summary.
 
@@ -389,8 +452,8 @@ def compare_drgs(
             "reference_status": ref_state,
         })
     summary = {
-        "model": "glm-5.3",
-        "prompt_condition": "existing_base_prompt",
+        "model": model,
+        "prompt_condition": condition,
         "admissions": len(samples),
         **{key: counts[key] for key in (
             "generated_grouped_ok", "reference_grouped_ok", "comparable",
@@ -417,6 +480,62 @@ def compare_drgs(
     return rows, summary
 
 
+def evaluate(
+    samples: list[dict],
+    outcomes: Mapping[str, dict],
+    run_dir: Path,
+    classes_dir: Path,
+    library_dir: Path,
+    weights: Mapping[str, float | None],
+    model: str,
+    condition: str,
+) -> tuple[list[dict], dict, list[dict]]:
+    """Group generated and reference codes and compare them.
+
+    Returns the primary rows (model diagnoses + MIMIC procedures), the summary
+    (primary at the top level, model procedures under ``with_model_procedures``),
+    and the secondary rows. All row-level files stay in ``run_dir``.
+    """
+    claims_path = run_dir / "generated_claims.tsv"
+    unfiltered_grouper_path = run_dir / "generated_grouper_output_unfiltered.tsv"
+    filtered_claims_path = run_dir / "generated_claims_filtered.tsv"
+    grouper_path = run_dir / "generated_grouper_output.tsv"
+    states = prepare_generated_claims(samples, outcomes, claims_path)
+    submitted = sum(state == "submitted_to_grouper" for state in states.values())
+    removed: dict[str, dict[str, int]] = {}
+    if submitted:
+        # Pass 1 finds the codes the grouper does not recognize; pass 2 groups without them.
+        run_grouper(classes_dir, library_dir, claims_path, unfiltered_grouper_path)
+        removed = filter_unrecognized_codes(claims_path, unfiltered_grouper_path, filtered_claims_path)
+        run_grouper(classes_dir, library_dir, filtered_claims_path, grouper_path)
+    # MIMIC's reference codes, regrouped with the same V43 settings, are the comparator.
+    reference_claims_path = run_dir / "reference_claims.tsv"
+    reference_grouper_path = run_dir / "reference_grouper_output.tsv"
+    prepare_reference_claims(samples, reference_claims_path)
+    run_grouper(classes_dir, library_dir, reference_claims_path, reference_grouper_path)
+    # Primary measure: the model's diagnoses with MIMIC's procedure codes. MIMIC-IV has no
+    # operative notes; the discharge summary names procedures without the detail ICD-10-PCS needs.
+    fixed_claims_path = run_dir / "generated_claims_fixed_procedures.tsv"
+    fixed_grouper_path = run_dir / "generated_grouper_output_fixed_procedures.tsv"
+    if submitted:
+        prepare_fixed_procedure_claims(samples, filtered_claims_path, fixed_claims_path)
+        run_grouper(classes_dir, library_dir, fixed_claims_path, fixed_grouper_path)
+    diagnosis_removals = {hadm: {**counts, "procedures": 0} for hadm, counts in removed.items()}
+    rows, summary = compare_drgs(
+        samples, states, fixed_grouper_path if submitted else None, reference_grouper_path, weights,
+        diagnosis_removals, model=model, condition=condition,
+    )
+    # Secondary measure: the model's own procedure codes (unrecognized ones removed).
+    model_procedure_rows, model_procedure_summary = compare_drgs(
+        samples, states, grouper_path if submitted else None, reference_grouper_path, weights, removed,
+        model=model, condition=condition,
+    )
+    summary["procedures"] = PRIMARY_PROCEDURES
+    summary["with_model_procedures"] = {key: model_procedure_summary[key] for key in MODEL_PROCEDURE_KEYS}
+    summary["token_usage"] = usage_totals(outcomes)
+    return rows, summary, model_procedure_rows
+
+
 PROCEDURE_RATIONALE = (
     "Procedure codes are fixed to MIMIC's because MIMIC-IV has no operative notes. The discharge"
     " summary names the procedures performed but rarely gives the root operation, body part,"
@@ -433,6 +552,7 @@ def write_reports(
     rows: list[dict],
     summary: dict,
     model_procedure_rows: list[dict] | None = None,
+    title: str = "Five-admission GLM base-prompt pilot",
 ) -> None:
     """Private admission-level files in ``run_dir``; aggregate-only files in ``results_dir``.
 
@@ -487,7 +607,8 @@ def write_reports(
     results_dir.mkdir(parents=True, exist_ok=True)
     (results_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     report = [
-        "# Five-admission GLM base-prompt pilot", "",
+        f"# {title}", "",
+        f'Model `{summary["model"]}`, prompt condition `{summary["prompt_condition"]}`.', "",
         "GLM-generated ICD-10-CM codes were grouped with the official CMS V43 grouper, after removing"
         " secondary diagnoses the grouper did not recognize. MIMIC's reference codes for the same"
         " admissions were regrouped with the same settings and are the comparator; MIMIC's recorded"
@@ -508,6 +629,12 @@ def write_reports(
         f'| Unrecognized principal diagnoses | {summary["unrecognized_principal_diagnoses"]} |', "",
         weight_line(summary["weight_delta_vs_regrouped_reference"]), "",
     ]
+    usage = summary.get("token_usage")
+    if usage:
+        report += [
+            f'Token usage: {usage["total_tokens"]:,} total ({usage["prompt_tokens"]:,} prompt,'
+            f' {usage["completion_tokens"]:,} completion) over {usage["responses"]} responses.', "",
+        ]
     secondary = summary.get("with_model_procedures")
     if secondary:
         report += [
