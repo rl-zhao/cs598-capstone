@@ -8,7 +8,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from evaluation.preflight import (
-    check_files, parse_checksum_lines, print_report, reference_checksums, run_preflight, sample_fingerprints,
+    check_files, parse_checksum_lines, print_report, prompt_checks, recorded_sample_sizes, reference_checksums,
+    run_preflight, sample_fingerprints,
 )
 from test_drg_pilot import synthetic_samples
 
@@ -72,6 +73,18 @@ class PreflightTests(unittest.TestCase):
             self.assertEqual(statuses["neutral"], "MISMATCH")
             statuses = {check.name: check.status for check in run_preflight(repo, mimic, samples[:3], "new", "p")}
             self.assertEqual((statuses["new"], statuses["first 3 inputs"]), ("NOT RECORDED", "NOT RECORDED"))
+
+
+    def test_standalone_parts_cover_every_recorded_prompt_and_size(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            (repo / "configs").mkdir()
+            (repo / "configs" / "prompt_checksums.json").write_text(json.dumps({"neutral": sha(b"prompt")}))
+            (repo / "configs" / "sample_fingerprints.json").write_text(json.dumps(
+                {"description": "x", "first50": {}, "first5": {}, "first500": {}}))
+            self.assertEqual(recorded_sample_sizes(repo), [5, 50, 500])
+            statuses = [c.status for c in prompt_checks(repo, {"neutral": "prompt", "revenue": "new"})]
+            self.assertEqual(statuses, ["OK", "NOT RECORDED"])
 
 
 if __name__ == "__main__":

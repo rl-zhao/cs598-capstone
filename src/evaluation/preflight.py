@@ -89,6 +89,42 @@ def check_value(group: str, name: str, actual: str, expected: str | None) -> Che
     return Check(group, name, "OK" if actual == expected else "MISMATCH", actual[:12])
 
 
+def _config(repo_root: Path, name: str) -> dict:
+    return json.loads((repo_root / "configs" / name).read_text(encoding="utf-8"))
+
+
+def source_checks(repo_root: Path, mimic_root: Path) -> list[Check]:
+    """MIMIC source files against the pinned v2.2 hashes, and the CMS reference files."""
+    checks: list[Check] = []
+    for dataset, files in _config(repo_root, "source_checksums.json")["datasets"].items():
+        checks += check_files(f"MIMIC source ({dataset})", files, mimic_root / dataset)
+    checks += check_files("CMS reference", reference_checksums(repo_root / "reference" / "README.md"),
+                          repo_root / "reference")
+    return checks
+
+
+def prompt_checks(repo_root: Path, prompts: Mapping[str, str]) -> list[Check]:
+    """Each prompt condition against its pinned hash."""
+    expected = _config(repo_root, "prompt_checksums.json")
+    return [check_value("Prompt", name, sha256_text(text), expected.get(name)) for name, text in prompts.items()]
+
+
+def sample_checks(repo_root: Path, samples: list[dict]) -> list[Check]:
+    """The first-N sample against its pinned fingerprints."""
+    expected = _config(repo_root, "sample_fingerprints.json").get(f"first{len(samples)}", {})
+    actual = sample_fingerprints(samples)
+    return [
+        check_value("Sample", f"first {len(samples)} {part}", actual[part], expected.get(part))
+        for part in ("inputs", "references")
+    ]
+
+
+def recorded_sample_sizes(repo_root: Path) -> list[int]:
+    """Sample sizes with pinned fingerprints, ascending."""
+    keys = _config(repo_root, "sample_fingerprints.json")
+    return sorted(int(key[len("first"):]) for key in keys if key.startswith("first"))
+
+
 def run_preflight(
     repo_root: Path,
     mimic_root: Path,
@@ -96,21 +132,12 @@ def run_preflight(
     condition: str,
     prompt: str,
 ) -> list[Check]:
-    configs = repo_root / "configs"
-    sources = json.loads((configs / "source_checksums.json").read_text(encoding="utf-8"))
-    checks: list[Check] = []
-    for dataset, files in sources["datasets"].items():
-        checks += check_files(f"MIMIC source ({dataset})", files, mimic_root / dataset)
-    checks += check_files("CMS reference", reference_checksums(repo_root / "reference" / "README.md"),
-                          repo_root / "reference")
-    expected_prompts = json.loads((configs / "prompt_checksums.json").read_text(encoding="utf-8"))
-    checks.append(check_value("Prompt", condition, sha256_text(prompt), expected_prompts.get(condition)))
-    recorded = json.loads((configs / "sample_fingerprints.json").read_text(encoding="utf-8"))
-    expected = recorded.get(f"first{len(samples)}", {})
-    actual = sample_fingerprints(samples)
-    for part in ("inputs", "references"):
-        checks.append(check_value("Sample", f"first {len(samples)} {part}", actual[part], expected.get(part)))
-    return checks
+    """Every check for one run: sources, its prompt, and its sample."""
+    return (
+        source_checks(repo_root, mimic_root)
+        + prompt_checks(repo_root, {condition: prompt})
+        + sample_checks(repo_root, samples)
+    )
 
 
 def print_report(checks: list[Check]) -> bool:

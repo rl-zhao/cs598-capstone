@@ -18,6 +18,7 @@ are committed.
 │   │   └── playground.ipynb         # code-frequency exploration
 │   ├── scripts/
 │   │   ├── analyze_icd10.py         # aggregate code, DRG and CC/MCC analysis
+│   │   ├── preflight.py             # SHA-256 check that your inputs match the pinned ones
 │   │   ├── run_cms_grouper.py       # CMS V43 grouping of MIMIC's reference coding
 │   │   ├── run_lumen_pilot.py       # LLM coding on Lumen (generation only)
 │   │   ├── run_lumen_drg_pilot.py   # five GLM calls -> CMS grouper -> DRG comparison
@@ -73,7 +74,8 @@ the key or paste it into chat.
    python scripts/run_cms_grouper.py
    ```
 
-3. LLM coding on Lumen:
+3. LLM coding on Lumen (`run_pipeline.py` runs the preflight itself; run it alone with
+   `python scripts/preflight.py`):
 
    ```bash
    python scripts/test_lumen.py

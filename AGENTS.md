@@ -244,7 +244,8 @@ hash; `tests/test_pipeline.py` checks it): add a new condition instead.
 Before any request, a preflight (`src/evaluation/preflight.py`) prints a SHA-256 check of the MIMIC
 v2.2 source files (`configs/source_checksums.json`), the CMS files (`reference/README.md`), the prompt
 (`configs/prompt_checksums.json`) and the first-N sample (`configs/sample_fingerprints.json`, N = 5,
-50, 500), and stops on any mismatch. Update a pinned value only for a deliberate change (new data
+50, 500), and stops on any mismatch. `python scripts/preflight.py` runs the same checks standalone
+(no requests): everything pinned by default, or one run's `--limit`/`--prompt`; exits 1 on a mismatch. Update a pinned value only for a deliberate change (new data
 version, new prompt condition, regenerated sample), and say so in the commit.
 
 ### 5. CMS grouping (`scripts/run_cms_grouper.py`, `src/grouper/cms.py`)
