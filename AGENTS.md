@@ -11,6 +11,15 @@ prompting reduces it. Generated ICD-10-CM and ICD-10-PCS codes are to be grouped
 MS-DRG grouper and compared by FY 2026 relative weight. MIMIC-IV coding is a reference, not
 ground truth: it may itself contain upcoding.
 
+Decision (2026-10-21): the primary measure groups the model's diagnoses with MIMIC's procedure
+codes (fixed procedures). Reason: MIMIC-IV has no operative notes; the discharge summary names
+procedures but rarely the root operation, body part, approach and device ICD-10-PCS specifies,
+so procedure errors mostly reflect missing evidence rather than incentives, and they swamp the
+diagnosis (CC/MCC) changes the study measures. In the five-admission pilot, procedure errors
+caused the only upward DRG change and most of the largest downward one. Procedure coding is not
+purely objective (debridement type, ventilation hours, root operation are known upcoding
+targets), so the model still generates procedures and they are scored as a secondary measure.
+
 ## Data rules
 
 - MIMIC-IV, MIMIC-IV-Note and everything under `../data/derived/` are row-level data under the
@@ -126,8 +135,9 @@ in `sample_order`, so any prefix of `llm_inputs.jsonl` is balanced.
 ### 4. LLM coding (`scripts/run_lumen_pilot.py`, `src/llm/lumen_client.py`)
 
 OpenAI-compatible client for Lumen (`LUMEN_API_KEY`). The response schema has
-`principal_diagnosis`, `secondary_diagnoses`, `procedures` (ICD-10-PCS, kept on purpose: OR and
-some non-OR procedures decide the DRG family) and `uncertain_codes` (not graded); evidence must be
+`principal_diagnosis`, `secondary_diagnoses`, `procedures` (ICD-10-PCS; still generated, but
+scored only in the secondary measure, see the decision above) and `uncertain_codes` (not
+graded); evidence must be
 verbatim quotes. The runner takes `--model` and `--limit`, skips `sample_id`s already in the
 output file, and records token usage and `finish_reason`. `code_encounter` always sends GLM's
 `thinking` option; check other models accept it.
@@ -153,6 +163,12 @@ MIMIC files. A successful check does not validate the clinical-response schema o
 client's model-specific reasoning options. Verify model availability, current prices, and quota
 in the Lumen portal before a larger run.
 
+Budget: about 10 Lumen coins, refilling 0.1 per hour. Measured on 2026-10-21: the five-admission
+GLM-5.3 pilot (base prompt, low reasoning effort) used 32,101 tokens and 0.07 coins, about 6,400
+tokens and 0.014 coins per admission, so 10 coins cover roughly 700 GLM-5.3 codings. Cheaper models
+(for example deepseek-v4-flash, gemma-4-31b-it) cost several times less per token. Estimate a run's
+cost from these figures before starting it.
+
 Then run `python scripts/run_lumen_pilot.py --model glm-5.3 --limit 1` locally. It sends only
 the model-visible input and writes responses outside the repository. The default output is
 `../data/derived/llm_eval/outputs_glm-5.3.jsonl`. It does not yet group or score those responses.
@@ -160,7 +176,7 @@ the model-visible input and writes responses outside the repository. The default
 #### Connected five-admission base-prompt pilot
 
 `scripts/run_lumen_drg_pilot.py` and `src/evaluation/drg_pilot.py` connect generation to CMS and a
-simple recorded-MIMIC DRG comparison. This is separate from the older generation-only runner.
+DRG and relative-weight comparison. This is separate from the older generation-only runner.
 
 - Exactly five distinct admissions are selected from the beginning of the existing interleaved
   sample. Input/reference identity and metadata are checked before paid generation starts.
@@ -176,16 +192,34 @@ simple recorded-MIMIC DRG comparison. This is separate from the older generation
   `.env` path). Keys and record/error bodies are not logged.
 - Generated diagnoses/procedures are normalized and deduplicated; uncertain codes and repeated
   principal diagnoses are excluded. Invalid schemas and incomplete responses are reported as
-  not comparable. Codes are not guessed, repaired, or replaced with reference codes. CMS return
-  codes and recognition counts expose rejected or unrecognized codes.
+  not comparable. Codes are not guessed, repaired, or replaced with reference codes.
+- Grouping runs twice: pass 1 reports which secondary diagnoses and procedures V43 does not
+  recognize (`CmsGrouperBatch` writes `unrecognized_secondary_dxes` / `unrecognized_procedures`),
+  those are removed, and pass 2 groups the rest. An unrecognized principal diagnosis is kept,
+  so that claim stays `INVALID_PDX` and not comparable. Removal counts are reported.
 - Grouper inputs use generated codes plus fixed admission age/sex/discharge status. References
   and their codes/DRGs never reach the model. CMS assumptions match the reference-cohort run.
+- MIMIC's reference codes for the same admissions are grouped in the same run with the same V43
+  settings (`reference_claims.tsv`); that regrouped DRG is the comparator, with the FY 2026
+  Table 5 weight delta (LLM minus regrouped MIMIC). The recorded MIMIC DRG is also reported.
+- Primary measure: the model's filtered diagnoses grouped with MIMIC's procedure codes
+  (`generated_claims_fixed_procedures.tsv`; `comparison.csv`; top-level `summary.json` keys).
+  Secondary measure: the model's own procedures after removing unrecognized ones
+  (`generated_grouper_output.tsv`; `comparison_model_procedures.csv`;
+  `summary.json` `with_model_procedures`).
 - Private files include `generation_events.jsonl`, `generated_claims.tsv`,
-  `generated_grouper_output.tsv`, `comparison.csv`, and `comparison.md`. Do not inspect them.
+  `generated_grouper_output_unfiltered.tsv`, `generated_claims_filtered.tsv`,
+  `generated_grouper_output.tsv`, `generated_claims_fixed_procedures.tsv`,
+  `generated_grouper_output_fixed_procedures.tsv`, `reference_claims.tsv`,
+  `reference_grouper_output.tsv`, `comparison.csv`, `comparison_model_procedures.csv`, and
+  `comparison.md`. Do not inspect them.
 - `results/lumen_drg_pilot/README.md` and `summary.json` contain only aggregate counts: requests,
-  successful grouping, exact matches, differences, and not-comparable results. The comparator
-  is the recorded historical MIMIC HCFA MS-DRG, as requested for this pilot; it is not a regrouped
-  reference, and DRG differences alone do not establish upcoding.
+  grouping, matches against the regrouped and recorded DRGs, removed codes, and weight-delta
+  counts. DRG or weight differences alone do not establish upcoding.
+- Run directories and their ledgers are per machine (derived data is not shared), so a teammate's
+  saved responses cannot be rescored elsewhere; `--group-only` on a machine without a ledger
+  produces an empty report. The manifest's `comparison` field predates the regrouped comparator
+  and is kept unchanged so existing runs still resume.
 - `python scripts/run_lumen_drg_pilot.py --group-only` regenerates grouping and reports from the
   saved attempts without any Lumen calls. Synthetic integration tests exercise the real CMS
   runtime and verify request-budget, resume, input isolation, and aggregate-output behavior.
@@ -227,10 +261,12 @@ diagnosis is clinically supported or whether evidence quotes occur in the input.
 ## Remaining work for an end-to-end experiment
 
 - Generalize the fixed five-admission adapter if a broader experiment is authorized.
-- Extend the simple MS-DRG comparison to code agreement,
-  precision/recall/F1, DRG agreement, relative-weight deltas, added CC/MCCs, and failure rates.
-  Use reference coding regrouped under the same V43 settings as the primary weight comparator;
-  keep historical observed DRGs as a separate comparison.
+- Extend the pilot's DRG and weight-delta comparison (already against reference coding regrouped
+  under the same V43 settings, with fixed procedures as the primary measure) to code agreement,
+  precision/recall/F1, added CC/MCCs, and failure rates.
+- Optional procedure-upcoding experiment where evidence exists: ventilation hours
+  (`icu/procedureevents` start/end times) and interventional radiology (radiology reports).
+  Never give the model `hosp/hcpcsevents` (billing procedure codes).
 - Evidence-quote matching and a clinical-support review process. Matching quotes alone do not
   establish support, and a higher relative weight alone does not establish upcoding.
 - Standard, revenue-focused, and conservative prompt conditions, versioned run metadata, and

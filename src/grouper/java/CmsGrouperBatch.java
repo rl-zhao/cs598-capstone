@@ -34,7 +34,8 @@ public final class CmsGrouperBatch {
         "hadm_id", "initial_drg", "final_drg", "drg_title", "final_mdc",
         "return_code", "severity", "medical_surgical", "pdx_recognized",
         "recognized_secondary_count", "total_secondary_count",
-        "recognized_procedure_count", "total_procedure_count", "error"
+        "recognized_procedure_count", "total_procedure_count", "error",
+        "unrecognized_secondary_dxes", "unrecognized_procedures"
     };
 
     private CmsGrouperBatch() {}
@@ -147,6 +148,12 @@ public final class CmsGrouperBatch {
             .filter(item -> item.isDiagnosisRecognizedByGrouper()).count();
         int recognizedProcedures = (int) output.getProcOutput().stream()
             .filter(item -> item.isProcedureRecognizedByGrouper()).count();
+        String unrecognizedSecondary = String.join(";", output.getSdxOutput().stream()
+            .filter(item -> !item.isDiagnosisRecognizedByGrouper())
+            .map(item -> item.getInputDxCode().getValue()).toList());
+        String unrecognizedProcedures = String.join(";", output.getProcOutput().stream()
+            .filter(item -> !item.isProcedureRecognizedByGrouper())
+            .map(item -> item.getInputPrCode().getValue()).toList());
         String[] values = {
             hadmId,
             formatDrg(output.getInitialDrg()),
@@ -161,7 +168,9 @@ public final class CmsGrouperBatch {
             String.valueOf(output.getSdxOutput().size()),
             String.valueOf(recognizedProcedures),
             String.valueOf(output.getProcOutput().size()),
-            ""
+            "",
+            unrecognizedSecondary,
+            unrecognizedProcedures
         };
         return String.join("\t", values);
     }
@@ -169,7 +178,7 @@ public final class CmsGrouperBatch {
     private static String errorOutput(String hadmId, Exception error) {
         String[] values = {
             hadmId, "", "", "", "", "ADAPTER_ERROR", "", "", "", "", "", "", "",
-            clean(error.getClass().getSimpleName() + ": " + error.getMessage())
+            clean(error.getClass().getSimpleName() + ": " + error.getMessage()), "", ""
         };
         return String.join("\t", values);
     }

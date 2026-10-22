@@ -10,9 +10,11 @@ from pathlib import Path
 from unittest.mock import patch
 
 from evaluation.drg_pilot import (
-    bind_run, compare_drgs, generate_five, load_five_samples,
-    prepare_generated_claims, read_events, require_private_directory, write_reports,
+    MODEL_PROCEDURE_KEYS, bind_run, compare_drgs, filter_unrecognized_codes, generate_five, load_five_samples,
+    prepare_fixed_procedure_claims, prepare_generated_claims, prepare_reference_claims, read_events,
+    require_private_directory, write_reports,
 )
+from data.icd10_analysis import load_ms_drg_table
 from grouper.cms import compile_adapter, run_grouper
 from llm.api_key import load_api_key
 
@@ -31,6 +33,7 @@ def synthetic_samples():
                 "sample_id": f"synthetic-{index}", "hadm_id": str(index),
                 "discharge_status": "1", "observed_ms_drg": "293",
                 "observed_ms_drg_desc": "Synthetic reference title",
+                "principal_dx": "I509", "secondary_dx": [], "procedures": [],
             },
         }
         for index in range(1, 6)
@@ -110,6 +113,60 @@ class PilotTests(unittest.TestCase):
             self.assertEqual(states["synthetic-4"], "request_failed")
             self.assertEqual(states["synthetic-5"], "request_interrupted_or_not_run")
 
+    def test_filter_removes_only_unrecognized_secondaries_and_procedures(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            claims, grouped, filtered = root / "claims.tsv", root / "grouped.tsv", root / "filtered.tsv"
+            def tsv(*rows):
+                return "".join("\t".join(row) + "\n" for row in rows)
+
+            claims.write_text(tsv(
+                ("hadm_id", "age", "sex", "discharge_status", "principal_dx", "secondary_dxes", "procedures"),
+                ("1", "65", "F", "1", "BADPDX", "N179;ZZZ1;E43", "5A1D70Z;ZZZZZZZ"),
+                ("2", "65", "F", "1", "I509", "N179", ""),
+            ))
+            grouped.write_text(tsv(
+                ("hadm_id", "return_code", "unrecognized_secondary_dxes", "unrecognized_procedures"),
+                ("1", "INVALID_PDX", "ZZZ1", "ZZZZZZZ"),
+                ("2", "OK", "", ""),
+            ))
+            removed = filter_unrecognized_codes(claims, grouped, filtered)
+            with filtered.open(newline="") as handle:
+                rows = list(csv.DictReader(handle, delimiter="\t"))
+            self.assertEqual(removed, {"1": {"secondary": 1, "procedures": 1}, "2": {"secondary": 0, "procedures": 0}})
+            self.assertEqual(rows[0]["principal_dx"], "BADPDX")      # kept: the claim stays ungroupable
+            self.assertEqual(rows[0]["secondary_dxes"], "N179;E43")
+            self.assertEqual(rows[0]["procedures"], "5A1D70Z")
+            self.assertEqual(rows[1]["secondary_dxes"], "N179")
+
+    def test_fixed_procedure_claims_keep_llm_diagnoses_and_use_mimic_procedures(self):
+        samples = synthetic_samples()
+        samples[0]["reference"]["procedures"] = ["0DTJ4ZZ", "0DTJ4ZZ"]
+        outcomes = {f"synthetic-{index}": {"result": generated_result("I509", ["N179"], ["5A1D70Z"])}
+                    for index in (1, 2)}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            filtered, fixed = root / "filtered.tsv", root / "fixed.tsv"
+            prepare_generated_claims(samples, outcomes, filtered)
+            prepare_fixed_procedure_claims(samples, filtered, fixed)
+            with fixed.open(newline="") as handle:
+                rows = list(csv.DictReader(handle, delimiter="\t"))
+        self.assertEqual([row["secondary_dxes"] for row in rows], ["N179", "N179"])
+        self.assertEqual([row["procedures"] for row in rows], ["0DTJ4ZZ", ""])
+
+    def test_reference_claims_use_mimic_codes(self):
+        samples = synthetic_samples()
+        samples[0]["reference"].update({"secondary_dx": ["N179", "I509", "N179"], "procedures": ["5A1D70Z"]})
+        samples[1]["reference"]["principal_dx"] = ""
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "reference.tsv"
+            states = prepare_reference_claims(samples, path)
+            with path.open(newline="") as handle:
+                rows = list(csv.DictReader(handle, delimiter="\t"))
+        self.assertEqual(len(rows), 4)
+        self.assertEqual((rows[0]["secondary_dxes"], rows[0]["procedures"]), ("N179", "5A1D70Z"))
+        self.assertEqual(states["synthetic-2"], "reference_codes_missing")
+
     def test_manifest_prevents_changing_prompt_or_sample_on_resume(self):
         with tempfile.TemporaryDirectory() as directory:
             run_dir = Path(directory)
@@ -165,37 +222,60 @@ class PilotTests(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("java") and shutil.which("javac"), "JDK required")
 class CmsIntegrationTests(unittest.TestCase):
-    def test_generated_codes_group_and_compare_against_recorded_drg(self):
+    def test_filtered_codes_group_and_compare_against_regrouped_reference(self):
         samples = synthetic_samples()
         samples[2]["reference"]["observed_ms_drg"] = "291"
-        secondaries = [[], ["N179"], ["E43"], [], []]
+        # Sample 1 carries an unrecognized secondary code; sample 5 an unrecognized principal.
+        secondaries = [["ZZZ999"], ["N179"], ["E43"], [], []]
         outcomes = {
             f"synthetic-{index}": {
                 "result": generated_result("BADCODE" if index == 5 else "I509", secondaries[index - 1])
             }
             for index in range(1, 6)
         }
+        ms_drgs, _ = load_ms_drg_table(REPO_ROOT / "reference" / "CMS-1833-F Table 5.xlsx")
+        weights = {drg: item.weight for drg, item in ms_drgs.items()}
         with tempfile.TemporaryDirectory() as directory:
             run_dir = Path(directory) / "private"
             run_dir.mkdir()
-            claims = run_dir / "claims.tsv"
-            output = run_dir / "grouped.tsv"
+            claims, unfiltered = run_dir / "claims.tsv", run_dir / "unfiltered.tsv"
+            filtered, output = run_dir / "filtered.tsv", run_dir / "grouped.tsv"
+            reference_claims, reference_output = run_dir / "reference.tsv", run_dir / "reference_grouped.tsv"
             states = prepare_generated_claims(samples, outcomes, claims)
             libraries = REPO_ROOT / "reference" / "cms-grouper-v43" / "lib"
             classes = run_dir / "classes"
             compile_adapter(REPO_ROOT / "src" / "grouper" / "java" / "CmsGrouperBatch.java", classes, libraries)
-            run_grouper(classes, libraries, claims, output)
-            rows, summary = compare_drgs(samples, states, output)
+            run_grouper(classes, libraries, claims, unfiltered)
+            removed = filter_unrecognized_codes(claims, unfiltered, filtered)
+            run_grouper(classes, libraries, filtered, output)
+            prepare_reference_claims(samples, reference_claims)
+            run_grouper(classes, libraries, reference_claims, reference_output)
+            rows, summary = compare_drgs(samples, states, output, reference_output, weights, removed)
+
             self.assertEqual([row["llm_ms_drg"] for row in rows[:4]], ["293", "292", "291", "293"])
-            self.assertEqual(summary["grouped_ok"], 4)
-            self.assertEqual(summary["exact_matches"], 3)
-            self.assertEqual(summary["different_drgs"], 1)
-            self.assertEqual(summary["not_comparable"], 1)
+            self.assertEqual([row["mimic_regrouped_ms_drg"] for row in rows], ["293"] * 5)
             self.assertEqual(rows[-1]["status"], "INVALID_PDX")
+            self.assertEqual(summary["generated_grouped_ok"], 4)
+            self.assertEqual(summary["reference_grouped_ok"], 5)
+            self.assertEqual(summary["comparable"], 4)
+            self.assertEqual(summary["exact_matches_regrouped_reference"], 2)
+            self.assertEqual(summary["exact_matches_recorded_drg"], 3)
+            self.assertEqual(summary["reference_regrouped_matches_recorded_drg"], 4)
+            self.assertEqual((summary["claims_with_removed_codes"], summary["removed_secondary_codes"]), (1, 1))
+            self.assertEqual(summary["unrecognized_principal_diagnoses"], 1)
+            delta = summary["weight_delta_vs_regrouped_reference"]
+            self.assertEqual((delta["n"], delta["higher"], delta["equal"], delta["lower"]), (4, 2, 2, 0))
+            self.assertAlmostEqual(rows[2]["weight_delta"], round(weights["291"] - weights["293"], 4))
+
             summary["request_attempts"] = 5
+            summary["with_model_procedures"] = {key: summary[key] for key in MODEL_PROCEDURE_KEYS}
             results_dir = Path(directory) / "aggregate"
-            write_reports(run_dir, results_dir, rows, summary)
+            write_reports(run_dir, results_dir, rows, summary, rows)
             aggregate = (results_dir / "summary.json").read_text() + (results_dir / "README.md").read_text()
+            self.assertIn("Primary: LLM diagnoses with MIMIC's procedures", aggregate)
+            self.assertIn("Secondary: LLM diagnoses and procedures", aggregate)
+            self.assertIn("MIMIC-IV has no operative notes", aggregate)
+            self.assertTrue((run_dir / "comparison_model_procedures.csv").exists())
             self.assertNotIn("synthetic-", aggregate)
             self.assertNotIn("hadm_id", aggregate)
             self.assertNotIn("Synthetic clinical text", aggregate)

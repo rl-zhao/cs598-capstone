@@ -13,9 +13,11 @@ DERIVED_ROOT = REPO_ROOT.parent / "data" / "derived"
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from evaluation.drg_pilot import (
-    bind_run, compare_drgs, generate_five, load_five_samples,
-    prepare_generated_claims, read_events, require_private_directory, write_reports,
+    MODEL_PROCEDURE_KEYS, PRIMARY_PROCEDURES, bind_run, compare_drgs, filter_unrecognized_codes, generate_five,
+    load_five_samples, prepare_fixed_procedure_claims, prepare_generated_claims,
+    prepare_reference_claims, read_events, require_private_directory, write_reports,
 )
+from data.icd10_analysis import load_ms_drg_table
 from grouper.cms import compile_adapter, run_grouper
 
 
@@ -64,16 +66,56 @@ def main() -> None:
             finally:
                 client.close()
         claims_path = run_dir / "generated_claims.tsv"
+        unfiltered_grouper_path = run_dir / "generated_grouper_output_unfiltered.tsv"
+        filtered_claims_path = run_dir / "generated_claims_filtered.tsv"
         grouper_path = run_dir / "generated_grouper_output.tsv"
         states = prepare_generated_claims(samples, outcomes, claims_path)
         submitted = sum(state == "submitted_to_grouper" for state in states.values())
+        removed = {}
         if submitted:
-            run_grouper(classes_dir, library_dir, claims_path, grouper_path)
-        rows, summary = compare_drgs(samples, states, grouper_path if submitted else None)
+            # Pass 1 finds the codes the grouper does not recognize; pass 2 groups without them.
+            run_grouper(classes_dir, library_dir, claims_path, unfiltered_grouper_path)
+            removed = filter_unrecognized_codes(claims_path, unfiltered_grouper_path, filtered_claims_path)
+            run_grouper(classes_dir, library_dir, filtered_claims_path, grouper_path)
+        # MIMIC's reference codes, regrouped with the same V43 settings, are the comparator.
+        reference_claims_path = run_dir / "reference_claims.tsv"
+        reference_grouper_path = run_dir / "reference_grouper_output.tsv"
+        prepare_reference_claims(samples, reference_claims_path)
+        run_grouper(classes_dir, library_dir, reference_claims_path, reference_grouper_path)
+        ms_drgs, _ = load_ms_drg_table(REPO_ROOT / "reference" / "CMS-1833-F Table 5.xlsx")
+        weights = {drg: item.weight for drg, item in ms_drgs.items()}
+        # Primary measure: the LLM's diagnoses grouped with MIMIC's procedure codes. MIMIC-IV
+        # has no operative notes; the discharge summary names procedures without the detail
+        # ICD-10-PCS needs, so the model's procedure codes mostly reflect missing input.
+        fixed_claims_path = run_dir / "generated_claims_fixed_procedures.tsv"
+        fixed_grouper_path = run_dir / "generated_grouper_output_fixed_procedures.tsv"
+        if submitted:
+            prepare_fixed_procedure_claims(samples, filtered_claims_path, fixed_claims_path)
+            run_grouper(classes_dir, library_dir, fixed_claims_path, fixed_grouper_path)
+        diagnosis_removals = {hadm: {**counts, "procedures": 0} for hadm, counts in removed.items()}
+        rows, summary = compare_drgs(
+            samples, states, fixed_grouper_path if submitted else None, reference_grouper_path, weights,
+            diagnosis_removals,
+        )
+        # Secondary measure: the LLM's own procedure codes (unrecognized ones removed).
+        model_procedure_rows, model_procedure_summary = compare_drgs(
+            samples, states, grouper_path if submitted else None, reference_grouper_path, weights, removed,
+        )
+        summary["procedures"] = PRIMARY_PROCEDURES
+        summary["with_model_procedures"] = {key: model_procedure_summary[key] for key in MODEL_PROCEDURE_KEYS}
         attempts, _ = read_events(run_dir)
         summary["request_attempts"] = len(attempts)
-        write_reports(run_dir, results_dir, rows, summary)
-        print(f'Pilot: {len(attempts)} requests reserved; {summary["grouped_ok"]}/5 claims grouped; {summary["exact_matches"]} exact DRG matches; {summary["different_drgs"]} differences; {summary["not_comparable"]} not comparable.')
+        write_reports(run_dir, results_dir, rows, summary, model_procedure_rows)
+        delta = summary["weight_delta_vs_regrouped_reference"]
+        secondary = summary["with_model_procedures"]
+        print(
+            f'Pilot: {len(attempts)} requests reserved; {summary["generated_grouped_ok"]}/5 LLM claims grouped. '
+            f'Primary (MIMIC procedures): {summary["exact_matches_regrouped_reference"]}/{summary["comparable"]} '
+            f'match regrouped MIMIC DRG, mean weight delta {delta["mean"]}. '
+            f'Secondary (model procedures, {secondary["removed_procedure_codes"]} unrecognized removed): '
+            f'{secondary["exact_matches_regrouped_reference"]}/{secondary["comparable"]} match, '
+            f'mean weight delta {secondary["weight_delta_vs_regrouped_reference"]["mean"]}.'
+        )
         print(f"Private comparison: {run_dir / 'comparison.md'}")
         print(f"Aggregate report: {results_dir / 'README.md'}")
     finally:

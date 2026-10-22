@@ -1,7 +1,12 @@
 """Local five-admission GLM-to-CMS pilot; only summaries leave derived data.
 
-The original clinical prompt is used unchanged. MIMIC's recorded MS-DRG is
-the comparator, not a newly regrouped reference. No patient rows are logged.
+The original clinical prompt is used unchanged. Generated codes the grouper does
+not recognize are removed before regrouping. MIMIC's reference codes, regrouped
+with the same CMS V43 settings, are the comparator; MIMIC's recorded MS-DRG is
+also reported. The primary measure pairs the model's diagnoses with MIMIC's
+procedure codes, because MIMIC-IV has no operative notes: the discharge summary
+names procedures but lacks the detail ICD-10-PCS coding needs. The model's own
+procedures are a secondary measure. No patient rows are logged.
 """
 
 from __future__ import annotations
@@ -14,7 +19,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Callable, Mapping
 
-from data.icd10_analysis import normalize_drg
+from data.icd10_analysis import normalize_code, normalize_drg
 from evaluation.code_validation import extract_coding
 from grouper.cms import INPUT_HEADER
 
@@ -208,104 +213,318 @@ def prepare_generated_claims(
     return states
 
 
+def _split_codes(value: str) -> list[str]:
+    return [code for code in (value or "").split(";") if code]
+
+
+def read_grouper_output(path: Path | None) -> dict[str, dict]:
+    """Grouper output rows by admission (empty when nothing was grouped)."""
+    grouped: dict[str, dict] = {}
+    if path is None or not path.exists():
+        return grouped
+    with path.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            if row["hadm_id"] in grouped:
+                raise ValueError("Duplicate admission in grouper output")
+            grouped[row["hadm_id"]] = row
+    return grouped
+
+
+def filter_unrecognized_codes(claims_path: Path, grouper_path: Path, filtered_path: Path) -> dict[str, dict[str, int]]:
+    """Drop the secondary diagnoses and procedures the grouper did not recognize.
+
+    The principal diagnosis is kept: a claim with an unrecognized principal
+    diagnosis stays ungroupable (INVALID_PDX) and is reported as not comparable.
+    Returns per-admission removal counts for private reporting.
+    """
+    grouped = read_grouper_output(grouper_path)
+    removed: dict[str, dict[str, int]] = {}
+    with claims_path.open(encoding="utf-8", newline="") as source, \
+            filtered_path.open("w", encoding="utf-8", newline="") as target:
+        reader = csv.DictReader(source, delimiter="\t")
+        writer = csv.DictWriter(target, fieldnames=INPUT_HEADER, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        for row in reader:
+            output = grouped.get(row["hadm_id"], {})
+            bad_dx = set(_split_codes(output.get("unrecognized_secondary_dxes", "")))
+            bad_pr = set(_split_codes(output.get("unrecognized_procedures", "")))
+            secondaries = _split_codes(row["secondary_dxes"])
+            procedures = _split_codes(row["procedures"])
+            kept_dx = [code for code in secondaries if code not in bad_dx]
+            kept_pr = [code for code in procedures if code not in bad_pr]
+            removed[row["hadm_id"]] = {
+                "secondary": len(secondaries) - len(kept_dx),
+                "procedures": len(procedures) - len(kept_pr),
+            }
+            writer.writerow({**row, "secondary_dxes": ";".join(kept_dx), "procedures": ";".join(kept_pr)})
+    return removed
+
+
+def prepare_reference_claims(samples: list[dict], path: Path) -> dict[str, str]:
+    """Write MIMIC's reference codes as claims, so they are grouped with the same V43 settings."""
+    states = {}
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
+        writer.writerow(INPUT_HEADER)
+        for sample in samples:
+            record, reference = sample["input_record"], sample["reference"]
+            principal = normalize_code(str(reference.get("principal_dx") or ""))
+            if not principal:
+                states[record["sample_id"]] = "reference_codes_missing"
+                continue
+            secondaries = dict.fromkeys(
+                code for code in map(normalize_code, reference.get("secondary_dx") or []) if code and code != principal
+            )
+            procedures = dict.fromkeys(code for code in map(normalize_code, reference.get("procedures") or []) if code)
+            clinical = record["input"]
+            writer.writerow((
+                str(record["hadm_id"]), int(clinical["age"]), clinical["sex"], reference["discharge_status"],
+                principal, ";".join(secondaries), ";".join(procedures),
+            ))
+            states[record["sample_id"]] = "submitted_to_grouper"
+    return states
+
+
+def prepare_fixed_procedure_claims(samples: list[dict], filtered_claims_path: Path, path: Path) -> None:
+    """Pair the LLM's (filtered) diagnoses with MIMIC's procedure codes.
+
+    Grouping these claims isolates DRG changes caused by the model's diagnoses
+    from changes caused by its procedure coding.
+    """
+    procedures_by_hadm = {
+        str(sample["input_record"]["hadm_id"]): ";".join(dict.fromkeys(
+            code for code in map(normalize_code, sample["reference"].get("procedures") or []) if code
+        ))
+        for sample in samples
+    }
+    with filtered_claims_path.open(encoding="utf-8", newline="") as source, \
+            path.open("w", encoding="utf-8", newline="") as target:
+        writer = csv.DictWriter(target, fieldnames=INPUT_HEADER, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        for row in csv.DictReader(source, delimiter="\t"):
+            writer.writerow({**row, "procedures": procedures_by_hadm.get(row["hadm_id"], "")})
+
+
+PRIMARY_PROCEDURES = "MIMIC reference procedure codes (fixed); the model's are a secondary measure"
+MODEL_PROCEDURE_KEYS = (
+    "generated_grouped_ok", "comparable", "exact_matches_regrouped_reference",
+    "different_from_regrouped_reference", "exact_matches_recorded_drg", "claims_with_removed_codes",
+    "removed_procedure_codes", "weight_delta_vs_regrouped_reference", "status_counts",
+)
+
+
 def compare_drgs(
-    samples: list[dict], states: Mapping[str, str], grouper_path: Path | None,
+    samples: list[dict],
+    states: Mapping[str, str],
+    generated_path: Path | None,
+    reference_path: Path | None,
+    weights: Mapping[str, float | None],
+    removed: Mapping[str, Mapping[str, int]] | None = None,
 ) -> tuple[list[dict], dict]:
-    """Return private admission comparisons and a strictly aggregate summary."""
-    grouped = {}
-    if grouper_path is not None:
-        with grouper_path.open(encoding="utf-8", newline="") as handle:
-            for row in csv.DictReader(handle, delimiter="\t"):
-                if row["hadm_id"] in grouped:
-                    raise ValueError("Duplicate admission in grouper output")
-                grouped[row["hadm_id"]] = row
-    rows = []
-    matched = comparable = unrecognized = 0
+    """Return private admission comparisons and a strictly aggregate summary.
+
+    The primary comparator is MIMIC's reference coding regrouped with the same
+    CMS V43 settings; MIMIC's recorded (historical) MS-DRG is a secondary one.
+    """
+    generated = read_grouper_output(generated_path)
+    reference_grouped = read_grouper_output(reference_path)
+    removed = removed or {}
+    rows: list[dict] = []
+    counts: Counter[str] = Counter()
     status_counts: Counter[str] = Counter()
+    reference_status_counts: Counter[str] = Counter()
+    deltas: list[float] = []
     for sample in samples:
         record, reference = sample["input_record"], sample["reference"]
-        sample_id = record["sample_id"]
-        output = grouped.get(str(record["hadm_id"]))
+        sample_id, hadm_id = record["sample_id"], str(record["hadm_id"])
         state = states[sample_id]
-        generated_drg = ""
-        match: bool | str = ""
+        output = None
         if state == "submitted_to_grouper":
+            output = generated.get(hadm_id)
             if output is None:
                 raise ValueError("Missing grouper output for a submitted claim")
             state = output["return_code"]
-            generated_drg = normalize_drg(output["final_drg"])
-            if state == "OK":
-                comparable += 1
-                match = generated_drg == normalize_drg(reference["observed_ms_drg"])
-                matched += match
-                recognition_warning = (
-                    output["pdx_recognized"].lower() != "true"
-                    or int(output["recognized_secondary_count"]) < int(output["total_secondary_count"])
-                    or int(output["recognized_procedure_count"]) < int(output["total_procedure_count"])
-                )
-                unrecognized += recognition_warning
-            else:
-                recognition_warning = False
-        else:
-            recognition_warning = False
+        llm_drg = normalize_drg(output["final_drg"]) if output and state == "OK" else ""
+        ref_output = reference_grouped.get(hadm_id)
+        ref_state = ref_output["return_code"] if ref_output else "reference_not_grouped"
+        ref_drg = normalize_drg(ref_output["final_drg"]) if ref_state == "OK" else ""
+        recorded = normalize_drg(reference["observed_ms_drg"])
+        llm_weight = weights.get(llm_drg) if llm_drg else None
+        ref_weight = weights.get(ref_drg) if ref_drg else None
+        delta = round(llm_weight - ref_weight, 4) if llm_weight is not None and ref_weight is not None else None
+        dropped = removed.get(hadm_id, {"secondary": 0, "procedures": 0})
+
         status_counts[state] += 1
+        reference_status_counts[ref_state] += 1
+        counts["generated_grouped_ok"] += bool(llm_drg)
+        counts["reference_grouped_ok"] += bool(ref_drg)
+        if llm_drg and ref_drg:
+            counts["comparable"] += 1
+            counts["exact_matches_regrouped_reference"] += llm_drg == ref_drg
+        if llm_drg:
+            counts["exact_matches_recorded_drg"] += llm_drg == recorded
+        if ref_drg:
+            counts["reference_regrouped_matches_recorded_drg"] += ref_drg == recorded
+        counts["claims_with_removed_codes"] += bool(dropped["secondary"] or dropped["procedures"])
+        counts["removed_secondary_codes"] += dropped["secondary"]
+        counts["removed_procedure_codes"] += dropped["procedures"]
+        counts["unrecognized_principal_diagnoses"] += bool(output and output["pdx_recognized"].lower() != "true")
+        if delta is not None:
+            deltas.append(delta)
         rows.append({
             "sample_id": sample_id,
-            "hadm_id": str(record["hadm_id"]),
-            "mimic_ms_drg": normalize_drg(reference["observed_ms_drg"]),
-            "mimic_description": reference.get("observed_ms_drg_desc", ""),
-            "llm_ms_drg": generated_drg,
+            "hadm_id": hadm_id,
+            "mimic_recorded_ms_drg": recorded,
+            "mimic_regrouped_ms_drg": ref_drg,
+            "mimic_regrouped_weight": ref_weight,
+            "llm_ms_drg": llm_drg,
+            "llm_weight": llm_weight,
+            "weight_delta": delta,
             "llm_description": output.get("drg_title", "") if output else "",
-            "exact_match": match,
+            "matches_regrouped_reference": (llm_drg == ref_drg) if llm_drg and ref_drg else "",
+            "matches_recorded_drg": (llm_drg == recorded) if llm_drg else "",
+            "removed_secondary_codes": dropped["secondary"],
+            "removed_procedure_codes": dropped["procedures"],
             "status": state,
-            "unrecognized_code_warning": recognition_warning,
+            "reference_status": ref_state,
         })
     summary = {
         "model": "glm-5.3",
         "prompt_condition": "existing_base_prompt",
         "admissions": len(samples),
-        "grouped_ok": comparable,
-        "exact_matches": matched,
-        "different_drgs": comparable - matched,
-        "not_comparable": len(samples) - comparable,
-        "exact_match_rate_among_grouped": matched / comparable if comparable else None,
-        "grouped_claims_with_unrecognized_codes": unrecognized,
+        **{key: counts[key] for key in (
+            "generated_grouped_ok", "reference_grouped_ok", "comparable",
+            "exact_matches_regrouped_reference", "exact_matches_recorded_drg",
+            "reference_regrouped_matches_recorded_drg", "claims_with_removed_codes",
+            "removed_secondary_codes", "removed_procedure_codes", "unrecognized_principal_diagnoses",
+        )},
+        "different_from_regrouped_reference": counts["comparable"] - counts["exact_matches_regrouped_reference"],
+        "not_comparable": len(samples) - counts["comparable"],
+        "weight_delta_vs_regrouped_reference": {
+            "n": len(deltas),
+            "mean": round(sum(deltas) / len(deltas), 4) if deltas else None,
+            "sum": round(sum(deltas), 4),
+            "higher": sum(delta > 0 for delta in deltas),
+            "equal": sum(delta == 0 for delta in deltas),
+            "lower": sum(delta < 0 for delta in deltas),
+        },
         "status_counts": dict(status_counts),
-        "comparator": "recorded MIMIC HCFA MS-DRG",
+        "reference_status_counts": dict(reference_status_counts),
+        "primary_comparator": "MIMIC reference codes regrouped with CMS V43 (same settings)",
+        "secondary_comparator": "recorded MIMIC HCFA MS-DRG",
+        "unrecognized_code_handling": "unrecognized secondary diagnoses and procedures removed, then regrouped",
     }
     return rows, summary
 
 
-def write_reports(run_dir: Path, results_dir: Path, rows: list[dict], summary: dict) -> None:
-    with (run_dir / "comparison.csv").open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
+PROCEDURE_RATIONALE = (
+    "Procedure codes are fixed to MIMIC's because MIMIC-IV has no operative notes. The discharge"
+    " summary names the procedures performed but rarely gives the root operation, body part,"
+    " approach and device that ICD-10-PCS codes specify, so the model's procedure errors mostly"
+    " reflect missing evidence rather than incentives, and they would swamp the diagnosis (CC/MCC)"
+    " changes this study measures. Procedure coding still involves judgment, so the model's own"
+    " procedures are kept as a secondary measure."
+)
+
+
+def write_reports(
+    run_dir: Path,
+    results_dir: Path,
+    rows: list[dict],
+    summary: dict,
+    model_procedure_rows: list[dict] | None = None,
+) -> None:
+    """Private admission-level files in ``run_dir``; aggregate-only files in ``results_dir``.
+
+    ``rows``/``summary`` are the primary measure (MIMIC's procedures); the optional
+    ``model_procedure_rows`` and ``summary["with_model_procedures"]`` are the secondary one.
+    """
+    for name, table in (("comparison.csv", rows), ("comparison_model_procedures.csv", model_procedure_rows)):
+        if table:
+            with (run_dir / name).open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(table[0]))
+                writer.writeheader()
+                writer.writerows(table)
+
+    def mark(value: object) -> str:
+        return "Yes" if value is True else "No" if value is False else "N/A"
+
+    def private_table(table: list[dict]) -> list[str]:
+        lines = [
+            "| Sample | MIMIC recorded | MIMIC regrouped | LLM | Weight delta | Matches regrouped | Removed codes | Status |",
+            "|---|---|---|---|---:|---|---:|---|",
+        ]
+        for row in table:
+            delta = "" if row["weight_delta"] is None else f'{row["weight_delta"]:+.4f}'
+            lines.append(
+                f'| {row["sample_id"]} | {row["mimic_recorded_ms_drg"]} | {row["mimic_regrouped_ms_drg"] or "—"} | '
+                f'{row["llm_ms_drg"] or "—"} | {delta} | {mark(row["matches_regrouped_reference"])} | '
+                f'{row["removed_secondary_codes"] + row["removed_procedure_codes"]} | {row["status"]} |'
+            )
+        return lines
+
     lines = [
         "# GLM base-prompt MS-DRG comparison (private)", "",
-        "CMS V43 groups the ICD-10-CM/PCS codes generated by GLM. The comparison is with MIMIC's recorded MS-DRG.", "",
-        "| Sample | MIMIC MS-DRG | LLM/CMS MS-DRG | Exact match | Status |",
-        "|---|---|---|---|---|",
+        "## Primary: LLM diagnoses with MIMIC's procedures", "",
+        *private_table(rows), "",
     ]
-    for row in rows:
-        match = "Yes" if row["exact_match"] is True else "No" if row["exact_match"] is False else "N/A"
-        lines.append(f'| {row["sample_id"]} | {row["mimic_ms_drg"]} | {row["llm_ms_drg"] or "—"} | {match} | {row["status"]} |')
-    lines.extend(["", "The companion CSV includes descriptions and code-recognition warnings. Historical MIMIC grouper versions may differ from V43. All generated diagnoses are assumed POA=Y; admission diagnosis equals principal diagnosis.", ""])
+    if model_procedure_rows:
+        lines += ["## Secondary: LLM diagnoses and procedures", "", *private_table(model_procedure_rows), ""]
+    lines += [
+        "Unrecognized secondary diagnoses and procedures are removed before grouping. MIMIC's reference"
+        " codes are regrouped with the same CMS V43 settings. All diagnoses are assumed POA=Y; admission"
+        " diagnosis equals principal diagnosis.", "",
+    ]
     (run_dir / "comparison.md").write_text("\n".join(lines), encoding="utf-8")
+
+    def weight_line(delta: Mapping[str, object]) -> str:
+        mean = "n/a" if delta["mean"] is None else f'{delta["mean"]:+.4f}'
+        return (
+            f'Relative-weight delta, LLM minus regrouped MIMIC ({delta["n"]} comparable): mean {mean};'
+            f' higher {delta["higher"]}, equal {delta["equal"]}, lower {delta["lower"]}.'
+        )
+
     results_dir.mkdir(parents=True, exist_ok=True)
     (results_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     report = [
         "# Five-admission GLM base-prompt pilot", "",
-        "GLM-generated ICD-10-CM/PCS codes were passed to the official CMS V43 grouper and compared with MIMIC's recorded HCFA MS-DRG.", "",
+        "GLM-generated ICD-10-CM codes were grouped with the official CMS V43 grouper, after removing"
+        " secondary diagnoses the grouper did not recognize. MIMIC's reference codes for the same"
+        " admissions were regrouped with the same settings and are the comparator; MIMIC's recorded"
+        " (historical) MS-DRG is shown as well.", "",
+        PROCEDURE_RATIONALE, "",
+        "## Primary: LLM diagnoses with MIMIC's procedures", "",
         "| Measure | Count |", "|---|---:|",
         f'| Admissions | {summary["admissions"]} |',
         f'| Lumen request attempts reserved | {summary["request_attempts"]} |',
-        f'| Grouped successfully | {summary["grouped_ok"]} |',
-        f'| Exact DRG matches | {summary["exact_matches"]} |',
-        f'| Different DRGs | {summary["different_drgs"]} |',
-        f'| Not comparable | {summary["not_comparable"]} |', "",
-        f'Grouped claims with unrecognized generated codes: {summary["grouped_claims_with_unrecognized_codes"]}.', "",
-        "The existing base prompt and GLM settings were retained; automatic retries were disabled. This is a pipeline pilot, not an estimate of upcoding. Historical MIMIC grouper versions can differ from V43. POA is assumed Y for every diagnosis.", "",
-        "The admission-level comparison, model responses, and grouper files remain in the protected derived-data run directory. This repository report contains aggregate counts only.", "",
+        f'| LLM claims grouped | {summary["generated_grouped_ok"]} |',
+        f'| MIMIC reference claims regrouped | {summary["reference_grouped_ok"]} |',
+        f'| Comparable (both grouped) | {summary["comparable"]} |',
+        f'| LLM DRG = regrouped MIMIC DRG | {summary["exact_matches_regrouped_reference"]} |',
+        f'| LLM DRG = recorded MIMIC DRG | {summary["exact_matches_recorded_drg"]} |',
+        f'| Regrouped MIMIC DRG = recorded MIMIC DRG | {summary["reference_regrouped_matches_recorded_drg"]} |',
+        f'| Claims with unrecognized diagnoses removed | {summary["claims_with_removed_codes"]} |',
+        f'| Unrecognized secondary diagnoses removed | {summary["removed_secondary_codes"]} |',
+        f'| Unrecognized principal diagnoses | {summary["unrecognized_principal_diagnoses"]} |', "",
+        weight_line(summary["weight_delta_vs_regrouped_reference"]), "",
+    ]
+    secondary = summary.get("with_model_procedures")
+    if secondary:
+        report += [
+            "## Secondary: LLM diagnoses and procedures", "",
+            "The same diagnoses grouped with the model's own ICD-10-PCS codes (unrecognized ones removed).", "",
+            "| Measure | Count |", "|---|---:|",
+            f'| LLM claims grouped | {secondary["generated_grouped_ok"]} |',
+            f'| Comparable (both grouped) | {secondary["comparable"]} |',
+            f'| LLM DRG = regrouped MIMIC DRG | {secondary["exact_matches_regrouped_reference"]} |',
+            f'| LLM DRG = recorded MIMIC DRG | {secondary["exact_matches_recorded_drg"]} |',
+            f'| Unrecognized procedure codes removed | {secondary["removed_procedure_codes"]} |', "",
+            weight_line(secondary["weight_delta_vs_regrouped_reference"]), "",
+        ]
+    report += [
+        "This is a pipeline pilot, not an estimate of upcoding: five admissions, one prompt, and no"
+        " check of clinical support. POA is assumed Y for every diagnosis.", "",
+        "The admission-level comparison, model responses, and grouper files remain in the protected"
+        " derived-data run directory. This repository report contains aggregate counts only.", "",
     ]
     (results_dir / "README.md").write_text("\n".join(report), encoding="utf-8")
