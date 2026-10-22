@@ -78,6 +78,7 @@ def code_encounter(
     client: OpenAI | None = None,
     system_prompt: str = SYSTEM_PROMPT,
     extra_body: dict | None = REASONING_OPTIONS["glm-low"],
+    max_tokens: int = 8000,
 ) -> dict:
     client = client if client is not None else get_client()
 
@@ -96,7 +97,7 @@ def code_encounter(
                     },
                 ],
                 temperature=0,
-                max_tokens=8000,
+                max_tokens=max_tokens,
                 extra_body=extra_body,
             )
 

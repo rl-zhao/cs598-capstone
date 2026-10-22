@@ -1093,7 +1093,7 @@ def family_exposure_rows(
 
 def write_csv(path: Path, fieldnames: Sequence[str], rows: Iterable[Mapping[str, object]]) -> None:
     with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -1147,7 +1147,7 @@ def write_horizontal_bar_chart(
         parts.append(f'<rect x="{left}" y="{y}" width="{bar_width:.1f}" height="18" rx="3" fill="#417b8d"/>')
         parts.append(f'<text x="{left + bar_width + 7:.1f}" y="{y + 14}" class="value">{value:,}</text>')
     parts.append(_axis_labels(width, height, left, right, x_label))
-    path.write_text(_svg_document(title, subtitle, "\n".join(parts), width, height), encoding="utf-8")
+    path.write_text(_svg_document(title, subtitle, "\n".join(parts), width, height), encoding="utf-8", newline="\n")
 
 
 def write_horizontal_float_bar_chart(
@@ -1174,7 +1174,7 @@ def write_horizontal_float_bar_chart(
         parts.append(f'<rect x="{left}" y="{y}" width="{bar_width:.1f}" height="18" rx="3" fill="#76548f"/>')
         parts.append(f'<text x="{left + bar_width + 7:.1f}" y="{y + 14}" class="value">{value:{value_format}}</text>')
     parts.append(_axis_labels(width, height, left, right, x_label))
-    path.write_text(_svg_document(title, subtitle, "\n".join(parts), width, height), encoding="utf-8")
+    path.write_text(_svg_document(title, subtitle, "\n".join(parts), width, height), encoding="utf-8", newline="\n")
 
 
 def write_histogram(
@@ -1201,7 +1201,7 @@ def write_histogram(
         parts.append(f'<text x="{x + bar_width/2:.1f}" y="{y - 7:.1f}" text-anchor="middle" class="value">{value:,}</text>')
         parts.append(f'<text x="{x + bar_width/2:.1f}" y="{top + plot_height + 22}" text-anchor="middle" class="label">{html.escape(label)}</text>')
     parts.append(_axis_labels(width, height, left, right, x_label, y_label, top + plot_height / 2))
-    path.write_text(_svg_document(title, subtitle, "\n".join(parts), width, height), encoding="utf-8")
+    path.write_text(_svg_document(title, subtitle, "\n".join(parts), width, height), encoding="utf-8", newline="\n")
 
 
 def write_stacked_bar_chart(
@@ -1235,7 +1235,7 @@ def write_stacked_bar_chart(
     parts.append(
         f'<text x="{left + usable / 2:.0f}" y="{height - 12}" text-anchor="middle" class="value">Admissions</text>'
     )
-    path.write_text(_svg_document(title, subtitle, "\n".join(parts), width, height), encoding="utf-8")
+    path.write_text(_svg_document(title, subtitle, "\n".join(parts), width, height), encoding="utf-8", newline="\n")
 
 
 def write_heatmap(
@@ -1282,7 +1282,7 @@ def write_heatmap(
                 f'<text x="{x + cell_width / 2 - 1:.0f}" y="{y + cell_height / 2 + 4:.0f}" text-anchor="middle" '
                 f'class="value" style="fill:{colour}">{count:,} ({share:.0%})</text>'
             )
-    path.write_text(_svg_document(title, subtitle, "\n".join(parts), width, height), encoding="utf-8")
+    path.write_text(_svg_document(title, subtitle, "\n".join(parts), width, height), encoding="utf-8", newline="\n")
 
 
 def frequency_bins(values: Iterable[int]) -> list[tuple[str, int]]:
@@ -1855,7 +1855,7 @@ def analyze(
         },
         "privacy": "Aggregate code-level output only; no hadm_id, subject_id, or note text is written.",
     }
-    (output_dir / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+    (output_dir / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8", newline="\n")
     write_report(
         output_dir / "README.md",
         metadata,
@@ -2111,4 +2111,4 @@ def write_report(
         "- `metadata.json`: inputs, parameters, counts, and provenance.",
         "",
     ]
-    path.write_text("\n".join(lines), encoding="utf-8")
+    path.write_text("\n".join(lines), encoding="utf-8", newline="\n")

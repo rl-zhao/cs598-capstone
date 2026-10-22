@@ -135,14 +135,34 @@ def iter_split_rows(dataset_path: Path, split: str) -> Iterator[dict[str, str]]:
                 yield row
 
 
+def load_v43_groupable(grouper_output_path: Path, ms_drgs: Mapping[str, MsDrg]) -> set[str]:
+    """Admissions whose MIMIC codes group under CMS V43 to a DRG with a FY weight.
+
+    Reads ``run_cms_grouper.py``'s row-level output. Admissions outside this set
+    (mostly principal diagnoses deleted from the code set since MIMIC was coded)
+    cannot be scored, so they are not sampled and no request is spent on them.
+    """
+    groupable: set[str] = set()
+    with grouper_output_path.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            item = ms_drgs.get(normalize_drg(row["final_drg"]))
+            if row["return_code"] == "OK" and item is not None and item.weight is not None:
+                groupable.add(row["hadm_id"])
+    return groupable
+
+
 def build_candidates(
     rows: Iterable[Mapping[str, str]],
     ms_drgs: Mapping[str, MsDrg],
     cc_mcc: Mapping[str, str],
     *,
     max_note_chars: int | None,
+    v43_groupable: set[str] | None = None,
 ) -> tuple[list[Candidate], Counter[str]]:
-    """Classify each admission's reference coding and keep the eligible ones."""
+    """Classify each admission's reference coding and keep the eligible ones.
+
+    With ``v43_groupable``, admissions whose MIMIC codes do not group under V43 are excluded.
+    """
     families = build_drg_families(ms_drgs)
     candidates: list[Candidate] = []
     excluded: Counter[str] = Counter()
@@ -153,6 +173,13 @@ def build_candidates(
         item = ms_drgs.get(drg)
         if row.get("in_llm_pool") != "True":
             excluded["not_in_llm_pool"] += 1
+            continue
+        if v43_groupable is not None and hadm_id not in v43_groupable:
+            excluded["reference_not_groupable_v43"] += 1
+            continue
+        if not (row.get("discharge_status") or "").strip().isdigit():
+            # The grouper needs a UB-04 discharge status; 15 cohort admissions have none.
+            excluded["no_discharge_status"] += 1
             continue
         if not text.strip():
             excluded["no_note_text"] += 1

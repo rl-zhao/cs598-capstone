@@ -223,7 +223,7 @@ def weight_bins(values: Iterable[float]) -> list[dict[str, object]]:
 
 def _write_csv(path: Path, rows: Sequence[Mapping[str, object]], fieldnames: Sequence[str]) -> None:
     with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -505,11 +505,11 @@ def analyze_outputs(
     _write_csv(results_dir / "relative_weight_frequencies.csv", weight_rows, tuple(weight_rows[0].keys()))
     _write_csv(results_dir / "relative_weight_bins.csv", bins, ("lower", "upper", "bin", "count", "share"))
     _write_csv(results_dir / "return_code_frequencies.csv", return_rows, ("return_code", "count", "share"))
-    (results_dir / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (results_dir / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     subtitle = f"{weighted:,} successful claims with FY 2026 Table 5 weights; POA assumed Y"
     (results_dir / "relative_weight_histogram.svg").write_text(
         _svg_histogram(bins, "FY 2026 MS-DRG relative-weight distribution", subtitle, "bin", "count"),
-        encoding="utf-8",
+        encoding="utf-8", newline="\n"
     )
     (results_dir / "relative_weight_histogram_log.svg").write_text(
         _svg_histogram(
@@ -520,8 +520,8 @@ def analyze_outputs(
             "count",
             log_scale=True,
         ),
-        encoding="utf-8",
+        encoding="utf-8", newline="\n"
     )
-    (results_dir / "top_drg_frequencies.svg").write_text(_top_drg_svg(drg_rows), encoding="utf-8")
-    (results_dir / "README.md").write_text(_report_markdown(summary, drg_rows, bins), encoding="utf-8")
+    (results_dir / "top_drg_frequencies.svg").write_text(_top_drg_svg(drg_rows), encoding="utf-8", newline="\n")
+    (results_dir / "README.md").write_text(_report_markdown(summary, drg_rows, bins), encoding="utf-8", newline="\n")
     return summary

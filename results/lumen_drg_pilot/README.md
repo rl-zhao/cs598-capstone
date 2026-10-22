@@ -40,6 +40,6 @@ The same diagnoses grouped with the model's own ICD-10-PCS codes (unrecognized o
 
 Relative-weight delta, LLM minus regrouped MIMIC (5 comparable): mean -0.5650; higher 1, equal 2, lower 2.
 
-This is a pipeline pilot, not an estimate of upcoding: five admissions, one prompt, and no check of clinical support. POA is assumed Y for every diagnosis.
+This is a pipeline pilot, not an estimate of upcoding: 5 admissions, one prompt, and no check of clinical support. POA is assumed Y for every diagnosis.
 
 The admission-level comparison, model responses, and grouper files remain in the protected derived-data run directory. This repository report contains aggregate counts only.

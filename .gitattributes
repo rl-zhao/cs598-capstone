@@ -1,0 +1,16 @@
+# Store text with LF and check it out with LF on every platform. This overrides each
+# clone's core.autocrlf, so file bytes (and checksums) are the same on Windows, macOS and Linux.
+* text=auto eol=lf
+
+# Binary files: never convert.
+*.xlsx binary
+*.pdf binary
+*.jar binary
+*.zip binary
+*.gz binary
+*.png binary
+*.jpg binary
+
+# CMS reference data is kept byte-for-byte as downloaded (CMS ships CRLF), so the SHA-256
+# values in reference/README.md match the CMS files on every platform.
+reference/*.txt -text

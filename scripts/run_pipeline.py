@@ -22,7 +22,7 @@ DERIVED_ROOT = REPO_ROOT.parent / "data" / "derived"
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from data.icd10_analysis import load_ms_drg_table  # noqa: E402
-from evaluation.preflight import print_report, run_preflight  # noqa: E402
+from evaluation.preflight import print_report, run_preflight, sample_fingerprints  # noqa: E402
 from evaluation.drg_pilot import (  # noqa: E402
     bind_run, evaluate, generate, load_samples, read_events, require_private_directory, run_lock,
     write_reports,
@@ -31,8 +31,8 @@ from grouper.cms import compile_adapter  # noqa: E402
 from llm.prompts import PROMPTS, REASONING_OPTIONS  # noqa: E402
 
 
-# Measured on the five-admission GLM-5.3 pilot (2026-10-21): about 6,400 tokens per admission.
-TOKENS_PER_ADMISSION = 6_400
+# Measured on the 50-admission GLM-5.3 neutral run (Lumen totals): about 6,830 tokens per admission.
+TOKENS_PER_ADMISSION = 6_830
 
 
 def parse_args() -> argparse.Namespace:
@@ -44,7 +44,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--reasoning", default="glm-low", choices=sorted(REASONING_OPTIONS),
                         help="Model-specific request options (glm-low: GLM thinking at low effort; none: omit).")
     parser.add_argument("--limit", type=int, default=50, help="Code the first N admissions in sample_order.")
-    parser.add_argument("--run-name", help="Default: <model>__<condition>__first<N>.")
+    parser.add_argument("--max-tokens", type=int, default=16000,
+                        help="Output cap per response, including reasoning (8,000 cut off 6 of 50 GLM-5.3 answers).")
+    parser.add_argument("--run-name", help="Default: <model>__<condition>__first<N>__s<sample fingerprint>.")
     parser.add_argument("--input", type=Path, default=DERIVED_ROOT / "llm_eval" / "llm_inputs.jsonl")
     parser.add_argument("--references", type=Path, default=DERIVED_ROOT / "llm_eval" / "llm_references.jsonl")
     parser.add_argument("--env-file", type=Path, default=REPO_ROOT / ".env")
@@ -62,7 +64,10 @@ def main() -> None:
         prompt = args.prompt_file.read_text(encoding="utf-8").strip()
     else:
         condition, prompt = args.prompt, PROMPTS[args.prompt]
-    run_name = args.run_name or f"{args.model}__{condition}__first{args.limit}"
+    # The sample fingerprint in the name keeps runs on different samples apart.
+    samples = load_samples(args.input, args.references, args.limit)
+    sample_tag = sample_fingerprints(samples)["inputs"][:8]
+    run_name = args.run_name or f"{args.model}__{condition}__first{args.limit}__s{sample_tag}"
     if not re.fullmatch(r"[A-Za-z0-9._-]+", run_name):
         raise ValueError("Run names may contain only letters, digits, '.', '_' and '-'")
     run_dir = require_private_directory(DERIVED_ROOT / "llm_eval" / "runs" / run_name, DERIVED_ROOT)
@@ -70,7 +75,6 @@ def main() -> None:
     run_dir.mkdir(parents=True, exist_ok=True)
 
     with run_lock(run_dir):
-        samples = load_samples(args.input, args.references, args.limit)
         # Every run must prove it uses the pinned MIMIC files, CMS tables, prompt and sample.
         if not print_report(run_preflight(REPO_ROOT, args.mimic_root, samples, condition, prompt)):
             raise SystemExit(2)
@@ -78,7 +82,8 @@ def main() -> None:
         bind_run(
             run_dir, samples, args.model, prompt, condition=condition, budget=args.limit,
             comparison="MIMIC reference codes regrouped with CMS V43; primary measure uses MIMIC procedures",
-            settings={"reasoning": args.reasoning, "extra_body": extra_body, "temperature": 0, "max_tokens": 8000},
+            settings={"reasoning": args.reasoning, "extra_body": extra_body, "temperature": 0,
+                      "max_tokens": args.max_tokens},
         )
         library_dir = REPO_ROOT / "reference" / "cms-grouper-v43" / "lib"
         classes_dir = run_dir / "classes"
@@ -91,7 +96,7 @@ def main() -> None:
         else:
             print(
                 f"{new_requests} new Lumen requests to {args.model} (about "
-                f"{new_requests * TOKENS_PER_ADMISSION:,} tokens at the pilot's rate).", flush=True,
+                f"{new_requests * TOKENS_PER_ADMISSION:,} tokens at the measured GLM-5.3 rate).", flush=True,
             )
             # SDK import occurs only when requests are made; library tests stay offline.
             from llm.lumen_client import code_encounter, get_client
@@ -102,7 +107,7 @@ def main() -> None:
                     samples, run_dir,
                     lambda record: code_encounter(
                         record, max_retries=1, model=args.model, client=client,
-                        system_prompt=prompt, extra_body=extra_body,
+                        system_prompt=prompt, extra_body=extra_body, max_tokens=args.max_tokens,
                     ),
                     args.limit,
                 )

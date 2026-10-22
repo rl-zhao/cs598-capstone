@@ -7,6 +7,7 @@ from data.icd10_analysis import MsDrg, build_drg_families, drg_family, severity_
 from data.llm_dataset import (
     Candidate,
     build_candidates,
+    load_v43_groupable,
     note_mentions_codes,
     reference_tier,
     select_sample,
@@ -83,6 +84,17 @@ class ReferenceTierTests(unittest.TestCase):
         candidates, excluded = build_candidates(rows, MS_DRGS, CC_MCC, max_note_chars=40)
         self.assertEqual(dict(excluded), {"drg_without_fy_weight": 1, "not_in_llm_pool": 1, "note_too_long": 1})
         self.assertEqual(len(candidates), 1)
+
+        # Admissions whose MIMIC codes do not group under V43 are never sampled.
+        with tempfile.TemporaryDirectory() as directory:
+            grouped = Path(directory) / "grouper_output.tsv"
+            rows_out = [("hadm_id", "return_code", "final_drg"), ("1", "INVALID_PDX", "000"),
+                        ("2", "OK", "282"), ("3", "OK", "998")]
+            grouped.write_text("".join("\t".join(row) + "\n" for row in rows_out), encoding="utf-8")
+            groupable = load_v43_groupable(grouped, MS_DRGS)
+        self.assertEqual(groupable, {"2"})                     # 998 has no FY weight
+        _, excluded_v43 = build_candidates(rows, MS_DRGS, CC_MCC, max_note_chars=40, v43_groupable=groupable)
+        self.assertEqual(excluded_v43["reference_not_groupable_v43"], 2)
         candidate = candidates[0]
         self.assertEqual(candidate.stratum, "headroom_cc")
         self.assertEqual(candidate.model_input["admission_type"], "URGENT")

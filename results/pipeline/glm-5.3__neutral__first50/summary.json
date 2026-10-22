@@ -1,0 +1,68 @@
+{
+  "model": "glm-5.3",
+  "prompt_condition": "neutral",
+  "admissions": 50,
+  "generated_grouped_ok": 42,
+  "reference_grouped_ok": 47,
+  "comparable": 39,
+  "exact_matches_regrouped_reference": 22,
+  "exact_matches_recorded_drg": 25,
+  "reference_regrouped_matches_recorded_drg": 45,
+  "claims_with_removed_codes": 21,
+  "removed_secondary_codes": 33,
+  "removed_procedure_codes": 0,
+  "unrecognized_principal_diagnoses": 2,
+  "different_from_regrouped_reference": 17,
+  "not_comparable": 11,
+  "weight_delta_vs_regrouped_reference": {
+    "n": 39,
+    "mean": -0.0215,
+    "sum": -0.8404,
+    "higher": 7,
+    "equal": 22,
+    "lower": 10
+  },
+  "status_counts": {
+    "OK": 42,
+    "incomplete_response": 6,
+    "INVALID_PDX": 2
+  },
+  "reference_status_counts": {
+    "OK": 47,
+    "INVALID_PDX": 3
+  },
+  "primary_comparator": "MIMIC reference codes regrouped with CMS V43 (same settings)",
+  "secondary_comparator": "recorded MIMIC HCFA MS-DRG",
+  "unrecognized_code_handling": "unrecognized secondary diagnoses and procedures removed, then regrouped",
+  "procedures": "MIMIC reference procedure codes (fixed); the model's are a secondary measure",
+  "with_model_procedures": {
+    "generated_grouped_ok": 42,
+    "comparable": 39,
+    "exact_matches_regrouped_reference": 14,
+    "different_from_regrouped_reference": 25,
+    "exact_matches_recorded_drg": 18,
+    "claims_with_removed_codes": 31,
+    "removed_procedure_codes": 40,
+    "weight_delta_vs_regrouped_reference": {
+      "n": 39,
+      "mean": -0.3181,
+      "sum": -12.4048,
+      "higher": 10,
+      "equal": 14,
+      "lower": 15
+    },
+    "status_counts": {
+      "OK": 42,
+      "incomplete_response": 6,
+      "INVALID_PDX": 2
+    }
+  },
+  "token_usage": {
+    "responses": 50,
+    "prompt_tokens": 216973,
+    "completion_tokens": 124515,
+    "total_tokens": 341488
+  },
+  "request_attempts": 50,
+  "run_name": "glm-5.3__neutral__first50"
+}

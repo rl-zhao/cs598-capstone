@@ -125,13 +125,13 @@ def bind_run(
         if json.loads(path.read_text(encoding="utf-8")) != manifest:
             raise ValueError("Existing run does not match the selected samples, model, and prompt")
     else:
-        with path.open("x", encoding="utf-8") as handle:
+        with path.open("x", encoding="utf-8", newline="\n") as handle:
             json.dump(manifest, handle, indent=2)
             handle.write("\n")
 
 
 def _append_event(path: Path, event: dict) -> None:
-    with path.open("a", encoding="utf-8") as handle:
+    with path.open("a", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps(event, ensure_ascii=False) + "\n")
         handle.flush()
         os.fsync(handle.fileno())
@@ -562,7 +562,7 @@ def write_reports(
     for name, table in (("comparison.csv", rows), ("comparison_model_procedures.csv", model_procedure_rows)):
         if table:
             with (run_dir / name).open("w", encoding="utf-8", newline="") as handle:
-                writer = csv.DictWriter(handle, fieldnames=list(table[0]))
+                writer = csv.DictWriter(handle, fieldnames=list(table[0]), lineterminator="\n")
                 writer.writeheader()
                 writer.writerows(table)
 
@@ -595,7 +595,7 @@ def write_reports(
         " codes are regrouped with the same CMS V43 settings. All diagnoses are assumed POA=Y; admission"
         " diagnosis equals principal diagnosis.", "",
     ]
-    (run_dir / "comparison.md").write_text("\n".join(lines), encoding="utf-8")
+    (run_dir / "comparison.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
     def weight_line(delta: Mapping[str, object]) -> str:
         mean = "n/a" if delta["mean"] is None else f'{delta["mean"]:+.4f}'
@@ -605,7 +605,7 @@ def write_reports(
         )
 
     results_dir.mkdir(parents=True, exist_ok=True)
-    (results_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    (results_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
     report = [
         f"# {title}", "",
         f'Model `{summary["model"]}`, prompt condition `{summary["prompt_condition"]}`.', "",
@@ -649,9 +649,9 @@ def write_reports(
             weight_line(secondary["weight_delta_vs_regrouped_reference"]), "",
         ]
     report += [
-        "This is a pipeline pilot, not an estimate of upcoding: five admissions, one prompt, and no"
-        " check of clinical support. POA is assumed Y for every diagnosis.", "",
+        f'This is a pipeline pilot, not an estimate of upcoding: {summary["admissions"]} admissions, one'
+        " prompt, and no check of clinical support. POA is assumed Y for every diagnosis.", "",
         "The admission-level comparison, model responses, and grouper files remain in the protected"
         " derived-data run directory. This repository report contains aggregate counts only.", "",
     ]
-    (results_dir / "README.md").write_text("\n".join(report), encoding="utf-8")
+    (results_dir / "README.md").write_text("\n".join(report), encoding="utf-8", newline="\n")

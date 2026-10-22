@@ -2,7 +2,8 @@
 
 Public CMS files used by the analysis. They are US-government publications with no redistribution
 restrictions, committed here so results can be reproduced without re-downloading. All files were
-downloaded on 2026-10-13 and are stored unmodified.
+downloaded on 2026-10-13 and are stored unmodified: `.gitattributes` keeps the `.txt` files
+byte-for-byte (CMS ships them with CRLF line endings), so the checksums below hold on every platform.
 
 ## FY 2026 IPPS final rule (CMS-1833-F)
 
