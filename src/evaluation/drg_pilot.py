@@ -18,13 +18,13 @@ import csv
 import hashlib
 import json
 import os
-from collections import Counter
+from collections import Counter, defaultdict
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Callable, Mapping
 
 from data.icd10_analysis import normalize_code, normalize_drg
-from evaluation.code_validation import extract_coding
+from evaluation.code_validation import VALID, CodeValidator, extract_coding
 from grouper.cms import INPUT_HEADER, run_grouper
 
 
@@ -152,7 +152,7 @@ def read_events(run_dir: Path, budget: int = ADMISSIONS) -> tuple[set[str], dict
                 if sample_id not in attempts or sample_id in outcomes:
                     raise ValueError("Generation ledger has inconsistent outcomes")
                 outcomes[sample_id] = row
-            else:
+            elif row["event"] not in RETRY_EVENTS + RERUN_EVENTS:
                 raise ValueError("Unknown generation ledger event")
     if len(attempts) > budget:
         raise ValueError("The request budget has already been exceeded")
@@ -204,6 +204,252 @@ def generate_five(samples: list[dict], run_dir: Path, call: Callable[[dict], dic
     if len(samples) != ADMISSIONS:
         raise ValueError("Only a five-admission run is supported")
     return generate(samples, run_dir, call, ADMISSIONS)
+
+
+RETRY_EVENTS = ("retry_reserved", "retry_outcome")
+MAX_ATTEMPTS = 3  # original request + 2 retries, for cut-off responses only
+
+
+def is_cut_off(outcome: Mapping[str, object] | None) -> bool:
+    """A recorded response that stopped at the output cap (no complete answer)."""
+    result = (outcome or {}).get("result")
+    return isinstance(result, Mapping) and result.get("finish_reason") == "length"
+
+
+def read_retries(run_dir: Path) -> tuple[Counter[str], dict[str, list[dict]]]:
+    """Retry reservations per admission and their outcomes, in order.
+
+    A reservation without an outcome (an interrupted request) still counts as an attempt.
+    """
+    reserved: Counter[str] = Counter()
+    outcomes: dict[str, list[dict]] = defaultdict(list)
+    path = run_dir / "generation_events.jsonl"
+    if path.exists():
+        for row in _jsonl(path):
+            sample_id = row["sample_id"]
+            if row["event"] == "retry_reserved":
+                reserved[sample_id] += 1
+            elif row["event"] == "retry_outcome":
+                if len(outcomes[sample_id]) >= reserved[sample_id]:
+                    raise ValueError("Generation ledger has a retry outcome without a reservation")
+                outcomes[sample_id].append(row)
+    return reserved, dict(outcomes)
+
+
+def bind_retry(run_dir: Path, settings: Mapping[str, object]) -> None:
+    """Pin the retry policy, so every retry in a run uses the same settings."""
+    path = run_dir / "retry_manifest.json"
+    manifest = {"trigger": "finish_reason == length", **settings}
+    if path.exists():
+        if json.loads(path.read_text(encoding="utf-8")) != manifest:
+            raise ValueError("Existing retries used a different retry policy")
+    else:
+        with path.open("x", encoding="utf-8", newline="\n") as handle:
+            json.dump(manifest, handle, indent=2)
+            handle.write("\n")
+
+
+def _latest(outcome: dict | None, retries: list[dict]) -> dict | None:
+    """The most recent recorded response for an admission (retries after the original)."""
+    for retry in reversed(retries):
+        if retry.get("result") is not None:
+            return retry
+    return outcome
+
+
+def pending_retries(
+    samples: list[dict], outcomes: Mapping[str, dict], run_dir: Path, max_attempts: int = MAX_ATTEMPTS,
+) -> int:
+    """How many more retry requests the policy could still send (upper bound)."""
+    reserved, retries = read_retries(run_dir)
+    total = 0
+    for sample in samples:
+        sample_id = sample["input_record"]["sample_id"]
+        history = retries.get(sample_id, [])
+        if is_cut_off(_latest(outcomes.get(sample_id), history)) and all(r.get("result") is not None for r in history):
+            total += max(0, max_attempts - 1 - reserved[sample_id])
+    return total
+
+
+def retry_cut_off(
+    samples: list[dict],
+    run_dir: Path,
+    outcomes: Mapping[str, dict],
+    call: Callable[[dict], dict],
+    max_attempts: int = MAX_ATTEMPTS,
+) -> dict[str, list[dict]]:
+    """Retry cut-off responses until one completes or ``max_attempts`` is reached.
+
+    Attempts count the original request; every retry is reserved durably before it is
+    sent and is never repeated, so reruns cannot exceed the attempt limit.
+    """
+    reserved, retries = read_retries(run_dir)
+    event_path = run_dir / "generation_events.jsonl"
+    for sample in samples:
+        record = sample["input_record"]
+        sample_id = record["sample_id"]
+        history = retries.setdefault(sample_id, [])
+        while (
+            is_cut_off(_latest(outcomes.get(sample_id), history))
+            and 1 + reserved[sample_id] < max_attempts
+            # A failed request is never retried, including on later reruns.
+            and not any(retry.get("result") is None for retry in history)
+        ):
+            attempt = 2 + reserved[sample_id]
+            _append_event(event_path, {"event": "retry_reserved", "sample_id": sample_id, "attempt": attempt})
+            reserved[sample_id] += 1
+            print(f"Lumen retry (attempt {attempt}/{max_attempts}) started.", flush=True)
+            try:
+                event = {"event": "retry_outcome", "sample_id": sample_id, "attempt": attempt,
+                         "result": call({"input": record["input"]})}
+            except Exception as error:
+                # Exception bodies can contain patient text or authentication details.
+                event = {
+                    "event": "retry_outcome",
+                    "sample_id": sample_id,
+                    "attempt": attempt,
+                    "error_type": type(error).__name__,
+                    "http_status": getattr(error, "status_code", None),
+                }
+            _append_event(event_path, event)
+            history.append(event)
+            print(f"Lumen retry (attempt {attempt}/{max_attempts}) recorded.", flush=True)
+            if event.get("result") is None:
+                break  # a failed request is not retried
+    return {sample_id: history for sample_id, history in retries.items() if history}
+
+
+def merge_retries(outcomes: Mapping[str, dict], retries: Mapping[str, list[dict]]) -> tuple[dict[str, dict], dict]:
+    """Score the first completed attempt (else the last response); summarize the retries."""
+    merged = dict(outcomes)
+    recovered = 0
+    for sample_id, history in retries.items():
+        results = [retry for retry in history if retry.get("result") is not None]
+        completed = [retry for retry in results if retry["result"].get("finish_reason") == "stop"]
+        chosen = completed[0] if completed else (results[-1] if results else None)
+        if chosen is not None:
+            merged[sample_id] = {**chosen, "event": "outcome"}
+        recovered += bool(completed)
+    stats = {
+        "cut_off_originals": sum(is_cut_off(outcome) for outcome in outcomes.values()),
+        "retried": len(retries),
+        "retry_requests": sum(len(history) for history in retries.values()),
+        "retry_completed": recovered,
+        "still_cut_off": sum(is_cut_off(merged.get(sample_id)) for sample_id in retries),
+    }
+    return merged, stats
+
+
+def retry_usage(retries: Mapping[str, list[dict]]) -> dict[str, int]:
+    """Token usage of every retry response."""
+    return usage_totals({
+        f"{sample_id}#{index}": retry for sample_id, history in retries.items()
+        for index, retry in enumerate(history)
+    })
+
+
+RERUN_EVENTS = ("rerun_reserved", "rerun_outcome")
+
+
+def has_invalid_principal(outcome: Mapping[str, object] | None, validator: CodeValidator) -> bool:
+    """A completed response whose principal diagnosis is not a valid FY billable code."""
+    result = (outcome or {}).get("result")
+    if not isinstance(result, Mapping) or result.get("finish_reason") != "stop":
+        return False
+    coding = extract_coding(result.get("parsed"))
+    return bool(coding.principal) and validator.check(coding.principal, "cm") != VALID
+
+
+def read_reruns(run_dir: Path) -> tuple[Counter[str], dict[str, list[dict]]]:
+    """Rerun reservations per admission and their outcomes, in order."""
+    reserved: Counter[str] = Counter()
+    outcomes: dict[str, list[dict]] = defaultdict(list)
+    path = run_dir / "generation_events.jsonl"
+    if path.exists():
+        for row in _jsonl(path):
+            if row["event"] == "rerun_reserved":
+                reserved[row["sample_id"]] += 1
+            elif row["event"] == "rerun_outcome":
+                if len(outcomes[row["sample_id"]]) >= reserved[row["sample_id"]]:
+                    raise ValueError("Generation ledger has a rerun outcome without a reservation")
+                outcomes[row["sample_id"]].append(row)
+    return reserved, dict(outcomes)
+
+
+def bind_rerun(run_dir: Path, settings: Mapping[str, object]) -> None:
+    """Pin the rerun policy (trigger, prompt and settings) for a run."""
+    path = run_dir / "rerun_manifest.json"
+    manifest = {"trigger": "principal diagnosis is not a valid FY 2026 ICD-10-CM billable code",
+                "reruns_per_admission": 1, **settings}
+    if path.exists():
+        if json.loads(path.read_text(encoding="utf-8")) != manifest:
+            raise ValueError("Existing reruns used a different rerun policy")
+    else:
+        with path.open("x", encoding="utf-8", newline="\n") as handle:
+            json.dump(manifest, handle, indent=2)
+            handle.write("\n")
+
+
+def pending_reruns(samples: list[dict], scored: Mapping[str, dict], run_dir: Path, validator: CodeValidator) -> list[str]:
+    """Sample ids that the rerun policy would still re-request."""
+    reserved, _ = read_reruns(run_dir)
+    return [
+        sample["input_record"]["sample_id"] for sample in samples
+        if has_invalid_principal(scored.get(sample["input_record"]["sample_id"]), validator)
+        and not reserved[sample["input_record"]["sample_id"]]
+    ]
+
+
+def rerun_invalid_principal(
+    samples: list[dict],
+    run_dir: Path,
+    scored: Mapping[str, dict],
+    validator: CodeValidator,
+    call: Callable[[dict], dict],
+) -> dict[str, list[dict]]:
+    """Re-request, once, each admission whose scored answer has an invalid principal diagnosis."""
+    todo = set(pending_reruns(samples, scored, run_dir, validator))
+    event_path = run_dir / "generation_events.jsonl"
+    for index, sample in enumerate(s for s in samples if s["input_record"]["sample_id"] in todo):
+        record = sample["input_record"]
+        sample_id = record["sample_id"]
+        _append_event(event_path, {"event": "rerun_reserved", "sample_id": sample_id})
+        print(f"Lumen rerun {index + 1}/{len(todo)} started.", flush=True)
+        try:
+            event = {"event": "rerun_outcome", "sample_id": sample_id, "result": call({"input": record["input"]})}
+        except Exception as error:
+            # Exception bodies can contain patient text or authentication details.
+            event = {"event": "rerun_outcome", "sample_id": sample_id, "error_type": type(error).__name__,
+                     "http_status": getattr(error, "status_code", None)}
+        _append_event(event_path, event)
+        print(f"Lumen rerun {index + 1}/{len(todo)} recorded.", flush=True)
+    return read_reruns(run_dir)[1]
+
+
+def merge_reruns(
+    scored: Mapping[str, dict], reruns: Mapping[str, list[dict]], validator: CodeValidator,
+) -> tuple[dict[str, dict], dict]:
+    """Score a completed rerun in place of the invalid-principal answer; summarize the reruns."""
+    merged = dict(scored)
+    completed = valid = 0
+    for sample_id, history in reruns.items():
+        done = [r for r in history if (r.get("result") or {}).get("finish_reason") == "stop"]
+        if done:
+            merged[sample_id] = {**done[-1], "event": "outcome"}
+            completed += 1
+            valid += not has_invalid_principal(merged[sample_id], validator)
+    stats = {
+        "invalid_principal_before": sum(has_invalid_principal(o, validator) for o in scored.values()),
+        "reran": len(reruns),
+        "rerun_requests": sum(len(history) for history in reruns.values()),
+        "rerun_completed": completed,
+        "rerun_valid_principal": valid,
+    }
+    return merged, stats
+
+
+def rerun_usage(reruns: Mapping[str, list[dict]]) -> dict[str, int]:
+    return usage_totals({f"{sample_id}#{i}": r for sample_id, history in reruns.items() for i, r in enumerate(history)})
 
 
 def usage_totals(outcomes: Mapping[str, dict]) -> dict[str, int]:
@@ -489,6 +735,8 @@ def evaluate(
     weights: Mapping[str, float | None],
     model: str,
     condition: str,
+    retried: set[str] | None = None,
+    reran: set[str] | None = None,
 ) -> tuple[list[dict], dict, list[dict]]:
     """Group generated and reference codes and compare them.
 
@@ -533,6 +781,10 @@ def evaluate(
     summary["procedures"] = PRIMARY_PROCEDURES
     summary["with_model_procedures"] = {key: model_procedure_summary[key] for key in MODEL_PROCEDURE_KEYS}
     summary["token_usage"] = usage_totals(outcomes)
+    for table in (rows, model_procedure_rows):
+        for row in table:
+            row["retried"] = row["sample_id"] in (retried or set())
+            row["reran_with_revised_prompt"] = row["sample_id"] in (reran or set())
     return rows, summary, model_procedure_rows
 
 
@@ -629,6 +881,23 @@ def write_reports(
         f'| Unrecognized principal diagnoses | {summary["unrecognized_principal_diagnoses"]} |', "",
         weight_line(summary["weight_delta_vs_regrouped_reference"]), "",
     ]
+    retries = summary.get("retries")
+    if retries and retries["retried"]:
+        report += [
+            f'Cut-off responses (output cap reached, no complete answer): {retries["cut_off_originals"]}.'
+            f' Retried automatically with the run\'s settings, up to {retries.get("max_attempts", "?")} attempts:'
+            f' {retries["retried"]} admissions, {retries["retry_requests"]} retry requests; completed on a retry:'
+            f' {retries["retry_completed"]}; still cut off: {retries["still_cut_off"]}. Retried admissions are'
+            " flagged in the private comparison.", "",
+        ]
+    reruns = summary.get("reruns")
+    if reruns and reruns["reran"]:
+        report += [
+            f'Invalid principal diagnoses (not a valid FY 2026 billable code): {reruns["invalid_principal_before"]}.'
+            f' Re-requested once with prompt `{reruns.get("condition", "?")}`: {reruns["reran"]}; completed:'
+            f' {reruns["rerun_completed"]}; valid principal after rerun: {reruns["rerun_valid_principal"]}.'
+            " Reran admissions are flagged in the private comparison.", "",
+        ]
     usage = summary.get("token_usage")
     if usage:
         report += [

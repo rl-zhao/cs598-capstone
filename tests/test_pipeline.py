@@ -17,14 +17,16 @@ from test_drg_pilot import generated_result, synthetic_samples
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-# Existing run manifests pin this hash; change the neutral prompt only by adding a new condition.
-NEUTRAL_PROMPT_SHA256 = "ad7fa1d266104e9144293f03b835d0d2729e45022dbcba79d84e52dc040a8f58"
+# Run manifests pin these hashes; revise a prompt by keeping the old text under a versioned name.
+NEUTRAL_PROMPT_SHA256 = "5976e6afd20a55dd90fa177b8689bec46ffdbf30d4f26fa42c19a5b23e161e3f"
+NEUTRAL_V1_PROMPT_SHA256 = "ad7fa1d266104e9144293f03b835d0d2729e45022dbcba79d84e52dc040a8f58"
 
 
 class PromptTests(unittest.TestCase):
     def test_neutral_prompt_is_unchanged_and_keeps_schema(self):
         prompt = PROMPTS["neutral"]
         self.assertEqual(hashlib.sha256(prompt.encode("utf-8")).hexdigest(), NEUTRAL_PROMPT_SHA256)
+        self.assertEqual(hashlib.sha256(PROMPTS["neutral_v1"].encode("utf-8")).hexdigest(), NEUTRAL_V1_PROMPT_SHA256)
         for key in ("principal_diagnosis", "secondary_diagnoses", "procedures", "uncertain_codes"):
             self.assertIn(key, prompt)
         self.assertIsNone(REASONING_OPTIONS["none"])
@@ -98,6 +100,110 @@ class RunBudgetTests(unittest.TestCase):
                     with run_lock(run_dir):
                         pass
             self.assertFalse((run_dir / ".run.lock").exists())
+
+
+class RetryTests(unittest.TestCase):
+    CUT_OFF = {**generated_result(), "parsed": None, "finish_reason": "length"}
+
+    def test_cut_off_responses_get_up_to_three_attempts(self):
+        from evaluation.drg_pilot import merge_retries, pending_retries, read_retries, retry_cut_off
+
+        samples = synthetic_samples()[:4]
+        # Originals: 1 cut off, 2 completed, 3 cut off, 4 cut off.
+        originals = iter([self.CUT_OFF, generated_result(), self.CUT_OFF, self.CUT_OFF])
+        # Retries in call order: s1 completes on attempt 2; s3 loops twice; s4's retry fails.
+        answers = iter([generated_result("I214"), self.CUT_OFF, self.CUT_OFF, RuntimeError("synthetic")])
+        calls = []
+
+        def retry(record):
+            calls.append(record)
+            answer = next(answers)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory)
+            with patch("builtins.print"):
+                outcomes = generate(samples, run_dir, lambda record: next(originals), 4)
+                self.assertEqual(pending_retries(samples, outcomes, run_dir, 3), 6)
+                retry_cut_off(samples, run_dir, outcomes, retry, 3)
+                retry_cut_off(samples, run_dir, outcomes, retry, 3)  # rerun: attempt limit reached, no calls
+            self.assertEqual(len(calls), 4)
+            self.assertEqual(set(calls[0]), {"input"})
+            self.assertEqual(pending_retries(samples, outcomes, run_dir, 3), 0)
+            attempts, original_outcomes = read_events(run_dir, 4)    # retries are not original attempts
+            self.assertEqual(len(attempts), 4)
+            reserved, retries = read_retries(run_dir)
+            self.assertEqual(dict(reserved), {"synthetic-1": 1, "synthetic-3": 2, "synthetic-4": 1})
+            merged, stats = merge_retries(original_outcomes, retries)
+            self.assertEqual(stats, {"cut_off_originals": 3, "retried": 3, "retry_requests": 4,
+                                     "retry_completed": 1, "still_cut_off": 2})
+            self.assertEqual(merged["synthetic-1"]["result"]["parsed"]["principal_diagnosis"]["code"], "I214")
+            self.assertEqual(merged["synthetic-3"]["result"]["finish_reason"], "length")
+            self.assertEqual(merged["synthetic-4"]["result"]["finish_reason"], "length")  # failed retry: original kept
+
+    def test_interrupted_retry_counts_as_an_attempt(self):
+        from evaluation.drg_pilot import read_retries, retry_cut_off
+
+        samples = synthetic_samples()[:1]
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory)
+            with patch("builtins.print"):
+                outcomes = generate(samples, run_dir, lambda record: self.CUT_OFF, 1)
+                ledger = run_dir / "generation_events.jsonl"
+                with ledger.open("a", encoding="utf-8") as handle:   # reserved, then interrupted
+                    handle.write(json.dumps({"event": "retry_reserved", "sample_id": "synthetic-1"}) + "\n")
+                calls = []
+                retry_cut_off(samples, run_dir, outcomes, lambda record: calls.append(1) or self.CUT_OFF, 3)
+            self.assertEqual(len(calls), 1)                         # attempts 1 and 2 used; only attempt 3 sent
+            self.assertEqual(read_retries(run_dir)[0]["synthetic-1"], 2)
+
+    def test_retry_policy_is_pinned(self):
+        from evaluation.drg_pilot import bind_retry
+
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory)
+            policy = {"max_attempts": 3, "reasoning": "glm-low", "max_tokens": 8000}
+            bind_retry(run_dir, policy)
+            bind_retry(run_dir, policy)
+            with self.assertRaises(ValueError):
+                bind_retry(run_dir, {**policy, "max_attempts": 4})
+
+
+class RerunTests(unittest.TestCase):
+    def test_invalid_principal_is_rerun_once_with_revised_prompt(self):
+        from evaluation.code_validation import CodeValidator
+        from evaluation.drg_pilot import (
+            bind_rerun, has_invalid_principal, merge_reruns, pending_reruns, read_reruns, rerun_invalid_principal,
+        )
+
+        validator = CodeValidator({"I509": (True, "Heart failure"), "S122": (False, "C3 fracture")}, {})
+        samples = synthetic_samples()[:3]
+        answers = iter([generated_result("S12.2XXA"), generated_result("I50.9"),
+                        {**generated_result("S12.2"), "finish_reason": "length"}])
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory)
+            with patch("builtins.print"):
+                outcomes = generate(samples, run_dir, lambda record: next(answers), 3)
+                self.assertTrue(has_invalid_principal(outcomes["synthetic-1"], validator))     # nonexistent code
+                self.assertFalse(has_invalid_principal(outcomes["synthetic-2"], validator))    # valid
+                self.assertFalse(has_invalid_principal(outcomes["synthetic-3"], validator))    # cut off: a retry case
+                self.assertEqual(pending_reruns(samples, outcomes, run_dir, validator), ["synthetic-1"])
+                calls = []
+                rerun = lambda record: calls.append(record) or generated_result("I50.9")
+                rerun_invalid_principal(samples, run_dir, outcomes, validator, rerun)
+                rerun_invalid_principal(samples, run_dir, outcomes, validator, rerun)  # never twice
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(set(calls[0]), {"input"})
+            self.assertEqual(len(read_events(run_dir, 3)[0]), 3)    # reruns are not original attempts
+            merged, stats = merge_reruns(outcomes, read_reruns(run_dir)[1], validator)
+            self.assertEqual(merged["synthetic-1"]["result"]["parsed"]["principal_diagnosis"]["code"], "I50.9")
+            self.assertEqual(stats, {"invalid_principal_before": 1, "reran": 1, "rerun_requests": 1,
+                                     "rerun_completed": 1, "rerun_valid_principal": 1})
+            bind_rerun(run_dir, {"condition": "neutral"})
+            with self.assertRaises(ValueError):
+                bind_rerun(run_dir, {"condition": "other"})
 
 
 @unittest.skipUnless(shutil.which("java") and shutil.which("javac"), "JDK required")

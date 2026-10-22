@@ -13,6 +13,7 @@ stops before any request if one does not match.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -22,10 +23,12 @@ DERIVED_ROOT = REPO_ROOT.parent / "data" / "derived"
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from data.icd10_analysis import load_ms_drg_table  # noqa: E402
-from evaluation.preflight import print_report, run_preflight, sample_fingerprints  # noqa: E402
+from evaluation.code_validation import CodeValidator, load_order_file  # noqa: E402
+from evaluation.preflight import print_report, run_preflight, sample_fingerprints, sha256_text  # noqa: E402
 from evaluation.drg_pilot import (  # noqa: E402
-    bind_run, evaluate, generate, load_samples, read_events, require_private_directory, run_lock,
-    write_reports,
+    MAX_ATTEMPTS, bind_rerun, bind_retry, bind_run, evaluate, generate, load_samples, merge_reruns, merge_retries,
+    pending_reruns, pending_retries, read_events, read_reruns, read_retries, require_private_directory,
+    rerun_invalid_principal, rerun_usage, retry_cut_off, retry_usage, run_lock, usage_totals, write_reports,
 )
 from grouper.cms import compile_adapter  # noqa: E402
 from llm.prompts import PROMPTS, REASONING_OPTIONS  # noqa: E402
@@ -42,10 +45,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--prompt-file", type=Path,
                         help="Use this file as the system prompt instead (must keep the JSON schema); its stem names the condition.")
     parser.add_argument("--reasoning", default="glm-low", choices=sorted(REASONING_OPTIONS),
-                        help="Model-specific request options (glm-low: GLM thinking at low effort; none: omit).")
+                        help="Model-specific request options (glm-low: smallest GLM-5.3 thinking budget; none: model default).")
     parser.add_argument("--limit", type=int, default=50, help="Code the first N admissions in sample_order.")
-    parser.add_argument("--max-tokens", type=int, default=16000,
-                        help="Output cap per response, including reasoning (8,000 cut off 6 of 50 GLM-5.3 answers).")
+    parser.add_argument("--max-tokens", type=int, default=8000,
+                        help="Output cap per response, including reasoning. Cut-off GLM-5.3 answers were reasoning "
+                             "loops with no output, so a higher cap only wastes tokens.")
+    parser.add_argument("--max-attempts", type=int, default=MAX_ATTEMPTS,
+                        help="Attempts per admission when a response is cut off at the cap (original + retries, "
+                             "same settings; 1 = no retries). Pinned per run in retry_manifest.json.")
+    parser.add_argument("--retry-max-tokens", type=int,
+                        help="Output cap for retries (default: --max-tokens).")
+    parser.add_argument("--rerun-invalid-principal", metavar="CONDITION", choices=sorted(PROMPTS),
+                        help="Re-request, once, each admission whose answer has an invalid principal diagnosis, "
+                             "with this prompt condition (paid requests; pinned in rerun_manifest.json).")
     parser.add_argument("--run-name", help="Default: <model>__<condition>__first<N>__s<sample fingerprint>.")
     parser.add_argument("--input", type=Path, default=DERIVED_ROOT / "llm_eval" / "llm_inputs.jsonl")
     parser.add_argument("--references", type=Path, default=DERIVED_ROOT / "llm_eval" / "llm_references.jsonl")
@@ -76,7 +88,10 @@ def main() -> None:
 
     with run_lock(run_dir):
         # Every run must prove it uses the pinned MIMIC files, CMS tables, prompt and sample.
-        if not print_report(run_preflight(REPO_ROOT, args.mimic_root, samples, condition, prompt)):
+        checks = run_preflight(
+            REPO_ROOT, args.mimic_root, samples, condition, prompt, args.input, args.references,
+        )
+        if not print_report(checks):
             raise SystemExit(2)
         extra_body = REASONING_OPTIONS[args.reasoning]
         bind_run(
@@ -114,11 +129,78 @@ def main() -> None:
             finally:
                 client.close()
 
+        # Automatic retries: a response cut off at the cap (a reasoning loop) is retried with the
+        # run's own settings until one completes or --max-attempts is reached.
+        retry_max_tokens = args.retry_max_tokens or args.max_tokens
+        if not args.group_only and args.max_attempts > 1:
+            bind_retry(run_dir, {"max_attempts": args.max_attempts, "reasoning": args.reasoning,
+                                 "extra_body": extra_body, "max_tokens": retry_max_tokens})
+            to_retry = pending_retries(samples, outcomes, run_dir, args.max_attempts)
+            if to_retry:
+                print(f"Up to {to_retry} retry requests for cut-off responses.", flush=True)
+                from llm.lumen_client import code_encounter, get_client
+
+                client = get_client(env_file=args.env_file).with_options(max_retries=0, timeout=args.timeout)
+                try:
+                    retry_cut_off(
+                        samples, run_dir, outcomes,
+                        lambda record: code_encounter(
+                            record, max_retries=1, model=args.model, client=client, system_prompt=prompt,
+                            extra_body=extra_body, max_tokens=retry_max_tokens,
+                        ),
+                        args.max_attempts,
+                    )
+                finally:
+                    client.close()
+        _, retries = read_retries(run_dir)
+        merged, retry_stats = merge_retries(outcomes, retries)
+
+        # Optional reruns: an answer whose principal diagnosis is not a valid FY 2026 code makes the
+        # claim ungroupable, so it is re-requested once with the given (revised) prompt.
+        validator = CodeValidator(load_order_file(REPO_ROOT / "reference" / "icd10cm_order_2026.txt"), {})
+        rerun_condition = None
+        if args.rerun_invalid_principal:
+            rerun_condition = args.rerun_invalid_principal
+            rerun_prompt = PROMPTS[rerun_condition]
+            bind_rerun(run_dir, {"condition": rerun_condition, "prompt_sha256": sha256_text(rerun_prompt),
+                                 "reasoning": args.reasoning, "extra_body": extra_body, "max_tokens": retry_max_tokens})
+            todo = pending_reruns(samples, merged, run_dir, validator)
+            print(f"{len(todo)} invalid-principal answers to re-request with prompt '{rerun_condition}'.", flush=True)
+            if todo and not args.group_only:
+                from llm.lumen_client import code_encounter, get_client
+
+                client = get_client(env_file=args.env_file).with_options(max_retries=0, timeout=args.timeout)
+                try:
+                    rerun_invalid_principal(
+                        samples, run_dir, merged, validator,
+                        lambda record: code_encounter(
+                            record, max_retries=1, model=args.model, client=client, system_prompt=rerun_prompt,
+                            extra_body=extra_body, max_tokens=retry_max_tokens,
+                        ),
+                    )
+                finally:
+                    client.close()
+        _, reruns = read_reruns(run_dir)
+        rerun_policy = run_dir / "rerun_manifest.json"
+        if rerun_policy.exists():
+            rerun_condition = json.loads(rerun_policy.read_text(encoding="utf-8"))["condition"]
+        scored, rerun_stats = merge_reruns(merged, reruns, validator)
+
         ms_drgs, _ = load_ms_drg_table(REPO_ROOT / "reference" / "CMS-1833-F Table 5.xlsx")
         weights = {drg: item.weight for drg, item in ms_drgs.items()}
         rows, summary, model_procedure_rows = evaluate(
-            samples, outcomes, run_dir, classes_dir, library_dir, weights, args.model, condition,
+            samples, scored, run_dir, classes_dir, library_dir, weights, args.model, condition,
+            retried=set(retries), reran=set(reruns),
         )
+        # Token usage counts every paid response: originals and retries.
+        parts = (usage_totals(outcomes), retry_usage(retries), rerun_usage(reruns))
+        summary["token_usage"] = {key: sum(part[key] for part in parts) for key in parts[0]}
+        if reruns:
+            summary["reruns"] = {**rerun_stats, "condition": rerun_condition}
+        policy_path = run_dir / "retry_manifest.json"
+        if policy_path.exists():
+            retry_stats["max_attempts"] = json.loads(policy_path.read_text(encoding="utf-8"))["max_attempts"]
+        summary["retries"] = retry_stats
         attempts, _ = read_events(run_dir, args.limit)
         summary["request_attempts"] = len(attempts)
         summary["run_name"] = run_name

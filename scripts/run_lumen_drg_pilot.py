@@ -35,7 +35,10 @@ def main() -> None:
     run_dir.mkdir(parents=True, exist_ok=True)
     with run_lock(run_dir):
         # SDK import occurs only when this command runs; library tests stay offline.
-        from llm.lumen_client import BASE_URL, MODEL, SYSTEM_PROMPT, code_encounter, get_client
+        from llm.lumen_client import BASE_URL, MODEL, code_encounter, get_client
+        from llm.prompts import PROMPTS
+
+        SYSTEM_PROMPT = PROMPTS["neutral_v1"]  # the prompt this pilot was run with
 
         if BASE_URL != "https://lumen.ncsa.illinois.edu/v1" or MODEL != "glm-5.3":
             raise ValueError("This fixed pilot requires the approved Lumen endpoint and glm-5.3")
@@ -53,7 +56,8 @@ def main() -> None:
             try:
                 outcomes = generate_five(
                     samples, run_dir,
-                    lambda record: code_encounter(record, max_retries=1, model=MODEL, client=client),
+                    lambda record: code_encounter(record, max_retries=1, model=MODEL, client=client,
+                                                  system_prompt=SYSTEM_PROMPT),
                 )
             finally:
                 client.close()

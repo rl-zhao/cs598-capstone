@@ -69,6 +69,13 @@ class PreflightTests(unittest.TestCase):
             self.assertEqual(statuses["first 5 inputs"], "MISMATCH")
             self.assertEqual(statuses["first 5 references"], "OK")
 
+            labelled = run_preflight(repo, mimic, samples, "neutral", "prompt",
+                                     repo.parent / "derived" / "in.jsonl", repo.parent / "derived" / "ref.jsonl")
+            self.assertEqual(
+                [check.name for check in labelled if check.group == "Sample"],
+                ["first 5 inputs from ../derived/in.jsonl", "first 5 references from ../derived/ref.jsonl"],
+            )
+
             statuses = {check.name: check.status for check in run_preflight(repo, mimic, samples, "neutral", "edited")}
             self.assertEqual(statuses["neutral"], "MISMATCH")
             statuses = {check.name: check.status for check in run_preflight(repo, mimic, samples[:3], "new", "p")}

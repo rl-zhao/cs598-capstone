@@ -244,12 +244,26 @@ Rate/quota errors require checking the account limits. For unsupported `thinking
 
 Same steps and safeguards as the pilot (shared `evaluate`, ledger, lock, no retries) for the
 first `--limit` admissions, any `--model`, and a prompt condition from `src/llm/prompts.py`
-(`--prompt`) or `--prompt-file`. `--reasoning none` omits GLM's `thinking` options for other
-models. `--max-tokens` (default 16,000; 8,000 cut off 6 of 50 GLM-5.3 answers) caps output
+(`--prompt`) or `--prompt-file`. `--reasoning` picks request options from `REASONING_OPTIONS`:
+GLM-5.3 always thinks, and `reasoning_effort` sets the budget (`low`, `high`, `max`; anything else,
+including omitting it, means `max`). `glm-low` is the smallest budget. In the 50-admission run, 5 of 50
+responses at `low` were reasoning loops that used the whole cap with no output. Every run therefore
+retries cut-off responses automatically with the run's own settings, up to `--max-attempts` (default 3:
+original + 2 retries; 1 disables), stopping at the first completed attempt. Each retry is reserved in
+the ledger before sending, a failed request is never retried, and the policy is pinned in
+`retry_manifest.json`; scoring uses the first completed attempt and flags retried admissions. In the
+50-admission run, retries recovered all 5 loops (6 retry requests). `--max-tokens` (default 16,000; 8,000 cut off 6 of 50 GLM-5.3 answers) caps output
 including reasoning. Each run name (`<model>__<condition>__first<N>__s<sample fingerprint>`) has its own ledger in
 `../data/derived/llm_eval/runs/<run-name>/` and aggregate output in `results/pipeline/<run-name>/`;
-a new name means new paid requests. Never change the `neutral` prompt text (manifests pin its
-hash; `tests/test_pipeline.py` checks it): add a new condition instead.
+a new name means new paid requests. Manifests pin each prompt's hash (`configs/prompt_checksums.json`,
+`tests/test_pipeline.py`): to revise a prompt, keep the old text under a versioned name. `neutral` is
+v2 (2026-10-22), which adds a code-format rule (no "X" in place of required characters) after two invalid
+principal diagnoses; `neutral_v1` is the text the pilot and the 50-admission baseline used.
+`--rerun-invalid-principal <condition>` re-requests, once, each answer whose principal diagnosis is not
+a valid FY 2026 billable code, with that prompt (pinned in `rerun_manifest.json`, flagged in results).
+The baseline (`glm-5.3__neutral__first50__s83114261`, relabeled `neutral_v1`) reran its 2 with `neutral`,
+so it mixes prompts for those 2 admissions; reproduce it with `--prompt neutral_v1 --run-name <that name>
+--max-tokens 16000 --retry-max-tokens 8000 --rerun-invalid-principal neutral`. New runs use `--prompt neutral`.
 
 Before any request, a preflight (`src/evaluation/preflight.py`) prints a SHA-256 check of the MIMIC
 v2.2 source files (`configs/source_checksums.json`), the CMS files (`reference/README.md`), the prompt

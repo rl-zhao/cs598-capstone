@@ -20,7 +20,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from evaluation.drg_pilot import load_samples  # noqa: E402
 from evaluation.preflight import (  # noqa: E402
-    Check, print_report, prompt_checks, recorded_sample_sizes, sample_checks, source_checks,
+    Check, display_path, print_report, prompt_checks, recorded_sample_sizes, sample_checks, source_checks,
 )
 from llm.prompts import PROMPTS  # noqa: E402
 
@@ -53,9 +53,10 @@ def main() -> int:
             samples = load_samples(args.input, args.references, size)
         except (OSError, ValueError) as error:
             # Build the sample with notebooks/llm_sample.ipynb first; no record content is shown.
-            checks.append(Check("Sample", f"first {size}", "MISSING", type(error).__name__))
+            sources = f"{display_path(args.input, REPO_ROOT)}, {display_path(args.references, REPO_ROOT)}"
+            checks.append(Check("Sample", f"first {size} from {sources}", "MISSING", type(error).__name__))
             continue
-        checks += sample_checks(REPO_ROOT, samples)
+        checks += sample_checks(REPO_ROOT, samples, args.input, args.references)
     return 0 if print_report(checks) else 1
 
 

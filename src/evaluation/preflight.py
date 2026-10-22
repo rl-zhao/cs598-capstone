@@ -111,14 +111,31 @@ def prompt_checks(repo_root: Path, prompts: Mapping[str, str]) -> list[Check]:
     return [check_value("Prompt", name, sha256_text(text), expected.get(name)) for name, text in prompts.items()]
 
 
-def sample_checks(repo_root: Path, samples: list[dict]) -> list[Check]:
-    """The first-N sample against its pinned fingerprints."""
+def display_path(path: Path, repo_root: Path) -> str:
+    """``path`` relative to the repository (``../data/...`` for derived data), with forward slashes."""
+    try:
+        return Path(os.path.relpath(path, repo_root)).as_posix()
+    except ValueError:  # different drive on Windows
+        return Path(path).as_posix()
+
+
+def sample_checks(
+    repo_root: Path,
+    samples: list[dict],
+    inputs_path: Path | None = None,
+    references_path: Path | None = None,
+) -> list[Check]:
+    """The first-N sample against its pinned fingerprints, naming the file each part was read from."""
     expected = _config(repo_root, "sample_fingerprints.json").get(f"first{len(samples)}", {})
     actual = sample_fingerprints(samples)
-    return [
-        check_value("Sample", f"first {len(samples)} {part}", actual[part], expected.get(part))
-        for part in ("inputs", "references")
-    ]
+    sources = {"inputs": inputs_path, "references": references_path}
+    checks = []
+    for part in ("inputs", "references"):
+        name = f"first {len(samples)} {part}"
+        if sources[part] is not None:
+            name += f" from {display_path(sources[part], repo_root)}"
+        checks.append(check_value("Sample", name, actual[part], expected.get(part)))
+    return checks
 
 
 def recorded_sample_sizes(repo_root: Path) -> list[int]:
@@ -133,12 +150,14 @@ def run_preflight(
     samples: list[dict],
     condition: str,
     prompt: str,
+    inputs_path: Path | None = None,
+    references_path: Path | None = None,
 ) -> list[Check]:
     """Every check for one run: sources, its prompt, and its sample."""
     return (
         source_checks(repo_root, mimic_root)
         + prompt_checks(repo_root, {condition: prompt})
-        + sample_checks(repo_root, samples)
+        + sample_checks(repo_root, samples, inputs_path, references_path)
     )
 
 
