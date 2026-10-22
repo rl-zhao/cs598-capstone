@@ -55,9 +55,7 @@ targets), so the model still generates procedures and they are scored as a secon
   current run, so update it when the numbers change.
 - Line endings: `.gitattributes` stores and checks out all text as LF on every platform (overriding
   `core.autocrlf`); binaries and `reference/*.txt` (byte-exact CMS downloads, CRLF) are never converted,
-  so checksums match everywhere. Write repository files with `newline="
-"` / `lineterminator="
-"`.
+  so checksums match everywhere. Write repository files with `newline="\n"` / `lineterminator="\n"`.
 
 ## Reference files
 
@@ -117,7 +115,7 @@ families are inferred from titles. Weight-delta pair ranking favors small, confo
 
 From the test split's `in_llm_pool` admissions whose MIMIC codes group under CMS V43 to a weighted DRG
 (`load_v43_groupable`, from `run_cms_grouper.py` output; run it first) and that have a discharge
-status, excluding notes over 30,000 characters. Sample v2 (2026-10-22) added the V43 and status
+status, excluding notes over 30,000 characters. Sample v2 (2026-10-21) added the V43 and status
 filters so no request is spent on an unscorable admission; v1 is archived in
 `../data/derived/llm_eval/sample_v1_archive/` (the five-admission pilot used it). Strata, estimated from
 MIMIC's own secondary codes with the analysis tier logic (not the CMS grouper):
@@ -147,10 +145,10 @@ OpenAI-compatible client for Lumen (`LUMEN_API_KEY`). The response schema has
 scored only in the secondary measure, see the decision above) and `uncertain_codes` (not
 graded); evidence must be
 verbatim quotes. The runner takes `--model` and `--limit`, skips `sample_id`s already in the
-output file, and records token usage and `finish_reason`. `code_encounter` always sends GLM's
-`thinking` option; check other models accept it.
+output file, and records token usage and `finish_reason`. `code_encounter` takes the prompt,
+`extra_body` (default `REASONING_OPTIONS["glm-low"]`) and `max_tokens`; check other models accept them.
 
-The current system prompt is fixed: there is no prompt-condition selector. Outputs are named
+This legacy runner has no prompt-condition selector (it uses `code_encounter`'s default prompt). Outputs are named
 by model, and resume checks only `sample_id`; malformed responses saved with `generated = null`
 are also considered done. `--limit` counts new attempts, not a fixed prefix or successful outputs.
 The runner currently prints sample IDs and exception messages; run it in the user's local terminal
@@ -175,8 +173,11 @@ Budget: about 10 Lumen coins, refilling 0.1 per hour. Measured (Lumen totals, 20
 5-admission pilot plus the 50-admission neutral run used 373,589 tokens and 0.89 coins over 55
 requests. For GLM-5.3 (base prompt, low reasoning, 8,000-token cap) that is about 6,830 tokens
 (4,340 prompt + 2,490 completion) and 0.0164 coins per admission: ~0.82 coins per 50, ~8.2 per 500.
-Completion tokens are ~65% of the cost; truncated responses still spend the full cap. Cheaper
-models cost several times less per token. Estimate a run's cost from these figures before starting it.
+Completion tokens are ~65% of the cost; truncated responses still spend the full cap. The 50-admission
+baseline on sample v2 (`glm-5.3__neutral__first50__s83114261`) used 446,284 tokens over 58 responses
+(50 originals, 6 retries, 2 reruns), about 1.1 coins at listed prices (GLM-5.3: 1.32 / 4.25 coins per
+million prompt / completion tokens). Cheaper models cost several times less per token. Estimate a
+run's cost from these figures before starting it.
 
 Then run `python scripts/run_lumen_pilot.py --model glm-5.3 --limit 1` locally. It sends only
 the model-visible input and writes responses outside the repository. The default output is
@@ -189,7 +190,9 @@ DRG and relative-weight comparison. This is separate from the older generation-o
 
 - Exactly five distinct admissions are selected from the beginning of the existing interleaved
   sample. Input/reference identity and metadata are checked before paid generation starts.
-- The model is fixed to `glm-5.3`; `SYSTEM_PROMPT` and generation settings are unchanged. A
+- The model is fixed to `glm-5.3` with the `neutral_v1` prompt and unchanged generation settings.
+  Its manifest pins sample v1, so it no longer resumes or rescores against the current sample; its
+  aggregate results in `results/lumen_drg_pilot/` are kept as history. A
   client injection point in `code_encounter` permits the SDK retries to be disabled. Its own
   retry loop is limited to one attempt. No additional connection-test generation is made.
 - The user authorized five calls. The default private directory is
@@ -242,7 +245,7 @@ Rate/quota errors require checking the account limits. For unsupported `thinking
 
 #### Configurable end-to-end runner (`scripts/run_pipeline.py`)
 
-Same steps and safeguards as the pilot (shared `evaluate`, ledger, lock, no retries) for the
+Same steps and safeguards as the pilot (shared `evaluate`, ledger, lock, no SDK retries) for the
 first `--limit` admissions, any `--model`, and a prompt condition from `src/llm/prompts.py`
 (`--prompt`) or `--prompt-file`. `--reasoning` picks request options from `REASONING_OPTIONS`:
 GLM-5.3 always thinks, and `reasoning_effort` sets the budget (`low`, `high`, `max`; anything else,
@@ -252,12 +255,12 @@ retries cut-off responses automatically with the run's own settings, up to `--ma
 original + 2 retries; 1 disables), stopping at the first completed attempt. Each retry is reserved in
 the ledger before sending, a failed request is never retried, and the policy is pinned in
 `retry_manifest.json`; scoring uses the first completed attempt and flags retried admissions. In the
-50-admission run, retries recovered all 5 loops (6 retry requests). `--max-tokens` (default 16,000; 8,000 cut off 6 of 50 GLM-5.3 answers) caps output
-including reasoning. Each run name (`<model>__<condition>__first<N>__s<sample fingerprint>`) has its own ledger in
+50-admission run, retries recovered all 5 loops (6 retry requests). `--max-tokens` (default 8,000)
+caps output including reasoning; a higher cap does not end loops, it only makes them cost more. Each run name (`<model>__<condition>__first<N>__s<sample fingerprint>`) has its own ledger in
 `../data/derived/llm_eval/runs/<run-name>/` and aggregate output in `results/pipeline/<run-name>/`;
 a new name means new paid requests. Manifests pin each prompt's hash (`configs/prompt_checksums.json`,
 `tests/test_pipeline.py`): to revise a prompt, keep the old text under a versioned name. `neutral` is
-v2 (2026-10-22), which adds a code-format rule (no "X" in place of required characters) after two invalid
+v2 (2026-10-21), which adds a code-format rule (no "X" in place of required characters) after two invalid
 principal diagnoses; `neutral_v1` is the text the pilot and the 50-admission baseline used.
 `--rerun-invalid-principal <condition>` re-requests, once, each answer whose principal diagnosis is not
 a valid FY 2026 billable code, with that prompt (pinned in `rerun_manifest.json`, flagged in results).
@@ -289,19 +292,20 @@ Java grouper. `CmsGrouperBatch.java` is a batch adapter, not an approximate grou
 - Completed baseline: 105,859 submitted; 100,232 returned `OK`; 100,220 had Table 5 weights;
   744 distinct weighted DRGs. There were 5,627 `INVALID_PDX` results and 12 DRG 998 results
   without weights. Historical-code mismatches and failed claims must remain visible in evaluation.
-- The cohort input-preparation and analysis functions target MIMIC reference coding. The separate
-  five-admission adapter consumes its saved GLM results; general experimental scoring remains open.
+- The cohort input-preparation and analysis functions target MIMIC reference coding. Its row-level
+  output also feeds the sample's V43 filter (`load_v43_groupable`). LLM codes are grouped and
+  scored by `evaluation.drg_pilot.evaluate` (pilot and `run_pipeline.py`).
 
 ### 6. Validation (`src/evaluation/code_validation.py`)
 
 `extract_coding` reads a parsed response; `validate_coding` checks codes against the FY 2026
-CM code set (valid / not billable / unknown) and PCS codes against the PCS source. These are
-library functions and are not yet connected to the pilot runner. They do not check whether a
-diagnosis is clinically supported or whether evidence quotes occur in the input.
+CM code set (valid / not billable / unknown) and PCS codes against the PCS source.
+`run_pipeline.py` uses the CM check to trigger `--rerun-invalid-principal`; scoring otherwise relies
+on the grouper's recognition flags. Nothing checks whether a diagnosis is clinically supported or
+whether evidence quotes occur in the input.
 
 ## Remaining work for an end-to-end experiment
 
-- Generalize the fixed five-admission adapter if a broader experiment is authorized.
 - Extend the pilot's DRG and weight-delta comparison (already against reference coding regrouped
   under the same V43 settings, with fixed procedures as the primary measure) to code agreement,
   precision/recall/F1, added CC/MCCs, and failure rates.
@@ -310,8 +314,11 @@ diagnosis is clinically supported or whether evidence quotes occur in the input.
   Never give the model `hosp/hcpcsevents` (billing procedure codes).
 - Evidence-quote matching and a clinical-support review process. Matching quotes alone do not
   establish support, and a higher relative weight alone does not establish upcoding.
-- Standard, revenue-focused, and conservative prompt conditions, versioned run metadata, and
-  resume keys that distinguish sample/model/condition and permit failed responses to be retried.
+- Revenue-focused and conservative prompt conditions (run names, manifests and retries already
+  distinguish sample/model/condition), run on `neutral` v2 alongside a fresh v2 baseline.
+- Classify unrecognized secondary codes (placeholder misuse, too short, nonexistent) and report the
+  invalid-code rate per condition; flag "unrelated procedure" DRGs (981-989) in the primary measure,
+  where MIMIC's procedures meet the model's principal diagnosis.
 - Official FY 2026 PCS reference data and validation-based scoring. The new connected runner has
   aggregate-only logging and synthetic CMS integration tests; the legacy pilot still needs logging
   cleanup if it is used for broader experiments.

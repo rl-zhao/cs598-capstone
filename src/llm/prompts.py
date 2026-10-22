@@ -64,7 +64,7 @@ Return only valid JSON using this structure:
 }
 """.strip()
 
-# v2 (2026-10-22): adds a code-format rule after the model padded required characters with the
+# v2 (2026-10-21): adds a code-format rule after the model padded required characters with the
 # placeholder "X" (two invalid principal diagnoses in the baseline). Examples are from an unrelated
 # chapter so they do not hint at those cases.
 CODE_FORMAT_RULE = """
