@@ -10,10 +10,11 @@ from pathlib import Path
 from unittest.mock import patch
 
 from evaluation.drg_pilot import (
-    bind_run, compare_drgs, generate_five, load_api_key, load_five_samples,
+    bind_run, compare_drgs, generate_five, load_five_samples,
     prepare_generated_claims, read_events, require_private_directory, write_reports,
 )
 from grouper.cms import compile_adapter, run_grouper
+from llm.api_key import load_api_key
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -139,7 +140,11 @@ class PilotTests(unittest.TestCase):
             self.assertEqual(require_private_directory(derived / "run", derived), (derived / "run").resolve())
             with self.assertRaises(ValueError):
                 require_private_directory(root / "repo", derived)
-            (derived / "escape").symlink_to(root, target_is_directory=True)
+            try:
+                (derived / "escape").symlink_to(root, target_is_directory=True)
+            except OSError:
+                # Windows allows symlinks only with Developer Mode or administrator rights.
+                self.skipTest("cannot create symlinks on this system")
             with self.assertRaises(ValueError):
                 require_private_directory(derived / "escape" / "run", derived)
 

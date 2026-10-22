@@ -24,9 +24,10 @@ ground truth: it may itself contain upcoding.
   based on its no-retention configuration. Do not send MIMIC data to any other external service.
 - Scripts that write row-level data default to `../data/derived/`; keep it that way. Defaults are
   not path enforcement: do not override them to write row-level data into the repository.
-- Never ask the user to paste an API key into chat, inspect its value, or print it. The Lumen
-  client reads `LUMEN_API_KEY` from the environment. The connected five-admission runner can also
-  load that assignment from the ignored `.env`; the older pilot and connection test cannot.
+- Never ask the user to paste an API key into chat, inspect its value, or print it. Never open,
+  read, print, or copy `.env` (checking that it exists is fine). Every Lumen script gets the key
+  through `lumen_client.get_client()` / `src/llm/api_key.py`: an exported `LUMEN_API_KEY` wins,
+  otherwise the ignored repository `.env` is read. Keep `.env` in `.gitignore`.
 - Clear notebook outputs before committing (they can contain patient rows).
 
 ## Conventions
@@ -143,17 +144,10 @@ Use the repository's ignored `.venv` (setup commands in `README.md`). The client
 `openai` package as an OpenAI-compatible HTTP client, but its endpoint is explicitly
 `https://lumen.ncsa.illinois.edu/v1`; requests go to Lumen.
 
-Set the key interactively in the same zsh terminal used to run the scripts:
-
-```zsh
-read -r -s 'LUMEN_API_KEY?Paste your Lumen API key (hidden): '
-export LUMEN_API_KEY
-printf '\n'
-python -c 'import os; print("Lumen key configured:", bool(os.environ.get("LUMEN_API_KEY")))'
-python scripts/test_lumen.py
-```
-
-The key is session-scoped; repeat the prompt in a new terminal. The connection script lists
+The user puts the key in the repository's `.env` (one line: `LUMEN_API_KEY=...`), once per
+machine; an exported `LUMEN_API_KEY` overrides it for a session. Do not create or edit `.env` for
+the user. Values are parsed as literals, never evaluated by a shell, and never logged. Then run
+`python scripts/test_lumen.py`. The connection script lists
 available models, requires `glm-5.3`, and sends a short nonclinical test request. It does not read
 MIMIC files. A successful check does not validate the clinical-response schema or the coding
 client's model-specific reasoning options. Verify model availability, current prices, and quota
@@ -178,8 +172,8 @@ simple recorded-MIMIC DRG comparison. This is separate from the older generation
   exclusive lock prevents simultaneous runs. Each request is reserved and fsynced before sending;
   failed or interrupted requests are not repeated on resume. Never delete or reset this ledger,
   or use a fresh run directory, to make extra requests without user authorization.
-- The runner loads only `LUMEN_API_KEY` from the local `.env` when it is not already exported;
-  values are parsed as literals, not evaluated by a shell. Keys and record/error bodies are not logged.
+- The key comes from `get_client` like every other Lumen script (`--env-file` overrides the
+  `.env` path). Keys and record/error bodies are not logged.
 - Generated diagnoses/procedures are normalized and deduplicated; uncertain codes and repeated
   principal diagnoses are excluded. Invalid schemas and incomplete responses are reported as
   not comparable. Codes are not guessed, repaired, or replaced with reference codes. CMS return
@@ -197,7 +191,7 @@ simple recorded-MIMIC DRG comparison. This is separate from the older generation
   runtime and verify request-budget, resume, input isolation, and aggregate-output behavior.
 
 Troubleshooting: `ModuleNotFoundError: openai` means the active Python environment lacks the
-dependency; unset-key errors mean the variable was not exported in that shell; authentication
+dependency; unset-key errors mean `.env` is missing at the repository root or lacks a `LUMEN_API_KEY=` line; authentication
 errors require checking the key and access; unavailable-model errors require checking the portal.
 Rate/quota errors require checking the account limits. For unsupported `thinking` or
 `reasoning_effort` options, inspect the selected model's supported request format before changing

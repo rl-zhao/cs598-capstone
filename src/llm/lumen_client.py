@@ -1,6 +1,7 @@
 import json
 import os
 import time
+from pathlib import Path
 
 from openai import (
     APIConnectionError,
@@ -8,6 +9,8 @@ from openai import (
     OpenAI,
     RateLimitError,
 )
+
+from .api_key import load_api_key
 
 
 BASE_URL = "https://lumen.ncsa.illinois.edu/v1"
@@ -72,15 +75,13 @@ Return only valid JSON using this structure:
 """.strip()
 
 
-def get_client() -> OpenAI:
-    api_key = os.environ.get("LUMEN_API_KEY")
-
-    if not api_key:
-        raise RuntimeError("LUMEN_API_KEY is not set.")
+def get_client(env_file: Path | None = None) -> OpenAI:
+    # An exported LUMEN_API_KEY wins; otherwise it is read from the ignored .env.
+    load_api_key(env_file)
 
     return OpenAI(
         base_url=BASE_URL,
-        api_key=api_key,
+        api_key=os.environ["LUMEN_API_KEY"],
     )
 
 

@@ -10,7 +10,6 @@ import csv
 import hashlib
 import json
 import os
-import shlex
 from collections import Counter
 from pathlib import Path
 from typing import Callable, Mapping
@@ -21,27 +20,6 @@ from grouper.cms import INPUT_HEADER
 
 
 ADMISSIONS = 5
-
-
-def load_api_key(env_file: Path) -> None:
-    """Load only LUMEN_API_KEY, without shell evaluation or secret logging."""
-    if os.environ.get("LUMEN_API_KEY"):
-        return
-    if env_file.is_file():
-        for line in env_file.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if line.startswith("export "):
-                line = line[7:].lstrip()
-            name, separator, value = line.partition("=")
-            if separator and name.strip() == "LUMEN_API_KEY":
-                try:
-                    parts = shlex.split(value, comments=True)
-                except ValueError:
-                    raise ValueError("Invalid LUMEN_API_KEY assignment in local env file") from None
-                if len(parts) == 1 and parts[0]:
-                    os.environ["LUMEN_API_KEY"] = parts[0]
-                    return
-    raise RuntimeError("LUMEN_API_KEY is unavailable; export it or set it in the local .env file")
 
 
 def require_private_directory(directory: Path, derived_root: Path) -> Path:

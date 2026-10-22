@@ -1,25 +1,15 @@
-import os
+import sys
+from pathlib import Path
 
-from openai import OpenAI
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
-
-MODEL = "glm-5.3"
-BASE_URL = "https://lumen.ncsa.illinois.edu/v1"
+from src.llm.lumen_client import MODEL, get_client
 
 
 def main():
-    api_key = os.environ.get("LUMEN_API_KEY")
-
-    if not api_key:
-        raise RuntimeError(
-            "LUMEN_API_KEY is not set. "
-            "Run: export LUMEN_API_KEY='sk_...'"
-        )
-
-    client = OpenAI(
-        base_url=BASE_URL,
-        api_key=api_key,
-    )
+    # Reads LUMEN_API_KEY from the environment or the repository's .env.
+    client = get_client()
 
     models = client.models.list()
     model_ids = [model.id for model in models.data]

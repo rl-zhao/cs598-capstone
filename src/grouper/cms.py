@@ -10,6 +10,7 @@ import csv
 import html
 import json
 import math
+import os
 import statistics
 import subprocess
 from collections import Counter, defaultdict
@@ -152,7 +153,8 @@ def compile_adapter(java_source: Path, classes_dir: Path, library_dir: Path) -> 
 def run_grouper(classes_dir: Path, library_dir: Path, input_path: Path, output_path: Path) -> None:
     """Run the CMS Java grouper on the prepared TSV."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    classpath = f"{classes_dir}:{library_dir / '*'}"
+    # Java separates classpath entries with ";" on Windows and ":" elsewhere.
+    classpath = os.pathsep.join((str(classes_dir), str(library_dir / "*")))
     subprocess.run(
         ["java", "-cp", classpath, "CmsGrouperBatch", str(input_path), str(output_path)],
         check=True,

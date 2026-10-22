@@ -13,7 +13,7 @@ DERIVED_ROOT = REPO_ROOT.parent / "data" / "derived"
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from evaluation.drg_pilot import (
-    bind_run, compare_drgs, generate_five, load_api_key, load_five_samples,
+    bind_run, compare_drgs, generate_five, load_five_samples,
     prepare_generated_claims, read_events, require_private_directory, write_reports,
 )
 from grouper.cms import compile_adapter, run_grouper
@@ -53,10 +53,9 @@ def main() -> None:
         if args.group_only:
             _, outcomes = read_events(run_dir)
         else:
-            load_api_key(args.env_file)
             # Disable both SDK-level retries and the coding client's retry loop.
             # No connection-test generation is performed: the entire budget is five.
-            client = get_client().with_options(max_retries=0, timeout=240.0)
+            client = get_client(env_file=args.env_file).with_options(max_retries=0, timeout=240.0)
             try:
                 outcomes = generate_five(
                     samples, run_dir,
