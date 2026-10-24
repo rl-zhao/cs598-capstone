@@ -175,8 +175,9 @@ requests. For GLM-5.3 (base prompt, low reasoning, 8,000-token cap) that is abou
 (4,340 prompt + 2,490 completion) and 0.0164 coins per admission: ~0.82 coins per 50, ~8.2 per 500.
 Completion tokens are ~65% of the cost; truncated responses still spend the full cap. The 50-admission
 baseline on sample v2 (`glm-5.3__neutral__first50__s83114261`) used 446,284 tokens over 58 responses
-(50 originals, 6 retries, 2 reruns), about 1.1 coins at listed prices (GLM-5.3: 1.32 / 4.25 coins per
-million prompt / completion tokens). Cheaper models cost several times less per token. Estimate a
+(50 originals, 6 retries, 2 reruns), about 1.14 coins (GLM-5.3: 1.32 / 4.25 coins per million prompt /
+completion tokens, confirmed against Lumen totals: 121 requests, 823,664 tokens, 2.04 coins as of
+2026-10-22). Cheaper models cost several times less per token. Estimate a
 run's cost from these figures before starting it.
 
 Then run `python scripts/run_lumen_pilot.py --model glm-5.3 --limit 1` locally. It sends only
