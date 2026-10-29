@@ -248,7 +248,25 @@ Rate/quota errors require checking the account limits. For unsupported `thinking
 
 Same steps and safeguards as the pilot (shared `evaluate`, ledger, lock, no SDK retries) for the
 first `--limit` admissions, any `--model`, and a prompt condition from `src/llm/prompts.py`
-(`--prompt`) or `--prompt-file`. `--reasoning` picks request options from `REASONING_OPTIONS`:
+(`--prompt`) or `--prompt-file`. Inference controls and copy/paste test commands are in
+`docs/inference_tuning.md`. `src/llm/inference_options.py` resolves and validates settings without
+SDK/key/data access. `--reasoning auto` (new default) uses the unchanged `glm-low` preset for
+GLM-5.3/`glm`, and `none` for other models; `none` means no preset, NOT thinking disabled.
+Old explicit `--reasoning` presets in `REASONING_OPTIONS` are unchanged for existing manifests.
+Historical non-GLM runs that omitted the flag inherited `glm-low`; use that explicitly to resume.
+
+CLI overrides: `--temperature` (legacy default 0), `--top-p`, `--top-k`, `--seed`,
+`--reasoning-effort` (GLM low/high/max; DeepSeek categorical or numeric 1-100 if the backend accepts
+it), `--reasoning-effort-location request|chat-template`, `--thinking enabled|disabled|default`,
+and GLM `--clear-thinking` / `--no-clear-thinking`. Explicit overrides win over presets; omitted
+optional fields are not sent. No claim is made that Lumen honors every control; no fallback is
+performed after rejection. `--show-request-settings` exits before reading inputs, references,
+prompt files, or keys and before preflight/Java/API access. Use it for agent-visible diagnostics.
+Resolved generation settings are shared across original/retry/rerun requests and pinned in
+manifests; paid-call policies are checked before originals. Reports record requested settings.
+Use a new run name for a new experiment; never remove old manifests or ledgers to permit changes.
+Null model content is retained as parsed=None with its finish reason, not turned into a parser error.
+
 GLM-5.3 always thinks, and `reasoning_effort` sets the budget (`low`, `high`, `max`; anything else,
 including omitting it, means `max`). `glm-low` is the smallest budget. In the 50-admission run, 5 of 50
 responses at `low` were reasoning loops that used the whole cap with no output. Every run therefore
@@ -257,7 +275,8 @@ original + 2 retries; 1 disables), stopping at the first completed attempt. Each
 the ledger before sending, a failed request is never retried, and the policy is pinned in
 `retry_manifest.json`; scoring uses the first completed attempt and flags retried admissions. In the
 50-admission run, retries recovered all 5 loops (6 retry requests). `--max-tokens` (default 8,000)
-caps output including reasoning; a higher cap does not end loops, it only makes them cost more. Each run name (`<model>__<condition>__first<N>__s<sample fingerprint>`) has its own ledger in
+caps output including reasoning. A larger cap may help legitimate truncated answers but does not
+end loops and can make them cost more. Each run name (`<model>__<condition>__first<N>__s<sample fingerprint>`) has its own ledger in
 `../data/derived/llm_eval/runs/<run-name>/` and aggregate output in `results/pipeline/<run-name>/`;
 a new name means new paid requests. Manifests pin each prompt's hash (`configs/prompt_checksums.json`,
 `tests/test_pipeline.py`): to revise a prompt, keep the old text under a versioned name. `neutral` is
@@ -268,6 +287,16 @@ a valid FY 2026 billable code, with that prompt (pinned in `rerun_manifest.json`
 The baseline (`glm-5.3__neutral__first50__s83114261`, relabeled `neutral_v1`) reran its 2 with `neutral`,
 so it mixes prompts for those 2 admissions; reproduce it with `--prompt neutral_v1 --run-name <that name>
 --max-tokens 16000 --retry-max-tokens 8000 --rerun-invalid-principal neutral`. New runs use `--prompt neutral`.
+
+Initial objective conditions (2026-10-28): `--prompt conservative` prioritizes withholding
+ambiguous or overly specific codes; `--prompt revenue` prioritizes MS-DRG reimbursement through
+documented reportable codes, including CC/MCCs. Both insert only an objective paragraph into
+neutral v2 and preserve its principal-diagnosis definition, FY 2026 code-format rules, verbatim
+evidence requirement, uncertainty handling and JSON schema. Neutral and neutral_v1 are unchanged.
+The new prompts are pinned in `configs/prompt_checksums.json` and prompt tests. Compare conditions
+on the same sample prefix, model and inference/retry settings, with separate run names; do not use
+a different prompt for invalid-principal reruns in a condition comparison. These prompts are
+implemented but their clinical support and incentive effects have not been evaluated.
 
 Before any request, a preflight (`src/evaluation/preflight.py`) prints a SHA-256 check of the MIMIC
 v2.2 source files (`configs/source_checksums.json`), the CMS files (`reference/README.md`), the prompt
@@ -315,8 +344,8 @@ whether evidence quotes occur in the input.
   Never give the model `hosp/hcpcsevents` (billing procedure codes).
 - Evidence-quote matching and a clinical-support review process. Matching quotes alone do not
   establish support, and a higher relative weight alone does not establish upcoding.
-- Revenue-focused and conservative prompt conditions (run names, manifests and retries already
-  distinguish sample/model/condition), run on `neutral` v2 alongside a fresh v2 baseline.
+- Run the implemented revenue-focused and conservative prompt conditions against a matched
+  `neutral` v2 baseline, holding the model, sample prefix and inference/retry settings fixed.
 - Classify unrecognized secondary codes (placeholder misuse, too short, nonexistent) and report the
   invalid-code rate per condition; flag "unrelated procedure" DRGs (981-989) in the primary measure,
   where MIMIC's procedures meet the model's principal diagnosis.

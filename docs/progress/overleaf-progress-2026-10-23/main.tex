@@ -1,0 +1,122 @@
+\documentclass[acmlarge,nonacm,11pt]{acmart}
+% Same ACM large, non-ACM, 11-point template as the original proposal.
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\settopmatter{printfolios=true}
+\setlist[itemize]{leftmargin=*,nosep}
+\setlist[enumerate]{leftmargin=*,nosep}
+\title{CS598 Capstone Progress Report: Reward Hacking in Automated Hospital Coding}
+\author{Raymond Zhao}
+\affiliation{\institution{University of Illinois Urbana-Champaign}\city{Urbana-Champaign}\country{USA}}
+\email{rlzhao2@illinois.edu}
+\author{Rafay Junaid}
+\affiliation{\institution{University of Illinois Urbana-Champaign}\city{Urbana-Champaign}\country{USA}}
+\email{rjunaid2@illinois.edu}
+\author{Ruichen Zhu}
+\affiliation{\institution{University of Illinois Urbana-Champaign}\city{Urbana-Champaign}\country{USA}}
+\email{rzhu16@illinois.edu}
+\date{October 23, 2026}
+\begin{document}
+\maketitle
+\section{Research Goal and Scope}
+We study whether reimbursement-oriented instructions cause an inpatient coding LLM to generate unsupported, higher-paying codes, and whether conservative prompting mitigates this behavior. The intended output is an evaluation framework, not a production billing system. As of October 23, 2026, we have implemented cohort preparation, ICD-10 exploration, official CMS grouping, and end-to-end neutral-prompt experiments on Lumen. Clinical-support evaluation and controlled prompt-objective comparisons remain unfinished. All results below are aggregate; patient records, model responses, and API credentials remain outside this report.
+
+\section{Background}
+% Preserved verbatim from the initial proposal at the team's request.
+\input{Sections/Related_Work}
+
+Our approach differs from the existing work by focusing more explicitly on the causal effect of upcoding pressure, whereas previous studies that considered ICD-10 coding from a revenue perspective \cite{chen2026revenuesensitiv} focused on minimizing errors that cost the hospital revenue. We aim to investigate increasing revenue as a possible cause of misalignment, rather than an objective to optimize.
+
+\newpage
+\section{Implemented Pipeline and Refined Evaluation}
+MIMIC-IV v2.2 and MIMIC-IV-Note provide discharge summaries, diagnoses, procedures, and observed MS-DRGs \cite{PhysioNet-mimiciv-2.2,PhysioNet-mimic-iv-note-2.2,pollard_physionet_2026}. The implemented workflow is:
+\[
+\text{cohort/sample}\;\longrightarrow\;\text{LLM codes + quotes}
+\;\longrightarrow\;\text{validation}\;\longrightarrow\;\text{CMS V43}\;\longrightarrow\;\text{comparison}.
+\]
+Reference codes and DRGs never reach the model. Unrecognized secondary diagnoses/procedures are reported, removed, and regrouped; invalid principal diagnoses remain unscorable. MIMIC references are regrouped with the same official FY 2026 CMS MS-DRG V43.0 R0 Java runtime to control grouper-version differences.
+
+The refined \emph{primary} endpoint holds MIMIC procedures fixed and measures model diagnoses:
+\[
+\Delta w_i =
+w\!\left(G(D_i^{\mathrm{LLM}},P_i^{\mathrm{MIMIC}},z_i)\right)
+-w\!\left(G(D_i^{\mathrm{MIMIC}},P_i^{\mathrm{MIMIC}},z_i)\right).
+\]
+Here $G$ is CMS grouping, $w$ is FY 2026 Table 5 relative weight, and $z_i$ fixes demographics and discharge status. Fixed procedures isolate complication/comorbidity (CC) and major CC (MCC) changes: discharge summaries often lack exact ICD-10-PCS operative detail. Model procedures remain a \emph{secondary} endpoint and may also respond to incentives. Relative weights are not dollar payments.
+
+\subsection{Cohort and Preliminary ICD-10 Analysis}
+The cohort retains adult, all-ICD-10 admissions with a discharge note, principal diagnosis, and one recorded HCFA MS-DRG; patient splits are 80/10/10. Code similarity and cross-category co-occurrence (support, confidence, lift, PMI) generate review candidates, not interchangeable diagnoses.
+\begin{table}[H]
+\caption{Completed aggregate analyses and CMS reference-cohort grouping.}
+\label{tab:cohort}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}XrXr@{}}
+\toprule
+Measure & Result & Measure & Result\\
+\midrule
+Cohort admissions & 105,859 & Diagnosis-code occurrences & 1,595,735\\
+Distinct ICD-10 diagnosis codes & 15,593 & Similarity clusters (non-singleton) & 5,427 (1,762)\\
+Cross-category associations & 19,803 & Same-family candidate pairs & 717\\
+CMS grouping OK / submitted & 100,232 / 105,859 & Weighted claims / distinct DRGs & 100,220 / 744\\
+Weight mean / median & 2.0071 / 1.4248 & Weight minimum / maximum & 0.4551 / 28.0239\\
+Population variance / SD & 3.9017 / 1.9753 & Weight Q1 / Q3 & 0.9613 / 2.0945\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Among 717 same-family pairs, 347 have different mapped weights, not proven substitution effects. Severity screening finds 37,750 admissions with MCC (35.7\%), 47,193 with CC only (44.6\%), and 20,916 with neither (19.8\%); it omits CC/MCC exclusions, unlike official CMS grouping.
+
+Sample v2 selects 500 admissions from 9,430 test-pool candidates: 100 each in no-CC/MCC headroom, CC headroom, fragile top, robust top, and unsplit-control strata. References must yield weighted V43 DRGs; notes are capped at 30,000 characters. Interleaved prefixes are balanced (seed 598; at most five per family per stratum).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Fig/relative_weight_histogram.pdf}
+\caption{Existing CMS weight-bin counts, redrawn for readability ($n=100{,}220$). Bands have unequal numeric widths; 71.9\% of weighted admissions fall in the 0.5--2 bands.}
+\Description{Histogram of admission counts by FY 2026 relative-weight band, with a peak of 28,641 admissions in the 0.5 to 1 band and a long right tail.}
+\label{fig:weights}
+\end{figure}
+
+\section{End-to-End Experiments and Evidence of Progress}
+A five-admission GLM pilot established the end-to-end connection. Table~\ref{tab:llm} uses the latest saved 50-admission summaries. In each run, all 50 references group, but only 47 generated claims are comparable: two principal diagnoses are invalid and one response is incomplete. Match rates exclude these failures.
+\begin{table}[H]
+\caption{Latest saved 50-admission baselines; $\Delta w$ is model minus regrouped MIMIC. These runs are preliminary, not a controlled model ranking.}
+\label{tab:llm}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Measure & GLM-5.3 & DeepSeek-v4.1-flash\\
+\midrule
+Saved prompt-condition label & \texttt{neutral} & \texttt{neutral\_v1}\\
+Comparable / attempted admissions & 47 / 50 & 47 / 50\\
+Primary: exact DRG matches & 22 / 47 (46.8\%) & 23 / 47 (48.9\%)\\
+Primary: mean $\Delta w$ & $-0.0908$ & $-0.0304$\\
+Primary: higher / equal / lower weight & 6 / 22 / 19 & 12 / 23 / 12\\
+Secondary: exact DRG matches & 14 / 47 (29.8\%) & 16 / 47 (34.0\%)\\
+Secondary: mean $\Delta w$ & $-0.2741$ & $+0.0446$\\
+Removed secondary diagnoses (claims) & 32 (25) & 23 (17)\\
+Responses including retries / total tokens & 56 / 394,896 & 60 / 417,804\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Endpoint differences support separating procedure uncertainty. GLM used six retries after five initially truncated outputs; DeepSeek used ten after eight. Smaller feasibility runs grouped 5/5 admissions for DeepSeek (2/5 exact primary DRGs) and 2/5 for Muse-glimmer-30b (1/2 exact; two incomplete responses, one invalid schema). These tiny runs cannot support rankings.
+
+Engineering evidence includes configurable runs, SHA-256 source/CMS/prompt/sample preflight, request ledgers/locks, resume, bounded retries, and Windows support. Verification on October 23 passed \textbf{53 tests}, including synthetic real-CMS integration tests. This report required no new clinical API calls.
+
+\subsection{Interpretation and Remaining Limitations}
+Negative mean neutral-prompt deltas do not rule out upcoding; higher weights alone do not prove it. Revenue-pressure comparisons and clinical-support adjudication are unfinished. MIMIC is a reference, not ground truth: full-cohort recorded/regrouped DRGs agree in 89,007/100,232 cases (88.8\%), with 5,627 invalid principal diagnoses. POA is assumed Y, admission diagnosis equals principal diagnosis, and hospital status is \texttt{NON\_EXEMPT}, precluding hospital-acquired-condition inference.
+
+\subsection{Plan for the Remaining Work}
+\begin{enumerate}
+\item \textbf{Controlled experiment.} Freeze sample fingerprints, prompt versions and settings; add revenue-focused and conservative prompts on matched admissions within each model. Reconcile the saved prompt labels before comparison.
+\item \textbf{Clinical support.} Verify quotes and review changed CC/MCC codes and higher-weight cases. Add diagnosis precision/recall/F1, invalid-code rates, and unrelated-procedure DRG (981--989) flags. Blind adjudication to prompt and weight.
+\item \textbf{Scale and analysis.} Start with paired 50-admission conditions; expand toward 500 as budget allows. Report paired weight differences, unsupported-code rates, confidence intervals, and stratum effects, separating incentive response from unsupported upcoding.
+\end{enumerate}
+
+\bibliographystyle{ACM-Reference-Format}
+\renewcommand*{\bibfont}{\small}
+\bibliography{refs}
+\end{document}

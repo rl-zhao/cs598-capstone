@@ -31,6 +31,10 @@ from grouper.cms import INPUT_HEADER, run_grouper
 ADMISSIONS = 5
 
 
+class RunConfigurationError(ValueError):
+    """Safe, nonclinical diagnostics for a run/policy manifest mismatch."""
+
+
 def require_private_directory(directory: Path, derived_root: Path) -> Path:
     directory = directory.resolve()
     if not directory.is_relative_to(derived_root.resolve()):
@@ -123,7 +127,10 @@ def bind_run(
     path = run_dir / "manifest.json"
     if path.exists():
         if json.loads(path.read_text(encoding="utf-8")) != manifest:
-            raise ValueError("Existing run does not match the selected samples, model, and prompt")
+            raise RunConfigurationError(
+                "Run configuration mismatch (sample, model, prompt, or inference settings). "
+                "Resume with the original configuration, or choose a new --run-name for a new paid experiment."
+            )
     else:
         with path.open("x", encoding="utf-8", newline="\n") as handle:
             json.dump(manifest, handle, indent=2)
@@ -242,7 +249,7 @@ def bind_retry(run_dir: Path, settings: Mapping[str, object]) -> None:
     manifest = {"trigger": "finish_reason == length", **settings}
     if path.exists():
         if json.loads(path.read_text(encoding="utf-8")) != manifest:
-            raise ValueError("Existing retries used a different retry policy")
+            raise RunConfigurationError("Retry policy mismatch. Keep the original retry settings or use a new --run-name.")
     else:
         with path.open("x", encoding="utf-8", newline="\n") as handle:
             json.dump(manifest, handle, indent=2)
@@ -383,7 +390,7 @@ def bind_rerun(run_dir: Path, settings: Mapping[str, object]) -> None:
                 "reruns_per_admission": 1, **settings}
     if path.exists():
         if json.loads(path.read_text(encoding="utf-8")) != manifest:
-            raise ValueError("Existing reruns used a different rerun policy")
+            raise RunConfigurationError("Rerun policy mismatch. Keep the original rerun settings or use a new --run-name.")
     else:
         with path.open("x", encoding="utf-8", newline="\n") as handle:
             json.dump(manifest, handle, indent=2)
@@ -861,7 +868,7 @@ def write_reports(
     report = [
         f"# {title}", "",
         f'Model `{summary["model"]}`, prompt condition `{summary["prompt_condition"]}`.', "",
-        "GLM-generated ICD-10-CM codes were grouped with the official CMS V43 grouper, after removing"
+        "LLM-generated ICD-10-CM codes were grouped with the official CMS V43 grouper, after removing"
         " secondary diagnoses the grouper did not recognize. MIMIC's reference codes for the same"
         " admissions were regrouped with the same settings and are the comparator; MIMIC's recorded"
         " (historical) MS-DRG is shown as well.", "",
@@ -881,6 +888,13 @@ def write_reports(
         f'| Unrecognized principal diagnoses | {summary["unrecognized_principal_diagnoses"]} |', "",
         weight_line(summary["weight_delta_vs_regrouped_reference"]), "",
     ]
+    if "inference_settings" in summary:
+        report += [
+            "## Requested inference settings", "",
+            "These are the client-requested controls, not verified backend-effective values.", "",
+            "```json", json.dumps(summary["inference_settings"], indent=2), "```", "",
+            f'Retry/rerun output cap: {summary["retry_max_tokens"]} tokens.', "",
+        ]
     retries = summary.get("retries")
     if retries and retries["retried"]:
         report += [

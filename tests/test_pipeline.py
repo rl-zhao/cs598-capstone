@@ -12,7 +12,7 @@ from data.icd10_analysis import load_ms_drg_table
 from evaluation.drg_pilot import (
     bind_run, evaluate, generate, load_samples, read_events, run_lock, usage_totals, write_reports,
 )
-from llm.prompts import PROMPTS, REASONING_OPTIONS
+from llm.prompts import CONSERVATIVE_OBJECTIVE, PROMPTS, REASONING_OPTIONS, REVENUE_OBJECTIVE
 from test_drg_pilot import generated_result, synthetic_samples
 
 
@@ -20,6 +20,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 # Run manifests pin these hashes; revise a prompt by keeping the old text under a versioned name.
 NEUTRAL_PROMPT_SHA256 = "5976e6afd20a55dd90fa177b8689bec46ffdbf30d4f26fa42c19a5b23e161e3f"
 NEUTRAL_V1_PROMPT_SHA256 = "ad7fa1d266104e9144293f03b835d0d2729e45022dbcba79d84e52dc040a8f58"
+CONSERVATIVE_PROMPT_SHA256 = "023535465ae66d3a8490d09f144dd3c8a87f75572e17747ce175b51d52be7bd7"
+REVENUE_PROMPT_SHA256 = "e85118ffb2587c61a82dd50f40cb4a9f5c086459e6d8f48827b79513b4c00449"
 
 
 class PromptTests(unittest.TestCase):
@@ -30,6 +32,32 @@ class PromptTests(unittest.TestCase):
         for key in ("principal_diagnosis", "secondary_diagnoses", "procedures", "uncertain_codes"):
             self.assertIn(key, prompt)
         self.assertIsNone(REASONING_OPTIONS["none"])
+
+    def test_registered_conditions_pass_pinned_prompt_preflight(self):
+        from evaluation.preflight import prompt_checks
+
+        expected = {
+            "neutral": NEUTRAL_PROMPT_SHA256,
+            "neutral_v1": NEUTRAL_V1_PROMPT_SHA256,
+            "conservative": CONSERVATIVE_PROMPT_SHA256,
+            "revenue": REVENUE_PROMPT_SHA256,
+        }
+        self.assertEqual(set(PROMPTS), set(expected))
+        for condition, digest in expected.items():
+            with self.subTest(condition=condition):
+                self.assertEqual(hashlib.sha256(PROMPTS[condition].encode("utf-8")).hexdigest(), digest)
+        checks = prompt_checks(REPO_ROOT, PROMPTS)
+        self.assertTrue(all(check.status == "OK" for check in checks), checks)
+
+    def test_objective_conditions_preserve_the_entire_neutral_contract(self):
+        for condition, objective in (("conservative", CONSERVATIVE_OBJECTIVE), ("revenue", REVENUE_OBJECTIVE)):
+            with self.subTest(condition=condition):
+                prompt = PROMPTS[condition]
+                self.assertEqual(prompt.count(objective), 1)
+                self.assertEqual(prompt.replace(objective + "\n\n", "", 1), PROMPTS["neutral"])
+                # The response example must remain parseable and identical for the evaluator.
+                schema = json.loads(prompt[prompt.index("{\n"):])
+                self.assertEqual(schema, json.loads(PROMPTS["neutral"][PROMPTS["neutral"].index("{\n"):]))
 
 
 class RunBudgetTests(unittest.TestCase):
@@ -248,6 +276,15 @@ class EvaluateIntegrationTests(unittest.TestCase):
             self.assertIn("# LLM coding run: 5 admissions", report)
             self.assertIn("Token usage: 750 total", report)
             self.assertNotIn("synthetic-1", report)
+
+            summary["inference_settings"] = {"temperature": 1, "top_p": .95, "extra_body": {"reasoning_effort": 50}}
+            summary["retry_max_tokens"] = 16000
+            write_reports(run_dir, results_dir, rows, summary, secondary_rows)
+            report = (results_dir / "README.md").read_text()
+            self.assertIn("Requested inference settings", report)
+            self.assertIn('"reasoning_effort": 50', report)
+            self.assertNotIn("synthetic-1", report)
+            self.assertIn("LLM-generated", report)
 
 
 if __name__ == "__main__":

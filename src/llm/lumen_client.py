@@ -79,8 +79,12 @@ def code_encounter(
     system_prompt: str = SYSTEM_PROMPT,
     extra_body: dict | None = REASONING_OPTIONS["glm-low"],
     max_tokens: int = 8000,
+    temperature: float = 0,
+    top_p: float | None = None,
+    seed: int | None = None,
 ) -> dict:
     client = client if client is not None else get_client()
+    sampling = {key: value for key, value in {"top_p": top_p, "seed": seed}.items() if value is not None}
 
     for attempt in range(max_retries):
         try:
@@ -96,15 +100,16 @@ def code_encounter(
                         "content": build_clinical_prompt(record),
                     },
                 ],
-                temperature=0,
+                temperature=temperature,
                 max_tokens=max_tokens,
                 extra_body=extra_body,
+                **sampling,
             )
 
             raw_text = response.choices[0].message.content
 
             try:
-                parsed = parse_json_response(raw_text)
+                parsed = parse_json_response(raw_text) if isinstance(raw_text, str) else None
             except json.JSONDecodeError:
                 parsed = None
 

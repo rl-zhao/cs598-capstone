@@ -1,0 +1,29 @@
+{
+  "background_normalized_sha256": "04831d8e5931a59d1ff325093111ccd77a9328f191ecb28b1292d7cbfd1f0b6d",
+  "background_text_preserved_ignoring_whitespace": true,
+  "bibliography_preserved_byte_for_byte": true,
+  "compiler": "Tectonic 0.17.0 (XeTeX); acmart 1.83, acmlarge/nonacm/11pt",
+  "original_proposal_sha256": "7cf26459d920f06a9fb6bc19a3c1f262b8550acce711e376e377807a412a968c",
+  "privacy": "Only LaTeX/report assets and existing aggregate analysis output; no patient records or secrets.",
+  "report_pages_including_references": 4,
+  "research_positioning_paragraph_preserved_verbatim": true,
+  "sha256": {
+    "Evidence/cms_summary.json": "fd123dc94e4392a405254e2c340088ed225c485f812fb5bb5b6b08251dd5a74d",
+    "Evidence/deepseek50_summary.json": "53b7809e2b2336a9f1730fb3b6e2f08b2d4f09a19f9da402c06454495f341598",
+    "Evidence/deepseek5_summary.json": "c696449d4ae4af69982d93aa2211e67289770bcfbf9d53acd4c0894b6b642874",
+    "Evidence/glm50_summary.json": "3446ebd4b9ebd3baf24bf08cf5d64ee51ecfdd157b14c87d449fd95bd1498582",
+    "Evidence/glm5_summary.json": "b55c276422e2d28333dbeb0e4689885e812dded7fe07f0206f464856fdf860b0",
+    "Evidence/icd10_analysis_summary.md": "cd06292b4d293bb2a41778fcfae6f201b50eddf99d345b2eef341ac53d4b4025",
+    "Evidence/muse5_summary.json": "629dbdf63d4069d71edae6f811d878de3a496eeec7a4caf2155c3f4b0695c3d2",
+    "Evidence/relative_weight_bins.csv": "ae852199ea67f0a975e9acceb097f17a1297294bf7a7f25478eff51f37d48634",
+    "Evidence/test_verification.txt": "5a81b347a36942bd723418146ccd63cd7a757b3ea0f2ab222f3383d2af170a13",
+    "Fig/relative_weight_histogram.pdf": "19356f2c1d2f6474e4477e1869d6b5e9215e74dfd027f0964d89ba0670995a97",
+    "Fig/relative_weight_histogram.svg": "c007c9e67c249540d658bf1a49333a690dd5771ef3ce9496e02dbbda12e81562",
+    "README.md": "5c0222b58ad2a9518a27f8707e8d81db78afe192be7b1b41d36accf5d2d6ae49",
+    "Sections/Related_Work.tex": "8adbf146be20881f3ff39124f94d5be9a9be7a495817ce182951023aad522382",
+    "main.tex": "9fee78416bac07267239075aa429689d0219831f2e18d4a235cbaad451d33315",
+    "refs.bib": "77a625444655c24bb3c86beaf7ec540b9c1cb3feb787409fc715540d15b62f28",
+    "tools/build_weight_figure.py": "c6a2e4d0e88159727e347f389aab599fd85c153e6e95bf8a1075c7c8797f30ce"
+  },
+  "snapshot_date": "2026-10-23"
+}

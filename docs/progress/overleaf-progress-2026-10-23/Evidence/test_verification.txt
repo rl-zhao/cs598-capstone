@@ -1,0 +1,5 @@
+Verification date: October 23, 2026
+Command (repository root): PYTHONPATH=src .venv/bin/python -m pytest tests -q
+Result: 53 passed in 4.97s
+Scope: local tests including synthetic integration tests against the CMS runtime.
+No Lumen requests were made for this verification.

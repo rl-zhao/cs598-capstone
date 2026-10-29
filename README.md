@@ -86,6 +86,30 @@ the key or paste it into chat.
    Both runners skip records already saved in their output, so a rerun continues instead of
    repeating calls. Keep their output and logs local.
 
+   Prompt conditions: `neutral` (current baseline), `conservative` (withhold ambiguous codes),
+   and `revenue` (maximize reimbursement within the same documentation requirements).
+   `neutral_v1` remains available for historical runs. For a paired comparison, keep the model,
+   admission limit and **all inference settings** identical to your chosen neutral run; change
+   only `--prompt` and use a distinct run name for each condition. For example, these use the
+   runner's default inference settings (add your baseline's tuning flags if different):
+
+   ```bash
+   python scripts/run_pipeline.py --model glm-5.3 --prompt conservative --limit 5
+   python scripts/run_pipeline.py --model glm-5.3 --prompt revenue --limit 5
+   ```
+
+   The default run names include the prompt condition, so these create separate runs. Each
+   command sends paid Lumen requests when executed; adding prompts does not run inference.
+
+   Inference tuning and five-admission GLM/DeepSeek commands:
+   [docs/inference_tuning.md](docs/inference_tuning.md). Preview controls without
+   accessing data or sending a request:
+
+   ```bash
+   python scripts/run_pipeline.py --model glm-5.3 --reasoning-effort high --show-request-settings
+   python scripts/run_pipeline.py --model deepseek-v4.1-flash --reasoning-effort 50 --temperature 1 --top-p 0.95 --show-request-settings
+   ```
+
 Preflight: run this standalone any time (for example after setup or regenerating the cohort) to
 confirm that the expected MIMIC, CMS reference and sample files are in place and match the
 pinned SHA-256 checksums. It makes no Lumen requests and exits non-zero on any mismatch.

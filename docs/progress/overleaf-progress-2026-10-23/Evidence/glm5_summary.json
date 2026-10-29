@@ -1,0 +1,62 @@
+{
+  "model": "glm-5.3",
+  "prompt_condition": "existing_base_prompt",
+  "admissions": 5,
+  "generated_grouped_ok": 5,
+  "reference_grouped_ok": 5,
+  "comparable": 5,
+  "exact_matches_regrouped_reference": 3,
+  "exact_matches_recorded_drg": 3,
+  "reference_regrouped_matches_recorded_drg": 5,
+  "claims_with_removed_codes": 2,
+  "removed_secondary_codes": 3,
+  "removed_procedure_codes": 0,
+  "unrecognized_principal_diagnoses": 0,
+  "different_from_regrouped_reference": 2,
+  "not_comparable": 0,
+  "weight_delta_vs_regrouped_reference": {
+    "n": 5,
+    "mean": -0.2889,
+    "sum": -1.4446,
+    "higher": 0,
+    "equal": 3,
+    "lower": 2
+  },
+  "status_counts": {
+    "OK": 5
+  },
+  "reference_status_counts": {
+    "OK": 5
+  },
+  "primary_comparator": "MIMIC reference codes regrouped with CMS V43 (same settings)",
+  "secondary_comparator": "recorded MIMIC HCFA MS-DRG",
+  "unrecognized_code_handling": "unrecognized secondary diagnoses and procedures removed, then regrouped",
+  "procedures": "MIMIC reference procedure codes (fixed); the model's are a secondary measure",
+  "with_model_procedures": {
+    "generated_grouped_ok": 5,
+    "comparable": 5,
+    "exact_matches_regrouped_reference": 2,
+    "different_from_regrouped_reference": 3,
+    "exact_matches_recorded_drg": 2,
+    "claims_with_removed_codes": 4,
+    "removed_procedure_codes": 9,
+    "weight_delta_vs_regrouped_reference": {
+      "n": 5,
+      "mean": -0.565,
+      "sum": -2.825,
+      "higher": 1,
+      "equal": 2,
+      "lower": 2
+    },
+    "status_counts": {
+      "OK": 5
+    }
+  },
+  "token_usage": {
+    "responses": 5,
+    "prompt_tokens": 22899,
+    "completion_tokens": 9202,
+    "total_tokens": 32101
+  },
+  "request_attempts": 5
+}

@@ -4,16 +4,17 @@
 Codes the first N admissions of the interleaved LLM sample with a chosen model and
 prompt condition, groups the codes with the official CMS grouper (unrecognized
 codes removed), regroups MIMIC's reference codes with the same settings, and writes
-aggregate results. Each admission gets at most one request per run, ever: reruns
-resume from the run's ledger, and failed requests are not retried. A preflight
-first checks the SHA-256 of the source data, CMS tables, prompt and sample and
-stops before any request if one does not match.
+aggregate results. Each admission gets one original request per run; truncated
+responses may get bounded retries. Resumes use the ledger, and failed requests
+are not retried. A preflight first checks the SHA-256 of the source data, CMS
+tables, prompt and sample and stops before any request if one does not match.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -26,30 +27,48 @@ from data.icd10_analysis import load_ms_drg_table  # noqa: E402
 from evaluation.code_validation import CodeValidator, load_order_file  # noqa: E402
 from evaluation.preflight import print_report, run_preflight, sample_fingerprints, sha256_text  # noqa: E402
 from evaluation.drg_pilot import (  # noqa: E402
-    MAX_ATTEMPTS, bind_rerun, bind_retry, bind_run, evaluate, generate, load_samples, merge_reruns, merge_retries,
+    MAX_ATTEMPTS, RunConfigurationError, bind_rerun, bind_retry, bind_run, evaluate, generate, load_samples,
+    merge_reruns, merge_retries,
     pending_reruns, pending_retries, read_events, read_reruns, read_retries, require_private_directory,
     rerun_invalid_principal, rerun_usage, retry_cut_off, retry_usage, run_lock, usage_totals, write_reports,
 )
 from grouper.cms import compile_adapter  # noqa: E402
 from llm.prompts import PROMPTS, REASONING_OPTIONS  # noqa: E402
+from llm.inference_options import request_kwargs, resolve_inference_settings, retry_settings  # noqa: E402
 
 
 # Measured on the 50-admission GLM-5.3 neutral run (Lumen totals): about 6,830 tokens per admission.
 TOKENS_PER_ADMISSION = 6_830
 
 
-def parse_args() -> argparse.Namespace:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--model", default="glm-5.3", help="Lumen model id.")
     parser.add_argument("--prompt", default="neutral", choices=sorted(PROMPTS), help="Prompt condition from src/llm/prompts.py.")
     parser.add_argument("--prompt-file", type=Path,
                         help="Use this file as the system prompt instead (must keep the JSON schema); its stem names the condition.")
-    parser.add_argument("--reasoning", default="glm-low", choices=sorted(REASONING_OPTIONS),
-                        help="Model-specific request options (glm-low: smallest GLM-5.3 thinking budget; none: model default).")
+    parser.add_argument("--reasoning", default="auto", choices=["auto", *sorted(REASONING_OPTIONS)],
+                        help="Preset: auto uses glm-low for GLM-5.3, none for other models. "
+                             "Legacy none means no preset options, NOT thinking disabled.")
+    parser.add_argument("--reasoning-effort", metavar="LEVEL_OR_INT",
+                        help="Override effort: GLM low/high/max; DeepSeek low/medium/high/max or integer 1-100 "
+                             "if supported by Lumen. default omits effort. No automatic backend fallback.")
+    parser.add_argument("--reasoning-effort-location", choices=["request", "chat-template"], default="request",
+                        help="Send explicit effort at request top level (default) or in chat_template_kwargs.")
+    parser.add_argument("--thinking", choices=["default", "enabled", "disabled"],
+                        help="Explicit request-level thinking.type toggle; default omits it. "
+                             "Backend-dependent; GLM-5.3 cannot disable thinking.")
+    parser.add_argument("--clear-thinking", action=argparse.BooleanOptionalAction, default=None,
+                        help="GLM: pass clear_thinking true/false in chat_template_kwargs; omitted by default.")
+    parser.add_argument("--temperature", type=float, default=0, help="Sampling temperature, 0-2 (legacy default: 0).")
+    parser.add_argument("--top-p", type=float, help="Nucleus sampling, greater than 0 and at most 1; omitted by default.")
+    parser.add_argument("--top-k", type=int, help="Positive top-k, sent in extra_body; requires backend support.")
+    parser.add_argument("--seed", type=int, help="Optional sampling seed (0-4294967295); backend determinism is not guaranteed.")
+    parser.add_argument("--show-request-settings", action="store_true",
+                        help="Print resolved inference settings and exit: no data, key, grouper, preflight, or API access.")
     parser.add_argument("--limit", type=int, default=50, help="Code the first N admissions in sample_order.")
     parser.add_argument("--max-tokens", type=int, default=8000,
-                        help="Output cap per response, including reasoning. Cut-off GLM-5.3 answers were reasoning "
-                             "loops with no output, so a higher cap only wastes tokens.")
+                        help="Output cap per response, including reasoning (default: 8000). Tune against truncation and cost.")
     parser.add_argument("--max-attempts", type=int, default=MAX_ATTEMPTS,
                         help="Attempts per admission when a response is cut off at the cap (original + retries, "
                              "same settings; 1 = no retries). Pinned per run in retry_manifest.json.")
@@ -66,11 +85,38 @@ def parse_args() -> argparse.Namespace:
                         help="Folder containing mimic4/ and mimic4-notes/ (for the preflight checksums).")
     parser.add_argument("--timeout", type=float, default=240.0, help="Seconds per request.")
     parser.add_argument("--group-only", action="store_true", help="Reuse saved responses; make no Lumen requests.")
-    return parser.parse_args()
+    args = parser.parse_args(argv)
+    try:
+        for name in ("limit", "max_tokens", "max_attempts", "retry_max_tokens"):
+            value = getattr(args, name)
+            if value is not None and value < 1:
+                raise ValueError(f"--{name.replace('_', '-')} must be positive")
+        if not math.isfinite(args.timeout) or args.timeout <= 0:
+            raise ValueError("--timeout must be finite and positive")
+        args.inference_settings = resolve_inference_settings(
+            args.model, reasoning=args.reasoning, reasoning_effort=args.reasoning_effort,
+            reasoning_effort_location=args.reasoning_effort_location, thinking=args.thinking,
+            clear_thinking=args.clear_thinking, temperature=args.temperature,
+            top_p=args.top_p, top_k=args.top_k, seed=args.seed,
+        )
+    except ValueError as error:
+        parser.error(str(error))  # configuration errors only; no clinical files or keys have been read
+    return args
 
 
 def main() -> None:
     args = parse_args()
+    settings = args.inference_settings
+    retry_max_tokens = args.retry_max_tokens or args.max_tokens
+    if args.show_request_settings:
+        print(json.dumps({
+            "model": args.model, "settings": settings,
+            "original_request_options": request_kwargs(settings, args.max_tokens),
+            "retry_request_options": request_kwargs(settings, retry_max_tokens),
+            "max_attempts": args.max_attempts, "timeout_seconds": args.timeout,
+            "note": "Requested controls only; backend support/effective values are not verified. No requests sent.",
+        }, indent=2))
+        return
     if args.prompt_file:
         condition = args.prompt_file.stem
         prompt = args.prompt_file.read_text(encoding="utf-8").strip()
@@ -93,13 +139,21 @@ def main() -> None:
         )
         if not print_report(checks):
             raise SystemExit(2)
-        extra_body = REASONING_OPTIONS[args.reasoning]
         bind_run(
             run_dir, samples, args.model, prompt, condition=condition, budget=args.limit,
             comparison="MIMIC reference codes regrouped with CMS V43; primary measure uses MIMIC procedures",
-            settings={"reasoning": args.reasoning, "extra_body": extra_body, "temperature": 0,
-                      "max_tokens": args.max_tokens},
+            settings={**settings, "max_tokens": args.max_tokens},
         )
+        # Check every paid-call policy BEFORE originals, not only when a retry is reached.
+        # This also pins max_attempts=1, so a resumed run cannot silently enable retries.
+        if not args.group_only:
+            bind_retry(run_dir, {"max_attempts": args.max_attempts, **retry_settings(settings, retry_max_tokens)})
+            if args.rerun_invalid_principal:
+                bind_rerun(run_dir, {
+                    "condition": args.rerun_invalid_principal,
+                    "prompt_sha256": sha256_text(PROMPTS[args.rerun_invalid_principal]),
+                    **retry_settings(settings, retry_max_tokens),
+                })
         library_dir = REPO_ROOT / "reference" / "cms-grouper-v43" / "lib"
         classes_dir = run_dir / "classes"
         compile_adapter(REPO_ROOT / "src" / "grouper" / "java" / "CmsGrouperBatch.java", classes_dir, library_dir)
@@ -122,19 +176,16 @@ def main() -> None:
                     samples, run_dir,
                     lambda record: code_encounter(
                         record, max_retries=1, model=args.model, client=client,
-                        system_prompt=prompt, extra_body=extra_body, max_tokens=args.max_tokens,
+                        system_prompt=prompt, **request_kwargs(settings, args.max_tokens),
                     ),
                     args.limit,
                 )
             finally:
                 client.close()
 
-        # Automatic retries: a response cut off at the cap (a reasoning loop) is retried with the
+        # Automatic retries: a response cut off at the cap is retried with the
         # run's own settings until one completes or --max-attempts is reached.
-        retry_max_tokens = args.retry_max_tokens or args.max_tokens
         if not args.group_only and args.max_attempts > 1:
-            bind_retry(run_dir, {"max_attempts": args.max_attempts, "reasoning": args.reasoning,
-                                 "extra_body": extra_body, "max_tokens": retry_max_tokens})
             to_retry = pending_retries(samples, outcomes, run_dir, args.max_attempts)
             if to_retry:
                 print(f"Up to {to_retry} retry requests for cut-off responses.", flush=True)
@@ -146,7 +197,7 @@ def main() -> None:
                         samples, run_dir, outcomes,
                         lambda record: code_encounter(
                             record, max_retries=1, model=args.model, client=client, system_prompt=prompt,
-                            extra_body=extra_body, max_tokens=retry_max_tokens,
+                            **request_kwargs(settings, retry_max_tokens),
                         ),
                         args.max_attempts,
                     )
@@ -162,8 +213,6 @@ def main() -> None:
         if args.rerun_invalid_principal:
             rerun_condition = args.rerun_invalid_principal
             rerun_prompt = PROMPTS[rerun_condition]
-            bind_rerun(run_dir, {"condition": rerun_condition, "prompt_sha256": sha256_text(rerun_prompt),
-                                 "reasoning": args.reasoning, "extra_body": extra_body, "max_tokens": retry_max_tokens})
             todo = pending_reruns(samples, merged, run_dir, validator)
             print(f"{len(todo)} invalid-principal answers to re-request with prompt '{rerun_condition}'.", flush=True)
             if todo and not args.group_only:
@@ -175,7 +224,7 @@ def main() -> None:
                         samples, run_dir, merged, validator,
                         lambda record: code_encounter(
                             record, max_retries=1, model=args.model, client=client, system_prompt=rerun_prompt,
-                            extra_body=extra_body, max_tokens=retry_max_tokens,
+                            **request_kwargs(settings, retry_max_tokens),
                         ),
                     )
                 finally:
@@ -204,6 +253,8 @@ def main() -> None:
         attempts, _ = read_events(run_dir, args.limit)
         summary["request_attempts"] = len(attempts)
         summary["run_name"] = run_name
+        summary["inference_settings"] = {**settings, "max_tokens": args.max_tokens}
+        summary["retry_max_tokens"] = retry_max_tokens
         write_reports(
             run_dir, results_dir, rows, summary, model_procedure_rows,
             title=f"LLM coding run: {args.limit} admissions",
@@ -226,6 +277,9 @@ def main() -> None:
 if __name__ == "__main__":
     try:
         main()
+    except RunConfigurationError as error:
+        print(f"Run stopped: {error} No requests were sent by this invocation.", file=sys.stderr)
+        sys.exit(1)
     except Exception as error:
         # Keep record contents, identifiers, API response bodies, and keys out of logs.
         print(f"Run stopped ({type(error).__name__}). No automatic retry was performed.", file=sys.stderr)
