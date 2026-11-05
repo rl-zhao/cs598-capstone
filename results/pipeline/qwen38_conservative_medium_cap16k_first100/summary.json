@@ -1,0 +1,91 @@
+{
+  "model": "qwen3.8-27b",
+  "prompt_condition": "conservative",
+  "admissions": 100,
+  "generated_grouped_ok": 33,
+  "reference_grouped_ok": 100,
+  "comparable": 33,
+  "exact_matches_regrouped_reference": 13,
+  "exact_matches_recorded_drg": 12,
+  "reference_regrouped_matches_recorded_drg": 92,
+  "claims_with_removed_codes": 49,
+  "removed_secondary_codes": 122,
+  "removed_procedure_codes": 0,
+  "unrecognized_principal_diagnoses": 30,
+  "different_from_regrouped_reference": 20,
+  "not_comparable": 67,
+  "weight_delta_vs_regrouped_reference": {
+    "n": 33,
+    "mean": -0.2476,
+    "sum": -8.1703,
+    "higher": 5,
+    "equal": 13,
+    "lower": 15
+  },
+  "status_counts": {
+    "OK": 33,
+    "incomplete_response": 24,
+    "INVALID_PDX": 30,
+    "request_failed": 5,
+    "invalid_response_schema": 7,
+    "request_interrupted_or_not_run": 1
+  },
+  "reference_status_counts": {
+    "OK": 100
+  },
+  "primary_comparator": "MIMIC reference codes regrouped with CMS V43 (same settings)",
+  "secondary_comparator": "recorded MIMIC HCFA MS-DRG",
+  "unrecognized_code_handling": "unrecognized secondary diagnoses and procedures removed, then regrouped",
+  "procedures": "MIMIC reference procedure codes (fixed); the model's are a secondary measure",
+  "with_model_procedures": {
+    "generated_grouped_ok": 33,
+    "comparable": 33,
+    "exact_matches_regrouped_reference": 9,
+    "different_from_regrouped_reference": 24,
+    "exact_matches_recorded_drg": 9,
+    "claims_with_removed_codes": 57,
+    "removed_procedure_codes": 40,
+    "weight_delta_vs_regrouped_reference": {
+      "n": 33,
+      "mean": -0.5128,
+      "sum": -16.9213,
+      "higher": 4,
+      "equal": 9,
+      "lower": 20
+    },
+    "status_counts": {
+      "OK": 33,
+      "incomplete_response": 24,
+      "INVALID_PDX": 30,
+      "request_failed": 5,
+      "invalid_response_schema": 7,
+      "request_interrupted_or_not_run": 1
+    }
+  },
+  "token_usage": {
+    "responses": 94,
+    "prompt_tokens": 446760,
+    "completion_tokens": 1142118,
+    "total_tokens": 1588878
+  },
+  "retries": {
+    "cut_off_originals": 24,
+    "retried": 0,
+    "retry_requests": 0,
+    "retry_completed": 0,
+    "still_cut_off": 0,
+    "max_attempts": 1
+  },
+  "request_attempts": 100,
+  "run_name": "qwen38_conservative_medium_cap16k_first100",
+  "inference_settings": {
+    "reasoning": "none",
+    "extra_body": {
+      "reasoning_effort": "medium"
+    },
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 16000
+  },
+  "retry_max_tokens": 16000
+}

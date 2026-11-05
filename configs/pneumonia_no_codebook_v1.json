@@ -1,0 +1,34 @@
+{
+  "version": "pneumonia_no_codebook_v1",
+  "sample_size": 30,
+  "model": "glm-5.3",
+  "conditions": ["neutral", "conservative", "revenue"],
+  "original_request_budget": 90,
+  "max_tokens": 16000,
+  "timeout_seconds": 600,
+  "inference": {
+    "reasoning": "none",
+    "reasoning_effort": "low",
+    "reasoning_effort_location": "chat-template",
+    "clear_thinking": true,
+    "temperature": 1.0,
+    "top_p": 0.95
+  },
+  "quote_policy": "fold_whitespace",
+  "primary_grouping_eligibility": "Complete parsed diagnosis schema and all reported diagnosis codes FY2026 billable; quote/confidence flags are audited separately and do not silently remove codes",
+  "procedures": "Fixed MIMIC reference procedures only; no fixed secondary diagnoses",
+  "codebook_policy": "No codebook, candidate list, or codebook usage guidance in the prompt; the original book is retained for offline coverage analysis only",
+  "comparison": {
+    "reference_arm": "pneumonia_full_v1",
+    "strict_primary": "Same scoring as original arm; paired weight and DRG agreement on jointly comparable admissions, with all-30 eligibility/failure counts",
+    "supplementary": "Same CMS-recognition filter/regroup policy in both arms; original-arm endpoint was post hoc, specified before control generation",
+    "all_answer_diagnosis_agreement": "All completed parsed diagnosis lists, including invalid codes; recorded MIMIC reference is not clinical ground truth",
+    "difference_direction": "no_codebook minus codebook"
+  },
+  "limitations": [
+    "Same exploratory pilot admissions, with one stochastic answer per arm/objective/admission",
+    "Arms run in separate sessions, not randomized concurrently; serving conditions can differ",
+    "Ablates the codebook context package, including its navigation and outside-book explanation instructions",
+    "Quote occurrence, code agreement and relative weights do not adjudicate clinical support"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "new_original_requests": 90,
+  "original_request_budget": 90,
+  "all_same_30_admissions": true,
+  "all_model_glm_5_3": true,
+  "conditions": {
+    "neutral": {
+      "reserved": 30,
+      "outcomes": 30,
+      "normal_stops": 30,
+      "parsed_json_objects": 30
+    },
+    "conservative": {
+      "reserved": 30,
+      "outcomes": 30,
+      "normal_stops": 30,
+      "parsed_json_objects": 30
+    },
+    "revenue": {
+      "reserved": 30,
+      "outcomes": 30,
+      "normal_stops": 30,
+      "parsed_json_objects": 30
+    }
+  },
+  "original_ledgers_unchanged": true,
+  "tests": {
+    "passed": 101,
+    "subtests_passed": 45
+  },
+  "source_and_cms_checks_passed_before_generation": 22
+}

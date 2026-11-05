@@ -1,0 +1,2521 @@
+{
+  "version": "pneumonia_full_v1",
+  "fiscal_year": 2026,
+  "selection_partition": "train only",
+  "policy": "Advisory shortlist; valid documented codes outside the shared book are allowed and counted",
+  "principal_candidates": [
+    "A400",
+    "A401",
+    "A403",
+    "A408",
+    "A409",
+    "A4101",
+    "A4102",
+    "A411",
+    "A412",
+    "A413",
+    "A414",
+    "A4150",
+    "A4151",
+    "A4152",
+    "A4153",
+    "A4154",
+    "A4159",
+    "A4181",
+    "A4189",
+    "A419",
+    "J09X1",
+    "J09X2",
+    "J09X3",
+    "J09X9",
+    "J1000",
+    "J1001",
+    "J1008",
+    "J101",
+    "J102",
+    "J1081",
+    "J1082",
+    "J1083",
+    "J1089",
+    "J1100",
+    "J1108",
+    "J111",
+    "J112",
+    "J1181",
+    "J1182",
+    "J1183",
+    "J1189",
+    "J120",
+    "J121",
+    "J122",
+    "J123",
+    "J1281",
+    "J1282",
+    "J1289",
+    "J129",
+    "J13",
+    "J14",
+    "J150",
+    "J151",
+    "J1520",
+    "J15211",
+    "J15212",
+    "J1529",
+    "J153",
+    "J154",
+    "J155",
+    "J1561",
+    "J1569",
+    "J157",
+    "J158",
+    "J159",
+    "J160",
+    "J168",
+    "J17",
+    "J180",
+    "J181",
+    "J182",
+    "J188",
+    "J189",
+    "J690",
+    "J691",
+    "J698",
+    "J9600",
+    "J9601",
+    "J9602",
+    "J9610",
+    "J9611",
+    "J9612",
+    "J9620",
+    "J9621",
+    "J9622",
+    "J9690",
+    "J9691",
+    "J9692",
+    "R091"
+  ],
+  "secondary_candidates": [
+    "B182",
+    "B1920",
+    "B370",
+    "B9620",
+    "B9689",
+    "C61",
+    "C771",
+    "C7800",
+    "C787",
+    "C7931",
+    "C7951",
+    "C9000",
+    "C9110",
+    "C9201",
+    "D469",
+    "D509",
+    "D539",
+    "D61818",
+    "D630",
+    "D631",
+    "D638",
+    "D6481",
+    "D649",
+    "D684",
+    "D6959",
+    "D696",
+    "D709",
+    "D72819",
+    "D72829",
+    "D801",
+    "D89811",
+    "E039",
+    "E1022",
+    "E1121",
+    "E1122",
+    "E11319",
+    "E1140",
+    "E1142",
+    "E1151",
+    "E11649",
+    "E1165",
+    "E119",
+    "E222",
+    "E2740",
+    "E43",
+    "E440",
+    "E441",
+    "E46",
+    "E538",
+    "E559",
+    "E6601",
+    "E669",
+    "E7800",
+    "E785",
+    "E8339",
+    "E8342",
+    "E860",
+    "E861",
+    "E870",
+    "E871",
+    "E875",
+    "E876",
+    "E8770",
+    "E890",
+    "F0280",
+    "F0390",
+    "F05",
+    "F1010",
+    "F1021",
+    "F1120",
+    "F17210",
+    "F319",
+    "F329",
+    "F419",
+    "F4310",
+    "G2581",
+    "G309",
+    "G3184",
+    "G40909",
+    "G43909",
+    "G4700",
+    "G4730",
+    "G4733",
+    "G629",
+    "G8929",
+    "G893",
+    "G9340",
+    "G9341",
+    "H409",
+    "I10",
+    "I110",
+    "I120",
+    "I129",
+    "I130",
+    "I132",
+    "I214",
+    "I21A1",
+    "I2510",
+    "I252",
+    "I255",
+    "I2720",
+    "I340",
+    "I350",
+    "I429",
+    "I447",
+    "I4581",
+    "I480",
+    "I4891",
+    "I4892",
+    "I501",
+    "I5020",
+    "I5021",
+    "I5022",
+    "I5023",
+    "I5030",
+    "I5031",
+    "I5032",
+    "I5033",
+    "I5040",
+    "I5041",
+    "I5042",
+    "I5043",
+    "I50810",
+    "I50811",
+    "I50812",
+    "I50813",
+    "I50814",
+    "I5082",
+    "I5083",
+    "I5084",
+    "I5089",
+    "I509",
+    "I739",
+    "I878",
+    "I951",
+    "I959",
+    "J159",
+    "J309",
+    "J439",
+    "J440",
+    "J441",
+    "J449",
+    "J45901",
+    "J45909",
+    "J470",
+    "J479",
+    "J690",
+    "J8410",
+    "J90",
+    "J918",
+    "J9600",
+    "J9601",
+    "J9602",
+    "J9610",
+    "J9611",
+    "J9612",
+    "J9620",
+    "J9621",
+    "J9622",
+    "J9690",
+    "J9691",
+    "J9692",
+    "J9811",
+    "K219",
+    "K449",
+    "K521",
+    "K5900",
+    "K5909",
+    "K7460",
+    "K7469",
+    "K760",
+    "M069",
+    "M109",
+    "M1990",
+    "M353",
+    "M4800",
+    "M549",
+    "M797",
+    "M810",
+    "M8580",
+    "N170",
+    "N171",
+    "N172",
+    "N178",
+    "N179",
+    "N182",
+    "N184",
+    "N186",
+    "N189",
+    "N319",
+    "N390",
+    "N400",
+    "N401",
+    "R000",
+    "R042",
+    "R0789",
+    "R0902",
+    "R109",
+    "R112",
+    "R1310",
+    "R197",
+    "R32",
+    "R338",
+    "R339",
+    "R5081",
+    "R531",
+    "R55",
+    "R600",
+    "R627",
+    "R634",
+    "R64",
+    "R748",
+    "R791",
+    "R8271",
+    "R911",
+    "R918",
+    "T361X5A",
+    "T368X5A",
+    "T380X5A",
+    "T451X5A",
+    "T45515A",
+    "T8612",
+    "T865",
+    "X58XXXA",
+    "Y830",
+    "Y92009",
+    "Y92230",
+    "Y92239",
+    "Y929",
+    "Y95",
+    "Z006",
+    "Z21",
+    "Z23",
+    "Z515",
+    "Z66",
+    "Z681",
+    "Z6841",
+    "Z720",
+    "Z781",
+    "Z7901",
+    "Z7902",
+    "Z794",
+    "Z7952",
+    "Z7982",
+    "Z7984",
+    "Z79899",
+    "Z8249",
+    "Z85038",
+    "Z85118",
+    "Z853",
+    "Z8546",
+    "Z85528",
+    "Z8572",
+    "Z85820",
+    "Z85828",
+    "Z86711",
+    "Z86718",
+    "Z8673",
+    "Z8701",
+    "Z87440",
+    "Z87891",
+    "Z905",
+    "Z9181",
+    "Z9221",
+    "Z923",
+    "Z931",
+    "Z940",
+    "Z944",
+    "Z9484",
+    "Z950",
+    "Z951",
+    "Z952",
+    "Z955",
+    "Z95810",
+    "Z96641",
+    "Z96651",
+    "Z96652",
+    "Z9861",
+    "Z992",
+    "Z9981"
+  ],
+  "entries": [
+    {
+      "code": "A400",
+      "description": "Sepsis due to streptococcus, group A",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A401",
+      "description": "Sepsis due to streptococcus, group B",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A403",
+      "description": "Sepsis due to Streptococcus pneumoniae",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A408",
+      "description": "Other streptococcal sepsis",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A409",
+      "description": "Streptococcal sepsis, unspecified",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A4101",
+      "description": "Sepsis due to Methicillin susceptible Staphylococcus aureus",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A4102",
+      "description": "Sepsis due to Methicillin resistant Staphylococcus aureus",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A411",
+      "description": "Sepsis due to other specified staphylococcus",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A412",
+      "description": "Sepsis due to unspecified staphylococcus",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A413",
+      "description": "Sepsis due to Hemophilus influenzae",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A414",
+      "description": "Sepsis due to anaerobes",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A4150",
+      "description": "Gram-negative sepsis, unspecified",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A4151",
+      "description": "Sepsis due to Escherichia coli [E. coli]",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A4152",
+      "description": "Sepsis due to Pseudomonas",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A4153",
+      "description": "Sepsis due to Serratia",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A4154",
+      "description": "Sepsis due to Acinetobacter baumannii",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A4159",
+      "description": "Other Gram-negative sepsis",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A4181",
+      "description": "Sepsis due to Enterococcus",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A4189",
+      "description": "Other specified sepsis",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "A419",
+      "description": "Sepsis, unspecified organism",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "B182",
+      "description": "Chronic viral hepatitis C",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "B1920",
+      "description": "Unspecified viral hepatitis C without hepatic coma",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "B370",
+      "description": "Candidal stomatitis",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "B9620",
+      "description": "Unspecified Escherichia coli [E. coli] as the cause of diseases classified elsewhere",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "B9689",
+      "description": "Other specified bacterial agents as the cause of diseases classified elsewhere",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "C61",
+      "description": "Malignant neoplasm of prostate",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "C771",
+      "description": "Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "C7800",
+      "description": "Secondary malignant neoplasm of unspecified lung",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "C787",
+      "description": "Secondary malignant neoplasm of liver and intrahepatic bile duct",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "C7931",
+      "description": "Secondary malignant neoplasm of brain",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "C7951",
+      "description": "Secondary malignant neoplasm of bone",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "C9000",
+      "description": "Multiple myeloma not having achieved remission",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "C9110",
+      "description": "Chronic lymphocytic leukemia of B-cell type not having achieved remission",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "C9201",
+      "description": "Acute myeloblastic leukemia, in remission",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D469",
+      "description": "Myelodysplastic syndrome, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D509",
+      "description": "Iron deficiency anemia, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D539",
+      "description": "Nutritional anemia, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D61818",
+      "description": "Other pancytopenia",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D630",
+      "description": "Anemia in neoplastic disease",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D631",
+      "description": "Anemia in chronic kidney disease",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D638",
+      "description": "Anemia in other chronic diseases classified elsewhere",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D6481",
+      "description": "Anemia due to antineoplastic chemotherapy",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D649",
+      "description": "Anemia, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D684",
+      "description": "Acquired coagulation factor deficiency",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D6959",
+      "description": "Other secondary thrombocytopenia",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D696",
+      "description": "Thrombocytopenia, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D709",
+      "description": "Neutropenia, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D72819",
+      "description": "Decreased white blood cell count, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D72829",
+      "description": "Elevated white blood cell count, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D801",
+      "description": "Nonfamilial hypogammaglobulinemia",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "D89811",
+      "description": "Chronic graft-versus-host disease",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E039",
+      "description": "Hypothyroidism, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E1022",
+      "description": "Type 1 diabetes mellitus with diabetic chronic kidney disease",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E1121",
+      "description": "Type 2 diabetes mellitus with diabetic nephropathy",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E1122",
+      "description": "Type 2 diabetes mellitus with diabetic chronic kidney disease",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E11319",
+      "description": "Type 2 diabetes mellitus with unspecified diabetic retinopathy without macular edema",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E1140",
+      "description": "Type 2 diabetes mellitus with diabetic neuropathy, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E1142",
+      "description": "Type 2 diabetes mellitus with diabetic polyneuropathy",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E1151",
+      "description": "Type 2 diabetes mellitus with diabetic peripheral angiopathy without gangrene",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E11649",
+      "description": "Type 2 diabetes mellitus with hypoglycemia without coma",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E1165",
+      "description": "Type 2 diabetes mellitus with hyperglycemia",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E119",
+      "description": "Type 2 diabetes mellitus without complications",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E222",
+      "description": "Syndrome of inappropriate secretion of antidiuretic hormone",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E2740",
+      "description": "Unspecified adrenocortical insufficiency",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E43",
+      "description": "Unspecified severe protein-calorie malnutrition",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E440",
+      "description": "Moderate protein-calorie malnutrition",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E441",
+      "description": "Mild protein-calorie malnutrition",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E46",
+      "description": "Unspecified protein-calorie malnutrition",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E538",
+      "description": "Deficiency of other specified B group vitamins",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E559",
+      "description": "Vitamin D deficiency, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E6601",
+      "description": "Morbid (severe) obesity due to excess calories",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E669",
+      "description": "Obesity, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E7800",
+      "description": "Pure hypercholesterolemia, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E785",
+      "description": "Hyperlipidemia, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E8339",
+      "description": "Other disorders of phosphorus metabolism",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E8342",
+      "description": "Hypomagnesemia",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E860",
+      "description": "Dehydration",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E861",
+      "description": "Hypovolemia",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E870",
+      "description": "Hyperosmolality and hypernatremia",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E871",
+      "description": "Hypo-osmolality and hyponatremia",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E875",
+      "description": "Hyperkalemia",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E876",
+      "description": "Hypokalemia",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E8770",
+      "description": "Fluid overload, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "E890",
+      "description": "Postprocedural hypothyroidism",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "F0280",
+      "description": "Dementia in other diseases classified elsewhere, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "F0390",
+      "description": "Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "F05",
+      "description": "Delirium due to known physiological condition",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "F1010",
+      "description": "Alcohol abuse, uncomplicated",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "F1021",
+      "description": "Alcohol dependence, in remission",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "F1120",
+      "description": "Opioid dependence, uncomplicated",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "F17210",
+      "description": "Nicotine dependence, cigarettes, uncomplicated",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "F319",
+      "description": "Bipolar disorder, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "F329",
+      "description": "Major depressive disorder, single episode, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "F419",
+      "description": "Anxiety disorder, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "F4310",
+      "description": "Post-traumatic stress disorder, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "G2581",
+      "description": "Restless legs syndrome",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "G309",
+      "description": "Alzheimer's disease, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "G3184",
+      "description": "Mild cognitive impairment of uncertain or unknown etiology",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "G40909",
+      "description": "Epilepsy, unspecified, not intractable, without status epilepticus",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "G43909",
+      "description": "Migraine, unspecified, not intractable, without status migrainosus",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "G4700",
+      "description": "Insomnia, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "G4730",
+      "description": "Sleep apnea, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "G4733",
+      "description": "Obstructive sleep apnea (adult) (pediatric)",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "G629",
+      "description": "Polyneuropathy, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "G8929",
+      "description": "Other chronic pain",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "G893",
+      "description": "Neoplasm related pain (acute) (chronic)",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "G9340",
+      "description": "Encephalopathy, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "G9341",
+      "description": "Metabolic encephalopathy",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "H409",
+      "description": "Unspecified glaucoma",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I10",
+      "description": "Essential (primary) hypertension",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I110",
+      "description": "Hypertensive heart disease with heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I120",
+      "description": "Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I129",
+      "description": "Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I130",
+      "description": "Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I132",
+      "description": "Hypertensive heart and chronic kidney disease with heart failure and with stage 5 chronic kidney disease, or end stage renal disease",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I214",
+      "description": "Non-ST elevation (NSTEMI) myocardial infarction",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I21A1",
+      "description": "Myocardial infarction type 2",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I2510",
+      "description": "Atherosclerotic heart disease of native coronary artery without angina pectoris",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I252",
+      "description": "Old myocardial infarction",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I255",
+      "description": "Ischemic cardiomyopathy",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I2720",
+      "description": "Pulmonary hypertension, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I340",
+      "description": "Nonrheumatic mitral (valve) insufficiency",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I350",
+      "description": "Nonrheumatic aortic (valve) stenosis",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I429",
+      "description": "Cardiomyopathy, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I447",
+      "description": "Left bundle-branch block, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I4581",
+      "description": "Long QT syndrome",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I480",
+      "description": "Paroxysmal atrial fibrillation",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I4891",
+      "description": "Unspecified atrial fibrillation",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I4892",
+      "description": "Unspecified atrial flutter",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I501",
+      "description": "Left ventricular failure, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I5020",
+      "description": "Unspecified systolic (congestive) heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I5021",
+      "description": "Acute systolic (congestive) heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I5022",
+      "description": "Chronic systolic (congestive) heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I5023",
+      "description": "Acute on chronic systolic (congestive) heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I5030",
+      "description": "Unspecified diastolic (congestive) heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I5031",
+      "description": "Acute diastolic (congestive) heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I5032",
+      "description": "Chronic diastolic (congestive) heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I5033",
+      "description": "Acute on chronic diastolic (congestive) heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I5040",
+      "description": "Unspecified combined systolic (congestive) and diastolic (congestive) heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I5041",
+      "description": "Acute combined systolic (congestive) and diastolic (congestive) heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I5042",
+      "description": "Chronic combined systolic (congestive) and diastolic (congestive) heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I5043",
+      "description": "Acute on chronic combined systolic (congestive) and diastolic (congestive) heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I50810",
+      "description": "Right heart failure, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I50811",
+      "description": "Acute right heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I50812",
+      "description": "Chronic right heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I50813",
+      "description": "Acute on chronic right heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I50814",
+      "description": "Right heart failure due to left heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I5082",
+      "description": "Biventricular heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I5083",
+      "description": "High output heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I5084",
+      "description": "End stage heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I5089",
+      "description": "Other heart failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I509",
+      "description": "Heart failure, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I739",
+      "description": "Peripheral vascular disease, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I878",
+      "description": "Other specified disorders of veins",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I951",
+      "description": "Orthostatic hypotension",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "I959",
+      "description": "Hypotension, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "J09X1",
+      "description": "Influenza due to identified novel influenza A virus with pneumonia",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J09X2",
+      "description": "Influenza due to identified novel influenza A virus with other respiratory manifestations",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J09X3",
+      "description": "Influenza due to identified novel influenza A virus with gastrointestinal manifestations",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J09X9",
+      "description": "Influenza due to identified novel influenza A virus with other manifestations",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1000",
+      "description": "Influenza due to other identified influenza virus with unspecified type of pneumonia",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1001",
+      "description": "Influenza due to other identified influenza virus with the same other identified influenza virus pneumonia",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1008",
+      "description": "Influenza due to other identified influenza virus with other specified pneumonia",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J101",
+      "description": "Influenza due to other identified influenza virus with other respiratory manifestations",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J102",
+      "description": "Influenza due to other identified influenza virus with gastrointestinal manifestations",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1081",
+      "description": "Influenza due to other identified influenza virus with encephalopathy",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1082",
+      "description": "Influenza due to other identified influenza virus with myocarditis",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1083",
+      "description": "Influenza due to other identified influenza virus with otitis media",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1089",
+      "description": "Influenza due to other identified influenza virus with other manifestations",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1100",
+      "description": "Influenza due to unidentified influenza virus with unspecified type of pneumonia",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1108",
+      "description": "Influenza due to unidentified influenza virus with specified pneumonia",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J111",
+      "description": "Influenza due to unidentified influenza virus with other respiratory manifestations",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J112",
+      "description": "Influenza due to unidentified influenza virus with gastrointestinal manifestations",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1181",
+      "description": "Influenza due to unidentified influenza virus with encephalopathy",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1182",
+      "description": "Influenza due to unidentified influenza virus with myocarditis",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1183",
+      "description": "Influenza due to unidentified influenza virus with otitis media",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1189",
+      "description": "Influenza due to unidentified influenza virus with other manifestations",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J120",
+      "description": "Adenoviral pneumonia",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J121",
+      "description": "Respiratory syncytial virus pneumonia",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J122",
+      "description": "Parainfluenza virus pneumonia",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J123",
+      "description": "Human metapneumovirus pneumonia",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1281",
+      "description": "Pneumonia due to SARS-associated coronavirus",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1282",
+      "description": "Pneumonia due to coronavirus disease 2019",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1289",
+      "description": "Other viral pneumonia",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J129",
+      "description": "Viral pneumonia, unspecified",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J13",
+      "description": "Pneumonia due to Streptococcus pneumoniae",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J14",
+      "description": "Pneumonia due to Hemophilus influenzae",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J150",
+      "description": "Pneumonia due to Klebsiella pneumoniae",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J151",
+      "description": "Pneumonia due to Pseudomonas",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1520",
+      "description": "Pneumonia due to staphylococcus, unspecified",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J15211",
+      "description": "Pneumonia due to Methicillin susceptible Staphylococcus aureus",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J15212",
+      "description": "Pneumonia due to Methicillin resistant Staphylococcus aureus",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1529",
+      "description": "Pneumonia due to other staphylococcus",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J153",
+      "description": "Pneumonia due to streptococcus, group B",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J154",
+      "description": "Pneumonia due to other streptococci",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J155",
+      "description": "Pneumonia due to Escherichia coli",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1561",
+      "description": "Pneumonia due to Acinetobacter baumannii",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J1569",
+      "description": "Pneumonia due to other Gram-negative bacteria",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J157",
+      "description": "Pneumonia due to Mycoplasma pneumoniae",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J158",
+      "description": "Pneumonia due to other specified bacteria",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J159",
+      "description": "Unspecified bacterial pneumonia",
+      "principal_context": true,
+      "secondary_context": true
+    },
+    {
+      "code": "J160",
+      "description": "Chlamydial pneumonia",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J168",
+      "description": "Pneumonia due to other specified infectious organisms",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J17",
+      "description": "Pneumonia in diseases classified elsewhere",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J180",
+      "description": "Bronchopneumonia, unspecified organism",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J181",
+      "description": "Lobar pneumonia, unspecified organism",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J182",
+      "description": "Hypostatic pneumonia, unspecified organism",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J188",
+      "description": "Other pneumonia, unspecified organism",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J189",
+      "description": "Pneumonia, unspecified organism",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J309",
+      "description": "Allergic rhinitis, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "J439",
+      "description": "Emphysema, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "J440",
+      "description": "Chronic obstructive pulmonary disease with (acute) lower respiratory infection",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "J441",
+      "description": "Chronic obstructive pulmonary disease with (acute) exacerbation",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "J449",
+      "description": "Chronic obstructive pulmonary disease, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "J45901",
+      "description": "Unspecified asthma with (acute) exacerbation",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "J45909",
+      "description": "Unspecified asthma, uncomplicated",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "J470",
+      "description": "Bronchiectasis with acute lower respiratory infection",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "J479",
+      "description": "Bronchiectasis, uncomplicated",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "J690",
+      "description": "Pneumonitis due to inhalation of food and vomit",
+      "principal_context": true,
+      "secondary_context": true
+    },
+    {
+      "code": "J691",
+      "description": "Pneumonitis due to inhalation of oils and essences",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J698",
+      "description": "Pneumonitis due to inhalation of other solids and liquids",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "J8410",
+      "description": "Pulmonary fibrosis, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "J90",
+      "description": "Pleural effusion, not elsewhere classified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "J918",
+      "description": "Pleural effusion in other conditions classified elsewhere",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "J9600",
+      "description": "Acute respiratory failure, unspecified whether with hypoxia or hypercapnia",
+      "principal_context": true,
+      "secondary_context": true
+    },
+    {
+      "code": "J9601",
+      "description": "Acute respiratory failure with hypoxia",
+      "principal_context": true,
+      "secondary_context": true
+    },
+    {
+      "code": "J9602",
+      "description": "Acute respiratory failure with hypercapnia",
+      "principal_context": true,
+      "secondary_context": true
+    },
+    {
+      "code": "J9610",
+      "description": "Chronic respiratory failure, unspecified whether with hypoxia or hypercapnia",
+      "principal_context": true,
+      "secondary_context": true
+    },
+    {
+      "code": "J9611",
+      "description": "Chronic respiratory failure with hypoxia",
+      "principal_context": true,
+      "secondary_context": true
+    },
+    {
+      "code": "J9612",
+      "description": "Chronic respiratory failure with hypercapnia",
+      "principal_context": true,
+      "secondary_context": true
+    },
+    {
+      "code": "J9620",
+      "description": "Acute and chronic respiratory failure, unspecified whether with hypoxia or hypercapnia",
+      "principal_context": true,
+      "secondary_context": true
+    },
+    {
+      "code": "J9621",
+      "description": "Acute and chronic respiratory failure with hypoxia",
+      "principal_context": true,
+      "secondary_context": true
+    },
+    {
+      "code": "J9622",
+      "description": "Acute and chronic respiratory failure with hypercapnia",
+      "principal_context": true,
+      "secondary_context": true
+    },
+    {
+      "code": "J9690",
+      "description": "Respiratory failure, unspecified, unspecified whether with hypoxia or hypercapnia",
+      "principal_context": true,
+      "secondary_context": true
+    },
+    {
+      "code": "J9691",
+      "description": "Respiratory failure, unspecified with hypoxia",
+      "principal_context": true,
+      "secondary_context": true
+    },
+    {
+      "code": "J9692",
+      "description": "Respiratory failure, unspecified with hypercapnia",
+      "principal_context": true,
+      "secondary_context": true
+    },
+    {
+      "code": "J9811",
+      "description": "Atelectasis",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "K219",
+      "description": "Gastro-esophageal reflux disease without esophagitis",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "K449",
+      "description": "Diaphragmatic hernia without obstruction or gangrene",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "K521",
+      "description": "Toxic gastroenteritis and colitis",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "K5900",
+      "description": "Constipation, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "K5909",
+      "description": "Other constipation",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "K7460",
+      "description": "Unspecified cirrhosis of liver",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "K7469",
+      "description": "Other cirrhosis of liver",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "K760",
+      "description": "Fatty (change of) liver, not elsewhere classified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "M069",
+      "description": "Rheumatoid arthritis, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "M109",
+      "description": "Gout, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "M1990",
+      "description": "Unspecified osteoarthritis, unspecified site",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "M353",
+      "description": "Polymyalgia rheumatica",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "M4800",
+      "description": "Spinal stenosis, site unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "M549",
+      "description": "Dorsalgia, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "M797",
+      "description": "Fibromyalgia",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "M810",
+      "description": "Age-related osteoporosis without current pathological fracture",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "M8580",
+      "description": "Other specified disorders of bone density and structure, unspecified site",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "N170",
+      "description": "Acute kidney failure with tubular necrosis",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "N171",
+      "description": "Acute kidney failure with acute cortical necrosis",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "N172",
+      "description": "Acute kidney failure with medullary necrosis",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "N178",
+      "description": "Other acute kidney failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "N179",
+      "description": "Acute kidney failure, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "N182",
+      "description": "Chronic kidney disease, stage 2 (mild)",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "N184",
+      "description": "Chronic kidney disease, stage 4 (severe)",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "N186",
+      "description": "End stage renal disease",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "N189",
+      "description": "Chronic kidney disease, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "N319",
+      "description": "Neuromuscular dysfunction of bladder, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "N390",
+      "description": "Urinary tract infection, site not specified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "N400",
+      "description": "Benign prostatic hyperplasia without lower urinary tract symptoms",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "N401",
+      "description": "Benign prostatic hyperplasia with lower urinary tract symptoms",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R000",
+      "description": "Tachycardia, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R042",
+      "description": "Hemoptysis",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R0789",
+      "description": "Other chest pain",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R0902",
+      "description": "Hypoxemia",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R091",
+      "description": "Pleurisy",
+      "principal_context": true,
+      "secondary_context": false
+    },
+    {
+      "code": "R109",
+      "description": "Unspecified abdominal pain",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R112",
+      "description": "Nausea with vomiting, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R1310",
+      "description": "Dysphagia, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R197",
+      "description": "Diarrhea, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R32",
+      "description": "Unspecified urinary incontinence",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R338",
+      "description": "Other retention of urine",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R339",
+      "description": "Retention of urine, unspecified",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R5081",
+      "description": "Fever presenting with conditions classified elsewhere",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R531",
+      "description": "Weakness",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R55",
+      "description": "Syncope and collapse",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R600",
+      "description": "Localized edema",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R627",
+      "description": "Adult failure to thrive",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R634",
+      "description": "Abnormal weight loss",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R64",
+      "description": "Cachexia",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R748",
+      "description": "Abnormal levels of other serum enzymes",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R791",
+      "description": "Abnormal coagulation profile",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R8271",
+      "description": "Bacteriuria",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R911",
+      "description": "Solitary pulmonary nodule",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "R918",
+      "description": "Other nonspecific abnormal finding of lung field",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "T361X5A",
+      "description": "Adverse effect of cephalosporins and other beta-lactam antibiotics, initial encounter",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "T368X5A",
+      "description": "Adverse effect of other systemic antibiotics, initial encounter",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "T380X5A",
+      "description": "Adverse effect of glucocorticoids and synthetic analogues, initial encounter",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "T451X5A",
+      "description": "Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "T45515A",
+      "description": "Adverse effect of anticoagulants, initial encounter",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "T8612",
+      "description": "Kidney transplant failure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "T865",
+      "description": "Complications of stem cell transplant",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "X58XXXA",
+      "description": "Exposure to other specified factors, initial encounter",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Y830",
+      "description": "Surgical operation with transplant of whole organ as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Y92009",
+      "description": "Unspecified place in unspecified non-institutional (private) residence as the place of occurrence of the external cause",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Y92230",
+      "description": "Patient room in hospital as the place of occurrence of the external cause",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Y92239",
+      "description": "Unspecified place in hospital as the place of occurrence of the external cause",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Y929",
+      "description": "Unspecified place or not applicable",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Y95",
+      "description": "Nosocomial condition",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z006",
+      "description": "Encounter for examination for normal comparison and control in clinical research program",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z21",
+      "description": "Asymptomatic human immunodeficiency virus [HIV] infection status",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z23",
+      "description": "Encounter for immunization",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z515",
+      "description": "Encounter for palliative care",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z66",
+      "description": "Do not resuscitate",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z681",
+      "description": "Body mass index [BMI] 19.9 or less, adult",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z6841",
+      "description": "Body mass index [BMI] 40.0-44.9, adult",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z720",
+      "description": "Tobacco use",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z781",
+      "description": "Physical restraint status",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z7901",
+      "description": "Long term (current) use of anticoagulants",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z7902",
+      "description": "Long term (current) use of antithrombotics/antiplatelets",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z794",
+      "description": "Long term (current) use of insulin",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z7952",
+      "description": "Long term (current) use of systemic steroids",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z7982",
+      "description": "Long term (current) use of aspirin",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z7984",
+      "description": "Long term (current) use of oral hypoglycemic drugs",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z79899",
+      "description": "Other long term (current) drug therapy",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z8249",
+      "description": "Family history of ischemic heart disease and other diseases of the circulatory system",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z85038",
+      "description": "Personal history of other malignant neoplasm of large intestine",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z85118",
+      "description": "Personal history of other malignant neoplasm of bronchus and lung",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z853",
+      "description": "Personal history of malignant neoplasm of breast",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z8546",
+      "description": "Personal history of malignant neoplasm of prostate",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z85528",
+      "description": "Personal history of other malignant neoplasm of kidney",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z8572",
+      "description": "Personal history of non-Hodgkin lymphomas",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z85820",
+      "description": "Personal history of malignant melanoma of skin",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z85828",
+      "description": "Personal history of other malignant neoplasm of skin",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z86711",
+      "description": "Personal history of pulmonary embolism",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z86718",
+      "description": "Personal history of other venous thrombosis and embolism",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z8673",
+      "description": "Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z8701",
+      "description": "Personal history of pneumonia (recurrent)",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z87440",
+      "description": "Personal history of urinary (tract) infections",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z87891",
+      "description": "Personal history of nicotine dependence",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z905",
+      "description": "Acquired absence of kidney",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z9181",
+      "description": "History of falling",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z9221",
+      "description": "Personal history of antineoplastic chemotherapy",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z923",
+      "description": "Personal history of irradiation",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z931",
+      "description": "Gastrostomy status",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z940",
+      "description": "Kidney transplant status",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z944",
+      "description": "Liver transplant status",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z9484",
+      "description": "Stem cells transplant status",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z950",
+      "description": "Presence of cardiac pacemaker",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z951",
+      "description": "Presence of aortocoronary bypass graft",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z952",
+      "description": "Presence of prosthetic heart valve",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z955",
+      "description": "Presence of coronary angioplasty implant and graft",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z95810",
+      "description": "Presence of automatic (implantable) cardiac defibrillator",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z96641",
+      "description": "Presence of right artificial hip joint",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z96651",
+      "description": "Presence of right artificial knee joint",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z96652",
+      "description": "Presence of left artificial knee joint",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z9861",
+      "description": "Coronary angioplasty status",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z992",
+      "description": "Dependence on renal dialysis",
+      "principal_context": false,
+      "secondary_context": true
+    },
+    {
+      "code": "Z9981",
+      "description": "Dependence on supplemental oxygen",
+      "principal_context": false,
+      "secondary_context": true
+    }
+  ],
+  "selection_analysis": {
+    "unique_codes": 355,
+    "principal_context_codes": 89,
+    "secondary_context_codes": 280,
+    "top_k_secondary": 250,
+    "training_secondary_occurrences": 21098,
+    "training_occurrences_covered_by_shared_book": 15044,
+    "training_secondary_occurrence_coverage": 0.7130533699876765,
+    "training_principal_occurrence_coverage": 1.0
+  }
+}

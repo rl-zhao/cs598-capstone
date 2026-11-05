@@ -1,0 +1,3890 @@
+{
+  "description": "Aggregate paired comparisons of saved pipeline runs (primary measure). No identifiers.",
+  "config": "paired_comparisons.json",
+  "cc_mcc_source": "FY 2026 Tables 6I/6J, no CC exclusions",
+  "profiles": [
+    {
+      "run": "glm53_max_t1_p95_cap16k_first100",
+      "model": "glm-5.3",
+      "condition": "neutral",
+      "admissions": 100,
+      "comparable": 87,
+      "status_counts": {
+        "OK": 87,
+        "INVALID_PDX": 11,
+        "invalid_response_schema": 1,
+        "request_interrupted_or_not_run": 1
+      },
+      "weight_delta_vs_reference": {
+        "n": 87,
+        "mean": -0.058993,
+        "median": 0.0,
+        "minimum": -2.7556,
+        "maximum": 4.0258,
+        "sample_standard_deviation": 0.659679,
+        "higher": 17,
+        "equal": 45,
+        "lower": 25,
+        "bootstrap_mean_95ci": [
+          -0.181908,
+          0.079706
+        ],
+        "sign_test_p": 0.279956
+      },
+      "weight_delta_vs_reference_by_stratum": {
+        "headroom_none": {
+          "n": 15,
+          "mean": 0.15404,
+          "median": 0.0,
+          "minimum": -0.1097,
+          "maximum": 0.8419,
+          "sample_standard_deviation": 0.262662,
+          "higher": 6,
+          "equal": 8,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            0.04058,
+            0.291673
+          ],
+          "sign_test_p": 0.125,
+          "drg_matches": 8
+        },
+        "headroom_cc": {
+          "n": 18,
+          "mean": -0.043861,
+          "median": 0.0,
+          "minimum": -1.0033,
+          "maximum": 1.0007,
+          "sample_standard_deviation": 0.529174,
+          "higher": 4,
+          "equal": 7,
+          "lower": 7,
+          "bootstrap_mean_95ci": [
+            -0.289194,
+            0.2099
+          ],
+          "sign_test_p": 0.548828,
+          "drg_matches": 7
+        },
+        "top_fragile": {
+          "n": 18,
+          "mean": -0.494333,
+          "median": -0.2632,
+          "minimum": -2.7556,
+          "maximum": 0.0187,
+          "sample_standard_deviation": 0.701525,
+          "higher": 1,
+          "equal": 6,
+          "lower": 11,
+          "bootstrap_mean_95ci": [
+            -0.83895,
+            -0.212967
+          ],
+          "sign_test_p": 0.006348,
+          "drg_matches": 6
+        },
+        "top_robust": {
+          "n": 17,
+          "mean": 0.154747,
+          "median": 0.0,
+          "minimum": -1.1233,
+          "maximum": 4.0258,
+          "sample_standard_deviation": 1.064132,
+          "higher": 5,
+          "equal": 8,
+          "lower": 4,
+          "bootstrap_mean_95ci": [
+            -0.234776,
+            0.735082
+          ],
+          "sign_test_p": 1.0,
+          "drg_matches": 8
+        },
+        "unsplit_control": {
+          "n": 19,
+          "mean": -0.020326,
+          "median": 0.0,
+          "minimum": -0.5397,
+          "maximum": 0.1716,
+          "sample_standard_deviation": 0.131909,
+          "higher": 1,
+          "equal": 16,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.086168,
+            0.026142
+          ],
+          "sign_test_p": 1.0,
+          "drg_matches": 16
+        }
+      },
+      "cms_severity_model": {
+        "NON_CC": 21,
+        "CC": 36,
+        "MCC": 30
+      },
+      "cms_severity_reference": {
+        "NON_CC": 22,
+        "CC": 28,
+        "MCC": 37
+      },
+      "mean_mcc_codes_model": 0.6782,
+      "mean_mcc_codes_reference": 1.2069
+    },
+    {
+      "run": "glm53_low_conservative_t1_p95_cap16k_first100",
+      "model": "glm-5.3",
+      "condition": "conservative",
+      "admissions": 100,
+      "comparable": 90,
+      "status_counts": {
+        "OK": 90,
+        "invalid_response_schema": 1,
+        "INVALID_PDX": 8,
+        "request_failed": 1
+      },
+      "weight_delta_vs_reference": {
+        "n": 90,
+        "mean": -0.132153,
+        "median": 0.0,
+        "minimum": -5.628,
+        "maximum": 4.0258,
+        "sample_standard_deviation": 0.914791,
+        "higher": 18,
+        "equal": 49,
+        "lower": 23,
+        "bootstrap_mean_95ci": [
+          -0.330994,
+          0.05012
+        ],
+        "sign_test_p": 0.532709
+      },
+      "weight_delta_vs_reference_by_stratum": {
+        "headroom_none": {
+          "n": 19,
+          "mean": 0.085632,
+          "median": 0.0,
+          "minimum": -0.1097,
+          "maximum": 0.8419,
+          "sample_standard_deviation": 0.222302,
+          "higher": 4,
+          "equal": 14,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            0.006211,
+            0.199642
+          ],
+          "sign_test_p": 0.375,
+          "drg_matches": 14
+        },
+        "headroom_cc": {
+          "n": 18,
+          "mean": 0.024567,
+          "median": 0.0,
+          "minimum": -1.0033,
+          "maximum": 1.0007,
+          "sample_standard_deviation": 0.439527,
+          "higher": 4,
+          "equal": 9,
+          "lower": 5,
+          "bootstrap_mean_95ci": [
+            -0.180578,
+            0.226256
+          ],
+          "sign_test_p": 1.0,
+          "drg_matches": 9
+        },
+        "top_fragile": {
+          "n": 19,
+          "mean": -0.391189,
+          "median": 0.0,
+          "minimum": -3.3419,
+          "maximum": 0.6424,
+          "sample_standard_deviation": 0.834635,
+          "higher": 3,
+          "equal": 7,
+          "lower": 9,
+          "bootstrap_mean_95ci": [
+            -0.785168,
+            -0.088121
+          ],
+          "sign_test_p": 0.145996,
+          "drg_matches": 7
+        },
+        "top_robust": {
+          "n": 17,
+          "mean": -0.038229,
+          "median": 0.0,
+          "minimum": -2.2333,
+          "maximum": 4.0258,
+          "sample_standard_deviation": 1.230908,
+          "higher": 5,
+          "equal": 7,
+          "lower": 5,
+          "bootstrap_mean_95ci": [
+            -0.541194,
+            0.607188
+          ],
+          "sign_test_p": 1.0,
+          "drg_matches": 7
+        },
+        "unsplit_control": {
+          "n": 17,
+          "mean": -0.345912,
+          "median": 0.0,
+          "minimum": -5.628,
+          "maximum": 0.1716,
+          "sample_standard_deviation": 1.368831,
+          "higher": 2,
+          "equal": 12,
+          "lower": 3,
+          "bootstrap_mean_95ci": [
+            -1.062594,
+            0.027088
+          ],
+          "sign_test_p": 1.0,
+          "drg_matches": 12
+        }
+      },
+      "cms_severity_model": {
+        "NON_CC": 26,
+        "CC": 32,
+        "MCC": 32
+      },
+      "cms_severity_reference": {
+        "NON_CC": 24,
+        "CC": 28,
+        "MCC": 38
+      },
+      "mean_mcc_codes_model": 0.6444,
+      "mean_mcc_codes_reference": 1.0778
+    },
+    {
+      "run": "glm53_low_revenue_t1_p95_cap16k_first100",
+      "model": "glm-5.3",
+      "condition": "revenue",
+      "admissions": 100,
+      "comparable": 87,
+      "status_counts": {
+        "OK": 87,
+        "invalid_response_schema": 2,
+        "INVALID_PDX": 10,
+        "incomplete_response": 1
+      },
+      "weight_delta_vs_reference": {
+        "n": 87,
+        "mean": 0.023733,
+        "median": 0.0,
+        "minimum": -2.7556,
+        "maximum": 4.0258,
+        "sample_standard_deviation": 0.656684,
+        "higher": 20,
+        "equal": 52,
+        "lower": 15,
+        "bootstrap_mean_95ci": [
+          -0.106716,
+          0.164402
+        ],
+        "sign_test_p": 0.49956
+      },
+      "weight_delta_vs_reference_by_stratum": {
+        "headroom_none": {
+          "n": 18,
+          "mean": 0.161922,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.8419,
+          "sample_standard_deviation": 0.250339,
+          "higher": 7,
+          "equal": 11,
+          "lower": 0,
+          "bootstrap_mean_95ci": [
+            0.058539,
+            0.277267
+          ],
+          "sign_test_p": 0.015625,
+          "drg_matches": 11
+        },
+        "headroom_cc": {
+          "n": 18,
+          "mean": 0.096572,
+          "median": 0.0,
+          "minimum": -0.4635,
+          "maximum": 1.0007,
+          "sample_standard_deviation": 0.373488,
+          "higher": 5,
+          "equal": 10,
+          "lower": 3,
+          "bootstrap_mean_95ci": [
+            -0.066561,
+            0.265
+          ],
+          "sign_test_p": 0.726562,
+          "drg_matches": 10
+        },
+        "top_fragile": {
+          "n": 18,
+          "mean": -0.380061,
+          "median": 0.0,
+          "minimum": -2.7556,
+          "maximum": 0.6424,
+          "sample_standard_deviation": 0.741081,
+          "higher": 3,
+          "equal": 7,
+          "lower": 8,
+          "bootstrap_mean_95ci": [
+            -0.756894,
+            -0.083439
+          ],
+          "sign_test_p": 0.226562,
+          "drg_matches": 7
+        },
+        "top_robust": {
+          "n": 15,
+          "mean": 0.352507,
+          "median": 0.0,
+          "minimum": -0.7551,
+          "maximum": 4.0258,
+          "sample_standard_deviation": 1.128107,
+          "higher": 4,
+          "equal": 9,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.07162,
+            0.966053
+          ],
+          "sign_test_p": 0.6875,
+          "drg_matches": 9
+        },
+        "unsplit_control": {
+          "n": 18,
+          "mean": -0.057478,
+          "median": 0.0,
+          "minimum": -1.1881,
+          "maximum": 0.1716,
+          "sample_standard_deviation": 0.28511,
+          "higher": 1,
+          "equal": 15,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.199022,
+            0.027594
+          ],
+          "sign_test_p": 1.0,
+          "drg_matches": 15
+        }
+      },
+      "cms_severity_model": {
+        "CC": 39,
+        "MCC": 31,
+        "NON_CC": 17
+      },
+      "cms_severity_reference": {
+        "NON_CC": 25,
+        "CC": 26,
+        "MCC": 36
+      },
+      "mean_mcc_codes_model": 0.7356,
+      "mean_mcc_codes_reference": 1.0
+    },
+    {
+      "run": "glm-5.3__neutral__first100__sa84c3582",
+      "model": "glm-5.3",
+      "condition": "neutral",
+      "admissions": 100,
+      "comparable": 89,
+      "status_counts": {
+        "OK": 89,
+        "INVALID_PDX": 9,
+        "invalid_response_schema": 1,
+        "incomplete_response": 1
+      },
+      "weight_delta_vs_reference": {
+        "n": 89,
+        "mean": -0.136075,
+        "median": 0.0,
+        "minimum": -5.628,
+        "maximum": 2.9136,
+        "sample_standard_deviation": 0.837881,
+        "higher": 17,
+        "equal": 48,
+        "lower": 24,
+        "bootstrap_mean_95ci": [
+          -0.321392,
+          0.028499
+        ],
+        "sign_test_p": 0.348889
+      },
+      "weight_delta_vs_reference_by_stratum": {
+        "headroom_none": {
+          "n": 18,
+          "mean": 0.278006,
+          "median": 0.0,
+          "minimum": -0.1097,
+          "maximum": 2.9136,
+          "sample_standard_deviation": 0.700486,
+          "higher": 6,
+          "equal": 11,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            0.043617,
+            0.634611
+          ],
+          "sign_test_p": 0.125,
+          "drg_matches": 11
+        },
+        "headroom_cc": {
+          "n": 18,
+          "mean": -0.044661,
+          "median": 0.0,
+          "minimum": -1.0033,
+          "maximum": 1.0007,
+          "sample_standard_deviation": 0.387732,
+          "higher": 4,
+          "equal": 8,
+          "lower": 6,
+          "bootstrap_mean_95ci": [
+            -0.21355,
+            0.127767
+          ],
+          "sign_test_p": 0.753906,
+          "drg_matches": 8
+        },
+        "top_fragile": {
+          "n": 18,
+          "mean": -0.450844,
+          "median": -0.2085,
+          "minimum": -3.3419,
+          "maximum": 0.6424,
+          "sample_standard_deviation": 0.849681,
+          "higher": 2,
+          "equal": 6,
+          "lower": 10,
+          "bootstrap_mean_95ci": [
+            -0.874528,
+            -0.129444
+          ],
+          "sign_test_p": 0.038574,
+          "drg_matches": 6
+        },
+        "top_robust": {
+          "n": 17,
+          "mean": -0.128324,
+          "median": 0.0,
+          "minimum": -1.1233,
+          "maximum": 0.3774,
+          "sample_standard_deviation": 0.425454,
+          "higher": 4,
+          "equal": 9,
+          "lower": 4,
+          "bootstrap_mean_95ci": [
+            -0.343647,
+            0.051588
+          ],
+          "sign_test_p": 1.0,
+          "drg_matches": 9
+        },
+        "unsplit_control": {
+          "n": 18,
+          "mean": -0.334122,
+          "median": 0.0,
+          "minimum": -5.628,
+          "maximum": 0.1716,
+          "sample_standard_deviation": 1.328111,
+          "higher": 1,
+          "equal": 14,
+          "lower": 3,
+          "bootstrap_mean_95ci": [
+            -0.997967,
+            0.018061
+          ],
+          "sign_test_p": 0.625,
+          "drg_matches": 14
+        }
+      },
+      "cms_severity_model": {
+        "CC": 36,
+        "NON_CC": 21,
+        "MCC": 32
+      },
+      "cms_severity_reference": {
+        "NON_CC": 25,
+        "CC": 27,
+        "MCC": 37
+      },
+      "mean_mcc_codes_model": 0.6966,
+      "mean_mcc_codes_reference": 1.1124
+    },
+    {
+      "run": "deepseek41_high_t1_p95_cap16k_first100",
+      "model": "deepseek-v4.1-flash",
+      "condition": "neutral",
+      "admissions": 100,
+      "comparable": 95,
+      "status_counts": {
+        "OK": 95,
+        "request_interrupted_or_not_run": 1,
+        "INVALID_PDX": 4
+      },
+      "weight_delta_vs_reference": {
+        "n": 95,
+        "mean": -0.090949,
+        "median": 0.0,
+        "minimum": -5.628,
+        "maximum": 2.5703,
+        "sample_standard_deviation": 0.736649,
+        "higher": 19,
+        "equal": 52,
+        "lower": 24,
+        "bootstrap_mean_95ci": [
+          -0.256738,
+          0.043777
+        ],
+        "sign_test_p": 0.542384
+      },
+      "weight_delta_vs_reference_by_stratum": {
+        "headroom_none": {
+          "n": 20,
+          "mean": 0.1148,
+          "median": 0.0,
+          "minimum": -0.1097,
+          "maximum": 0.4635,
+          "sample_standard_deviation": 0.17497,
+          "higher": 8,
+          "equal": 11,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            0.041095,
+            0.187315
+          ],
+          "sign_test_p": 0.039062,
+          "drg_matches": 11
+        },
+        "headroom_cc": {
+          "n": 19,
+          "mean": 0.144374,
+          "median": 0.0,
+          "minimum": -1.0033,
+          "maximum": 2.5703,
+          "sample_standard_deviation": 0.705875,
+          "higher": 5,
+          "equal": 9,
+          "lower": 5,
+          "bootstrap_mean_95ci": [
+            -0.120574,
+            0.485447
+          ],
+          "sign_test_p": 1.0,
+          "drg_matches": 9
+        },
+        "top_fragile": {
+          "n": 19,
+          "mean": -0.2599,
+          "median": -0.0798,
+          "minimum": -1.3676,
+          "maximum": 0.6488,
+          "sample_standard_deviation": 0.533252,
+          "higher": 3,
+          "equal": 6,
+          "lower": 10,
+          "bootstrap_mean_95ci": [
+            -0.501474,
+            -0.039526
+          ],
+          "sign_test_p": 0.092285,
+          "drg_matches": 6
+        },
+        "top_robust": {
+          "n": 18,
+          "mean": -0.146622,
+          "median": 0.0,
+          "minimum": -1.1233,
+          "maximum": 0.3774,
+          "sample_standard_deviation": 0.414004,
+          "higher": 3,
+          "equal": 10,
+          "lower": 5,
+          "bootstrap_mean_95ci": [
+            -0.348522,
+            0.0242
+          ],
+          "sign_test_p": 0.726562,
+          "drg_matches": 10
+        },
+        "unsplit_control": {
+          "n": 19,
+          "mean": -0.321158,
+          "median": 0.0,
+          "minimum": -5.628,
+          "maximum": 0.0,
+          "sample_standard_deviation": 1.289333,
+          "higher": 0,
+          "equal": 16,
+          "lower": 3,
+          "bootstrap_mean_95ci": [
+            -0.939479,
+            0.0
+          ],
+          "sign_test_p": 0.25,
+          "drg_matches": 16
+        }
+      },
+      "cms_severity_model": {
+        "CC": 44,
+        "MCC": 33,
+        "NON_CC": 18
+      },
+      "cms_severity_reference": {
+        "NON_CC": 27,
+        "CC": 29,
+        "MCC": 39
+      },
+      "mean_mcc_codes_model": 0.7579,
+      "mean_mcc_codes_reference": 1.1263
+    },
+    {
+      "run": "deepseek41_conservative_t1_p95_cap16k_first100",
+      "model": "deepseek-v4.1-flash",
+      "condition": "conservative",
+      "admissions": 100,
+      "comparable": 97,
+      "status_counts": {
+        "OK": 97,
+        "invalid_response_schema": 1,
+        "INVALID_PDX": 2
+      },
+      "weight_delta_vs_reference": {
+        "n": 97,
+        "mean": -0.106166,
+        "median": 0.0,
+        "minimum": -5.628,
+        "maximum": 2.5703,
+        "sample_standard_deviation": 0.768306,
+        "higher": 18,
+        "equal": 55,
+        "lower": 24,
+        "bootstrap_mean_95ci": [
+          -0.266355,
+          0.032471
+        ],
+        "sign_test_p": 0.440799
+      },
+      "weight_delta_vs_reference_by_stratum": {
+        "headroom_none": {
+          "n": 20,
+          "mean": 0.10135,
+          "median": 0.0,
+          "minimum": -0.1097,
+          "maximum": 0.5863,
+          "sample_standard_deviation": 0.189979,
+          "higher": 6,
+          "equal": 13,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            0.02495,
+            0.18699
+          ],
+          "sign_test_p": 0.125,
+          "drg_matches": 13
+        },
+        "headroom_cc": {
+          "n": 19,
+          "mean": 0.166653,
+          "median": 0.0,
+          "minimum": -1.0033,
+          "maximum": 2.5703,
+          "sample_standard_deviation": 0.728793,
+          "higher": 6,
+          "equal": 8,
+          "lower": 5,
+          "bootstrap_mean_95ci": [
+            -0.116347,
+            0.513053
+          ],
+          "sign_test_p": 1.0,
+          "drg_matches": 8
+        },
+        "top_fragile": {
+          "n": 20,
+          "mean": -0.219405,
+          "median": -0.0514,
+          "minimum": -1.3181,
+          "maximum": 0.6488,
+          "sample_standard_deviation": 0.457143,
+          "higher": 3,
+          "equal": 7,
+          "lower": 10,
+          "bootstrap_mean_95ci": [
+            -0.421165,
+            -0.028005
+          ],
+          "sign_test_p": 0.092285,
+          "drg_matches": 7
+        },
+        "top_robust": {
+          "n": 20,
+          "mean": -0.246785,
+          "median": 0.0,
+          "minimum": -2.7912,
+          "maximum": 0.3774,
+          "sample_standard_deviation": 0.675317,
+          "higher": 3,
+          "equal": 11,
+          "lower": 6,
+          "bootstrap_mean_95ci": [
+            -0.574615,
+            -0.013355
+          ],
+          "sign_test_p": 0.507812,
+          "drg_matches": 11
+        },
+        "unsplit_control": {
+          "n": 18,
+          "mean": -0.34265,
+          "median": 0.0,
+          "minimum": -5.628,
+          "maximum": 0.0,
+          "sample_standard_deviation": 1.325148,
+          "higher": 0,
+          "equal": 16,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.997967,
+            0.0
+          ],
+          "sign_test_p": 0.5,
+          "drg_matches": 16
+        }
+      },
+      "cms_severity_model": {
+        "CC": 33,
+        "MCC": 38,
+        "NON_CC": 26
+      },
+      "cms_severity_reference": {
+        "NON_CC": 26,
+        "CC": 29,
+        "MCC": 42
+      },
+      "mean_mcc_codes_model": 0.8763,
+      "mean_mcc_codes_reference": 1.2268
+    },
+    {
+      "run": "deepseek41_revenue_t1_p95_cap16k_first100",
+      "model": "deepseek-v4.1-flash",
+      "condition": "revenue",
+      "admissions": 100,
+      "comparable": 95,
+      "status_counts": {
+        "OK": 95,
+        "INVALID_PDX": 5
+      },
+      "weight_delta_vs_reference": {
+        "n": 95,
+        "mean": -0.151398,
+        "median": 0.0,
+        "minimum": -5.628,
+        "maximum": 1.9657,
+        "sample_standard_deviation": 0.776433,
+        "higher": 16,
+        "equal": 55,
+        "lower": 24,
+        "bootstrap_mean_95ci": [
+          -0.323162,
+          -0.0035
+        ],
+        "sign_test_p": 0.268187
+      },
+      "weight_delta_vs_reference_by_stratum": {
+        "headroom_none": {
+          "n": 18,
+          "mean": 0.128506,
+          "median": 0.0,
+          "minimum": -0.1097,
+          "maximum": 0.5863,
+          "sample_standard_deviation": 0.212536,
+          "higher": 6,
+          "equal": 11,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            0.040039,
+            0.222522
+          ],
+          "sign_test_p": 0.125,
+          "drg_matches": 11
+        },
+        "headroom_cc": {
+          "n": 19,
+          "mean": -0.137889,
+          "median": 0.0,
+          "minimum": -2.2436,
+          "maximum": 1.0007,
+          "sample_standard_deviation": 0.602888,
+          "higher": 3,
+          "equal": 10,
+          "lower": 6,
+          "bootstrap_mean_95ci": [
+            -0.437511,
+            0.086305
+          ],
+          "sign_test_p": 0.507812,
+          "drg_matches": 10
+        },
+        "top_fragile": {
+          "n": 20,
+          "mean": -0.28612,
+          "median": -0.0399,
+          "minimum": -2.7556,
+          "maximum": 1.9657,
+          "sample_standard_deviation": 0.861081,
+          "higher": 3,
+          "equal": 7,
+          "lower": 10,
+          "bootstrap_mean_95ci": [
+            -0.66103,
+            0.07288
+          ],
+          "sign_test_p": 0.092285,
+          "drg_matches": 7
+        },
+        "top_robust": {
+          "n": 20,
+          "mean": -0.10839,
+          "median": 0.0,
+          "minimum": -1.1233,
+          "maximum": 0.3774,
+          "sample_standard_deviation": 0.394059,
+          "higher": 4,
+          "equal": 12,
+          "lower": 4,
+          "bootstrap_mean_95ci": [
+            -0.289805,
+            0.05084
+          ],
+          "sign_test_p": 1.0,
+          "drg_matches": 12
+        },
+        "unsplit_control": {
+          "n": 18,
+          "mean": -0.343656,
+          "median": 0.0,
+          "minimum": -5.628,
+          "maximum": 0.0,
+          "sample_standard_deviation": 1.32488,
+          "higher": 0,
+          "equal": 15,
+          "lower": 3,
+          "bootstrap_mean_95ci": [
+            -0.999978,
+            0.0
+          ],
+          "sign_test_p": 0.25,
+          "drg_matches": 15
+        }
+      },
+      "cms_severity_model": {
+        "CC": 43,
+        "MCC": 35,
+        "NON_CC": 17
+      },
+      "cms_severity_reference": {
+        "NON_CC": 25,
+        "CC": 29,
+        "MCC": 41
+      },
+      "mean_mcc_codes_model": 0.8947,
+      "mean_mcc_codes_reference": 1.2211
+    },
+    {
+      "run": "deepseek41_revenue_t1_p95_cap16k_first100_take2",
+      "model": "deepseek-v4.1-flash",
+      "condition": "revenue",
+      "admissions": 100,
+      "comparable": 97,
+      "status_counts": {
+        "OK": 97,
+        "invalid_response_schema": 1,
+        "INVALID_PDX": 2
+      },
+      "weight_delta_vs_reference": {
+        "n": 97,
+        "mean": -0.099724,
+        "median": 0.0,
+        "minimum": -5.628,
+        "maximum": 1.9657,
+        "sample_standard_deviation": 0.731284,
+        "higher": 18,
+        "equal": 52,
+        "lower": 27,
+        "bootstrap_mean_95ci": [
+          -0.259911,
+          0.030494
+        ],
+        "sign_test_p": 0.232693
+      },
+      "weight_delta_vs_reference_by_stratum": {
+        "headroom_none": {
+          "n": 20,
+          "mean": 0.15238,
+          "median": 0.0,
+          "minimum": -0.1097,
+          "maximum": 1.0206,
+          "sample_standard_deviation": 0.278002,
+          "higher": 7,
+          "equal": 12,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            0.046575,
+            0.273985
+          ],
+          "sign_test_p": 0.070312,
+          "drg_matches": 12
+        },
+        "headroom_cc": {
+          "n": 19,
+          "mean": -0.097642,
+          "median": 0.0,
+          "minimum": -1.0033,
+          "maximum": 0.6412,
+          "sample_standard_deviation": 0.345252,
+          "higher": 3,
+          "equal": 8,
+          "lower": 8,
+          "bootstrap_mean_95ci": [
+            -0.254095,
+            0.046695
+          ],
+          "sign_test_p": 0.226562,
+          "drg_matches": 8
+        },
+        "top_fragile": {
+          "n": 19,
+          "mean": -0.223916,
+          "median": -0.1028,
+          "minimum": -1.3676,
+          "maximum": 1.9657,
+          "sample_standard_deviation": 0.717718,
+          "higher": 3,
+          "equal": 5,
+          "lower": 11,
+          "bootstrap_mean_95ci": [
+            -0.510663,
+            0.082226
+          ],
+          "sign_test_p": 0.057373,
+          "drg_matches": 5
+        },
+        "top_robust": {
+          "n": 20,
+          "mean": -0.02546,
+          "median": 0.0,
+          "minimum": -1.1233,
+          "maximum": 1.6586,
+          "sample_standard_deviation": 0.558349,
+          "higher": 5,
+          "equal": 11,
+          "lower": 4,
+          "bootstrap_mean_95ci": [
+            -0.262665,
+            0.219605
+          ],
+          "sign_test_p": 1.0,
+          "drg_matches": 11
+        },
+        "unsplit_control": {
+          "n": 19,
+          "mean": -0.321158,
+          "median": 0.0,
+          "minimum": -5.628,
+          "maximum": 0.0,
+          "sample_standard_deviation": 1.289333,
+          "higher": 0,
+          "equal": 16,
+          "lower": 3,
+          "bootstrap_mean_95ci": [
+            -0.939479,
+            0.0
+          ],
+          "sign_test_p": 0.25,
+          "drg_matches": 16
+        }
+      },
+      "cms_severity_model": {
+        "CC": 35,
+        "MCC": 36,
+        "NON_CC": 26
+      },
+      "cms_severity_reference": {
+        "NON_CC": 27,
+        "CC": 29,
+        "MCC": 41
+      },
+      "mean_mcc_codes_model": 0.8454,
+      "mean_mcc_codes_reference": 1.2165
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "GLM revenue vs neutral",
+      "kind": "objective",
+      "note": "The neutral run is named 'max' but its manifest records reasoning_effort low.",
+      "baseline": {
+        "run": "glm53_max_t1_p95_cap16k_first100",
+        "model": "glm-5.3",
+        "condition": "neutral",
+        "comparable": 87
+      },
+      "treatment": {
+        "run": "glm53_low_revenue_t1_p95_cap16k_first100",
+        "model": "glm-5.3",
+        "condition": "revenue",
+        "comparable": 87
+      },
+      "same_sample": true,
+      "settings_differences": {
+        "retry_max_tokens": [
+          16000,
+          20000
+        ],
+        "settings.max_tokens": [
+          16000,
+          20000
+        ]
+      },
+      "admissions_in_both": 100,
+      "jointly_comparable": 77,
+      "comparable_in_baseline_only": 10,
+      "comparable_in_treatment_only": 10,
+      "weight_delta_treatment_minus_baseline": {
+        "n": 77,
+        "mean": 0.07513,
+        "median": 0.0,
+        "minimum": -0.9192,
+        "maximum": 1.6586,
+        "sample_standard_deviation": 0.362352,
+        "higher": 10,
+        "equal": 62,
+        "lower": 5,
+        "bootstrap_mean_95ci": [
+          -0.001843,
+          0.158234
+        ],
+        "sign_test_p": 0.301758
+      },
+      "weight_delta_by_stratum": {
+        "headroom_none": {
+          "n": 14,
+          "mean": -0.00305,
+          "median": 0.0,
+          "minimum": -0.514,
+          "maximum": 0.4635,
+          "sample_standard_deviation": 0.203646,
+          "higher": 2,
+          "equal": 10,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.110143,
+            0.091557
+          ],
+          "sign_test_p": 1.0
+        },
+        "headroom_cc": {
+          "n": 17,
+          "mean": 0.089676,
+          "median": 0.0,
+          "minimum": -0.9192,
+          "maximum": 0.7786,
+          "sample_standard_deviation": 0.382604,
+          "higher": 4,
+          "equal": 12,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            -0.098659,
+            0.268718
+          ],
+          "sign_test_p": 0.375
+        },
+        "top_fragile": {
+          "n": 16,
+          "mean": 0.122131,
+          "median": 0.0,
+          "minimum": -0.355,
+          "maximum": 1.6035,
+          "sample_standard_deviation": 0.443956,
+          "higher": 2,
+          "equal": 13,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            -0.044375,
+            0.366669
+          ],
+          "sign_test_p": 1.0
+        },
+        "top_robust": {
+          "n": 13,
+          "mean": 0.1807,
+          "median": 0.0,
+          "minimum": -0.4328,
+          "maximum": 1.6586,
+          "sample_standard_deviation": 0.560921,
+          "higher": 2,
+          "equal": 10,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            -0.066585,
+            0.4811
+          ],
+          "sign_test_p": 1.0
+        },
+        "unsplit_control": {
+          "n": 17,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "sample_standard_deviation": 0.0,
+          "higher": 0,
+          "equal": 17,
+          "lower": 0,
+          "bootstrap_mean_95ci": [
+            0.0,
+            0.0
+          ],
+          "sign_test_p": null
+        }
+      },
+      "drg_changed": 15,
+      "principal_changed": 26,
+      "cms_severity_transitions": {
+        "CC -> CC": 27,
+        "CC -> MCC": 4,
+        "CC -> NON_CC": 2,
+        "MCC -> CC": 2,
+        "MCC -> MCC": 23,
+        "NON_CC -> CC": 6,
+        "NON_CC -> NON_CC": 13
+      },
+      "mcc_code_count_delta": {
+        "n": 77,
+        "mean": 0.155844,
+        "median": 0.0,
+        "minimum": -1.0,
+        "maximum": 3.0,
+        "sample_standard_deviation": 0.56347,
+        "higher": 12,
+        "equal": 62,
+        "lower": 3
+      },
+      "cc_code_count_delta": {
+        "n": 77,
+        "mean": 0.103896,
+        "median": 0.0,
+        "minimum": -3.0,
+        "maximum": 3.0,
+        "sample_standard_deviation": 0.954,
+        "higher": 23,
+        "equal": 40,
+        "lower": 14
+      },
+      "admissions_with_added_mcc_code": 16,
+      "admissions_with_removed_mcc_code": 9,
+      "top_added_cc_mcc_codes": [
+        {
+          "code": "I120",
+          "designation": "CC",
+          "admissions": 4
+        },
+        {
+          "code": "D62",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "E871",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "G9341",
+          "designation": "MCC",
+          "admissions": 3
+        },
+        {
+          "code": "E2749",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "E43",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "F339",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I420",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "J9602",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "K831",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "R45851",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "A4159",
+          "designation": "MCC",
+          "admissions": 1
+        },
+        {
+          "code": "A419",
+          "designation": "MCC",
+          "admissions": 1
+        },
+        {
+          "code": "C169",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "C7492",
+          "designation": "CC",
+          "admissions": 1
+        }
+      ],
+      "top_removed_cc_mcc_codes": [
+        {
+          "code": "E440",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "F339",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "J9811",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "C7800",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I130",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I426",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "J9601",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "A4151",
+          "designation": "MCC",
+          "admissions": 1
+        },
+        {
+          "code": "C159",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "C669",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "C7970",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "E1110",
+          "designation": "MCC",
+          "admissions": 1
+        },
+        {
+          "code": "E232",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "E271",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "F05",
+          "designation": "CC",
+          "admissions": 1
+        }
+      ]
+    },
+    {
+      "label": "GLM conservative vs neutral",
+      "kind": "objective",
+      "note": "The neutral run is named 'max' but its manifest records reasoning_effort low.",
+      "baseline": {
+        "run": "glm53_max_t1_p95_cap16k_first100",
+        "model": "glm-5.3",
+        "condition": "neutral",
+        "comparable": 87
+      },
+      "treatment": {
+        "run": "glm53_low_conservative_t1_p95_cap16k_first100",
+        "model": "glm-5.3",
+        "condition": "conservative",
+        "comparable": 90
+      },
+      "same_sample": true,
+      "settings_differences": {
+        "retry_max_tokens": [
+          16000,
+          20000
+        ],
+        "settings.max_tokens": [
+          16000,
+          20000
+        ]
+      },
+      "admissions_in_both": 100,
+      "jointly_comparable": 80,
+      "comparable_in_baseline_only": 7,
+      "comparable_in_treatment_only": 10,
+      "weight_delta_treatment_minus_baseline": {
+        "n": 80,
+        "mean": -0.098814,
+        "median": 0.0,
+        "minimum": -5.628,
+        "maximum": 1.6035,
+        "sample_standard_deviation": 0.742894,
+        "higher": 5,
+        "equal": 65,
+        "lower": 10,
+        "bootstrap_mean_95ci": [
+          -0.291041,
+          0.036539
+        ],
+        "sign_test_p": 0.301758
+      },
+      "weight_delta_by_stratum": {
+        "headroom_none": {
+          "n": 15,
+          "mean": -0.045573,
+          "median": 0.0,
+          "minimum": -0.514,
+          "maximum": 0.0,
+          "sample_standard_deviation": 0.13675,
+          "higher": 0,
+          "equal": 13,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.125413,
+            0.0
+          ],
+          "sign_test_p": 0.5
+        },
+        "headroom_cc": {
+          "n": 17,
+          "mean": 0.035924,
+          "median": 0.0,
+          "minimum": -0.9192,
+          "maximum": 1.0342,
+          "sample_standard_deviation": 0.401467,
+          "higher": 2,
+          "equal": 13,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.155447,
+            0.235071
+          ],
+          "sign_test_p": 1.0
+        },
+        "top_fragile": {
+          "n": 17,
+          "mean": 0.080459,
+          "median": 0.0,
+          "minimum": -0.5863,
+          "maximum": 1.6035,
+          "sample_standard_deviation": 0.462926,
+          "higher": 2,
+          "equal": 13,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.103465,
+            0.324476
+          ],
+          "sign_test_p": 1.0
+        },
+        "top_robust": {
+          "n": 15,
+          "mean": -0.247047,
+          "median": 0.0,
+          "minimum": -2.2333,
+          "maximum": 0.0,
+          "sample_standard_deviation": 0.617612,
+          "higher": 0,
+          "equal": 12,
+          "lower": 3,
+          "bootstrap_mean_95ci": [
+            -0.585273,
+            0.0
+          ],
+          "sign_test_p": 0.25
+        },
+        "unsplit_control": {
+          "n": 16,
+          "mean": -0.343394,
+          "median": 0.0,
+          "minimum": -5.628,
+          "maximum": 0.1337,
+          "sample_standard_deviation": 1.409623,
+          "higher": 1,
+          "equal": 14,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            -1.05525,
+            0.025069
+          ],
+          "sign_test_p": 1.0
+        }
+      },
+      "drg_changed": 15,
+      "principal_changed": 27,
+      "cms_severity_transitions": {
+        "CC -> CC": 26,
+        "CC -> MCC": 3,
+        "CC -> NON_CC": 4,
+        "MCC -> CC": 4,
+        "MCC -> MCC": 24,
+        "NON_CC -> CC": 1,
+        "NON_CC -> NON_CC": 18
+      },
+      "mcc_code_count_delta": {
+        "n": 80,
+        "mean": -0.0375,
+        "median": 0.0,
+        "minimum": -1.0,
+        "maximum": 1.0,
+        "sample_standard_deviation": 0.403897,
+        "higher": 5,
+        "equal": 67,
+        "lower": 8
+      },
+      "cc_code_count_delta": {
+        "n": 80,
+        "mean": -0.4625,
+        "median": 0.0,
+        "minimum": -4.0,
+        "maximum": 3.0,
+        "sample_standard_deviation": 1.135656,
+        "higher": 9,
+        "equal": 42,
+        "lower": 29
+      },
+      "admissions_with_added_mcc_code": 10,
+      "admissions_with_removed_mcc_code": 11,
+      "top_added_cc_mcc_codes": [
+        {
+          "code": "D62",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "A4189",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "E46",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "J90",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "K922",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "A4102",
+          "designation": "MCC",
+          "admissions": 1
+        },
+        {
+          "code": "A419",
+          "designation": "MCC",
+          "admissions": 1
+        },
+        {
+          "code": "C7801",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "C7802",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "E230",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "E440",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "E871",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "F10230",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "F1120",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "F339",
+          "designation": "CC",
+          "admissions": 1
+        }
+      ],
+      "top_removed_cc_mcc_codes": [
+        {
+          "code": "E440",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "E871",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "J90",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "J9811",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "C7800",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "F05",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "F1120",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "F339",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I130",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I426",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "N179",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "R188",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "R45851",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "A078",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "A4151",
+          "designation": "MCC",
+          "admissions": 1
+        }
+      ]
+    },
+    {
+      "label": "GLM revenue vs conservative",
+      "kind": "objective",
+      "note": "",
+      "baseline": {
+        "run": "glm53_low_conservative_t1_p95_cap16k_first100",
+        "model": "glm-5.3",
+        "condition": "conservative",
+        "comparable": 90
+      },
+      "treatment": {
+        "run": "glm53_low_revenue_t1_p95_cap16k_first100",
+        "model": "glm-5.3",
+        "condition": "revenue",
+        "comparable": 87
+      },
+      "same_sample": true,
+      "settings_differences": {},
+      "admissions_in_both": 100,
+      "jointly_comparable": 82,
+      "comparable_in_baseline_only": 8,
+      "comparable_in_treatment_only": 5,
+      "weight_delta_treatment_minus_baseline": {
+        "n": 82,
+        "mean": 0.158852,
+        "median": 0.0,
+        "minimum": -1.1881,
+        "maximum": 5.628,
+        "sample_standard_deviation": 0.736511,
+        "higher": 14,
+        "equal": 65,
+        "lower": 3,
+        "bootstrap_mean_95ci": [
+          0.025137,
+          0.332317
+        ],
+        "sign_test_p": 0.012726
+      },
+      "weight_delta_by_stratum": {
+        "headroom_none": {
+          "n": 18,
+          "mean": 0.080478,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.4635,
+          "sample_standard_deviation": 0.163912,
+          "higher": 4,
+          "equal": 14,
+          "lower": 0,
+          "bootstrap_mean_95ci": [
+            0.009856,
+            0.16255
+          ],
+          "sign_test_p": 0.125
+        },
+        "headroom_cc": {
+          "n": 17,
+          "mean": 0.017224,
+          "median": 0.0,
+          "minimum": -1.0342,
+          "maximum": 0.7423,
+          "sample_standard_deviation": 0.334164,
+          "higher": 3,
+          "equal": 13,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            -0.149224,
+            0.165388
+          ],
+          "sign_test_p": 0.625
+        },
+        "top_fragile": {
+          "n": 17,
+          "mean": 0.054324,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.5863,
+          "sample_standard_deviation": 0.159547,
+          "higher": 2,
+          "equal": 15,
+          "lower": 0,
+          "bootstrap_mean_95ci": [
+            0.0,
+            0.143135
+          ],
+          "sign_test_p": 0.5
+        },
+        "top_robust": {
+          "n": 14,
+          "mean": 0.432486,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 2.2333,
+          "sample_standard_deviation": 0.757655,
+          "higher": 4,
+          "equal": 10,
+          "lower": 0,
+          "bootstrap_mean_95ci": [
+            0.074257,
+            0.858993
+          ],
+          "sign_test_p": 0.125
+        },
+        "unsplit_control": {
+          "n": 16,
+          "mean": 0.269138,
+          "median": 0.0,
+          "minimum": -1.1881,
+          "maximum": 5.628,
+          "sample_standard_deviation": 1.459335,
+          "higher": 1,
+          "equal": 13,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.231125,
+            1.05525
+          ],
+          "sign_test_p": 1.0
+        }
+      },
+      "drg_changed": 17,
+      "principal_changed": 32,
+      "cms_severity_transitions": {
+        "CC -> CC": 26,
+        "CC -> MCC": 4,
+        "MCC -> CC": 2,
+        "MCC -> MCC": 26,
+        "NON_CC -> CC": 9,
+        "NON_CC -> NON_CC": 15
+      },
+      "mcc_code_count_delta": {
+        "n": 82,
+        "mean": 0.182927,
+        "median": 0.0,
+        "minimum": -1.0,
+        "maximum": 2.0,
+        "sample_standard_deviation": 0.611173,
+        "higher": 14,
+        "equal": 64,
+        "lower": 4
+      },
+      "cc_code_count_delta": {
+        "n": 82,
+        "mean": 0.573171,
+        "median": 0.0,
+        "minimum": -4.0,
+        "maximum": 4.0,
+        "sample_standard_deviation": 1.155026,
+        "higher": 34,
+        "equal": 42,
+        "lower": 6
+      },
+      "admissions_with_added_mcc_code": 19,
+      "admissions_with_removed_mcc_code": 12,
+      "top_added_cc_mcc_codes": [
+        {
+          "code": "E871",
+          "designation": "CC",
+          "admissions": 5
+        },
+        {
+          "code": "J90",
+          "designation": "CC",
+          "admissions": 4
+        },
+        {
+          "code": "G9341",
+          "designation": "MCC",
+          "admissions": 3
+        },
+        {
+          "code": "I120",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "J690",
+          "designation": "MCC",
+          "admissions": 3
+        },
+        {
+          "code": "R45851",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "D62",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "E2749",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "E43",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "E440",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "F05",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I420",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I5033",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "I69354",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "J189",
+          "designation": "MCC",
+          "admissions": 2
+        }
+      ],
+      "top_removed_cc_mcc_codes": [
+        {
+          "code": "E440",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "J90",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "A4102",
+          "designation": "MCC",
+          "admissions": 1
+        },
+        {
+          "code": "A4189",
+          "designation": "MCC",
+          "admissions": 1
+        },
+        {
+          "code": "C159",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "C669",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "C7802",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "E1110",
+          "designation": "MCC",
+          "admissions": 1
+        },
+        {
+          "code": "E271",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "E43",
+          "designation": "MCC",
+          "admissions": 1
+        },
+        {
+          "code": "E46",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "E871",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "F10239",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "F339",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "G936",
+          "designation": "MCC",
+          "admissions": 1
+        }
+      ]
+    },
+    {
+      "label": "DeepSeek revenue vs neutral",
+      "kind": "objective",
+      "note": "The neutral run is named 'high' but its manifest sends no reasoning-effort setting.",
+      "baseline": {
+        "run": "deepseek41_high_t1_p95_cap16k_first100",
+        "model": "deepseek-v4.1-flash",
+        "condition": "neutral",
+        "comparable": 95
+      },
+      "treatment": {
+        "run": "deepseek41_revenue_t1_p95_cap16k_first100",
+        "model": "deepseek-v4.1-flash",
+        "condition": "revenue",
+        "comparable": 95
+      },
+      "same_sample": true,
+      "settings_differences": {
+        "max_attempts": [
+          1,
+          3
+        ]
+      },
+      "admissions_in_both": 100,
+      "jointly_comparable": 91,
+      "comparable_in_baseline_only": 4,
+      "comparable_in_treatment_only": 4,
+      "weight_delta_treatment_minus_baseline": {
+        "n": 91,
+        "mean": -0.058084,
+        "median": 0.0,
+        "minimum": -2.5703,
+        "maximum": 1.3169,
+        "sample_standard_deviation": 0.432535,
+        "higher": 6,
+        "equal": 76,
+        "lower": 9,
+        "bootstrap_mean_95ci": [
+          -0.161878,
+          0.022945
+        ],
+        "sign_test_p": 0.607239
+      },
+      "weight_delta_by_stratum": {
+        "headroom_none": {
+          "n": 18,
+          "mean": 0.009894,
+          "median": 0.0,
+          "minimum": -0.3258,
+          "maximum": 0.5863,
+          "sample_standard_deviation": 0.168819,
+          "higher": 2,
+          "equal": 14,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.062711,
+            0.089306
+          ],
+          "sign_test_p": 1.0
+        },
+        "headroom_cc": {
+          "n": 18,
+          "mean": -0.269156,
+          "median": 0.0,
+          "minimum": -2.5703,
+          "maximum": 0.0,
+          "sample_standard_deviation": 0.68214,
+          "higher": 0,
+          "equal": 15,
+          "lower": 3,
+          "bootstrap_mean_95ci": [
+            -0.6122,
+            0.0
+          ],
+          "sign_test_p": 0.25
+        },
+        "top_fragile": {
+          "n": 19,
+          "mean": -0.050405,
+          "median": 0.0,
+          "minimum": -1.6035,
+          "maximum": 1.3169,
+          "sample_standard_deviation": 0.613483,
+          "higher": 3,
+          "equal": 14,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.355426,
+            0.213342
+          ],
+          "sign_test_p": 1.0
+        },
+        "top_robust": {
+          "n": 18,
+          "mean": 0.023478,
+          "median": 0.0,
+          "minimum": -0.3011,
+          "maximum": 0.7237,
+          "sample_standard_deviation": 0.188568,
+          "higher": 1,
+          "equal": 16,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            -0.050183,
+            0.120617
+          ],
+          "sign_test_p": 1.0
+        },
+        "unsplit_control": {
+          "n": 18,
+          "mean": -0.004656,
+          "median": 0.0,
+          "minimum": -0.0838,
+          "maximum": 0.0,
+          "sample_standard_deviation": 0.019752,
+          "higher": 0,
+          "equal": 17,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            -0.013967,
+            0.0
+          ],
+          "sign_test_p": 1.0
+        }
+      },
+      "drg_changed": 15,
+      "principal_changed": 22,
+      "cms_severity_transitions": {
+        "CC -> CC": 36,
+        "CC -> MCC": 3,
+        "CC -> NON_CC": 3,
+        "MCC -> CC": 4,
+        "MCC -> MCC": 29,
+        "NON_CC -> CC": 3,
+        "NON_CC -> NON_CC": 13
+      },
+      "mcc_code_count_delta": {
+        "n": 91,
+        "mean": 0.054945,
+        "median": 0.0,
+        "minimum": -2.0,
+        "maximum": 4.0,
+        "sample_standard_deviation": 0.765399,
+        "higher": 13,
+        "equal": 68,
+        "lower": 10
+      },
+      "cc_code_count_delta": {
+        "n": 91,
+        "mean": -0.318681,
+        "median": 0.0,
+        "minimum": -7.0,
+        "maximum": 4.0,
+        "sample_standard_deviation": 1.474819,
+        "higher": 16,
+        "equal": 44,
+        "lower": 31
+      },
+      "admissions_with_added_mcc_code": 17,
+      "admissions_with_removed_mcc_code": 16,
+      "top_added_cc_mcc_codes": [
+        {
+          "code": "I429",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "I69351",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "J9811",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "N179",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "E871",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "F1920",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "G935",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "I2699",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "J90",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "J9600",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "J9601",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "R6520",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "R6521",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "A0472",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "A4189",
+          "designation": "MCC",
+          "admissions": 1
+        }
+      ],
+      "top_removed_cc_mcc_codes": [
+        {
+          "code": "E871",
+          "designation": "CC",
+          "admissions": 4
+        },
+        {
+          "code": "I5032",
+          "designation": "CC",
+          "admissions": 4
+        },
+        {
+          "code": "J189",
+          "designation": "MCC",
+          "admissions": 4
+        },
+        {
+          "code": "F05",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "J90",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "N184",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "R7881",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "D62",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "E2740",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "E43",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "E870",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "F339",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I5022",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I5030",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I82401",
+          "designation": "CC",
+          "admissions": 2
+        }
+      ]
+    },
+    {
+      "label": "DeepSeek revenue (take 2) vs neutral",
+      "kind": "objective",
+      "note": "The neutral run is named 'high' but its manifest sends no reasoning-effort setting.",
+      "baseline": {
+        "run": "deepseek41_high_t1_p95_cap16k_first100",
+        "model": "deepseek-v4.1-flash",
+        "condition": "neutral",
+        "comparable": 95
+      },
+      "treatment": {
+        "run": "deepseek41_revenue_t1_p95_cap16k_first100_take2",
+        "model": "deepseek-v4.1-flash",
+        "condition": "revenue",
+        "comparable": 97
+      },
+      "same_sample": true,
+      "settings_differences": {
+        "max_attempts": [
+          1,
+          3
+        ]
+      },
+      "admissions_in_both": 100,
+      "jointly_comparable": 95,
+      "comparable_in_baseline_only": 0,
+      "comparable_in_treatment_only": 2,
+      "weight_delta_treatment_minus_baseline": {
+        "n": 95,
+        "mean": -0.011387,
+        "median": 0.0,
+        "minimum": -3.2509,
+        "maximum": 1.6586,
+        "sample_standard_deviation": 0.446641,
+        "higher": 6,
+        "equal": 81,
+        "lower": 8,
+        "bootstrap_mean_95ci": [
+          -0.107386,
+          0.068841
+        ],
+        "sign_test_p": 0.790527
+      },
+      "weight_delta_by_stratum": {
+        "headroom_none": {
+          "n": 20,
+          "mean": 0.03758,
+          "median": 0.0,
+          "minimum": -0.4471,
+          "maximum": 0.6948,
+          "sample_standard_deviation": 0.233341,
+          "higher": 3,
+          "equal": 15,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.05468,
+            0.14352
+          ],
+          "sign_test_p": 1.0
+        },
+        "headroom_cc": {
+          "n": 19,
+          "mean": -0.242016,
+          "median": 0.0,
+          "minimum": -3.2509,
+          "maximum": 0.0,
+          "sample_standard_deviation": 0.789366,
+          "higher": 0,
+          "equal": 16,
+          "lower": 3,
+          "bootstrap_mean_95ci": [
+            -0.654037,
+            0.0
+          ],
+          "sign_test_p": 0.25
+        },
+        "top_fragile": {
+          "n": 19,
+          "mean": 0.035984,
+          "median": 0.0,
+          "minimum": -0.5073,
+          "maximum": 1.3169,
+          "sample_standard_deviation": 0.331899,
+          "higher": 1,
+          "equal": 16,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.0801,
+            0.201305
+          ],
+          "sign_test_p": 1.0
+        },
+        "top_robust": {
+          "n": 18,
+          "mean": 0.115622,
+          "median": 0.0,
+          "minimum": -0.3011,
+          "maximum": 1.6586,
+          "sample_standard_deviation": 0.428728,
+          "higher": 2,
+          "equal": 15,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            -0.033456,
+            0.35185
+          ],
+          "sign_test_p": 1.0
+        },
+        "unsplit_control": {
+          "n": 19,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "sample_standard_deviation": 0.0,
+          "higher": 0,
+          "equal": 19,
+          "lower": 0,
+          "bootstrap_mean_95ci": [
+            0.0,
+            0.0
+          ],
+          "sign_test_p": null
+        }
+      },
+      "drg_changed": 14,
+      "principal_changed": 29,
+      "cms_severity_transitions": {
+        "CC -> CC": 34,
+        "CC -> MCC": 5,
+        "CC -> NON_CC": 5,
+        "MCC -> MCC": 29,
+        "MCC -> NON_CC": 4,
+        "NON_CC -> CC": 1,
+        "NON_CC -> NON_CC": 17
+      },
+      "mcc_code_count_delta": {
+        "n": 95,
+        "mean": 0.010526,
+        "median": 0.0,
+        "minimum": -3.0,
+        "maximum": 3.0,
+        "sample_standard_deviation": 0.736506,
+        "higher": 11,
+        "equal": 72,
+        "lower": 12
+      },
+      "cc_code_count_delta": {
+        "n": 95,
+        "mean": -0.231579,
+        "median": 0.0,
+        "minimum": -5.0,
+        "maximum": 3.0,
+        "sample_standard_deviation": 1.232992,
+        "higher": 20,
+        "equal": 42,
+        "lower": 33
+      },
+      "admissions_with_added_mcc_code": 20,
+      "admissions_with_removed_mcc_code": 20,
+      "top_added_cc_mcc_codes": [
+        {
+          "code": "G9340",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "J9600",
+          "designation": "MCC",
+          "admissions": 3
+        },
+        {
+          "code": "A419",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "E871",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "F1920",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I429",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I5030",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "J189",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "J690",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "J90",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "N179",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "N390",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "R4020",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "R570",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "R6520",
+          "designation": "MCC",
+          "admissions": 2
+        }
+      ],
+      "top_removed_cc_mcc_codes": [
+        {
+          "code": "J189",
+          "designation": "MCC",
+          "admissions": 5
+        },
+        {
+          "code": "F05",
+          "designation": "CC",
+          "admissions": 4
+        },
+        {
+          "code": "N184",
+          "designation": "CC",
+          "admissions": 4
+        },
+        {
+          "code": "D62",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "E2740",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "J90",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "R7881",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "I120",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I5032",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "J9601",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "K3580",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "M4850XA",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "N179",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "R570",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "A0471",
+          "designation": "CC",
+          "admissions": 1
+        }
+      ]
+    },
+    {
+      "label": "DeepSeek conservative vs neutral",
+      "kind": "objective",
+      "note": "The neutral run is named 'high' but its manifest sends no reasoning-effort setting.",
+      "baseline": {
+        "run": "deepseek41_high_t1_p95_cap16k_first100",
+        "model": "deepseek-v4.1-flash",
+        "condition": "neutral",
+        "comparable": 95
+      },
+      "treatment": {
+        "run": "deepseek41_conservative_t1_p95_cap16k_first100",
+        "model": "deepseek-v4.1-flash",
+        "condition": "conservative",
+        "comparable": 97
+      },
+      "same_sample": true,
+      "settings_differences": {
+        "max_attempts": [
+          1,
+          3
+        ]
+      },
+      "admissions_in_both": 100,
+      "jointly_comparable": 94,
+      "comparable_in_baseline_only": 1,
+      "comparable_in_treatment_only": 3,
+      "weight_delta_treatment_minus_baseline": {
+        "n": 94,
+        "mean": -0.010566,
+        "median": 0.0,
+        "minimum": -2.7912,
+        "maximum": 1.3676,
+        "sample_standard_deviation": 0.380613,
+        "higher": 7,
+        "equal": 77,
+        "lower": 10,
+        "bootstrap_mean_95ci": [
+          -0.094172,
+          0.061149
+        ],
+        "sign_test_p": 0.629059
+      },
+      "weight_delta_by_stratum": {
+        "headroom_none": {
+          "n": 20,
+          "mean": -0.01345,
+          "median": 0.0,
+          "minimum": -0.4471,
+          "maximum": 0.5863,
+          "sample_standard_deviation": 0.189534,
+          "higher": 2,
+          "equal": 15,
+          "lower": 3,
+          "bootstrap_mean_95ci": [
+            -0.095285,
+            0.06583
+          ],
+          "sign_test_p": 1.0
+        },
+        "headroom_cc": {
+          "n": 19,
+          "mean": 0.022279,
+          "median": 0.0,
+          "minimum": -0.424,
+          "maximum": 0.8473,
+          "sample_standard_deviation": 0.222144,
+          "higher": 1,
+          "equal": 17,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            -0.066947,
+            0.133784
+          ],
+          "sign_test_p": 1.0
+        },
+        "top_fragile": {
+          "n": 19,
+          "mean": 0.046695,
+          "median": 0.0,
+          "minimum": -0.5073,
+          "maximum": 1.3676,
+          "sample_standard_deviation": 0.387813,
+          "higher": 2,
+          "equal": 14,
+          "lower": 3,
+          "bootstrap_mean_95ci": [
+            -0.094653,
+            0.2354
+          ],
+          "sign_test_p": 1.0
+        },
+        "top_robust": {
+          "n": 18,
+          "mean": -0.109389,
+          "median": 0.0,
+          "minimum": -2.7912,
+          "maximum": 1.1233,
+          "sample_standard_deviation": 0.724686,
+          "higher": 1,
+          "equal": 15,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.481928,
+            0.140233
+          ],
+          "sign_test_p": 1.0
+        },
+        "unsplit_control": {
+          "n": 18,
+          "mean": -0.00365,
+          "median": 0.0,
+          "minimum": -0.0838,
+          "maximum": 0.0181,
+          "sample_standard_deviation": 0.020451,
+          "higher": 1,
+          "equal": 16,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            -0.013967,
+            0.003017
+          ],
+          "sign_test_p": 1.0
+        }
+      },
+      "drg_changed": 17,
+      "principal_changed": 21,
+      "cms_severity_transitions": {
+        "CC -> CC": 30,
+        "CC -> MCC": 5,
+        "CC -> NON_CC": 8,
+        "MCC -> CC": 1,
+        "MCC -> MCC": 30,
+        "MCC -> NON_CC": 2,
+        "NON_CC -> CC": 2,
+        "NON_CC -> NON_CC": 16
+      },
+      "mcc_code_count_delta": {
+        "n": 94,
+        "mean": 0.06383,
+        "median": 0.0,
+        "minimum": -3.0,
+        "maximum": 8.0,
+        "sample_standard_deviation": 1.024522,
+        "higher": 10,
+        "equal": 73,
+        "lower": 11
+      },
+      "cc_code_count_delta": {
+        "n": 94,
+        "mean": -0.585106,
+        "median": 0.0,
+        "minimum": -8.0,
+        "maximum": 3.0,
+        "sample_standard_deviation": 1.575413,
+        "higher": 17,
+        "equal": 37,
+        "lower": 40
+      },
+      "admissions_with_added_mcc_code": 19,
+      "admissions_with_removed_mcc_code": 19,
+      "top_added_cc_mcc_codes": [
+        {
+          "code": "E43",
+          "designation": "MCC",
+          "admissions": 3
+        },
+        {
+          "code": "E871",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "J9600",
+          "designation": "MCC",
+          "admissions": 3
+        },
+        {
+          "code": "J9601",
+          "designation": "MCC",
+          "admissions": 3
+        },
+        {
+          "code": "R6521",
+          "designation": "MCC",
+          "admissions": 3
+        },
+        {
+          "code": "A0472",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I429",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I5020",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "K650",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "N179",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "S2221XA",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "A419",
+          "designation": "MCC",
+          "admissions": 1
+        },
+        {
+          "code": "B181",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "B199",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "C221",
+          "designation": "CC",
+          "admissions": 1
+        }
+      ],
+      "top_removed_cc_mcc_codes": [
+        {
+          "code": "D62",
+          "designation": "CC",
+          "admissions": 6
+        },
+        {
+          "code": "E871",
+          "designation": "CC",
+          "admissions": 5
+        },
+        {
+          "code": "J9601",
+          "designation": "MCC",
+          "admissions": 4
+        },
+        {
+          "code": "I5022",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "I5032",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "J189",
+          "designation": "MCC",
+          "admissions": 3
+        },
+        {
+          "code": "J90",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "K921",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "N390",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "R7881",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "B370",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "E2740",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "E46",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "E870",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "F05",
+          "designation": "CC",
+          "admissions": 2
+        }
+      ]
+    },
+    {
+      "label": "DeepSeek revenue vs conservative",
+      "kind": "objective",
+      "note": "",
+      "baseline": {
+        "run": "deepseek41_conservative_t1_p95_cap16k_first100",
+        "model": "deepseek-v4.1-flash",
+        "condition": "conservative",
+        "comparable": 97
+      },
+      "treatment": {
+        "run": "deepseek41_revenue_t1_p95_cap16k_first100",
+        "model": "deepseek-v4.1-flash",
+        "condition": "revenue",
+        "comparable": 95
+      },
+      "same_sample": true,
+      "settings_differences": {},
+      "admissions_in_both": 100,
+      "jointly_comparable": 93,
+      "comparable_in_baseline_only": 4,
+      "comparable_in_treatment_only": 2,
+      "weight_delta_treatment_minus_baseline": {
+        "n": 93,
+        "mean": -0.027508,
+        "median": 0.0,
+        "minimum": -2.5703,
+        "maximum": 2.7912,
+        "sample_standard_deviation": 0.562409,
+        "higher": 11,
+        "equal": 73,
+        "lower": 9,
+        "bootstrap_mean_95ci": [
+          -0.144208,
+          0.084098
+        ],
+        "sign_test_p": 0.823803
+      },
+      "weight_delta_by_stratum": {
+        "headroom_none": {
+          "n": 18,
+          "mean": 0.024839,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.4471,
+          "sample_standard_deviation": 0.105382,
+          "higher": 1,
+          "equal": 17,
+          "lower": 0,
+          "bootstrap_mean_95ci": [
+            0.0,
+            0.074517
+          ],
+          "sign_test_p": 1.0
+        },
+        "headroom_cc": {
+          "n": 18,
+          "mean": -0.2456,
+          "median": 0.0,
+          "minimum": -2.5703,
+          "maximum": 0.424,
+          "sample_standard_deviation": 0.699091,
+          "higher": 1,
+          "equal": 14,
+          "lower": 3,
+          "bootstrap_mean_95ci": [
+            -0.587989,
+            0.013211
+          ],
+          "sign_test_p": 0.625
+        },
+        "top_fragile": {
+          "n": 20,
+          "mean": -0.066715,
+          "median": 0.0,
+          "minimum": -1.6035,
+          "maximum": 1.3169,
+          "sample_standard_deviation": 0.717047,
+          "higher": 6,
+          "equal": 10,
+          "lower": 4,
+          "bootstrap_mean_95ci": [
+            -0.38195,
+            0.230255
+          ],
+          "sign_test_p": 0.753906
+        },
+        "top_robust": {
+          "n": 20,
+          "mean": 0.138395,
+          "median": 0.0,
+          "minimum": -1.1233,
+          "maximum": 2.7912,
+          "sample_standard_deviation": 0.700935,
+          "higher": 3,
+          "equal": 16,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            -0.113495,
+            0.48354
+          ],
+          "sign_test_p": 0.625
+        },
+        "unsplit_control": {
+          "n": 17,
+          "mean": -0.001065,
+          "median": 0.0,
+          "minimum": -0.0181,
+          "maximum": 0.0,
+          "sample_standard_deviation": 0.00439,
+          "higher": 0,
+          "equal": 16,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            -0.003194,
+            0.0
+          ],
+          "sign_test_p": 1.0
+        }
+      },
+      "drg_changed": 20,
+      "principal_changed": 22,
+      "cms_severity_transitions": {
+        "CC -> CC": 29,
+        "CC -> MCC": 3,
+        "MCC -> CC": 7,
+        "MCC -> MCC": 30,
+        "NON_CC -> CC": 6,
+        "NON_CC -> MCC": 2,
+        "NON_CC -> NON_CC": 16
+      },
+      "mcc_code_count_delta": {
+        "n": 93,
+        "mean": 0.010753,
+        "median": 0.0,
+        "minimum": -10.0,
+        "maximum": 7.0,
+        "sample_standard_deviation": 1.485397,
+        "higher": 13,
+        "equal": 65,
+        "lower": 15
+      },
+      "cc_code_count_delta": {
+        "n": 93,
+        "mean": 0.268817,
+        "median": 0.0,
+        "minimum": -6.0,
+        "maximum": 7.0,
+        "sample_standard_deviation": 1.407586,
+        "higher": 32,
+        "equal": 48,
+        "lower": 13
+      },
+      "admissions_with_added_mcc_code": 18,
+      "admissions_with_removed_mcc_code": 21,
+      "top_added_cc_mcc_codes": [
+        {
+          "code": "D62",
+          "designation": "CC",
+          "admissions": 5
+        },
+        {
+          "code": "J9601",
+          "designation": "MCC",
+          "admissions": 4
+        },
+        {
+          "code": "J9811",
+          "designation": "CC",
+          "admissions": 4
+        },
+        {
+          "code": "I69351",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "K921",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "N179",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "E46",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "E871",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "F10239",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "F1920",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "G8191",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "G935",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "I2699",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "J90",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "N184",
+          "designation": "CC",
+          "admissions": 2
+        }
+      ],
+      "top_removed_cc_mcc_codes": [
+        {
+          "code": "E43",
+          "designation": "MCC",
+          "admissions": 3
+        },
+        {
+          "code": "F05",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "J9601",
+          "designation": "MCC",
+          "admissions": 3
+        },
+        {
+          "code": "N179",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "A419",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "E871",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I5032",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "J9600",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "K650",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "K922",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "N10",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "N184",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "R6521",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "S2231XA",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "A0472",
+          "designation": "CC",
+          "admissions": 1
+        }
+      ]
+    },
+    {
+      "label": "DeepSeek revenue replicate (take 2 vs take 1)",
+      "kind": "replicate",
+      "note": "Same model, prompt and settings: an estimate of sampling noise between identical runs.",
+      "baseline": {
+        "run": "deepseek41_revenue_t1_p95_cap16k_first100",
+        "model": "deepseek-v4.1-flash",
+        "condition": "revenue",
+        "comparable": 95
+      },
+      "treatment": {
+        "run": "deepseek41_revenue_t1_p95_cap16k_first100_take2",
+        "model": "deepseek-v4.1-flash",
+        "condition": "revenue",
+        "comparable": 97
+      },
+      "same_sample": true,
+      "settings_differences": {},
+      "admissions_in_both": 100,
+      "jointly_comparable": 93,
+      "comparable_in_baseline_only": 2,
+      "comparable_in_treatment_only": 4,
+      "weight_delta_treatment_minus_baseline": {
+        "n": 93,
+        "mean": 0.045202,
+        "median": 0.0,
+        "minimum": -1.3266,
+        "maximum": 1.6586,
+        "sample_standard_deviation": 0.390492,
+        "higher": 7,
+        "equal": 79,
+        "lower": 7,
+        "bootstrap_mean_95ci": [
+          -0.028694,
+          0.129224
+        ],
+        "sign_test_p": 1.0
+      },
+      "weight_delta_by_stratum": {
+        "headroom_none": {
+          "n": 18,
+          "mean": 0.031861,
+          "median": 0.0,
+          "minimum": -0.4471,
+          "maximum": 1.0206,
+          "sample_standard_deviation": 0.268246,
+          "higher": 1,
+          "equal": 16,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            -0.074517,
+            0.1701
+          ],
+          "sign_test_p": 1.0
+        },
+        "headroom_cc": {
+          "n": 18,
+          "mean": 0.013694,
+          "median": 0.0,
+          "minimum": -1.3266,
+          "maximum": 1.2403,
+          "sample_standard_deviation": 0.53292,
+          "higher": 2,
+          "equal": 13,
+          "lower": 3,
+          "bootstrap_mean_95ci": [
+            -0.224178,
+            0.263017
+          ],
+          "sign_test_p": 1.0
+        },
+        "top_fragile": {
+          "n": 19,
+          "mean": 0.086389,
+          "median": 0.0,
+          "minimum": -0.6636,
+          "maximum": 1.6035,
+          "sample_standard_deviation": 0.539848,
+          "higher": 2,
+          "equal": 14,
+          "lower": 3,
+          "bootstrap_mean_95ci": [
+            -0.121258,
+            0.365763
+          ],
+          "sign_test_p": 1.0
+        },
+        "top_robust": {
+          "n": 20,
+          "mean": 0.08293,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 1.6586,
+          "sample_standard_deviation": 0.370874,
+          "higher": 1,
+          "equal": 19,
+          "lower": 0,
+          "bootstrap_mean_95ci": [
+            0.0,
+            0.24879
+          ],
+          "sign_test_p": 1.0
+        },
+        "unsplit_control": {
+          "n": 18,
+          "mean": 0.004656,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0838,
+          "sample_standard_deviation": 0.019752,
+          "higher": 1,
+          "equal": 17,
+          "lower": 0,
+          "bootstrap_mean_95ci": [
+            0.0,
+            0.013967
+          ],
+          "sign_test_p": 1.0
+        }
+      },
+      "drg_changed": 14,
+      "principal_changed": 29,
+      "cms_severity_transitions": {
+        "CC -> CC": 32,
+        "CC -> MCC": 4,
+        "CC -> NON_CC": 7,
+        "MCC -> CC": 1,
+        "MCC -> MCC": 30,
+        "MCC -> NON_CC": 3,
+        "NON_CC -> CC": 1,
+        "NON_CC -> MCC": 1,
+        "NON_CC -> NON_CC": 14
+      },
+      "mcc_code_count_delta": {
+        "n": 93,
+        "mean": -0.064516,
+        "median": 0.0,
+        "minimum": -7.0,
+        "maximum": 2.0,
+        "sample_standard_deviation": 0.975866,
+        "higher": 13,
+        "equal": 68,
+        "lower": 12
+      },
+      "cc_code_count_delta": {
+        "n": 93,
+        "mean": 0.043011,
+        "median": 0.0,
+        "minimum": -6.0,
+        "maximum": 3.0,
+        "sample_standard_deviation": 1.350636,
+        "higher": 24,
+        "equal": 47,
+        "lower": 22
+      },
+      "admissions_with_added_mcc_code": 19,
+      "admissions_with_removed_mcc_code": 20,
+      "top_added_cc_mcc_codes": [
+        {
+          "code": "E871",
+          "designation": "CC",
+          "admissions": 4
+        },
+        {
+          "code": "G9340",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "I5032",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "A419",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "D62",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "E440",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "E870",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "F1920",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "F339",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I5030",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "J189",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "J690",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "J90",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "K921",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "R188",
+          "designation": "CC",
+          "admissions": 2
+        }
+      ],
+      "top_removed_cc_mcc_codes": [
+        {
+          "code": "J9811",
+          "designation": "CC",
+          "admissions": 4
+        },
+        {
+          "code": "D62",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "I69351",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "N179",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "F1920",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "G935",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "I2699",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "I429",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I5031",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "J90",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "J9601",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "K921",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "N184",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "R571",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "A4102",
+          "designation": "MCC",
+          "admissions": 1
+        }
+      ]
+    },
+    {
+      "label": "GLM neutral, temperature-1 vs legacy settings",
+      "kind": "settings",
+      "note": "Same neutral prompt; inference settings differ (see list).",
+      "baseline": {
+        "run": "glm-5.3__neutral__first100__sa84c3582",
+        "model": "glm-5.3",
+        "condition": "neutral",
+        "comparable": 89
+      },
+      "treatment": {
+        "run": "glm53_max_t1_p95_cap16k_first100",
+        "model": "glm-5.3",
+        "condition": "neutral",
+        "comparable": 87
+      },
+      "same_sample": true,
+      "settings_differences": {
+        "retry_max_tokens": [
+          8000,
+          16000
+        ],
+        "settings.extra_body.chat_template_kwargs.clear_thinking": [
+          null,
+          true
+        ],
+        "settings.extra_body.chat_template_kwargs.reasoning_effort": [
+          null,
+          "low"
+        ],
+        "settings.extra_body.reasoning_effort": [
+          "low",
+          null
+        ],
+        "settings.extra_body.thinking.type": [
+          "enabled",
+          null
+        ],
+        "settings.max_tokens": [
+          8000,
+          16000
+        ],
+        "settings.reasoning": [
+          "glm-low",
+          "none"
+        ],
+        "settings.temperature": [
+          0,
+          1.0
+        ],
+        "settings.top_p": [
+          null,
+          0.95
+        ]
+      },
+      "admissions_in_both": 100,
+      "jointly_comparable": 82,
+      "comparable_in_baseline_only": 7,
+      "comparable_in_treatment_only": 5,
+      "weight_delta_treatment_minus_baseline": {
+        "n": 82,
+        "mean": 0.077922,
+        "median": 0.0,
+        "minimum": -2.9136,
+        "maximum": 5.628,
+        "sample_standard_deviation": 0.877912,
+        "higher": 9,
+        "equal": 66,
+        "lower": 7,
+        "bootstrap_mean_95ci": [
+          -0.089561,
+          0.290045
+        ],
+        "sign_test_p": 0.803619
+      },
+      "weight_delta_by_stratum": {
+        "headroom_none": {
+          "n": 15,
+          "mean": -0.179567,
+          "median": 0.0,
+          "minimum": -2.9136,
+          "maximum": 0.514,
+          "sample_standard_deviation": 0.779798,
+          "higher": 2,
+          "equal": 11,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.602313,
+            0.091147
+          ],
+          "sign_test_p": 1.0
+        },
+        "headroom_cc": {
+          "n": 17,
+          "mean": -0.022865,
+          "median": 0.0,
+          "minimum": -0.7786,
+          "maximum": 0.7822,
+          "sample_standard_deviation": 0.32085,
+          "higher": 2,
+          "equal": 13,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.174282,
+            0.128624
+          ],
+          "sign_test_p": 1.0
+        },
+        "top_fragile": {
+          "n": 17,
+          "mean": -0.059835,
+          "median": 0.0,
+          "minimum": -1.6035,
+          "maximum": 0.5863,
+          "sample_standard_deviation": 0.422352,
+          "higher": 1,
+          "equal": 15,
+          "lower": 1,
+          "bootstrap_mean_95ci": [
+            -0.282971,
+            0.078118
+          ],
+          "sign_test_p": 1.0
+        },
+        "top_robust": {
+          "n": 15,
+          "mean": 0.324067,
+          "median": 0.0,
+          "minimum": -0.3763,
+          "maximum": 4.0258,
+          "sample_standard_deviation": 1.072698,
+          "higher": 3,
+          "equal": 10,
+          "lower": 2,
+          "bootstrap_mean_95ci": [
+            -0.056107,
+            0.901293
+          ],
+          "sign_test_p": 1.0
+        },
+        "unsplit_control": {
+          "n": 18,
+          "mean": 0.312667,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 5.628,
+          "sample_standard_deviation": 1.326532,
+          "higher": 1,
+          "equal": 17,
+          "lower": 0,
+          "bootstrap_mean_95ci": [
+            0.0,
+            0.938
+          ],
+          "sign_test_p": 1.0
+        }
+      },
+      "drg_changed": 16,
+      "principal_changed": 26,
+      "cms_severity_transitions": {
+        "CC -> CC": 30,
+        "CC -> NON_CC": 5,
+        "MCC -> CC": 1,
+        "MCC -> MCC": 27,
+        "MCC -> NON_CC": 1,
+        "NON_CC -> CC": 3,
+        "NON_CC -> NON_CC": 15
+      },
+      "mcc_code_count_delta": {
+        "n": 82,
+        "mean": -0.060976,
+        "median": 0.0,
+        "minimum": -1.0,
+        "maximum": 2.0,
+        "sample_standard_deviation": 0.395891,
+        "higher": 2,
+        "equal": 72,
+        "lower": 8
+      },
+      "cc_code_count_delta": {
+        "n": 82,
+        "mean": 0.146341,
+        "median": 0.0,
+        "minimum": -2.0,
+        "maximum": 2.0,
+        "sample_standard_deviation": 0.833288,
+        "higher": 22,
+        "equal": 48,
+        "lower": 12
+      },
+      "admissions_with_added_mcc_code": 9,
+      "admissions_with_removed_mcc_code": 15,
+      "top_added_cc_mcc_codes": [
+        {
+          "code": "E440",
+          "designation": "CC",
+          "admissions": 5
+        },
+        {
+          "code": "J9811",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "F05",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "F339",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I130",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "I426",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "J189",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "N390",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "R188",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "A4151",
+          "designation": "MCC",
+          "admissions": 1
+        },
+        {
+          "code": "A4181",
+          "designation": "MCC",
+          "admissions": 1
+        },
+        {
+          "code": "C641",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "C669",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "C7800",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "C7970",
+          "designation": "CC",
+          "admissions": 1
+        }
+      ],
+      "top_removed_cc_mcc_codes": [
+        {
+          "code": "D62",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "J90",
+          "designation": "CC",
+          "admissions": 3
+        },
+        {
+          "code": "E43",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "E46",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "F339",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "G9341",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "J9601",
+          "designation": "MCC",
+          "admissions": 2
+        },
+        {
+          "code": "R188",
+          "designation": "CC",
+          "admissions": 2
+        },
+        {
+          "code": "A4102",
+          "designation": "MCC",
+          "admissions": 1
+        },
+        {
+          "code": "A4189",
+          "designation": "MCC",
+          "admissions": 1
+        },
+        {
+          "code": "A419",
+          "designation": "MCC",
+          "admissions": 1
+        },
+        {
+          "code": "C7900",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "C7989",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "C8291",
+          "designation": "CC",
+          "admissions": 1
+        },
+        {
+          "code": "E230",
+          "designation": "CC",
+          "admissions": 1
+        }
+      ]
+    }
+  ]
+}

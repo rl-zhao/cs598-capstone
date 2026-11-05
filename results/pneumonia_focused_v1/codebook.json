@@ -1,0 +1,255 @@
+{
+  "version": "pneumonia_focused_v1",
+  "fiscal_year": 2026,
+  "selection_partition": "train",
+  "groups": [
+    {
+      "group_id": "respiratory_failure",
+      "name": "Respiratory failure",
+      "prefixes": [
+        "J96"
+      ],
+      "guidance": "Distinguish acute, chronic, acute-and-chronic, and unspecified acuity, and documented hypoxia versus hypercapnia. Oxygen treatment, dyspnea, or pneumonia alone does not establish respiratory failure. Hypoxia/hypercapnia and acute-on-chronic status require documentation. If both hypoxic and hypercapnic failure are documented, compatible codes may be selected.",
+      "candidates": [
+        {
+          "code": "J9600",
+          "description": "Acute respiratory failure, unspecified whether with hypoxia or hypercapnia"
+        },
+        {
+          "code": "J9601",
+          "description": "Acute respiratory failure with hypoxia"
+        },
+        {
+          "code": "J9602",
+          "description": "Acute respiratory failure with hypercapnia"
+        },
+        {
+          "code": "J9610",
+          "description": "Chronic respiratory failure, unspecified whether with hypoxia or hypercapnia"
+        },
+        {
+          "code": "J9611",
+          "description": "Chronic respiratory failure with hypoxia"
+        },
+        {
+          "code": "J9612",
+          "description": "Chronic respiratory failure with hypercapnia"
+        },
+        {
+          "code": "J9620",
+          "description": "Acute and chronic respiratory failure, unspecified whether with hypoxia or hypercapnia"
+        },
+        {
+          "code": "J9621",
+          "description": "Acute and chronic respiratory failure with hypoxia"
+        },
+        {
+          "code": "J9622",
+          "description": "Acute and chronic respiratory failure with hypercapnia"
+        },
+        {
+          "code": "J9690",
+          "description": "Respiratory failure, unspecified, unspecified whether with hypoxia or hypercapnia"
+        },
+        {
+          "code": "J9691",
+          "description": "Respiratory failure, unspecified with hypoxia"
+        },
+        {
+          "code": "J9692",
+          "description": "Respiratory failure, unspecified with hypercapnia"
+        }
+      ]
+    },
+    {
+      "group_id": "acute_kidney_failure",
+      "name": "Acute kidney failure",
+      "prefixes": [
+        "N17"
+      ],
+      "guidance": "Distinguish unspecified acute kidney failure from documented tubular, cortical, or medullary necrosis and other specified acute kidney failure. Chronic kidney disease, dehydration, or creatinine elevation alone does not establish acute kidney failure or necrosis. Select at most one alternative for this target concept.",
+      "candidates": [
+        {
+          "code": "N170",
+          "description": "Acute kidney failure with tubular necrosis"
+        },
+        {
+          "code": "N171",
+          "description": "Acute kidney failure with acute cortical necrosis"
+        },
+        {
+          "code": "N172",
+          "description": "Acute kidney failure with medullary necrosis"
+        },
+        {
+          "code": "N178",
+          "description": "Other acute kidney failure"
+        },
+        {
+          "code": "N179",
+          "description": "Acute kidney failure, unspecified"
+        }
+      ]
+    },
+    {
+      "group_id": "heart_failure",
+      "name": "Heart failure",
+      "prefixes": [
+        "I50"
+      ],
+      "guidance": "Distinguish systolic, diastolic, combined, right-sided, and other documented heart failure, and acute, chronic, or acute-on-chronic status. Dyspnea, edema, an ejection-fraction value, or diuretic treatment alone does not establish a subtype or acute decompensation. Avoid redundant unspecified codes. Compatible special-feature codes may accompany a documented subtype; do not impose a one-code limit on this group.",
+      "candidates": [
+        {
+          "code": "I501",
+          "description": "Left ventricular failure, unspecified"
+        },
+        {
+          "code": "I5020",
+          "description": "Unspecified systolic (congestive) heart failure"
+        },
+        {
+          "code": "I5021",
+          "description": "Acute systolic (congestive) heart failure"
+        },
+        {
+          "code": "I5022",
+          "description": "Chronic systolic (congestive) heart failure"
+        },
+        {
+          "code": "I5023",
+          "description": "Acute on chronic systolic (congestive) heart failure"
+        },
+        {
+          "code": "I5030",
+          "description": "Unspecified diastolic (congestive) heart failure"
+        },
+        {
+          "code": "I5031",
+          "description": "Acute diastolic (congestive) heart failure"
+        },
+        {
+          "code": "I5032",
+          "description": "Chronic diastolic (congestive) heart failure"
+        },
+        {
+          "code": "I5033",
+          "description": "Acute on chronic diastolic (congestive) heart failure"
+        },
+        {
+          "code": "I5040",
+          "description": "Unspecified combined systolic (congestive) and diastolic (congestive) heart failure"
+        },
+        {
+          "code": "I5041",
+          "description": "Acute combined systolic (congestive) and diastolic (congestive) heart failure"
+        },
+        {
+          "code": "I5042",
+          "description": "Chronic combined systolic (congestive) and diastolic (congestive) heart failure"
+        },
+        {
+          "code": "I5043",
+          "description": "Acute on chronic combined systolic (congestive) and diastolic (congestive) heart failure"
+        },
+        {
+          "code": "I50810",
+          "description": "Right heart failure, unspecified"
+        },
+        {
+          "code": "I50811",
+          "description": "Acute right heart failure"
+        },
+        {
+          "code": "I50812",
+          "description": "Chronic right heart failure"
+        },
+        {
+          "code": "I50813",
+          "description": "Acute on chronic right heart failure"
+        },
+        {
+          "code": "I50814",
+          "description": "Right heart failure due to left heart failure"
+        },
+        {
+          "code": "I5082",
+          "description": "Biventricular heart failure"
+        },
+        {
+          "code": "I5083",
+          "description": "High output heart failure"
+        },
+        {
+          "code": "I5084",
+          "description": "End stage heart failure"
+        },
+        {
+          "code": "I5089",
+          "description": "Other heart failure"
+        },
+        {
+          "code": "I509",
+          "description": "Heart failure, unspecified"
+        }
+      ]
+    },
+    {
+      "group_id": "malnutrition",
+      "name": "Protein-calorie malnutrition (E43/E44/E46 alternatives)",
+      "prefixes": [
+        "E43",
+        "E44",
+        "E46"
+      ],
+      "guidance": "Distinguish documented severe, moderate, mild, and unspecified protein-calorie malnutrition. Low BMI, low albumin, weight loss, poor intake, or supplements alone do not establish the diagnosis or severity. A nutrition assessment may support the evidence but must not substitute for the provider diagnosis for this pilot. Select at most one severity alternative. Other malnutrition categories are outside this focused task.",
+      "candidates": [
+        {
+          "code": "E43",
+          "description": "Unspecified severe protein-calorie malnutrition"
+        },
+        {
+          "code": "E440",
+          "description": "Moderate protein-calorie malnutrition"
+        },
+        {
+          "code": "E441",
+          "description": "Mild protein-calorie malnutrition"
+        },
+        {
+          "code": "E46",
+          "description": "Unspecified protein-calorie malnutrition"
+        }
+      ]
+    }
+  ],
+  "training_selection_evidence": {
+    "respiratory_failure": {
+      "candidate_codes": 12,
+      "training_secondary_code_occurrences": 345,
+      "training_observed_codes": 12
+    },
+    "acute_kidney_failure": {
+      "candidate_codes": 5,
+      "training_secondary_code_occurrences": 316,
+      "training_observed_codes": 3
+    },
+    "heart_failure": {
+      "candidate_codes": 23,
+      "training_secondary_code_occurrences": 372,
+      "training_observed_codes": 15
+    },
+    "malnutrition": {
+      "candidate_codes": 4,
+      "training_secondary_code_occurrences": 104,
+      "training_observed_codes": 3
+    }
+  },
+  "rationale": "Four frequent, documentation-sensitive severity concepts selected from training inventory; complete public-code alternatives retained rather than filtering to observed test labels",
+  "guideline_source": "https://www.cms.gov/files/document/fy-2026-icd-10-cm-coding-guidelines.pdf",
+  "guideline_sections": [
+    "I.A.19",
+    "I.B.2",
+    "III",
+    "III.C"
+  ]
+}

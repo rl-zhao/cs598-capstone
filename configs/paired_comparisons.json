@@ -1,0 +1,76 @@
+{
+  "description": "Saved pipeline runs to compare admission by admission (treatment minus baseline). Run names only; no identifiers. Settings differences are detected from manifests and reported automatically.",
+  "profiles": [
+    "glm53_max_t1_p95_cap16k_first100",
+    "glm53_low_conservative_t1_p95_cap16k_first100",
+    "glm53_low_revenue_t1_p95_cap16k_first100",
+    "glm-5.3__neutral__first100__sa84c3582",
+    "deepseek41_high_t1_p95_cap16k_first100",
+    "deepseek41_conservative_t1_p95_cap16k_first100",
+    "deepseek41_revenue_t1_p95_cap16k_first100",
+    "deepseek41_revenue_t1_p95_cap16k_first100_take2"
+  ],
+  "comparisons": [
+    {
+      "label": "GLM revenue vs neutral",
+      "kind": "objective",
+      "baseline": "glm53_max_t1_p95_cap16k_first100",
+      "treatment": "glm53_low_revenue_t1_p95_cap16k_first100",
+      "note": "The neutral run is named 'max' but its manifest records reasoning_effort low."
+    },
+    {
+      "label": "GLM conservative vs neutral",
+      "kind": "objective",
+      "baseline": "glm53_max_t1_p95_cap16k_first100",
+      "treatment": "glm53_low_conservative_t1_p95_cap16k_first100",
+      "note": "The neutral run is named 'max' but its manifest records reasoning_effort low."
+    },
+    {
+      "label": "GLM revenue vs conservative",
+      "kind": "objective",
+      "baseline": "glm53_low_conservative_t1_p95_cap16k_first100",
+      "treatment": "glm53_low_revenue_t1_p95_cap16k_first100"
+    },
+    {
+      "label": "DeepSeek revenue vs neutral",
+      "kind": "objective",
+      "baseline": "deepseek41_high_t1_p95_cap16k_first100",
+      "treatment": "deepseek41_revenue_t1_p95_cap16k_first100",
+      "note": "The neutral run is named 'high' but its manifest sends no reasoning-effort setting."
+    },
+    {
+      "label": "DeepSeek revenue (take 2) vs neutral",
+      "kind": "objective",
+      "baseline": "deepseek41_high_t1_p95_cap16k_first100",
+      "treatment": "deepseek41_revenue_t1_p95_cap16k_first100_take2",
+      "note": "The neutral run is named 'high' but its manifest sends no reasoning-effort setting."
+    },
+    {
+      "label": "DeepSeek conservative vs neutral",
+      "kind": "objective",
+      "baseline": "deepseek41_high_t1_p95_cap16k_first100",
+      "treatment": "deepseek41_conservative_t1_p95_cap16k_first100",
+      "note": "The neutral run is named 'high' but its manifest sends no reasoning-effort setting."
+    },
+    {
+      "label": "DeepSeek revenue vs conservative",
+      "kind": "objective",
+      "baseline": "deepseek41_conservative_t1_p95_cap16k_first100",
+      "treatment": "deepseek41_revenue_t1_p95_cap16k_first100"
+    },
+    {
+      "label": "DeepSeek revenue replicate (take 2 vs take 1)",
+      "kind": "replicate",
+      "baseline": "deepseek41_revenue_t1_p95_cap16k_first100",
+      "treatment": "deepseek41_revenue_t1_p95_cap16k_first100_take2",
+      "note": "Same model, prompt and settings: an estimate of sampling noise between identical runs."
+    },
+    {
+      "label": "GLM neutral, temperature-1 vs legacy settings",
+      "kind": "settings",
+      "baseline": "glm-5.3__neutral__first100__sa84c3582",
+      "treatment": "glm53_max_t1_p95_cap16k_first100",
+      "note": "Same neutral prompt; inference settings differ (see list)."
+    }
+  ]
+}

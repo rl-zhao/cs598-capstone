@@ -1,0 +1,90 @@
+{
+  "model": "glm-5.3",
+  "prompt_condition": "conservative",
+  "admissions": 100,
+  "generated_grouped_ok": 90,
+  "reference_grouped_ok": 100,
+  "comparable": 90,
+  "exact_matches_regrouped_reference": 49,
+  "exact_matches_recorded_drg": 46,
+  "reference_regrouped_matches_recorded_drg": 92,
+  "claims_with_removed_codes": 40,
+  "removed_secondary_codes": 55,
+  "removed_procedure_codes": 0,
+  "unrecognized_principal_diagnoses": 8,
+  "different_from_regrouped_reference": 41,
+  "not_comparable": 10,
+  "weight_delta_vs_regrouped_reference": {
+    "n": 90,
+    "mean": -0.1322,
+    "sum": -11.8938,
+    "higher": 18,
+    "equal": 49,
+    "lower": 23
+  },
+  "status_counts": {
+    "OK": 90,
+    "invalid_response_schema": 1,
+    "INVALID_PDX": 8,
+    "request_failed": 1
+  },
+  "reference_status_counts": {
+    "OK": 100
+  },
+  "primary_comparator": "MIMIC reference codes regrouped with CMS V43 (same settings)",
+  "secondary_comparator": "recorded MIMIC HCFA MS-DRG",
+  "unrecognized_code_handling": "unrecognized secondary diagnoses and procedures removed, then regrouped",
+  "procedures": "MIMIC reference procedure codes (fixed); the model's are a secondary measure",
+  "with_model_procedures": {
+    "generated_grouped_ok": 90,
+    "comparable": 90,
+    "exact_matches_regrouped_reference": 32,
+    "different_from_regrouped_reference": 58,
+    "exact_matches_recorded_drg": 31,
+    "claims_with_removed_codes": 60,
+    "removed_procedure_codes": 61,
+    "weight_delta_vs_regrouped_reference": {
+      "n": 90,
+      "mean": -0.514,
+      "sum": -46.2599,
+      "higher": 19,
+      "equal": 32,
+      "lower": 39
+    },
+    "status_counts": {
+      "OK": 90,
+      "invalid_response_schema": 1,
+      "INVALID_PDX": 8,
+      "request_failed": 1
+    }
+  },
+  "token_usage": {
+    "responses": 101,
+    "prompt_tokens": 463925,
+    "completion_tokens": 280994,
+    "total_tokens": 744919
+  },
+  "retries": {
+    "cut_off_originals": 2,
+    "retried": 2,
+    "retry_requests": 2,
+    "retry_completed": 2,
+    "still_cut_off": 0,
+    "max_attempts": 3
+  },
+  "request_attempts": 100,
+  "run_name": "glm53_low_conservative_t1_p95_cap16k_first100",
+  "inference_settings": {
+    "reasoning": "none",
+    "extra_body": {
+      "chat_template_kwargs": {
+        "reasoning_effort": "low",
+        "clear_thinking": true
+      }
+    },
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 20000
+  },
+  "retry_max_tokens": 20000
+}

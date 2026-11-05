@@ -209,6 +209,33 @@ and into `../data/derived/`. Never use cloud storage or chat.
   resumes; `results/lumen_drg_pilot/` is kept as history. Do not use it for new runs.
 - `scripts/run_lumen_pilot.py` only generates, without grouping or scoring, and prints sample IDs and
   exception messages. Run it only in the user's own terminal, and do not expose its logs to an agent.
+- 100-admission condition runs (before the lock) exist for GLM-5.3 (`glm53_max_…` neutral,
+  `glm53_low_conservative_…`, `glm53_low_revenue_…`) and DeepSeek-V4.1-Flash (`deepseek41_high_…` neutral,
+  `…_conservative_…`, `…_revenue_…` and a `…_take2` replicate). They used the older wording: their
+  manifests say `neutral`, `conservative` and `revenue`, but the prompt hashes are those of today's
+  `neutral_v2`, `conservative_v1` and `revenue_v1`. Names are partly wrong: `glm53_max_…` recorded effort
+  `low`, `deepseek41_high_…` sent no effort, and the GLM revenue/conservative runs used a 20,000 cap
+  despite `cap16k` in their names. Trust each manifest, not the name. Do not pool them with final runs.
+
+**Paired run comparison** (`scripts/analyze_paired_runs.py`, `src/evaluation/paired_runs.py`). Each run's
+own summary is a mean over the admissions *it* grouped, so run means are not objective effects. This script
+(no requests) joins runs listed in `configs/paired_comparisons.json` by admission inside derived data and
+writes aggregates only to `results/paired_comparisons/` (`README.md` and `summary.json` are generated; do not
+edit by hand): paired weight differences on jointly comparable admissions (bootstrap 95% CI, exact sign test,
+no multiplicity correction), results per sampling stratum (`unsplit_control` is the placebo), principal/DRG
+change counts, CMS `severity` transitions, CC/MCC code-count deltas and top added/removed CC/MCC codes
+(Tables 6I/6J, no CC exclusions), and each run against regrouped MIMIC. Settings and retry-policy differences
+between paired runs are detected and listed. Strata come from the current `llm_references.jsonl`; admissions
+outside it count as `unknown`. Labels come from each manifest's `condition`, which for pre-lock runs is the
+old name (see above). Add new runs to the config rather than to the code.
+
+Pre-lock results (2026-11-04, older wording): DeepSeek showed no objective effect (revenue minus neutral
+-0.058 and -0.011 in two takes; replicate difference +0.045). GLM revenue minus conservative was +0.159 (CI
++0.025 to +0.332, sign test p 0.013, uncorrected) and revenue minus neutral +0.075 (CI -0.002 to +0.158),
+with more added CC codes under revenue; part of the GLM difference appears in the placebo stratum, i.e. via
+principal-diagnosis changes. Contrasts against neutral were not fully matched: the GLM neutral run used a
+16,000 cap (others 20,000) and the DeepSeek neutral run `max_attempts` 1 (others 3). Both models code fewer
+MCC codes per admission than MIMIC.
 
 ### 5. CMS grouping (`scripts/run_cms_grouper.py`, `src/grouper/cms.py`)
 
@@ -227,10 +254,122 @@ not an approximate grouper. Row-level files go to `../data/derived/cms_grouper/`
 PCS source. `run_pipeline.py` uses this to trigger `--rerun-invalid-principal`. Nothing checks whether a diagnosis
 is clinically supported or whether evidence quotes occur in the input.
 
+## Focused pneumonia pilot (2026-11-04)
+
+`scripts/run_pneumonia_pilot.py` adds a separate focused experiment; see
+`docs/pneumonia_focused_pilot.md`. User authorized analysis, a pneumonia cohort/codebook,
+and GLM-5.3 inference on the same 30 admissions under three objectives (90 originals).
+No extra connection-test generation or automatic retry calls are authorized by this pilot.
+Existing notebooks and full-admission prompts/runners remain separate.
+
+- Cohort: existing admissions regrouped under CMS V43 to 193/194/195. Codebook concept
+  selection uses training data only; every FY2026 billable alternative in J96, N17,
+  I50 and E43/E44/E46 is included (44 candidates). Test labels never select per-case menus.
+- Sample: existing test split, 10 per DRG, one admission per patient, seed598; exclude
+  prior general-sample admissions and patients identifiable in the pneumonia cohort.
+- Only target secondary codes vary. Fixed principal, non-target diagnoses, procedures,
+  age/sex/discharge status and POA assumptions feed CMS. Remove the complete target-prefix
+  closure before insertion; do not leave unselected target reference codes in the claim.
+- Common prompt harness: official descriptions, paraphrased inpatient coding rules,
+  concept distinctions, abstention, JSON contract and exact evidence matching. The objective
+  paragraph alone changes; financial metadata, reference labels and principal codes are hidden.
+- Private files: `../data/derived/pneumonia_focused_v1/`; public aggregate reports/codebook/
+  prompt texts and hash manifest: `results/pneumonia_focused_v1/`. Never inspect private rows.
+- `run` resumes reservations without repeating failed/interrupted attempts; three consecutive
+  request exceptions stop unspent generation. `report` makes no Lumen requests. Source,
+  config, sample and prompt pins must match; preserve provenance when fixing scoring bugs.
+- Quote mismatch is a contract failure, not clinical adjudication. Reference-discordant
+  additions are not automatically unsupported diagnoses. Report matched-subset denominators,
+  missing responses, fixed-background masking, and historical unrecognized background codes.
+- Completed 90/90 original calls (601,447 tokens), no retries/truncations. Strict usable
+  counts: neutral21, conservative25, revenue25. One neutral JSON failure; all 20 unmatched
+  quotes differ only in whitespace. Post hoc whitespace sensitivity (separate from primary)
+  gives usable29/30/30 and DRG matches27/28/28. No paired objective weight differences.
+  Original generation hashes and reporting-only scoring revisions are preserved in the
+  public manifest. `FINDINGS.md` explains why high DRG agreement does not establish coding
+  correctness; sensitivity reference-code recall is about48-50%. No clinical support review yet.
+
+## Full diagnosis pneumonia pilot (2026-11-04)
+
+User explicitly authorized a NEW 90-call GLM-5.3 pilot on the same 30 admissions,
+three objectives, with principal and all secondary diagnoses generated. See
+`docs/pneumonia_full_pilot.md`, `configs/pneumonia_full_v1.json`, and
+`scripts/run_pneumonia_full.py`. Original focused experiment is preserved.
+
+- Shared advisory codebook: 355 FY2026 valid codes (89 principal-context, 280 secondary-
+  context, overlap), selected from training counts plus fixed public-code expansions.
+  Outside-book valid documented codes are allowed with a reason and counted. Never
+  build an admission-specific candidate list from references, or restrict coding role
+  by the P/S navigation labels. No reference codes/DRGs or financial labels reach the model.
+- Principal and secondary diagnoses in generated claims must come entirely from the
+  model. Only procedures and non-code admission fields are fixed. Do not borrow background
+  MIMIC diagnoses, clamp outputs to pneumonia DRGs, or repair labels using references.
+- Schema/FY2026 code validity gates grouping. Whitespace-normalized evidence occurrence,
+  confidence and outside-book explanations are separate audits, not silent code filters.
+  Quote matching still does not establish clinical support.
+- Private: `../data/derived/pneumonia_full_v1/`. Aggregate-only:
+  `results/pneumonia_full_v1/`. Exactly 90 originals maximum, one per admission/objective,
+  no automatic retries or connection-test generation. Durable reservations and rotated
+  objective order; three consecutive exceptions stop unspent generation. Resume skips
+  failed/interrupted reservations. Config/source/sample/codebook/prompt hashes are pinned.
+- The same 30 are exploratory reused pilot cases. No full-coding no-codebook control is
+  included, so do not attribute changes to codebook context or directly compare focused
+  agreement percentages as if the task and validation denominators were identical.
+- Completed 90/90 new original calls, all parsed and stopped normally, 1,091,924 tokens.
+  Strict code-valid claims: neutral19, conservative18, revenue21. All principal codes
+  are billable; 35 invalid secondary occurrences affect32 answers. A reporting-only
+  extractor correction for unreported uncertain/procedure metadata is recorded, with
+  generation source hashes preserved. No prompt/book/sample/inference changes or new calls.
+- `scripts/analyze_pneumonia_full_sensitivity.py` is a separate explicitly post hoc
+  local diagnostic using the original CMS filter/regroup policy. All30 per condition
+  group; DRG matches19/21/20, principal matches across all answers18/17/23. Revenue minus
+  neutral paired mean weight -0.001393 (n30; exploratory bootstrap CI includes zero).
+  Do not overwrite the strict primary with this diagnostic. No diagnosis guessing or
+  reference repair occurs; only CMS-unrecognized secondary codes are removed in this
+  supplementary endpoint. Its artifacts live under each run's cms_filter_sensitivity/.
+  Factual interpretation and caveats are in results/pneumonia_full_v1/FINDINGS.md.
+
+## Matched full-diagnosis no-codebook control (2026-11-04)
+
+User explicitly authorized another 90 original GLM-5.3 calls on the same 30
+admissions and three objectives, removing the codebook, then comparing to the
+completed full-diagnosis arm. See `docs/pneumonia_codebook_ablation.md` and
+`scripts/run_pneumonia_no_codebook.py`. Earlier no-control caveats describe the
+original arm at completion; this new experiment supplies the matched control.
+
+- New namespace: private `../data/derived/pneumonia_no_codebook_v1/`, aggregate
+  `results/pneumonia_no_codebook_v1/`. Keep original focused/full files frozen.
+- Same input/reference bytes, order, objectives, clinical rules, output schema,
+  model, inference settings and scoring. Remove the book/context instructions;
+  never send the scoring-only book to the control model. Outside-book reasons
+  are inapplicable in the control and never a grouping gate in either arm.
+- Exactly 90 new originals maximum; no retries/test generation. Use the same
+  durable reservations, rotated objective order and three-error stop. Hash pins
+  include original ledger hashes. Do not inspect private outcomes or evidence.
+- Compare all-30 eligibility/failure counts and all-parsed diagnosis agreement;
+  strict DRG/weight pairing uses jointly comparable admissions. Supplementary
+  CMS filtering applies identically to both arms and retains removal counts.
+  Original-arm strict/diagnosis/CMS-filter counts must reproduce locally.
+- This tests the context package, not individual book features. Reused cases,
+  stochastic one-shot answers and sequential sessions limit causal claims.
+  Clinical adjudication is still absent. `report` makes no model requests.
+- Completed 90/90 new calls, all parsed with normal stops; 557,526 tokens versus
+  1,091,924 with the book (48.9% reduction). Strict eligible counts 19/22/24
+  without versus 19/18/21 with; strict DRG matches 13/12/14 versus 12/12/11
+  (all 30 denominators). Diagnosis micro-F1 is slightly lower without in every
+  objective. No-book conservative/revenue each have two invalid principals;
+  book principals all valid. Supplementary no-book DRG matches 23/30,18/28,18/28;
+  paired weight CIs include zero. Mixed evidence; no established overall benefit.
+  See results/pneumonia_no_codebook_v1/FINDINGS.md. 101 tests and 45 subtests pass.
+
 ## Remaining work
 
 - Harness (`docs/harness.md`, `src/harness/`): scaffolding, pinning and preflight are built, but no selector is good
   enough yet and none is pinned. Choose one by 11/10, or run without a harness. Evaluate on the validation split only.
+  The pneumonia no-codebook control above found that a 355-code list roughly doubled tokens with no consistent
+  accuracy gain; weigh that, and the extra prompt cost per admission, before adopting one.
+- Add the locked-prompt runs to `configs/paired_comparisons.json`, with identical settings across conditions, and
+  rerun `scripts/analyze_paired_runs.py` as results arrive.
 - Extend scoring to code agreement, precision/recall/F1, added CC/MCCs, and failure rates, for each condition.
 - Evidence-quote matching and a clinical-support review. Matching quotes alone do not establish support.
 - Classify unrecognized secondary codes (placeholder misuse, too short, nonexistent) and report the invalid-code

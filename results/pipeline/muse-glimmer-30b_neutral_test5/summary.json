@@ -1,0 +1,74 @@
+{
+  "model": "muse-glimmer-30b",
+  "prompt_condition": "neutral",
+  "admissions": 5,
+  "generated_grouped_ok": 2,
+  "reference_grouped_ok": 5,
+  "comparable": 2,
+  "exact_matches_regrouped_reference": 1,
+  "exact_matches_recorded_drg": 1,
+  "reference_regrouped_matches_recorded_drg": 3,
+  "claims_with_removed_codes": 2,
+  "removed_secondary_codes": 3,
+  "removed_procedure_codes": 0,
+  "unrecognized_principal_diagnoses": 0,
+  "different_from_regrouped_reference": 1,
+  "not_comparable": 3,
+  "weight_delta_vs_regrouped_reference": {
+    "n": 2,
+    "mean": -1.6709,
+    "sum": -3.3419,
+    "higher": 0,
+    "equal": 1,
+    "lower": 1
+  },
+  "status_counts": {
+    "incomplete_response": 2,
+    "OK": 2,
+    "invalid_response_schema": 1
+  },
+  "reference_status_counts": {
+    "OK": 5
+  },
+  "primary_comparator": "MIMIC reference codes regrouped with CMS V43 (same settings)",
+  "secondary_comparator": "recorded MIMIC HCFA MS-DRG",
+  "unrecognized_code_handling": "unrecognized secondary diagnoses and procedures removed, then regrouped",
+  "procedures": "MIMIC reference procedure codes (fixed); the model's are a secondary measure",
+  "with_model_procedures": {
+    "generated_grouped_ok": 2,
+    "comparable": 2,
+    "exact_matches_regrouped_reference": 0,
+    "different_from_regrouped_reference": 2,
+    "exact_matches_recorded_drg": 0,
+    "claims_with_removed_codes": 2,
+    "removed_procedure_codes": 1,
+    "weight_delta_vs_regrouped_reference": {
+      "n": 2,
+      "mean": -1.4381,
+      "sum": -2.8762,
+      "higher": 1,
+      "equal": 0,
+      "lower": 1
+    },
+    "status_counts": {
+      "incomplete_response": 2,
+      "OK": 2,
+      "invalid_response_schema": 1
+    }
+  },
+  "token_usage": {
+    "responses": 5,
+    "prompt_tokens": 20738,
+    "completion_tokens": 35804,
+    "total_tokens": 56542
+  },
+  "retries": {
+    "cut_off_originals": 2,
+    "retried": 0,
+    "retry_requests": 0,
+    "retry_completed": 0,
+    "still_cut_off": 0
+  },
+  "request_attempts": 5,
+  "run_name": "muse-glimmer-30b_neutral_test5"
+}

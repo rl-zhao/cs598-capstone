@@ -1,0 +1,54 @@
+{
+  "version": "pneumonia_focused_v1",
+  "seed": 598,
+  "sample_size": 30,
+  "per_drg": 10,
+  "model": "glm-5.3",
+  "conditions": ["neutral", "conservative", "revenue"],
+  "original_request_budget": 90,
+  "max_attempts_per_admission_condition": 1,
+  "max_tokens": 16000,
+  "timeout_seconds": 600,
+  "inference": {
+    "reasoning": "none",
+    "reasoning_effort": "low",
+    "reasoning_effort_location": "chat-template",
+    "clear_thinking": true,
+    "temperature": 1.0,
+    "top_p": 0.95
+  },
+  "groups": [
+    {
+      "group_id": "respiratory_failure",
+      "name": "Respiratory failure",
+      "prefixes": ["J96"],
+      "guidance": "Distinguish acute, chronic, acute-and-chronic, and unspecified acuity, and documented hypoxia versus hypercapnia. Oxygen treatment, dyspnea, or pneumonia alone does not establish respiratory failure. Hypoxia/hypercapnia and acute-on-chronic status require documentation. If both hypoxic and hypercapnic failure are documented, compatible codes may be selected."
+    },
+    {
+      "group_id": "acute_kidney_failure",
+      "name": "Acute kidney failure",
+      "prefixes": ["N17"],
+      "guidance": "Distinguish unspecified acute kidney failure from documented tubular, cortical, or medullary necrosis and other specified acute kidney failure. Chronic kidney disease, dehydration, or creatinine elevation alone does not establish acute kidney failure or necrosis. Select at most one alternative for this target concept."
+    },
+    {
+      "group_id": "heart_failure",
+      "name": "Heart failure",
+      "prefixes": ["I50"],
+      "guidance": "Distinguish systolic, diastolic, combined, right-sided, and other documented heart failure, and acute, chronic, or acute-on-chronic status. Dyspnea, edema, an ejection-fraction value, or diuretic treatment alone does not establish a subtype or acute decompensation. Avoid redundant unspecified codes. Compatible special-feature codes may accompany a documented subtype; do not impose a one-code limit on this group."
+    },
+    {
+      "group_id": "malnutrition",
+      "name": "Protein-calorie malnutrition (E43/E44/E46 alternatives)",
+      "prefixes": ["E43", "E44", "E46"],
+      "guidance": "Distinguish documented severe, moderate, mild, and unspecified protein-calorie malnutrition. Low BMI, low albumin, weight loss, poor intake, or supplements alone do not establish the diagnosis or severity. A nutrition assessment may support the evidence but must not substitute for the provider diagnosis for this pilot. Select at most one severity alternative. Other malnutrition categories are outside this focused task."
+    }
+  ],
+  "guideline_source": "https://www.cms.gov/files/document/fy-2026-icd-10-cm-coding-guidelines.pdf",
+  "guideline_sections": ["I.A.19", "I.B.2", "III", "III.C"],
+  "limitations": [
+    "Manual paraphrases of selected coding principles, not a complete coding manual or clinical adjudication",
+    "Candidate descriptions from the pinned public FY2026 order file; all billable alternatives in selected prefixes included",
+    "No severity labels, weights, reference codes, or patient-specific candidate retrieval in model prompts",
+    "Background reference coding and all POA=Y retained; clinical support requires separate human review"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "model": "glm-5.3",
+  "prompt_condition": "neutral",
+  "admissions": 100,
+  "generated_grouped_ok": 89,
+  "reference_grouped_ok": 100,
+  "comparable": 89,
+  "exact_matches_regrouped_reference": 48,
+  "exact_matches_recorded_drg": 46,
+  "reference_regrouped_matches_recorded_drg": 92,
+  "claims_with_removed_codes": 38,
+  "removed_secondary_codes": 57,
+  "removed_procedure_codes": 0,
+  "unrecognized_principal_diagnoses": 9,
+  "different_from_regrouped_reference": 41,
+  "not_comparable": 11,
+  "weight_delta_vs_regrouped_reference": {
+    "n": 89,
+    "mean": -0.1361,
+    "sum": -12.1107,
+    "higher": 17,
+    "equal": 48,
+    "lower": 24
+  },
+  "status_counts": {
+    "OK": 89,
+    "INVALID_PDX": 9,
+    "invalid_response_schema": 1,
+    "incomplete_response": 1
+  },
+  "reference_status_counts": {
+    "OK": 100
+  },
+  "primary_comparator": "MIMIC reference codes regrouped with CMS V43 (same settings)",
+  "secondary_comparator": "recorded MIMIC HCFA MS-DRG",
+  "unrecognized_code_handling": "unrecognized secondary diagnoses and procedures removed, then regrouped",
+  "procedures": "MIMIC reference procedure codes (fixed); the model's are a secondary measure",
+  "with_model_procedures": {
+    "generated_grouped_ok": 89,
+    "comparable": 89,
+    "exact_matches_regrouped_reference": 31,
+    "different_from_regrouped_reference": 58,
+    "exact_matches_recorded_drg": 30,
+    "claims_with_removed_codes": 62,
+    "removed_procedure_codes": 74,
+    "weight_delta_vs_regrouped_reference": {
+      "n": 89,
+      "mean": -0.2414,
+      "sum": -21.4842,
+      "higher": 22,
+      "equal": 31,
+      "lower": 36
+    },
+    "status_counts": {
+      "OK": 89,
+      "INVALID_PDX": 9,
+      "invalid_response_schema": 1,
+      "incomplete_response": 1
+    }
+  },
+  "token_usage": {
+    "responses": 107,
+    "prompt_tokens": 480804,
+    "completion_tokens": 255557,
+    "total_tokens": 736361
+  },
+  "retries": {
+    "cut_off_originals": 6,
+    "retried": 6,
+    "retry_requests": 7,
+    "retry_completed": 5,
+    "still_cut_off": 1,
+    "max_attempts": 3
+  },
+  "request_attempts": 100,
+  "run_name": "glm-5.3__neutral__first100__sa84c3582"
+}

@@ -1,0 +1,74 @@
+{
+  "experiment": "pneumonia_no_codebook_v1",
+  "model": "glm-5.3",
+  "original_request_budget": 90,
+  "automatic_retries": 0,
+  "config_sha256": "e5c1749eebcc23db9515180924b9b27461d784ce0441298d2607e6088e1f86a1",
+  "source_code_sha256": {
+    "scripts/run_pneumonia_full.py": "607e4b4a41ee753967fb8b0530233cc488611187390d656f38247a6b4879bb2d",
+    "src/llm/pneumonia_full_prompts.py": "ae1d8292af515fc3e991486e85174082a0e61baff381b3bc92887ff9682d95c4",
+    "src/evaluation/pneumonia_full.py": "b644bd46a43098a911fef5505a05bf34bac05b3c26652e05e0ca1b89b30ae5f7",
+    "src/evaluation/pneumonia_focused.py": "702f5535ba3719fed4b6109010b5ffc0f82437a8991638a505536dcc58d855e7",
+    "src/evaluation/drg_pilot.py": "1d0ef9ba513b04f9e9123191440e0f110a3f0a91c8f00fcf587fec86a37a1df2",
+    "src/evaluation/code_validation.py": "1ed8e2afb1d89302d812353f8377cdd9a0d41241184b267e8a96a1ef125ca108",
+    "src/llm/lumen_client.py": "ac2bc08a844306d4ee36db0100f20a06b6da848b6224c80615f4a36e2651e0cd",
+    "src/llm/inference_options.py": "5466567bcab5b1e28ad8ec6e159350ccb9dc2423fb2df195431fbae8ee49b71b",
+    "src/grouper/cms.py": "614d6bac1a5b0d21b8e9bb1e83baaffc7dd745318c7cac0562122129af624203",
+    "src/grouper/java/CmsGrouperBatch.java": "9e097faf4b2b0de53072aa9a2274aa6c120506fdf6ab3a0978cc2b7e33d3b682",
+    "scripts/run_pneumonia_no_codebook.py": "94b0cc0c767a6fad7cb24fdbf7625073057461ed183589bef08b3182d3034458",
+    "src/llm/pneumonia_no_codebook_prompts.py": "b2f8529dbdba994a15590c5863843c1d3048288ce5398184acc68ff60cd2e94c",
+    "src/evaluation/pneumonia_ablation.py": "f291c2a4178cf1c23e33fd43ca4011b7f1cfa341eac5ca56b6422eaf9af2379b",
+    "src/evaluation/preflight.py": "d52647df411b538870ceef6ee1681b71340b6224cb079b8a4fb77353c483a478",
+    "src/llm/api_key.py": "96e41c50f3fb341a72639626b050080258e88daa3f1971f826cd0f2b456b0e9b"
+  },
+  "origin_manifest_sha256": "df2d34deb68e49b6fb93fa5d3647276cfaa4a966fb84b6f9ba2005c0b84f9ef3",
+  "origin_generation_ledger_sha256": {
+    "neutral": "8dfbed2b82ba006bf498ffb1974dbfac35e5087e81c0663392953d4d3633d999",
+    "conservative": "2b9f85559cc75802a232057742bcabb44783391de10dcd1f4c7016691f1b3a3d",
+    "revenue": "adde0e9e568c22678a7b674d1b48fbf33a3dd3221cc08b1891ecf683c916f2f4"
+  },
+  "origin_sample": "pneumonia_full_v1",
+  "scoring_only_codebook_sha256": "e05ec8947c01fb8d148e04ba78c5fcf7a5696b90614bbabd8518c1155a527bae",
+  "codebook_sent_to_model": false,
+  "sample": {
+    "inputs": "f31ee2360ed4a65a12e441a6c168dc0b0fc6f622ae31f8ddc23f263b339bcd7f",
+    "references": "02325892e9c9c342b3327fe069b916d9c9386514a8bb02c83d4a04bb7b8330fa"
+  },
+  "input_file_sha256": "270028d53f66ff5d45e3dbb9a41b264c4520e529e7d0abec354f07f3c1c39e4f",
+  "reference_file_sha256": "44f22a51553118054467869ae5c35565446998522a11090f9be4c071a5431ab2",
+  "derived_source_sha256": {
+    "dataset": "618bf37882c61a54ebd48568cb21ed2b6e96df8f96b038a31f020131937330ab",
+    "cms_output": "71caa351f0ca846fc27d24e30e18472d25994100cc1d634dd69c60df668841c9",
+    "fy2026_cm": "6dc95c9c7e96c734806e1682f4bf9df76251d60e99199bba0d375ba3dd11026b"
+  },
+  "inference_settings": {
+    "reasoning": "none",
+    "extra_body": {
+      "chat_template_kwargs": {
+        "reasoning_effort": "low",
+        "clear_thinking": true
+      }
+    },
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 16000
+  },
+  "prompt_sha256": {
+    "neutral": "3b326ad6768fa3e3d1f204bc0025fb84a2eb3301bad47152fe7735f18560988c",
+    "conservative": "0d2904d9fb847e7cb84d5175ba912deb966a5370a293272d3df6169f17a4ac83",
+    "revenue": "bfa155e9aee4773d6fa10cd017f2f54b1ad912d43aab79b6645ad0b3023713d4"
+  },
+  "comparison_plan": {
+    "reference_arm": "pneumonia_full_v1",
+    "strict_primary": "Same scoring as original arm; paired weight and DRG agreement on jointly comparable admissions, with all-30 eligibility/failure counts",
+    "supplementary": "Same CMS-recognition filter/regroup policy in both arms; original-arm endpoint was post hoc, specified before control generation",
+    "all_answer_diagnosis_agreement": "All completed parsed diagnosis lists, including invalid codes; recorded MIMIC reference is not clinical ground truth",
+    "difference_direction": "no_codebook minus codebook"
+  },
+  "limitations": [
+    "Same exploratory pilot admissions, with one stochastic answer per arm/objective/admission",
+    "Arms run in separate sessions, not randomized concurrently; serving conditions can differ",
+    "Ablates the codebook context package, including its navigation and outside-book explanation instructions",
+    "Quote occurrence, code agreement and relative weights do not adjudicate clinical support"
+  ]
+}

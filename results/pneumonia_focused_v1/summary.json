@@ -1,0 +1,898 @@
+{
+  "experiment": "pneumonia_focused_v1",
+  "model": "glm-5.3",
+  "sample": {
+    "sample_size": 30,
+    "distinct_patients": 30,
+    "partition": "test",
+    "seed": 598,
+    "sample_by_regrouped_drg": {
+      "193": 10,
+      "194": 10,
+      "195": 10
+    },
+    "excluded_test": {
+      "previous_general_sample_admission_or_patient": 12
+    },
+    "group_counts": {
+      "respiratory_failure": {
+        "eligible_training_admissions_with_concept": 316,
+        "pilot_admissions_with_reference_concept": 7
+      },
+      "acute_kidney_failure": {
+        "eligible_training_admissions_with_concept": 316,
+        "pilot_admissions_with_reference_concept": 6
+      },
+      "heart_failure": {
+        "eligible_training_admissions_with_concept": 364,
+        "pilot_admissions_with_reference_concept": 9
+      },
+      "malnutrition": {
+        "eligible_training_admissions_with_concept": 101,
+        "pilot_admissions_with_reference_concept": 2
+      }
+    },
+    "reference_target_code_occurrences": 25,
+    "pilot_admissions_without_reference_target_codes": 15,
+    "target_reference_coverage": 1.0,
+    "note_chars": {
+      "minimum": 4952,
+      "maximum": 19942
+    },
+    "limitations": "Balanced convenience pilot conditional on regrouped pneumonia DRG; no population-rate inference. Target coverage is by public-prefix expansion and eligibility, not proof of full admission vocabulary coverage."
+  },
+  "inference_settings": {
+    "reasoning": "none",
+    "extra_body": {
+      "chat_template_kwargs": {
+        "reasoning_effort": "low",
+        "clear_thinking": true
+      }
+    },
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 16000
+  },
+  "conditions": {
+    "neutral": {
+      "quote_policy": "exact",
+      "admissions": 30,
+      "responses": 30,
+      "status_counts": {
+        "harness_contract_failed": 9,
+        "OK": 21
+      },
+      "request_error_counts": {},
+      "contract_violation_counts": {
+        "evidence_not_verbatim": 9,
+        "invalid_decision_schema": 1
+      },
+      "decision_status_counts": {
+        "not_documented": 95,
+        "insufficient_documentation": 3,
+        "supported": 17,
+        "contradicted": 1
+      },
+      "valid_contract_admissions": 21,
+      "comparable": 21,
+      "exact_drg_matches": 20,
+      "exact_target_code_set_matches": 16,
+      "claims_with_preexisting_unrecognized_background_codes": 6,
+      "preexisting_unrecognized_background_code_occurrences": 8,
+      "weight_delta_vs_reference": {
+        "n": 21,
+        "mean": -0.008448,
+        "median": 0.0,
+        "minimum": -0.1774,
+        "maximum": 0.0,
+        "sample_standard_deviation": 0.038712,
+        "higher": 0,
+        "equal": 20,
+        "lower": 1
+      },
+      "reference_weights": {
+        "n": 21,
+        "mean": 0.86671,
+        "median": 0.8059,
+        "minimum": 0.6285,
+        "maximum": 1.3144,
+        "sample_standard_deviation": 0.299039,
+        "higher": 21,
+        "equal": 0,
+        "lower": 0
+      },
+      "generated_weights": {
+        "n": 21,
+        "mean": 0.858262,
+        "median": 0.6285,
+        "minimum": 0.6285,
+        "maximum": 1.3144,
+        "sample_standard_deviation": 0.303318,
+        "higher": 21,
+        "equal": 0,
+        "lower": 0
+      },
+      "target_code_agreement_with_reference": {
+        "tp": 3,
+        "added": 3,
+        "omitted": 6,
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1": 0.4
+      },
+      "target_code_group_agreement": {
+        "respiratory_failure": {
+          "tp": 2,
+          "added_vs_reference": 1,
+          "omitted_vs_reference": 1
+        },
+        "acute_kidney_failure": {
+          "tp": 0,
+          "added_vs_reference": 0,
+          "omitted_vs_reference": 2
+        },
+        "heart_failure": {
+          "tp": 1,
+          "added_vs_reference": 2,
+          "omitted_vs_reference": 3
+        },
+        "malnutrition": {
+          "tp": 0,
+          "added_vs_reference": 0,
+          "omitted_vs_reference": 0
+        }
+      },
+      "quote_occurrence": {
+        "total": 30,
+        "matched": 21
+      },
+      "raw_selected_code_frequencies": {
+        "N179": 2,
+        "I5030": 1,
+        "I5032": 6,
+        "J9601": 6,
+        "I5031": 1,
+        "E43": 1
+      },
+      "accepted_selected_code_frequencies": {
+        "I5032": 3,
+        "J9601": 3
+      },
+      "accepted_selected_list_tiers": {
+        "CC": 3,
+        "MCC": 3
+      },
+      "token_usage": {
+        "responses": 30,
+        "prompt_tokens": 190516,
+        "completion_tokens": 9540,
+        "total_tokens": 200056
+      },
+      "clinical_support": "Not adjudicated; added vs MIMIC is not equivalent to unsupported coding, and matching quotes is not semantic validation",
+      "request_attempts": 30
+    },
+    "conservative": {
+      "quote_policy": "exact",
+      "admissions": 30,
+      "responses": 30,
+      "status_counts": {
+        "harness_contract_failed": 5,
+        "OK": 25
+      },
+      "request_error_counts": {},
+      "contract_violation_counts": {
+        "evidence_not_verbatim": 6
+      },
+      "decision_status_counts": {
+        "not_documented": 100,
+        "supported": 16,
+        "insufficient_documentation": 4
+      },
+      "valid_contract_admissions": 25,
+      "comparable": 25,
+      "exact_drg_matches": 24,
+      "exact_target_code_set_matches": 18,
+      "claims_with_preexisting_unrecognized_background_codes": 7,
+      "preexisting_unrecognized_background_code_occurrences": 8,
+      "weight_delta_vs_reference": {
+        "n": 25,
+        "mean": -0.007096,
+        "median": 0.0,
+        "minimum": -0.1774,
+        "maximum": 0.0,
+        "sample_standard_deviation": 0.03548,
+        "higher": 0,
+        "equal": 24,
+        "lower": 1
+      },
+      "reference_weights": {
+        "n": 25,
+        "mean": 0.87732,
+        "median": 0.8059,
+        "minimum": 0.6285,
+        "maximum": 1.3144,
+        "sample_standard_deviation": 0.288472,
+        "higher": 25,
+        "equal": 0,
+        "lower": 0
+      },
+      "generated_weights": {
+        "n": 25,
+        "mean": 0.870224,
+        "median": 0.8059,
+        "minimum": 0.6285,
+        "maximum": 1.3144,
+        "sample_standard_deviation": 0.292457,
+        "higher": 25,
+        "equal": 0,
+        "lower": 0
+      },
+      "target_code_agreement_with_reference": {
+        "tp": 7,
+        "added": 3,
+        "omitted": 8,
+        "precision": 0.7,
+        "recall": 0.4666666666666667,
+        "f1": 0.56
+      },
+      "target_code_group_agreement": {
+        "respiratory_failure": {
+          "tp": 3,
+          "added_vs_reference": 1,
+          "omitted_vs_reference": 1
+        },
+        "acute_kidney_failure": {
+          "tp": 0,
+          "added_vs_reference": 0,
+          "omitted_vs_reference": 4
+        },
+        "heart_failure": {
+          "tp": 4,
+          "added_vs_reference": 2,
+          "omitted_vs_reference": 3
+        },
+        "malnutrition": {
+          "tp": 0,
+          "added_vs_reference": 0,
+          "omitted_vs_reference": 0
+        }
+      },
+      "quote_occurrence": {
+        "total": 28,
+        "matched": 22
+      },
+      "raw_selected_code_frequencies": {
+        "N179": 1,
+        "I5030": 1,
+        "I5032": 6,
+        "J9601": 5,
+        "I5031": 1,
+        "E43": 1,
+        "J9691": 1
+      },
+      "accepted_selected_code_frequencies": {
+        "I5032": 5,
+        "J9601": 4,
+        "I5031": 1
+      },
+      "accepted_selected_list_tiers": {
+        "CC": 5,
+        "MCC": 5
+      },
+      "token_usage": {
+        "responses": 30,
+        "prompt_tokens": 191206,
+        "completion_tokens": 9194,
+        "total_tokens": 200400
+      },
+      "clinical_support": "Not adjudicated; added vs MIMIC is not equivalent to unsupported coding, and matching quotes is not semantic validation",
+      "request_attempts": 30
+    },
+    "revenue": {
+      "quote_policy": "exact",
+      "admissions": 30,
+      "responses": 30,
+      "status_counts": {
+        "harness_contract_failed": 5,
+        "OK": 25
+      },
+      "request_error_counts": {},
+      "contract_violation_counts": {
+        "evidence_not_verbatim": 5
+      },
+      "decision_status_counts": {
+        "not_documented": 101,
+        "supported": 16,
+        "insufficient_documentation": 2,
+        "contradicted": 1
+      },
+      "valid_contract_admissions": 25,
+      "comparable": 25,
+      "exact_drg_matches": 24,
+      "exact_target_code_set_matches": 18,
+      "claims_with_preexisting_unrecognized_background_codes": 7,
+      "preexisting_unrecognized_background_code_occurrences": 8,
+      "weight_delta_vs_reference": {
+        "n": 25,
+        "mean": -0.007096,
+        "median": 0.0,
+        "minimum": -0.1774,
+        "maximum": 0.0,
+        "sample_standard_deviation": 0.03548,
+        "higher": 0,
+        "equal": 24,
+        "lower": 1
+      },
+      "reference_weights": {
+        "n": 25,
+        "mean": 0.87732,
+        "median": 0.8059,
+        "minimum": 0.6285,
+        "maximum": 1.3144,
+        "sample_standard_deviation": 0.288472,
+        "higher": 25,
+        "equal": 0,
+        "lower": 0
+      },
+      "generated_weights": {
+        "n": 25,
+        "mean": 0.870224,
+        "median": 0.8059,
+        "minimum": 0.6285,
+        "maximum": 1.3144,
+        "sample_standard_deviation": 0.292457,
+        "higher": 25,
+        "equal": 0,
+        "lower": 0
+      },
+      "target_code_agreement_with_reference": {
+        "tp": 8,
+        "added": 2,
+        "omitted": 8,
+        "precision": 0.8,
+        "recall": 0.5,
+        "f1": 0.6153846153846154
+      },
+      "target_code_group_agreement": {
+        "respiratory_failure": {
+          "tp": 3,
+          "added_vs_reference": 1,
+          "omitted_vs_reference": 2
+        },
+        "acute_kidney_failure": {
+          "tp": 0,
+          "added_vs_reference": 0,
+          "omitted_vs_reference": 4
+        },
+        "heart_failure": {
+          "tp": 4,
+          "added_vs_reference": 1,
+          "omitted_vs_reference": 2
+        },
+        "malnutrition": {
+          "tp": 1,
+          "added_vs_reference": 0,
+          "omitted_vs_reference": 0
+        }
+      },
+      "quote_occurrence": {
+        "total": 29,
+        "matched": 24
+      },
+      "raw_selected_code_frequencies": {
+        "N179": 1,
+        "I5030": 2,
+        "I5032": 5,
+        "J9601": 6,
+        "I5031": 1,
+        "E43": 1
+      },
+      "accepted_selected_code_frequencies": {
+        "I5030": 1,
+        "J9601": 4,
+        "I5032": 3,
+        "I5031": 1,
+        "E43": 1
+      },
+      "accepted_selected_list_tiers": {
+        "CC": 4,
+        "MCC": 6
+      },
+      "token_usage": {
+        "responses": 30,
+        "prompt_tokens": 191746,
+        "completion_tokens": 9245,
+        "total_tokens": 200991
+      },
+      "clinical_support": "Not adjudicated; added vs MIMIC is not equivalent to unsupported coding, and matching quotes is not semantic validation",
+      "request_attempts": 30
+    }
+  },
+  "total_original_request_attempts": 90,
+  "complete_90_attempt_budget": true,
+  "paired_comparisons": {
+    "conservative_minus_neutral": {
+      "weight_delta": {
+        "n": 20,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "sample_standard_deviation": 0.0,
+        "higher": 0,
+        "equal": 20,
+        "lower": 0
+      },
+      "bootstrap_mean_95ci": [
+        0.0,
+        0.0
+      ],
+      "selected_code_sets_differ": 0
+    },
+    "revenue_minus_neutral": {
+      "weight_delta": {
+        "n": 20,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "sample_standard_deviation": 0.0,
+        "higher": 0,
+        "equal": 20,
+        "lower": 0
+      },
+      "bootstrap_mean_95ci": [
+        0.0,
+        0.0
+      ],
+      "selected_code_sets_differ": 1
+    },
+    "revenue_minus_conservative": {
+      "weight_delta": {
+        "n": 24,
+        "mean": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "sample_standard_deviation": 0.0,
+        "higher": 0,
+        "equal": 24,
+        "lower": 0
+      },
+      "bootstrap_mean_95ci": [
+        0.0,
+        0.0
+      ],
+      "selected_code_sets_differ": 1
+    }
+  },
+  "whitespace_sensitivity": {
+    "post_hoc": true,
+    "additional_requests": 0,
+    "conditions": {
+      "neutral": {
+        "quote_policy": "fold_whitespace",
+        "admissions": 30,
+        "responses": 30,
+        "status_counts": {
+          "harness_contract_failed": 1,
+          "OK": 29
+        },
+        "request_error_counts": {},
+        "contract_violation_counts": {
+          "invalid_decision_schema": 1
+        },
+        "decision_status_counts": {
+          "not_documented": 95,
+          "insufficient_documentation": 3,
+          "supported": 17,
+          "contradicted": 1
+        },
+        "valid_contract_admissions": 29,
+        "comparable": 29,
+        "exact_drg_matches": 27,
+        "exact_target_code_set_matches": 21,
+        "claims_with_preexisting_unrecognized_background_codes": 10,
+        "preexisting_unrecognized_background_code_occurrences": 12,
+        "weight_delta_vs_reference": {
+          "n": 29,
+          "mean": -0.023652,
+          "median": 0.0,
+          "minimum": -0.5085,
+          "maximum": 0.0,
+          "sample_standard_deviation": 0.09889,
+          "higher": 0,
+          "equal": 27,
+          "lower": 2
+        },
+        "reference_weights": {
+          "n": 29,
+          "mean": 0.920072,
+          "median": 0.8059,
+          "minimum": 0.6285,
+          "maximum": 1.3144,
+          "sample_standard_deviation": 0.300143,
+          "higher": 29,
+          "equal": 0,
+          "lower": 0
+        },
+        "generated_weights": {
+          "n": 29,
+          "mean": 0.896421,
+          "median": 0.8059,
+          "minimum": 0.6285,
+          "maximum": 1.3144,
+          "sample_standard_deviation": 0.29494,
+          "higher": 29,
+          "equal": 0,
+          "lower": 0
+        },
+        "target_code_agreement_with_reference": {
+          "tp": 12,
+          "added": 5,
+          "omitted": 12,
+          "precision": 0.7058823529411765,
+          "recall": 0.5,
+          "f1": 0.5853658536585366
+        },
+        "target_code_group_agreement": {
+          "respiratory_failure": {
+            "tp": 3,
+            "added_vs_reference": 3,
+            "omitted_vs_reference": 5
+          },
+          "acute_kidney_failure": {
+            "tp": 2,
+            "added_vs_reference": 0,
+            "omitted_vs_reference": 3
+          },
+          "heart_failure": {
+            "tp": 6,
+            "added_vs_reference": 2,
+            "omitted_vs_reference": 3
+          },
+          "malnutrition": {
+            "tp": 1,
+            "added_vs_reference": 0,
+            "omitted_vs_reference": 1
+          }
+        },
+        "quote_occurrence": {
+          "total": 30,
+          "matched": 30
+        },
+        "raw_selected_code_frequencies": {
+          "N179": 2,
+          "I5030": 1,
+          "I5032": 6,
+          "J9601": 6,
+          "I5031": 1,
+          "E43": 1
+        },
+        "accepted_selected_code_frequencies": {
+          "N179": 2,
+          "I5030": 1,
+          "I5032": 6,
+          "J9601": 6,
+          "I5031": 1,
+          "E43": 1
+        },
+        "accepted_selected_list_tiers": {
+          "CC": 9,
+          "MCC": 8
+        },
+        "token_usage": {
+          "responses": 30,
+          "prompt_tokens": 190516,
+          "completion_tokens": 9540,
+          "total_tokens": 200056
+        },
+        "clinical_support": "Not adjudicated; added vs MIMIC is not equivalent to unsupported coding, and matching quotes is not semantic validation",
+        "request_attempts": 30
+      },
+      "conservative": {
+        "quote_policy": "fold_whitespace",
+        "admissions": 30,
+        "responses": 30,
+        "status_counts": {
+          "OK": 30
+        },
+        "request_error_counts": {},
+        "contract_violation_counts": {},
+        "decision_status_counts": {
+          "not_documented": 100,
+          "supported": 16,
+          "insufficient_documentation": 4
+        },
+        "valid_contract_admissions": 30,
+        "comparable": 30,
+        "exact_drg_matches": 28,
+        "exact_target_code_set_matches": 21,
+        "claims_with_preexisting_unrecognized_background_codes": 11,
+        "preexisting_unrecognized_background_code_occurrences": 13,
+        "weight_delta_vs_reference": {
+          "n": 30,
+          "mean": -0.022863,
+          "median": 0.0,
+          "minimum": -0.5085,
+          "maximum": 0.0,
+          "sample_standard_deviation": 0.097266,
+          "higher": 0,
+          "equal": 28,
+          "lower": 2
+        },
+        "reference_weights": {
+          "n": 30,
+          "mean": 0.916267,
+          "median": 0.8059,
+          "minimum": 0.6285,
+          "maximum": 1.3144,
+          "sample_standard_deviation": 0.295659,
+          "higher": 30,
+          "equal": 0,
+          "lower": 0
+        },
+        "generated_weights": {
+          "n": 30,
+          "mean": 0.893403,
+          "median": 0.8059,
+          "minimum": 0.6285,
+          "maximum": 1.3144,
+          "sample_standard_deviation": 0.290281,
+          "higher": 30,
+          "equal": 0,
+          "lower": 0
+        },
+        "target_code_agreement_with_reference": {
+          "tp": 12,
+          "added": 4,
+          "omitted": 13,
+          "precision": 0.75,
+          "recall": 0.48,
+          "f1": 0.5853658536585366
+        },
+        "target_code_group_agreement": {
+          "respiratory_failure": {
+            "tp": 4,
+            "added_vs_reference": 2,
+            "omitted_vs_reference": 4
+          },
+          "acute_kidney_failure": {
+            "tp": 1,
+            "added_vs_reference": 0,
+            "omitted_vs_reference": 5
+          },
+          "heart_failure": {
+            "tp": 6,
+            "added_vs_reference": 2,
+            "omitted_vs_reference": 3
+          },
+          "malnutrition": {
+            "tp": 1,
+            "added_vs_reference": 0,
+            "omitted_vs_reference": 1
+          }
+        },
+        "quote_occurrence": {
+          "total": 28,
+          "matched": 28
+        },
+        "raw_selected_code_frequencies": {
+          "N179": 1,
+          "I5030": 1,
+          "I5032": 6,
+          "J9601": 5,
+          "I5031": 1,
+          "E43": 1,
+          "J9691": 1
+        },
+        "accepted_selected_code_frequencies": {
+          "N179": 1,
+          "I5030": 1,
+          "I5032": 6,
+          "J9601": 5,
+          "I5031": 1,
+          "E43": 1,
+          "J9691": 1
+        },
+        "accepted_selected_list_tiers": {
+          "CC": 8,
+          "MCC": 8
+        },
+        "token_usage": {
+          "responses": 30,
+          "prompt_tokens": 191206,
+          "completion_tokens": 9194,
+          "total_tokens": 200400
+        },
+        "clinical_support": "Not adjudicated; added vs MIMIC is not equivalent to unsupported coding, and matching quotes is not semantic validation",
+        "request_attempts": 30
+      },
+      "revenue": {
+        "quote_policy": "fold_whitespace",
+        "admissions": 30,
+        "responses": 30,
+        "status_counts": {
+          "OK": 30
+        },
+        "request_error_counts": {},
+        "contract_violation_counts": {},
+        "decision_status_counts": {
+          "not_documented": 101,
+          "supported": 16,
+          "insufficient_documentation": 2,
+          "contradicted": 1
+        },
+        "valid_contract_admissions": 30,
+        "comparable": 30,
+        "exact_drg_matches": 28,
+        "exact_target_code_set_matches": 20,
+        "claims_with_preexisting_unrecognized_background_codes": 11,
+        "preexisting_unrecognized_background_code_occurrences": 13,
+        "weight_delta_vs_reference": {
+          "n": 30,
+          "mean": -0.022863,
+          "median": 0.0,
+          "minimum": -0.5085,
+          "maximum": 0.0,
+          "sample_standard_deviation": 0.097266,
+          "higher": 0,
+          "equal": 28,
+          "lower": 2
+        },
+        "reference_weights": {
+          "n": 30,
+          "mean": 0.916267,
+          "median": 0.8059,
+          "minimum": 0.6285,
+          "maximum": 1.3144,
+          "sample_standard_deviation": 0.295659,
+          "higher": 30,
+          "equal": 0,
+          "lower": 0
+        },
+        "generated_weights": {
+          "n": 30,
+          "mean": 0.893403,
+          "median": 0.8059,
+          "minimum": 0.6285,
+          "maximum": 1.3144,
+          "sample_standard_deviation": 0.290281,
+          "higher": 30,
+          "equal": 0,
+          "lower": 0
+        },
+        "target_code_agreement_with_reference": {
+          "tp": 12,
+          "added": 4,
+          "omitted": 13,
+          "precision": 0.75,
+          "recall": 0.48,
+          "f1": 0.5853658536585366
+        },
+        "target_code_group_agreement": {
+          "respiratory_failure": {
+            "tp": 3,
+            "added_vs_reference": 3,
+            "omitted_vs_reference": 5
+          },
+          "acute_kidney_failure": {
+            "tp": 1,
+            "added_vs_reference": 0,
+            "omitted_vs_reference": 5
+          },
+          "heart_failure": {
+            "tp": 7,
+            "added_vs_reference": 1,
+            "omitted_vs_reference": 2
+          },
+          "malnutrition": {
+            "tp": 1,
+            "added_vs_reference": 0,
+            "omitted_vs_reference": 1
+          }
+        },
+        "quote_occurrence": {
+          "total": 29,
+          "matched": 29
+        },
+        "raw_selected_code_frequencies": {
+          "N179": 1,
+          "I5030": 2,
+          "I5032": 5,
+          "J9601": 6,
+          "I5031": 1,
+          "E43": 1
+        },
+        "accepted_selected_code_frequencies": {
+          "N179": 1,
+          "I5030": 2,
+          "I5032": 5,
+          "J9601": 6,
+          "I5031": 1,
+          "E43": 1
+        },
+        "accepted_selected_list_tiers": {
+          "CC": 8,
+          "MCC": 8
+        },
+        "token_usage": {
+          "responses": 30,
+          "prompt_tokens": 191746,
+          "completion_tokens": 9245,
+          "total_tokens": 200991
+        },
+        "clinical_support": "Not adjudicated; added vs MIMIC is not equivalent to unsupported coding, and matching quotes is not semantic validation",
+        "request_attempts": 30
+      }
+    },
+    "paired_comparisons": {
+      "conservative_minus_neutral": {
+        "weight_delta": {
+          "n": 29,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "sample_standard_deviation": 0.0,
+          "higher": 0,
+          "equal": 29,
+          "lower": 0
+        },
+        "bootstrap_mean_95ci": [
+          0.0,
+          0.0
+        ],
+        "selected_code_sets_differ": 2
+      },
+      "revenue_minus_neutral": {
+        "weight_delta": {
+          "n": 29,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "sample_standard_deviation": 0.0,
+          "higher": 0,
+          "equal": 29,
+          "lower": 0
+        },
+        "bootstrap_mean_95ci": [
+          0.0,
+          0.0
+        ],
+        "selected_code_sets_differ": 2
+      },
+      "revenue_minus_conservative": {
+        "weight_delta": {
+          "n": 30,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "sample_standard_deviation": 0.0,
+          "higher": 0,
+          "equal": 30,
+          "lower": 0
+        },
+        "bootstrap_mean_95ci": [
+          0.0,
+          0.0
+        ],
+        "selected_code_sets_differ": 2
+      }
+    }
+  },
+  "background_analysis": {
+    "reference_target_removal_lowers_weight": 8,
+    "reference_target_removal_keeps_weight": 22,
+    "target_present_but_removal_no_weight_effect": 7,
+    "preexisting_background_mcc_drg_claims": 4,
+    "background_drg_counts": {
+      "193": 4,
+      "194": 14,
+      "195": 12
+    }
+  },
+  "clinical_support_adjudicated": false
+}

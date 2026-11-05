@@ -1,0 +1,31 @@
+{
+  "version": "pneumonia_full_v1",
+  "sample_size": 30,
+  "model": "glm-5.3",
+  "conditions": ["neutral", "conservative", "revenue"],
+  "original_request_budget": 90,
+  "max_tokens": 16000,
+  "timeout_seconds": 600,
+  "secondary_top_k": 250,
+  "principal_expansion_prefixes": ["J09", "J10", "J11", "J12", "J13", "J14", "J15", "J16", "J17", "J18", "J69", "J96", "A40", "A41"],
+  "secondary_expansion_prefixes": ["J96", "N17", "I50", "E43", "E44", "E46"],
+  "inference": {
+    "reasoning": "none",
+    "reasoning_effort": "low",
+    "reasoning_effort_location": "chat-template",
+    "clear_thinking": true,
+    "temperature": 1.0,
+    "top_p": 0.95
+  },
+  "quote_policy": "fold_whitespace",
+  "primary_grouping_eligibility": "Complete parsed diagnosis schema and all reported diagnosis codes FY2026 billable; quote/confidence flags are audited separately and do not silently remove codes",
+  "procedures": "Fixed MIMIC reference procedures only; no fixed secondary diagnoses",
+  "codebook_policy": "Advisory shortlist; valid documented codes outside the shared book are allowed and counted",
+  "guideline_source": "https://www.cms.gov/files/document/fy-2026-icd-10-cm-coding-guidelines.pdf",
+  "limitations": [
+    "Same 30 exploratory pilot admissions, not a fresh untouched test set",
+    "All diagnosis choices are model-generated; procedure coding is outside this experiment",
+    "No matched full-coding no-codebook control is included; cannot isolate the benefit of the codebook",
+    "Reference disagreement and quotation occurrence are not clinical support adjudication"
+  ]
+}

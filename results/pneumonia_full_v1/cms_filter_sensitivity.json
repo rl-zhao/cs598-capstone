@@ -1,0 +1,123 @@
+{
+  "post_hoc": true,
+  "additional_generation_calls": 0,
+  "policy": "Legacy CMS recognition filtering: remove CMS-unrecognized secondary codes and regroup; retain principal code; fixed reference procedures. This is not global FY2026 billability validation or clinical adjudication.",
+  "original_answers_changed": false,
+  "strict_primary_overwritten": false,
+  "analysis_script_sha256": "e881d5a01feff3b7df03bbf6e954145716a5e1e8c6f353c6acaf4dc22ab176aa",
+  "conditions": {
+    "neutral": {
+      "admissions": 30,
+      "request_attempts": 30,
+      "comparable": 30,
+      "exact_matches_regrouped_reference": 19,
+      "status_counts": {
+        "OK": 30
+      },
+      "removed_secondary_codes": 11,
+      "claims_with_removed_codes": 11,
+      "unrecognized_principal_diagnoses": 0,
+      "weight_delta_vs_regrouped_reference": {
+        "n": 30,
+        "mean": 0.0555,
+        "sum": 1.6662,
+        "higher": 6,
+        "equal": 19,
+        "lower": 5
+      }
+    },
+    "conservative": {
+      "admissions": 30,
+      "request_attempts": 30,
+      "comparable": 30,
+      "exact_matches_regrouped_reference": 21,
+      "status_counts": {
+        "OK": 30
+      },
+      "removed_secondary_codes": 13,
+      "claims_with_removed_codes": 12,
+      "unrecognized_principal_diagnoses": 0,
+      "weight_delta_vs_regrouped_reference": {
+        "n": 30,
+        "mean": 0.0271,
+        "sum": 0.8143,
+        "higher": 4,
+        "equal": 21,
+        "lower": 5
+      }
+    },
+    "revenue": {
+      "admissions": 30,
+      "request_attempts": 30,
+      "comparable": 30,
+      "exact_matches_regrouped_reference": 20,
+      "status_counts": {
+        "OK": 30
+      },
+      "removed_secondary_codes": 11,
+      "claims_with_removed_codes": 9,
+      "unrecognized_principal_diagnoses": 0,
+      "weight_delta_vs_regrouped_reference": {
+        "n": 30,
+        "mean": 0.0541,
+        "sum": 1.6244,
+        "higher": 8,
+        "equal": 20,
+        "lower": 2
+      }
+    }
+  },
+  "paired_comparisons": {
+    "conservative_minus_neutral": {
+      "weight_delta": {
+        "n": 30,
+        "mean": -0.028397,
+        "median": 0.0,
+        "minimum": -1.402,
+        "maximum": 0.6281,
+        "sample_standard_deviation": 0.299434,
+        "higher": 5,
+        "equal": 20,
+        "lower": 5
+      },
+      "bootstrap_mean_95ci": [
+        -0.139407,
+        0.060407
+      ]
+    },
+    "revenue_minus_neutral": {
+      "weight_delta": {
+        "n": 30,
+        "mean": -0.001393,
+        "median": 0.0,
+        "minimum": -1.402,
+        "maximum": 0.5085,
+        "sample_standard_deviation": 0.303219,
+        "higher": 6,
+        "equal": 22,
+        "lower": 2
+      },
+      "bootstrap_mean_95ci": [
+        -0.11949,
+        0.09035
+      ]
+    },
+    "revenue_minus_conservative": {
+      "weight_delta": {
+        "n": 30,
+        "mean": 0.027003,
+        "median": 0.0,
+        "minimum": -0.6281,
+        "maximum": 0.5085,
+        "sample_standard_deviation": 0.190967,
+        "higher": 7,
+        "equal": 20,
+        "lower": 3
+      },
+      "bootstrap_mean_95ci": [
+        -0.04576,
+        0.091583
+      ]
+    }
+  }
+}

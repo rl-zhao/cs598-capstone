@@ -1,0 +1,10 @@
+{
+  "pytest_command": "PYTHONPATH=src .venv/bin/python -m pytest tests -q",
+  "tests_passed": 81,
+  "subtests_passed": 43,
+  "source_and_cms_checks_passed": 22,
+  "original_inference_attempts": 90,
+  "additional_generation_calls": 0,
+  "scoring_revision": 3,
+  "generation_source_provenance_preserved": true
+}

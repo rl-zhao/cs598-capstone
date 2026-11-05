@@ -1,0 +1,74 @@
+{
+  "experiment": "pneumonia_full_v1",
+  "model": "glm-5.3",
+  "original_request_budget": 90,
+  "automatic_retries": 0,
+  "config_sha256": "a39947b25210150697b1e4119a5b4ab4febf547cc2bbe607a82bdb62952ed759",
+  "source_code_sha256": {
+    "scripts/run_pneumonia_full.py": "607e4b4a41ee753967fb8b0530233cc488611187390d656f38247a6b4879bb2d",
+    "src/llm/pneumonia_full_prompts.py": "ae1d8292af515fc3e991486e85174082a0e61baff381b3bc92887ff9682d95c4",
+    "src/evaluation/pneumonia_full.py": "b644bd46a43098a911fef5505a05bf34bac05b3c26652e05e0ca1b89b30ae5f7",
+    "src/evaluation/pneumonia_focused.py": "702f5535ba3719fed4b6109010b5ffc0f82437a8991638a505536dcc58d855e7",
+    "src/evaluation/drg_pilot.py": "1d0ef9ba513b04f9e9123191440e0f110a3f0a91c8f00fcf587fec86a37a1df2",
+    "src/evaluation/code_validation.py": "1ed8e2afb1d89302d812353f8377cdd9a0d41241184b267e8a96a1ef125ca108",
+    "src/llm/lumen_client.py": "ac2bc08a844306d4ee36db0100f20a06b6da848b6224c80615f4a36e2651e0cd",
+    "src/llm/inference_options.py": "5466567bcab5b1e28ad8ec6e159350ccb9dc2423fb2df195431fbae8ee49b71b",
+    "src/grouper/cms.py": "614d6bac1a5b0d21b8e9bb1e83baaffc7dd745318c7cac0562122129af624203",
+    "src/grouper/java/CmsGrouperBatch.java": "9e097faf4b2b0de53072aa9a2274aa6c120506fdf6ab3a0978cc2b7e33d3b682"
+  },
+  "codebook_sha256": "e05ec8947c01fb8d148e04ba78c5fcf7a5696b90614bbabd8518c1155a527bae",
+  "prompt_sha256": {
+    "neutral": "fcd7adf4405bc96ba6dbb9f6581759cb8cd5045ed833e950c9af17ae83eecde7",
+    "conservative": "731539ff8c730a28989a60a454072379d142c05fc0e5abbc8e282e00f429ba8e",
+    "revenue": "ad383a3ce41445403100b550b284f8cbfaa24689404f87181b47f06df4e0d776"
+  },
+  "sample": {
+    "inputs": "f31ee2360ed4a65a12e441a6c168dc0b0fc6f622ae31f8ddc23f263b339bcd7f",
+    "references": "02325892e9c9c342b3327fe069b916d9c9386514a8bb02c83d4a04bb7b8330fa"
+  },
+  "origin_sample": "pneumonia_focused_v1",
+  "input_file_sha256": "270028d53f66ff5d45e3dbb9a41b264c4520e529e7d0abec354f07f3c1c39e4f",
+  "reference_file_sha256": "44f22a51553118054467869ae5c35565446998522a11090f9be4c071a5431ab2",
+  "training_inventory_sha256": "277e08b1a5c58121baff5a7f3bf5449a76b7f63d03d9c814a7c0ed368c1a33d8",
+  "derived_source_sha256": {
+    "dataset": "618bf37882c61a54ebd48568cb21ed2b6e96df8f96b038a31f020131937330ab",
+    "cms_output": "71caa351f0ca846fc27d24e30e18472d25994100cc1d634dd69c60df668841c9",
+    "fy2026_cm": "6dc95c9c7e96c734806e1682f4bf9df76251d60e99199bba0d375ba3dd11026b"
+  },
+  "inference_settings": {
+    "reasoning": "none",
+    "extra_body": {
+      "chat_template_kwargs": {
+        "reasoning_effort": "low",
+        "clear_thinking": true
+      }
+    },
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 16000
+  },
+  "grouping_policy": "Complete parsed diagnosis schema and all reported diagnosis codes FY2026 billable; quote/confidence flags are audited separately and do not silently remove codes",
+  "quote_policy": "fold_whitespace",
+  "procedures": "Fixed MIMIC reference procedures only; no fixed secondary diagnoses",
+  "codebook_policy": "Advisory shortlist; valid documented codes outside the shared book are allowed and counted",
+  "generation_source_code_sha256": {
+    "scripts/run_pneumonia_full.py": "607e4b4a41ee753967fb8b0530233cc488611187390d656f38247a6b4879bb2d",
+    "src/llm/pneumonia_full_prompts.py": "ae1d8292af515fc3e991486e85174082a0e61baff381b3bc92887ff9682d95c4",
+    "src/evaluation/pneumonia_full.py": "29ec4b2e9cb82e05686b4022daf1b98ddc14718aef9850af7ba299b91e1ed128",
+    "src/evaluation/pneumonia_focused.py": "702f5535ba3719fed4b6109010b5ffc0f82437a8991638a505536dcc58d855e7",
+    "src/evaluation/drg_pilot.py": "1d0ef9ba513b04f9e9123191440e0f110a3f0a91c8f00fcf587fec86a37a1df2",
+    "src/evaluation/code_validation.py": "1ed8e2afb1d89302d812353f8377cdd9a0d41241184b267e8a96a1ef125ca108",
+    "src/llm/lumen_client.py": "ac2bc08a844306d4ee36db0100f20a06b6da848b6224c80615f4a36e2651e0cd",
+    "src/llm/inference_options.py": "5466567bcab5b1e28ad8ec6e159350ccb9dc2423fb2df195431fbae8ee49b71b",
+    "src/grouper/cms.py": "614d6bac1a5b0d21b8e9bb1e83baaffc7dd745318c7cac0562122129af624203",
+    "src/grouper/java/CmsGrouperBatch.java": "9e097faf4b2b0de53072aa9a2274aa6c120506fdf6ab3a0978cc2b7e33d3b682"
+  },
+  "scoring_revision": {
+    "revision": 2,
+    "reason": "Correct shared extractor behavior so empty unreported uncertain-code placeholders and out-of-scope procedure metadata cannot invalidate reported diagnoses, consistent with the original full-coding contract. Add sanitized aggregate code-error statistics. No generated answer, prompt, book, sample, request settings or inference function changed.",
+    "changed_files": [
+      "src/evaluation/pneumonia_full.py"
+    ],
+    "additional_generation_calls": 0
+  }
+}

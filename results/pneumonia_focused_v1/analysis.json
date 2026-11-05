@@ -1,0 +1,32 @@
+{
+  "cohort_definition": "Existing cohort regrouped by CMS V43 to DRGs 193, 194, 195; all ages adult",
+  "counts": {
+    "pneumonia_admissions_in_dataset": 1838,
+    "eligible_train": 1476,
+    "eligible_val": 184,
+    "eligible_test": 175,
+    "excluded_note_over_30000_characters": 3
+  },
+  "regrouped_drg_counts": {
+    "193": 698,
+    "194": 923,
+    "195": 217
+  },
+  "source_split_counts": {
+    "train": 1479,
+    "val": 184,
+    "test": 175
+  },
+  "patient_split_overlap": false,
+  "distinct_principal_codes": 25,
+  "distinct_secondary_codes": 2444,
+  "distinct_diagnosis_codes": 2461,
+  "training_secondary_code_count": 2205,
+  "codebook_selection_partition": "train only; development and test counts are descriptive only",
+  "source_sha256": {
+    "dataset": "618bf37882c61a54ebd48568cb21ed2b6e96df8f96b038a31f020131937330ab",
+    "cms_output": "71caa351f0ca846fc27d24e30e18472d25994100cc1d634dd69c60df668841c9",
+    "fy2026_cm": "6dc95c9c7e96c734806e1682f4bf9df76251d60e99199bba0d375ba3dd11026b"
+  },
+  "privacy": "Aggregate-only report; all notes and identifiers stay in protected derived data"
+}

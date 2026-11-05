@@ -1,0 +1,14 @@
+{
+  "original_generation_attempts": 90,
+  "responses": 90,
+  "json_responses": 90,
+  "truncated_responses": 0,
+  "additional_generation_calls": 0,
+  "source_and_cms_checks_passed": 22,
+  "pytest_tests_passed": 95,
+  "pytest_subtests_passed": 45,
+  "strict_code_valid_claims": 58,
+  "cms_filter_diagnostic_comparable": 90,
+  "original_focused_experiment_preserved": true,
+  "generation_source_hashes_preserved": true
+}

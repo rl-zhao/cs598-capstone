@@ -1,0 +1,9 @@
+{
+  "training_secondary_occurrence_coverage_by_top_k": {
+    "25": 0.2943,
+    "50": 0.4143,
+    "100": 0.5501,
+    "250": 0.7289
+  },
+  "not_admission_coverage": true
+}

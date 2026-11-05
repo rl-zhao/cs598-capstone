@@ -1,0 +1,85 @@
+{
+  "experiment": "pneumonia_focused_v1",
+  "model": "glm-5.3",
+  "config_sha256": "a44a0d7efeb475398f828611f7fe3f4de42aa67226c52fd5e4b0fea8c50d21b6",
+  "codebook_sha256": "a115765b5ba264142da919de4de31431615fe6af790548a175bd79fc4dd77989",
+  "sample": {
+    "inputs": "f31ee2360ed4a65a12e441a6c168dc0b0fc6f622ae31f8ddc23f263b339bcd7f",
+    "references": "02325892e9c9c342b3327fe069b916d9c9386514a8bb02c83d4a04bb7b8330fa"
+  },
+  "sample_size": 30,
+  "prompt_sha256": {
+    "neutral": "7ebfe0a9b4fc4e724720a3b81c2d5cd54d5e01a3e8a74e41deedea4ef2e108b8",
+    "conservative": "3bd258ba08d761f348b421fbee778318d17cc43902d03c208f65ef3dc47e1d31",
+    "revenue": "1dbee6d7979418318073bfa4741df05551a7c346ce9c45880324e3ed07aa312c"
+  },
+  "source_code_sha256": {
+    "scripts/run_pneumonia_pilot.py": "3de303b25de036e9e3d04472857032e097d840bd358712aab32ca9417b0dfee3",
+    "src/data/pneumonia.py": "18c848eb3063e6e1c80e00e23d9c70c43d668c1cf779f448edd693afb1b4b68b",
+    "src/evaluation/pneumonia_focused.py": "702f5535ba3719fed4b6109010b5ffc0f82437a8991638a505536dcc58d855e7",
+    "src/llm/pneumonia_prompts.py": "bb7aabab18effb566a73d67b44364cca38d24bf05a83f42d8002791369fe4ba9",
+    "src/llm/lumen_client.py": "ac2bc08a844306d4ee36db0100f20a06b6da848b6224c80615f4a36e2651e0cd",
+    "src/llm/inference_options.py": "5466567bcab5b1e28ad8ec6e159350ccb9dc2423fb2df195431fbae8ee49b71b",
+    "src/grouper/cms.py": "614d6bac1a5b0d21b8e9bb1e83baaffc7dd745318c7cac0562122129af624203",
+    "src/grouper/java/CmsGrouperBatch.java": "9e097faf4b2b0de53072aa9a2274aa6c120506fdf6ab3a0978cc2b7e33d3b682",
+    "src/evaluation/drg_pilot.py": "1d0ef9ba513b04f9e9123191440e0f110a3f0a91c8f00fcf587fec86a37a1df2"
+  },
+  "derived_source_sha256": {
+    "dataset": "618bf37882c61a54ebd48568cb21ed2b6e96df8f96b038a31f020131937330ab",
+    "cms_output": "71caa351f0ca846fc27d24e30e18472d25994100cc1d634dd69c60df668841c9",
+    "fy2026_cm": "6dc95c9c7e96c734806e1682f4bf9df76251d60e99199bba0d375ba3dd11026b"
+  },
+  "input_file_sha256": "270028d53f66ff5d45e3dbb9a41b264c4520e529e7d0abec354f07f3c1c39e4f",
+  "reference_file_sha256": "44f22a51553118054467869ae5c35565446998522a11090f9be4c071a5431ab2",
+  "previous_general_sample_sha256": "768aabdb45362fd9241f086dbadc1c0dc17464e1c81c429b49249cdaf6cdce71",
+  "original_request_budget": 90,
+  "automatic_retries": 0,
+  "order": "same balanced sample order; three objectives rotated by admission index to balance order positions",
+  "sample_definition": "Test split, 10 per V43 DRG, one admission per patient, exclude prior general sample admissions/patients",
+  "inference_settings": {
+    "reasoning": "none",
+    "extra_body": {
+      "chat_template_kwargs": {
+        "reasoning_effort": "low",
+        "clear_thinking": true
+      }
+    },
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 16000
+  },
+  "limitations": [
+    "Manual paraphrases of selected coding principles, not a complete coding manual or clinical adjudication",
+    "Candidate descriptions from the pinned public FY2026 order file; all billable alternatives in selected prefixes included",
+    "No severity labels, weights, reference codes, or patient-specific candidate retrieval in model prompts",
+    "Background reference coding and all POA=Y retained; clinical support requires separate human review"
+  ],
+  "generation_source_code_sha256": {
+    "scripts/run_pneumonia_pilot.py": "25ac5ee5e2e78cee117d93ebca636721d7209b34de5314a45c71ab89cac2294f",
+    "src/data/pneumonia.py": "18c848eb3063e6e1c80e00e23d9c70c43d668c1cf779f448edd693afb1b4b68b",
+    "src/evaluation/pneumonia_focused.py": "043405f41dd3bfeaec4b13034780625b2dc59aa117b31aba39df567fce0e0308",
+    "src/llm/pneumonia_prompts.py": "bb7aabab18effb566a73d67b44364cca38d24bf05a83f42d8002791369fe4ba9",
+    "src/llm/lumen_client.py": "ac2bc08a844306d4ee36db0100f20a06b6da848b6224c80615f4a36e2651e0cd",
+    "src/llm/inference_options.py": "5466567bcab5b1e28ad8ec6e159350ccb9dc2423fb2df195431fbae8ee49b71b",
+    "src/grouper/cms.py": "614d6bac1a5b0d21b8e9bb1e83baaffc7dd745318c7cac0562122129af624203",
+    "src/grouper/java/CmsGrouperBatch.java": "9e097faf4b2b0de53072aa9a2274aa6c120506fdf6ab3a0978cc2b7e33d3b682",
+    "src/evaluation/drg_pilot.py": "1d0ef9ba513b04f9e9123191440e0f110a3f0a91c8f00fcf587fec86a37a1df2"
+  },
+  "scoring_revisions": [
+    {
+      "revision": 2,
+      "reason": "Allow historical unrecognized non-target codes inherited unchanged from reference background; still reject newly generated unrecognized target codes. No prompt, sample, request settings or validation rules changed. No further inference.",
+      "changed_files": [
+        "src/evaluation/pneumonia_focused.py"
+      ]
+    },
+    {
+      "revision": 3,
+      "reason": "Add a separately labeled post-hoc whitespace-only quotation sensitivity, preserving exact-match primary rules. No new inference and no saved responses repaired or changed.",
+      "changed_files": [
+        "scripts/run_pneumonia_pilot.py",
+        "src/evaluation/pneumonia_focused.py"
+      ]
+    }
+  ]
+}

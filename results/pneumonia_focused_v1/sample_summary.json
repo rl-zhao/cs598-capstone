@@ -1,0 +1,40 @@
+{
+  "sample_size": 30,
+  "distinct_patients": 30,
+  "partition": "test",
+  "seed": 598,
+  "sample_by_regrouped_drg": {
+    "193": 10,
+    "194": 10,
+    "195": 10
+  },
+  "excluded_test": {
+    "previous_general_sample_admission_or_patient": 12
+  },
+  "group_counts": {
+    "respiratory_failure": {
+      "eligible_training_admissions_with_concept": 316,
+      "pilot_admissions_with_reference_concept": 7
+    },
+    "acute_kidney_failure": {
+      "eligible_training_admissions_with_concept": 316,
+      "pilot_admissions_with_reference_concept": 6
+    },
+    "heart_failure": {
+      "eligible_training_admissions_with_concept": 364,
+      "pilot_admissions_with_reference_concept": 9
+    },
+    "malnutrition": {
+      "eligible_training_admissions_with_concept": 101,
+      "pilot_admissions_with_reference_concept": 2
+    }
+  },
+  "reference_target_code_occurrences": 25,
+  "pilot_admissions_without_reference_target_codes": 15,
+  "target_reference_coverage": 1.0,
+  "note_chars": {
+    "minimum": 4952,
+    "maximum": 19942
+  },
+  "limitations": "Balanced convenience pilot conditional on regrouped pneumonia DRG; no population-rate inference. Target coverage is by public-prefix expansion and eligibility, not proof of full admission vocabulary coverage."
+}

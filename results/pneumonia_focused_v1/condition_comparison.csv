@@ -1,0 +1,7 @@
+quote_policy,condition,attempts,responses,comparable,drg_matches,mean_weight_delta,reference_target_tp,added_vs_reference,omitted_vs_reference,tokens
+exact_primary,neutral,30,30,21,20,-0.008448,3,3,6,200056
+exact_primary,conservative,30,30,25,24,-0.007096,7,3,8,200400
+exact_primary,revenue,30,30,25,24,-0.007096,8,2,8,200991
+whitespace_post_hoc,neutral,30,30,29,27,-0.023652,12,5,12,200056
+whitespace_post_hoc,conservative,30,30,30,28,-0.022863,12,4,13,200400
+whitespace_post_hoc,revenue,30,30,30,28,-0.022863,12,4,13,200991

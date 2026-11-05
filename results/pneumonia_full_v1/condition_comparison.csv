@@ -1,0 +1,4 @@
+condition,responses,principal_matches_all30,code_valid_claims,strict_drg_matches,strict_comparable,strict_mean_weight_delta,cms_filter_drg_matches,cms_filter_comparable,cms_filter_mean_weight_delta,tokens
+neutral,30,18,19,12,19,0.023242,19,30,0.0555,362585
+conservative,30,17,18,12,18,0.111594,21,30,0.0271,362658
+revenue,30,23,21,11,21,0.077352,20,30,0.0541,366681

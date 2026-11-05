@@ -31,6 +31,7 @@ are committed.
 │   │   └── playground.ipynb         # code-frequency exploration
 │   ├── scripts/
 │   │   ├── analyze_icd10.py         # aggregate code, DRG and CC/MCC analysis
+│   │   ├── analyze_paired_runs.py   # paired, stratified comparison of saved runs
 │   │   ├── preflight.py             # SHA-256 check that your inputs match the pinned ones
 │   │   ├── run_cms_grouper.py       # CMS V43 grouping of MIMIC's reference coding
 │   │   ├── run_lumen_pilot.py       # LLM coding on Lumen (generation only)
@@ -44,7 +45,8 @@ are committed.
 │       ├── icd10_preliminary/       # code similarity, associations, CC/MCC screening
 │       ├── drg_grouper_analysis/    # CMS V43 DRGs and relative weights of MIMIC coding
 │       ├── lumen_drg_pilot/         # counts from the five-admission pilot
-│       └── pipeline/<run-name>/     # counts from each run_pipeline.py run
+│       ├── pipeline/<run-name>/     # counts from each run_pipeline.py run
+│       └── paired_comparisons/      # analyze_paired_runs.py: paired differences between runs
 ├── mimic4/hosp/                     # MIMIC-IV 2.2 (.csv.gz, keep gzipped)
 ├── mimic4-notes/note/discharge.csv.gz   # MIMIC-IV-Note 2.2
 └── data/derived/                    # row-level outputs: never commit or share
@@ -132,6 +134,15 @@ the key or paste it into chat.
    python scripts/run_pipeline.py --model deepseek-v4.1-flash --reasoning-effort 50 --temperature 1 --top-p 0.95 --show-request-settings
    ```
 
+4. Paired comparison of saved runs (no requests): joins the runs listed in
+   `configs/paired_comparisons.json` by admission and writes aggregate paired weight differences,
+   per-stratum results, CMS severity transitions and added/removed CC/MCC codes to
+   `results/paired_comparisons/`.
+
+   ```bash
+   python scripts/analyze_paired_runs.py
+   ```
+
 Optional code-reference harness (selectors, pinning, MedJev setup): [docs/harness.md](docs/harness.md).
 
 Preflight: run this standalone any time (for example after setup or regenerating the cohort) to
@@ -140,6 +151,36 @@ pinned SHA-256 checksums. It makes no Lumen requests and exits non-zero on any m
 
 ```bash
 python scripts/preflight.py
+```
+
+Focused pneumonia pilot (30 admissions, GLM-5.3, three objectives):
+[design and codebook analysis](docs/pneumonia_focused_pilot.md),
+[aggregate results](results/pneumonia_focused_v1/FINDINGS.md).
+
+```bash
+python scripts/run_pneumonia_pilot.py verify  # frozen sample/codebook checks; no requests
+python scripts/run_pneumonia_pilot.py run     # run/resume the 90-original-attempt budget
+python scripts/run_pneumonia_pilot.py report  # regroup and score saved attempts; no requests
+```
+
+Full diagnosis coding on the same pneumonia sample (principal and all secondary
+diagnoses generated; reference procedures fixed):
+[design](docs/pneumonia_full_pilot.md), [results](results/pneumonia_full_v1/FINDINGS.md).
+
+```bash
+python scripts/run_pneumonia_full.py verify  # no requests
+python scripts/run_pneumonia_full.py run     # run/resume the separate 90-attempt budget
+python scripts/run_pneumonia_full.py report  # saved-outcome scoring; no requests
+```
+
+Matched full-diagnosis no-codebook control (same 30 admissions, GLM-5.3, three
+objectives): [design](docs/pneumonia_codebook_ablation.md),
+[comparison](results/pneumonia_no_codebook_v1/README.md).
+
+```bash
+python scripts/run_pneumonia_no_codebook.py verify  # no requests
+python scripts/run_pneumonia_no_codebook.py run     # run/resume its separate 90-original budget
+python scripts/run_pneumonia_no_codebook.py report  # compare saved arms; no requests
 ```
 
 Tests:

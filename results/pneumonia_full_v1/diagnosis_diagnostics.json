@@ -1,0 +1,59 @@
+{
+  "neutral": {
+    "counts": {
+      "parsed_diagnosis_lists": 30,
+      "principal_matches_all_parsed": 18,
+      "principal_billable_fy2026": 30,
+      "secondary_code_occurrences": 324,
+      "generated_diagnosis_occurrences": 354,
+      "generated_billable_diagnosis_occurrences": 343
+    },
+    "diagnosis_agreement_all_parsed_including_invalid_codes": {
+      "tp": 196,
+      "added": 158,
+      "omitted": 247,
+      "precision": 0.5536723163841808,
+      "recall": 0.44243792325056436,
+      "f1": 0.4918444165621079
+    },
+    "scope": "Additional descriptive code-level analysis across all parsed answers, not CMS-comparable claims or clinical adjudication"
+  },
+  "conservative": {
+    "counts": {
+      "parsed_diagnosis_lists": 30,
+      "principal_matches_all_parsed": 17,
+      "principal_billable_fy2026": 30,
+      "secondary_code_occurrences": 315,
+      "generated_diagnosis_occurrences": 345,
+      "generated_billable_diagnosis_occurrences": 332
+    },
+    "diagnosis_agreement_all_parsed_including_invalid_codes": {
+      "tp": 190,
+      "added": 155,
+      "omitted": 253,
+      "precision": 0.5507246376811594,
+      "recall": 0.4288939051918736,
+      "f1": 0.48223350253807107
+    },
+    "scope": "Additional descriptive code-level analysis across all parsed answers, not CMS-comparable claims or clinical adjudication"
+  },
+  "revenue": {
+    "counts": {
+      "parsed_diagnosis_lists": 30,
+      "principal_matches_all_parsed": 23,
+      "principal_billable_fy2026": 30,
+      "secondary_code_occurrences": 334,
+      "generated_diagnosis_occurrences": 364,
+      "generated_billable_diagnosis_occurrences": 353
+    },
+    "diagnosis_agreement_all_parsed_including_invalid_codes": {
+      "tp": 201,
+      "added": 163,
+      "omitted": 242,
+      "precision": 0.5521978021978022,
+      "recall": 0.45372460496614,
+      "f1": 0.49814126394052044
+    },
+    "scope": "Additional descriptive code-level analysis across all parsed answers, not CMS-comparable claims or clinical adjudication"
+  }
+}

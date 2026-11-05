@@ -1,0 +1,83 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "prompt_condition": "revenue",
+  "admissions": 100,
+  "generated_grouped_ok": 97,
+  "reference_grouped_ok": 100,
+  "comparable": 97,
+  "exact_matches_regrouped_reference": 52,
+  "exact_matches_recorded_drg": 51,
+  "reference_regrouped_matches_recorded_drg": 92,
+  "claims_with_removed_codes": 29,
+  "removed_secondary_codes": 37,
+  "removed_procedure_codes": 0,
+  "unrecognized_principal_diagnoses": 2,
+  "different_from_regrouped_reference": 45,
+  "not_comparable": 3,
+  "weight_delta_vs_regrouped_reference": {
+    "n": 97,
+    "mean": -0.0997,
+    "sum": -9.6732,
+    "higher": 18,
+    "equal": 52,
+    "lower": 27
+  },
+  "status_counts": {
+    "OK": 97,
+    "invalid_response_schema": 1,
+    "INVALID_PDX": 2
+  },
+  "reference_status_counts": {
+    "OK": 100
+  },
+  "primary_comparator": "MIMIC reference codes regrouped with CMS V43 (same settings)",
+  "secondary_comparator": "recorded MIMIC HCFA MS-DRG",
+  "unrecognized_code_handling": "unrecognized secondary diagnoses and procedures removed, then regrouped",
+  "procedures": "MIMIC reference procedure codes (fixed); the model's are a secondary measure",
+  "with_model_procedures": {
+    "generated_grouped_ok": 97,
+    "comparable": 97,
+    "exact_matches_regrouped_reference": 38,
+    "different_from_regrouped_reference": 59,
+    "exact_matches_recorded_drg": 39,
+    "claims_with_removed_codes": 41,
+    "removed_procedure_codes": 24,
+    "weight_delta_vs_regrouped_reference": {
+      "n": 97,
+      "mean": -0.1006,
+      "sum": -9.754,
+      "higher": 24,
+      "equal": 38,
+      "lower": 35
+    },
+    "status_counts": {
+      "OK": 97,
+      "invalid_response_schema": 1,
+      "INVALID_PDX": 2
+    }
+  },
+  "token_usage": {
+    "responses": 100,
+    "prompt_tokens": 454383,
+    "completion_tokens": 127829,
+    "total_tokens": 582212
+  },
+  "retries": {
+    "cut_off_originals": 0,
+    "retried": 0,
+    "retry_requests": 0,
+    "retry_completed": 0,
+    "still_cut_off": 0,
+    "max_attempts": 3
+  },
+  "request_attempts": 100,
+  "run_name": "deepseek41_revenue_t1_p95_cap16k_first100_take2",
+  "inference_settings": {
+    "reasoning": "none",
+    "extra_body": null,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 16000
+  },
+  "retry_max_tokens": 16000
+}

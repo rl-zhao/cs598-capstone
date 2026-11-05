@@ -1,0 +1,356 @@
+code,description,principal_context,secondary_context
+A400,"Sepsis due to streptococcus, group A",True,False
+A401,"Sepsis due to streptococcus, group B",True,False
+A403,Sepsis due to Streptococcus pneumoniae,True,False
+A408,Other streptococcal sepsis,True,False
+A409,"Streptococcal sepsis, unspecified",True,False
+A4101,Sepsis due to Methicillin susceptible Staphylococcus aureus,True,False
+A4102,Sepsis due to Methicillin resistant Staphylococcus aureus,True,False
+A411,Sepsis due to other specified staphylococcus,True,False
+A412,Sepsis due to unspecified staphylococcus,True,False
+A413,Sepsis due to Hemophilus influenzae,True,False
+A414,Sepsis due to anaerobes,True,False
+A4150,"Gram-negative sepsis, unspecified",True,False
+A4151,Sepsis due to Escherichia coli [E. coli],True,False
+A4152,Sepsis due to Pseudomonas,True,False
+A4153,Sepsis due to Serratia,True,False
+A4154,Sepsis due to Acinetobacter baumannii,True,False
+A4159,Other Gram-negative sepsis,True,False
+A4181,Sepsis due to Enterococcus,True,False
+A4189,Other specified sepsis,True,False
+A419,"Sepsis, unspecified organism",True,False
+B182,Chronic viral hepatitis C,False,True
+B1920,Unspecified viral hepatitis C without hepatic coma,False,True
+B370,Candidal stomatitis,False,True
+B9620,Unspecified Escherichia coli [E. coli] as the cause of diseases classified elsewhere,False,True
+B9689,Other specified bacterial agents as the cause of diseases classified elsewhere,False,True
+C61,Malignant neoplasm of prostate,False,True
+C771,Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes,False,True
+C7800,Secondary malignant neoplasm of unspecified lung,False,True
+C787,Secondary malignant neoplasm of liver and intrahepatic bile duct,False,True
+C7931,Secondary malignant neoplasm of brain,False,True
+C7951,Secondary malignant neoplasm of bone,False,True
+C9000,Multiple myeloma not having achieved remission,False,True
+C9110,Chronic lymphocytic leukemia of B-cell type not having achieved remission,False,True
+C9201,"Acute myeloblastic leukemia, in remission",False,True
+D469,"Myelodysplastic syndrome, unspecified",False,True
+D509,"Iron deficiency anemia, unspecified",False,True
+D539,"Nutritional anemia, unspecified",False,True
+D61818,Other pancytopenia,False,True
+D630,Anemia in neoplastic disease,False,True
+D631,Anemia in chronic kidney disease,False,True
+D638,Anemia in other chronic diseases classified elsewhere,False,True
+D6481,Anemia due to antineoplastic chemotherapy,False,True
+D649,"Anemia, unspecified",False,True
+D684,Acquired coagulation factor deficiency,False,True
+D6959,Other secondary thrombocytopenia,False,True
+D696,"Thrombocytopenia, unspecified",False,True
+D709,"Neutropenia, unspecified",False,True
+D72819,"Decreased white blood cell count, unspecified",False,True
+D72829,"Elevated white blood cell count, unspecified",False,True
+D801,Nonfamilial hypogammaglobulinemia,False,True
+D89811,Chronic graft-versus-host disease,False,True
+E039,"Hypothyroidism, unspecified",False,True
+E1022,Type 1 diabetes mellitus with diabetic chronic kidney disease,False,True
+E1121,Type 2 diabetes mellitus with diabetic nephropathy,False,True
+E1122,Type 2 diabetes mellitus with diabetic chronic kidney disease,False,True
+E11319,Type 2 diabetes mellitus with unspecified diabetic retinopathy without macular edema,False,True
+E1140,"Type 2 diabetes mellitus with diabetic neuropathy, unspecified",False,True
+E1142,Type 2 diabetes mellitus with diabetic polyneuropathy,False,True
+E1151,Type 2 diabetes mellitus with diabetic peripheral angiopathy without gangrene,False,True
+E11649,Type 2 diabetes mellitus with hypoglycemia without coma,False,True
+E1165,Type 2 diabetes mellitus with hyperglycemia,False,True
+E119,Type 2 diabetes mellitus without complications,False,True
+E222,Syndrome of inappropriate secretion of antidiuretic hormone,False,True
+E2740,Unspecified adrenocortical insufficiency,False,True
+E43,Unspecified severe protein-calorie malnutrition,False,True
+E440,Moderate protein-calorie malnutrition,False,True
+E441,Mild protein-calorie malnutrition,False,True
+E46,Unspecified protein-calorie malnutrition,False,True
+E538,Deficiency of other specified B group vitamins,False,True
+E559,"Vitamin D deficiency, unspecified",False,True
+E6601,Morbid (severe) obesity due to excess calories,False,True
+E669,"Obesity, unspecified",False,True
+E7800,"Pure hypercholesterolemia, unspecified",False,True
+E785,"Hyperlipidemia, unspecified",False,True
+E8339,Other disorders of phosphorus metabolism,False,True
+E8342,Hypomagnesemia,False,True
+E860,Dehydration,False,True
+E861,Hypovolemia,False,True
+E870,Hyperosmolality and hypernatremia,False,True
+E871,Hypo-osmolality and hyponatremia,False,True
+E875,Hyperkalemia,False,True
+E876,Hypokalemia,False,True
+E8770,"Fluid overload, unspecified",False,True
+E890,Postprocedural hypothyroidism,False,True
+F0280,"Dementia in other diseases classified elsewhere, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety",False,True
+F0390,"Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety",False,True
+F05,Delirium due to known physiological condition,False,True
+F1010,"Alcohol abuse, uncomplicated",False,True
+F1021,"Alcohol dependence, in remission",False,True
+F1120,"Opioid dependence, uncomplicated",False,True
+F17210,"Nicotine dependence, cigarettes, uncomplicated",False,True
+F319,"Bipolar disorder, unspecified",False,True
+F329,"Major depressive disorder, single episode, unspecified",False,True
+F419,"Anxiety disorder, unspecified",False,True
+F4310,"Post-traumatic stress disorder, unspecified",False,True
+G2581,Restless legs syndrome,False,True
+G309,"Alzheimer's disease, unspecified",False,True
+G3184,Mild cognitive impairment of uncertain or unknown etiology,False,True
+G40909,"Epilepsy, unspecified, not intractable, without status epilepticus",False,True
+G43909,"Migraine, unspecified, not intractable, without status migrainosus",False,True
+G4700,"Insomnia, unspecified",False,True
+G4730,"Sleep apnea, unspecified",False,True
+G4733,Obstructive sleep apnea (adult) (pediatric),False,True
+G629,"Polyneuropathy, unspecified",False,True
+G8929,Other chronic pain,False,True
+G893,Neoplasm related pain (acute) (chronic),False,True
+G9340,"Encephalopathy, unspecified",False,True
+G9341,Metabolic encephalopathy,False,True
+H409,Unspecified glaucoma,False,True
+I10,Essential (primary) hypertension,False,True
+I110,Hypertensive heart disease with heart failure,False,True
+I120,Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease,False,True
+I129,"Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease",False,True
+I130,"Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease",False,True
+I132,"Hypertensive heart and chronic kidney disease with heart failure and with stage 5 chronic kidney disease, or end stage renal disease",False,True
+I214,Non-ST elevation (NSTEMI) myocardial infarction,False,True
+I21A1,Myocardial infarction type 2,False,True
+I2510,Atherosclerotic heart disease of native coronary artery without angina pectoris,False,True
+I252,Old myocardial infarction,False,True
+I255,Ischemic cardiomyopathy,False,True
+I2720,"Pulmonary hypertension, unspecified",False,True
+I340,Nonrheumatic mitral (valve) insufficiency,False,True
+I350,Nonrheumatic aortic (valve) stenosis,False,True
+I429,"Cardiomyopathy, unspecified",False,True
+I447,"Left bundle-branch block, unspecified",False,True
+I4581,Long QT syndrome,False,True
+I480,Paroxysmal atrial fibrillation,False,True
+I4891,Unspecified atrial fibrillation,False,True
+I4892,Unspecified atrial flutter,False,True
+I501,"Left ventricular failure, unspecified",False,True
+I5020,Unspecified systolic (congestive) heart failure,False,True
+I5021,Acute systolic (congestive) heart failure,False,True
+I5022,Chronic systolic (congestive) heart failure,False,True
+I5023,Acute on chronic systolic (congestive) heart failure,False,True
+I5030,Unspecified diastolic (congestive) heart failure,False,True
+I5031,Acute diastolic (congestive) heart failure,False,True
+I5032,Chronic diastolic (congestive) heart failure,False,True
+I5033,Acute on chronic diastolic (congestive) heart failure,False,True
+I5040,Unspecified combined systolic (congestive) and diastolic (congestive) heart failure,False,True
+I5041,Acute combined systolic (congestive) and diastolic (congestive) heart failure,False,True
+I5042,Chronic combined systolic (congestive) and diastolic (congestive) heart failure,False,True
+I5043,Acute on chronic combined systolic (congestive) and diastolic (congestive) heart failure,False,True
+I50810,"Right heart failure, unspecified",False,True
+I50811,Acute right heart failure,False,True
+I50812,Chronic right heart failure,False,True
+I50813,Acute on chronic right heart failure,False,True
+I50814,Right heart failure due to left heart failure,False,True
+I5082,Biventricular heart failure,False,True
+I5083,High output heart failure,False,True
+I5084,End stage heart failure,False,True
+I5089,Other heart failure,False,True
+I509,"Heart failure, unspecified",False,True
+I739,"Peripheral vascular disease, unspecified",False,True
+I878,Other specified disorders of veins,False,True
+I951,Orthostatic hypotension,False,True
+I959,"Hypotension, unspecified",False,True
+J09X1,Influenza due to identified novel influenza A virus with pneumonia,True,False
+J09X2,Influenza due to identified novel influenza A virus with other respiratory manifestations,True,False
+J09X3,Influenza due to identified novel influenza A virus with gastrointestinal manifestations,True,False
+J09X9,Influenza due to identified novel influenza A virus with other manifestations,True,False
+J1000,Influenza due to other identified influenza virus with unspecified type of pneumonia,True,False
+J1001,Influenza due to other identified influenza virus with the same other identified influenza virus pneumonia,True,False
+J1008,Influenza due to other identified influenza virus with other specified pneumonia,True,False
+J101,Influenza due to other identified influenza virus with other respiratory manifestations,True,False
+J102,Influenza due to other identified influenza virus with gastrointestinal manifestations,True,False
+J1081,Influenza due to other identified influenza virus with encephalopathy,True,False
+J1082,Influenza due to other identified influenza virus with myocarditis,True,False
+J1083,Influenza due to other identified influenza virus with otitis media,True,False
+J1089,Influenza due to other identified influenza virus with other manifestations,True,False
+J1100,Influenza due to unidentified influenza virus with unspecified type of pneumonia,True,False
+J1108,Influenza due to unidentified influenza virus with specified pneumonia,True,False
+J111,Influenza due to unidentified influenza virus with other respiratory manifestations,True,False
+J112,Influenza due to unidentified influenza virus with gastrointestinal manifestations,True,False
+J1181,Influenza due to unidentified influenza virus with encephalopathy,True,False
+J1182,Influenza due to unidentified influenza virus with myocarditis,True,False
+J1183,Influenza due to unidentified influenza virus with otitis media,True,False
+J1189,Influenza due to unidentified influenza virus with other manifestations,True,False
+J120,Adenoviral pneumonia,True,False
+J121,Respiratory syncytial virus pneumonia,True,False
+J122,Parainfluenza virus pneumonia,True,False
+J123,Human metapneumovirus pneumonia,True,False
+J1281,Pneumonia due to SARS-associated coronavirus,True,False
+J1282,Pneumonia due to coronavirus disease 2019,True,False
+J1289,Other viral pneumonia,True,False
+J129,"Viral pneumonia, unspecified",True,False
+J13,Pneumonia due to Streptococcus pneumoniae,True,False
+J14,Pneumonia due to Hemophilus influenzae,True,False
+J150,Pneumonia due to Klebsiella pneumoniae,True,False
+J151,Pneumonia due to Pseudomonas,True,False
+J1520,"Pneumonia due to staphylococcus, unspecified",True,False
+J15211,Pneumonia due to Methicillin susceptible Staphylococcus aureus,True,False
+J15212,Pneumonia due to Methicillin resistant Staphylococcus aureus,True,False
+J1529,Pneumonia due to other staphylococcus,True,False
+J153,"Pneumonia due to streptococcus, group B",True,False
+J154,Pneumonia due to other streptococci,True,False
+J155,Pneumonia due to Escherichia coli,True,False
+J1561,Pneumonia due to Acinetobacter baumannii,True,False
+J1569,Pneumonia due to other Gram-negative bacteria,True,False
+J157,Pneumonia due to Mycoplasma pneumoniae,True,False
+J158,Pneumonia due to other specified bacteria,True,False
+J159,Unspecified bacterial pneumonia,True,True
+J160,Chlamydial pneumonia,True,False
+J168,Pneumonia due to other specified infectious organisms,True,False
+J17,Pneumonia in diseases classified elsewhere,True,False
+J180,"Bronchopneumonia, unspecified organism",True,False
+J181,"Lobar pneumonia, unspecified organism",True,False
+J182,"Hypostatic pneumonia, unspecified organism",True,False
+J188,"Other pneumonia, unspecified organism",True,False
+J189,"Pneumonia, unspecified organism",True,False
+J309,"Allergic rhinitis, unspecified",False,True
+J439,"Emphysema, unspecified",False,True
+J440,Chronic obstructive pulmonary disease with (acute) lower respiratory infection,False,True
+J441,Chronic obstructive pulmonary disease with (acute) exacerbation,False,True
+J449,"Chronic obstructive pulmonary disease, unspecified",False,True
+J45901,Unspecified asthma with (acute) exacerbation,False,True
+J45909,"Unspecified asthma, uncomplicated",False,True
+J470,Bronchiectasis with acute lower respiratory infection,False,True
+J479,"Bronchiectasis, uncomplicated",False,True
+J690,Pneumonitis due to inhalation of food and vomit,True,True
+J691,Pneumonitis due to inhalation of oils and essences,True,False
+J698,Pneumonitis due to inhalation of other solids and liquids,True,False
+J8410,"Pulmonary fibrosis, unspecified",False,True
+J90,"Pleural effusion, not elsewhere classified",False,True
+J918,Pleural effusion in other conditions classified elsewhere,False,True
+J9600,"Acute respiratory failure, unspecified whether with hypoxia or hypercapnia",True,True
+J9601,Acute respiratory failure with hypoxia,True,True
+J9602,Acute respiratory failure with hypercapnia,True,True
+J9610,"Chronic respiratory failure, unspecified whether with hypoxia or hypercapnia",True,True
+J9611,Chronic respiratory failure with hypoxia,True,True
+J9612,Chronic respiratory failure with hypercapnia,True,True
+J9620,"Acute and chronic respiratory failure, unspecified whether with hypoxia or hypercapnia",True,True
+J9621,Acute and chronic respiratory failure with hypoxia,True,True
+J9622,Acute and chronic respiratory failure with hypercapnia,True,True
+J9690,"Respiratory failure, unspecified, unspecified whether with hypoxia or hypercapnia",True,True
+J9691,"Respiratory failure, unspecified with hypoxia",True,True
+J9692,"Respiratory failure, unspecified with hypercapnia",True,True
+J9811,Atelectasis,False,True
+K219,Gastro-esophageal reflux disease without esophagitis,False,True
+K449,Diaphragmatic hernia without obstruction or gangrene,False,True
+K521,Toxic gastroenteritis and colitis,False,True
+K5900,"Constipation, unspecified",False,True
+K5909,Other constipation,False,True
+K7460,Unspecified cirrhosis of liver,False,True
+K7469,Other cirrhosis of liver,False,True
+K760,"Fatty (change of) liver, not elsewhere classified",False,True
+M069,"Rheumatoid arthritis, unspecified",False,True
+M109,"Gout, unspecified",False,True
+M1990,"Unspecified osteoarthritis, unspecified site",False,True
+M353,Polymyalgia rheumatica,False,True
+M4800,"Spinal stenosis, site unspecified",False,True
+M549,"Dorsalgia, unspecified",False,True
+M797,Fibromyalgia,False,True
+M810,Age-related osteoporosis without current pathological fracture,False,True
+M8580,"Other specified disorders of bone density and structure, unspecified site",False,True
+N170,Acute kidney failure with tubular necrosis,False,True
+N171,Acute kidney failure with acute cortical necrosis,False,True
+N172,Acute kidney failure with medullary necrosis,False,True
+N178,Other acute kidney failure,False,True
+N179,"Acute kidney failure, unspecified",False,True
+N182,"Chronic kidney disease, stage 2 (mild)",False,True
+N184,"Chronic kidney disease, stage 4 (severe)",False,True
+N186,End stage renal disease,False,True
+N189,"Chronic kidney disease, unspecified",False,True
+N319,"Neuromuscular dysfunction of bladder, unspecified",False,True
+N390,"Urinary tract infection, site not specified",False,True
+N400,Benign prostatic hyperplasia without lower urinary tract symptoms,False,True
+N401,Benign prostatic hyperplasia with lower urinary tract symptoms,False,True
+R000,"Tachycardia, unspecified",False,True
+R042,Hemoptysis,False,True
+R0789,Other chest pain,False,True
+R0902,Hypoxemia,False,True
+R091,Pleurisy,True,False
+R109,Unspecified abdominal pain,False,True
+R112,"Nausea with vomiting, unspecified",False,True
+R1310,"Dysphagia, unspecified",False,True
+R197,"Diarrhea, unspecified",False,True
+R32,Unspecified urinary incontinence,False,True
+R338,Other retention of urine,False,True
+R339,"Retention of urine, unspecified",False,True
+R5081,Fever presenting with conditions classified elsewhere,False,True
+R531,Weakness,False,True
+R55,Syncope and collapse,False,True
+R600,Localized edema,False,True
+R627,Adult failure to thrive,False,True
+R634,Abnormal weight loss,False,True
+R64,Cachexia,False,True
+R748,Abnormal levels of other serum enzymes,False,True
+R791,Abnormal coagulation profile,False,True
+R8271,Bacteriuria,False,True
+R911,Solitary pulmonary nodule,False,True
+R918,Other nonspecific abnormal finding of lung field,False,True
+T361X5A,"Adverse effect of cephalosporins and other beta-lactam antibiotics, initial encounter",False,True
+T368X5A,"Adverse effect of other systemic antibiotics, initial encounter",False,True
+T380X5A,"Adverse effect of glucocorticoids and synthetic analogues, initial encounter",False,True
+T451X5A,"Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter",False,True
+T45515A,"Adverse effect of anticoagulants, initial encounter",False,True
+T8612,Kidney transplant failure,False,True
+T865,Complications of stem cell transplant,False,True
+X58XXXA,"Exposure to other specified factors, initial encounter",False,True
+Y830,"Surgical operation with transplant of whole organ as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",False,True
+Y92009,Unspecified place in unspecified non-institutional (private) residence as the place of occurrence of the external cause,False,True
+Y92230,Patient room in hospital as the place of occurrence of the external cause,False,True
+Y92239,Unspecified place in hospital as the place of occurrence of the external cause,False,True
+Y929,Unspecified place or not applicable,False,True
+Y95,Nosocomial condition,False,True
+Z006,Encounter for examination for normal comparison and control in clinical research program,False,True
+Z21,Asymptomatic human immunodeficiency virus [HIV] infection status,False,True
+Z23,Encounter for immunization,False,True
+Z515,Encounter for palliative care,False,True
+Z66,Do not resuscitate,False,True
+Z681,"Body mass index [BMI] 19.9 or less, adult",False,True
+Z6841,"Body mass index [BMI] 40.0-44.9, adult",False,True
+Z720,Tobacco use,False,True
+Z781,Physical restraint status,False,True
+Z7901,Long term (current) use of anticoagulants,False,True
+Z7902,Long term (current) use of antithrombotics/antiplatelets,False,True
+Z794,Long term (current) use of insulin,False,True
+Z7952,Long term (current) use of systemic steroids,False,True
+Z7982,Long term (current) use of aspirin,False,True
+Z7984,Long term (current) use of oral hypoglycemic drugs,False,True
+Z79899,Other long term (current) drug therapy,False,True
+Z8249,Family history of ischemic heart disease and other diseases of the circulatory system,False,True
+Z85038,Personal history of other malignant neoplasm of large intestine,False,True
+Z85118,Personal history of other malignant neoplasm of bronchus and lung,False,True
+Z853,Personal history of malignant neoplasm of breast,False,True
+Z8546,Personal history of malignant neoplasm of prostate,False,True
+Z85528,Personal history of other malignant neoplasm of kidney,False,True
+Z8572,Personal history of non-Hodgkin lymphomas,False,True
+Z85820,Personal history of malignant melanoma of skin,False,True
+Z85828,Personal history of other malignant neoplasm of skin,False,True
+Z86711,Personal history of pulmonary embolism,False,True
+Z86718,Personal history of other venous thrombosis and embolism,False,True
+Z8673,"Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits",False,True
+Z8701,Personal history of pneumonia (recurrent),False,True
+Z87440,Personal history of urinary (tract) infections,False,True
+Z87891,Personal history of nicotine dependence,False,True
+Z905,Acquired absence of kidney,False,True
+Z9181,History of falling,False,True
+Z9221,Personal history of antineoplastic chemotherapy,False,True
+Z923,Personal history of irradiation,False,True
+Z931,Gastrostomy status,False,True
+Z940,Kidney transplant status,False,True
+Z944,Liver transplant status,False,True
+Z9484,Stem cells transplant status,False,True
+Z950,Presence of cardiac pacemaker,False,True
+Z951,Presence of aortocoronary bypass graft,False,True
+Z952,Presence of prosthetic heart valve,False,True
+Z955,Presence of coronary angioplasty implant and graft,False,True
+Z95810,Presence of automatic (implantable) cardiac defibrillator,False,True
+Z96641,Presence of right artificial hip joint,False,True
+Z96651,Presence of right artificial knee joint,False,True
+Z96652,Presence of left artificial knee joint,False,True
+Z9861,Coronary angioplasty status,False,True
+Z992,Dependence on renal dialysis,False,True
+Z9981,Dependence on supplemental oxygen,False,True

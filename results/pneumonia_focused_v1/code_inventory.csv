@@ -1,0 +1,2462 @@
+code,description,fy2026_billable,list_tier,principal_admissions,secondary_admissions,train_principal,train_secondary,development_principal,development_secondary,test_principal,test_secondary
+E785,"Hyperlipidemia, unspecified",True,none,0,740,0,591,0,77,0,72
+Z87891,Personal history of nicotine dependence,True,none,0,641,0,519,0,61,0,61
+I10,Essential (primary) hypertension,True,none,0,620,0,494,0,63,0,63
+K219,Gastro-esophageal reflux disease without esophagitis,True,none,0,531,0,432,0,50,0,49
+F329,"Major depressive disorder, single episode, unspecified",True,none,0,403,0,329,0,35,0,39
+I2510,Atherosclerotic heart disease of native coronary artery without angina pectoris,True,none,0,388,0,322,0,36,0,30
+N179,"Acute kidney failure, unspecified",True,CC,0,383,0,300,0,49,0,34
+E039,"Hypothyroidism, unspecified",True,none,0,289,0,246,0,25,0,18
+F419,"Anxiety disorder, unspecified",True,none,0,283,0,235,0,17,0,31
+J9601,Acute respiratory failure with hypoxia,True,MCC,0,284,0,231,0,25,0,28
+D649,"Anemia, unspecified",True,none,0,269,0,218,0,25,0,26
+Z7901,Long term (current) use of anticoagulants,True,none,0,273,0,215,0,29,0,29
+Z66,Do not resuscitate,True,none,0,232,0,193,0,23,0,16
+I129,"Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease",True,none,0,219,0,184,0,23,0,12
+Z794,Long term (current) use of insulin,True,none,0,226,0,182,0,24,0,20
+E119,Type 2 diabetes mellitus without complications,True,none,0,216,0,169,0,26,0,21
+R0902,Hypoxemia,True,none,0,218,0,168,0,29,0,21
+E871,Hypo-osmolality and hyponatremia,True,CC,0,199,0,166,0,14,0,19
+E1122,Type 2 diabetes mellitus with diabetic chronic kidney disease,True,none,0,197,0,163,0,19,0,15
+I4891,Unspecified atrial fibrillation,True,none,0,198,0,159,0,23,0,16
+J45909,"Unspecified asthma, uncomplicated",True,none,0,188,0,155,0,19,0,14
+G4733,Obstructive sleep apnea (adult) (pediatric),True,none,0,184,0,150,0,14,0,20
+N189,"Chronic kidney disease, unspecified",True,none,0,181,0,149,0,21,0,11
+I5032,Chronic diastolic (congestive) heart failure,True,CC,0,161,0,121,0,21,0,19
+G4700,"Insomnia, unspecified",True,none,0,146,0,119,0,15,0,12
+N400,Benign prostatic hyperplasia without lower urinary tract symptoms,True,none,0,151,0,119,0,11,0,21
+I110,Hypertensive heart disease with heart failure,True,none,0,154,0,118,0,16,0,20
+N183,"Chronic kidney disease, stage 3 (moderate)",False,none,0,144,0,118,0,16,0,10
+Z8673,"Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits",True,none,0,137,0,116,0,10,0,11
+E860,Dehydration,True,none,0,139,0,114,0,7,0,18
+F17210,"Nicotine dependence, cigarettes, uncomplicated",True,none,0,138,0,110,0,12,0,16
+G92,Toxic encephalopathy,False,none,0,144,0,110,0,17,0,17
+I252,Old myocardial infarction,True,none,0,130,0,110,0,12,0,8
+G8929,Other chronic pain,True,none,0,129,0,109,0,9,0,11
+M810,Age-related osteoporosis without current pathological fracture,True,none,0,132,0,108,0,13,0,11
+E669,"Obesity, unspecified",True,none,0,130,0,105,0,14,0,11
+Z86718,Personal history of other venous thrombosis and embolism,True,none,0,138,0,101,0,18,0,19
+D696,"Thrombocytopenia, unspecified",True,none,0,117,0,100,0,9,0,8
+E872,Acidosis,False,none,0,126,0,100,0,13,0,13
+J449,"Chronic obstructive pulmonary disease, unspecified",True,none,0,134,0,99,0,25,0,10
+I130,"Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease",True,CC,0,121,0,98,0,15,0,8
+K5900,"Constipation, unspecified",True,none,0,121,0,94,0,14,0,13
+Z955,Presence of coronary angioplasty implant and graft,True,none,0,114,0,93,0,10,0,11
+J441,Chronic obstructive pulmonary disease with (acute) exacerbation,True,CC,0,117,0,91,0,8,0,18
+M109,"Gout, unspecified",True,none,0,113,0,91,0,16,0,6
+N186,End stage renal disease,True,MCC,0,107,0,89,0,6,0,12
+Z7902,Long term (current) use of antithrombotics/antiplatelets,True,none,0,110,0,87,0,12,0,11
+E861,Hypovolemia,True,none,0,108,0,85,0,12,0,11
+D509,"Iron deficiency anemia, unspecified",True,none,0,103,0,83,0,9,0,11
+I480,Paroxysmal atrial fibrillation,True,none,0,106,0,83,0,13,0,10
+Z86711,Personal history of pulmonary embolism,True,none,0,102,0,79,0,10,0,13
+R197,"Diarrhea, unspecified",True,none,0,89,0,78,0,6,0,5
+D631,Anemia in chronic kidney disease,True,none,0,93,0,77,0,7,0,9
+Z992,Dependence on renal dialysis,True,none,0,90,0,75,0,4,0,11
+Y929,Unspecified place or not applicable,True,none,0,91,0,73,0,8,0,10
+Z85828,Personal history of other malignant neoplasm of skin,True,none,0,92,0,73,0,9,0,10
+Z951,Presence of aortocoronary bypass graft,True,none,0,83,0,71,0,6,0,6
+F0390,"Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety",True,none,0,90,0,69,0,9,0,12
+H409,Unspecified glaucoma,True,none,0,87,0,69,0,13,0,5
+I5033,Acute on chronic diastolic (congestive) heart failure,True,MCC,0,84,0,69,0,6,0,9
+N390,"Urinary tract infection, site not specified",True,CC,0,92,0,69,0,16,0,7
+M1990,"Unspecified osteoarthritis, unspecified site",True,none,0,78,0,68,0,6,0,4
+E876,Hypokalemia,True,none,0,85,0,66,0,7,0,12
+Z9981,Dependence on supplemental oxygen,True,none,0,88,0,65,0,10,0,13
+Z950,Presence of cardiac pacemaker,True,none,0,71,0,64,0,3,0,4
+E875,Hyperkalemia,True,none,0,77,0,63,0,9,0,5
+J45901,Unspecified asthma with (acute) exacerbation,True,CC,0,84,0,63,0,12,0,9
+Z9181,History of falling,True,none,0,76,0,63,0,7,0,6
+I5022,Chronic systolic (congestive) heart failure,True,CC,0,81,0,60,0,12,0,9
+E1165,Type 2 diabetes mellitus with hyperglycemia,True,none,0,72,0,59,0,5,0,8
+J440,Chronic obstructive pulmonary disease with (acute) lower respiratory infection,True,CC,0,73,0,59,0,4,0,10
+I959,"Hypotension, unspecified",True,none,0,73,0,58,0,10,0,5
+R740,Nonspecific elevation of levels of transaminase and lactic acid dehydrogenase [LDH],False,none,0,75,0,58,0,6,0,11
+T451X5A,"Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter",True,none,0,66,0,57,0,4,0,5
+Z681,"Body mass index [BMI] 19.9 or less, adult",True,CC,0,70,0,56,0,8,0,6
+E559,"Vitamin D deficiency, unspecified",True,none,0,63,0,55,0,4,0,4
+I951,Orthostatic hypotension,True,none,0,64,0,55,0,4,0,5
+Z9484,Stem cells transplant status,True,CC,0,67,0,55,0,2,0,10
+D638,Anemia in other chronic diseases classified elsewhere,True,none,0,66,0,54,0,3,0,9
+I482,Chronic atrial fibrillation,False,none,0,73,0,53,0,13,0,7
+J159,Unspecified bacterial pneumonia,True,MCC,178,59,155,52,11,4,12,3
+I739,"Peripheral vascular disease, unspecified",True,none,0,63,0,50,0,6,0,7
+Z9221,Personal history of antineoplastic chemotherapy,True,none,0,60,0,50,0,4,0,6
+E43,Unspecified severe protein-calorie malnutrition,True,MCC,0,62,0,49,0,7,0,6
+R791,Abnormal coagulation profile,True,none,0,63,0,49,0,7,0,7
+Z23,Encounter for immunization,True,none,0,69,0,49,0,8,0,12
+D6959,Other secondary thrombocytopenia,True,none,0,60,0,48,0,6,0,6
+R1310,"Dysphagia, unspecified",True,none,0,55,0,47,0,7,0,1
+D61818,Other pancytopenia,True,CC,0,57,0,46,0,4,0,7
+E7800,"Pure hypercholesterolemia, unspecified",True,none,0,56,0,46,0,5,0,5
+I120,Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease,True,CC,0,55,0,46,0,3,0,6
+Y92239,Unspecified place in hospital as the place of occurrence of the external cause,True,none,0,58,0,46,0,9,0,3
+E1140,"Type 2 diabetes mellitus with diabetic neuropathy, unspecified",True,none,0,57,0,45,0,3,0,9
+R042,Hemoptysis,True,CC,0,56,0,45,0,10,0,1
+C9000,Multiple myeloma not having achieved remission,True,CC,0,59,0,44,0,8,0,7
+F0280,"Dementia in other diseases classified elsewhere, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety",True,none,0,54,0,44,0,4,0,6
+G40909,"Epilepsy, unspecified, not intractable, without status epilepticus",True,none,0,53,0,44,0,2,0,7
+J9811,Atelectasis,True,CC,0,52,0,44,0,4,0,4
+Z8546,Personal history of malignant neoplasm of prostate,True,none,0,50,0,44,0,4,0,2
+G629,"Polyneuropathy, unspecified",True,none,0,57,0,43,0,6,0,8
+N401,Benign prostatic hyperplasia with lower urinary tract symptoms,True,none,0,54,0,43,0,5,0,6
+Y92230,Patient room in hospital as the place of occurrence of the external cause,True,none,0,59,0,43,0,7,0,9
+J90,"Pleural effusion, not elsewhere classified",True,CC,0,47,0,42,0,3,0,2
+Z923,Personal history of irradiation,True,none,0,49,0,42,0,1,0,6
+E870,Hyperosmolality and hypernatremia,True,CC,0,58,0,41,0,7,0,10
+I272,Other secondary pulmonary hypertension,False,none,0,50,0,41,0,5,0,4
+Z940,Kidney transplant status,True,CC,0,57,0,41,0,14,0,2
+E8339,Other disorders of phosphorus metabolism,True,none,0,46,0,40,0,3,0,3
+J9691,"Respiratory failure, unspecified with hypoxia",True,MCC,0,47,0,40,0,3,0,4
+R911,Solitary pulmonary nodule,True,none,0,51,0,40,0,8,0,3
+Z515,Encounter for palliative care,True,none,0,47,0,40,0,6,0,1
+D539,"Nutritional anemia, unspecified",True,none,0,43,0,39,0,3,0,1
+Z853,Personal history of malignant neoplasm of breast,True,none,0,53,0,39,0,9,0,5
+R339,"Retention of urine, unspecified",True,none,0,45,0,38,0,3,0,4
+M069,"Rheumatoid arthritis, unspecified",True,none,0,40,0,37,0,3,0,0
+M8580,"Other specified disorders of bone density and structure, unspecified site",True,none,0,49,0,37,0,6,0,6
+R918,Other nonspecific abnormal finding of lung field,True,none,0,45,0,37,0,7,0,1
+F05,Delirium due to known physiological condition,True,CC,0,43,0,36,0,3,0,4
+J918,Pleural effusion in other conditions classified elsewhere,True,CC,0,45,0,36,0,5,0,4
+B1920,Unspecified viral hepatitis C without hepatic coma,True,none,0,40,0,35,0,3,0,2
+D801,Nonfamilial hypogammaglobulinemia,True,CC,0,47,0,35,0,5,0,7
+E46,Unspecified protein-calorie malnutrition,True,CC,0,41,0,35,0,5,0,1
+I2720,"Pulmonary hypertension, unspecified",True,none,0,42,0,35,0,5,0,2
+J9621,Acute and chronic respiratory failure with hypoxia,True,MCC,0,48,0,34,0,6,0,8
+M549,"Dorsalgia, unspecified",True,none,0,44,0,34,0,5,0,5
+F319,"Bipolar disorder, unspecified",True,none,0,46,0,33,0,5,0,8
+I132,"Hypertensive heart and chronic kidney disease with heart failure and with stage 5 chronic kidney disease, or end stage renal disease",True,CC,0,41,0,33,0,4,0,4
+R000,"Tachycardia, unspecified",True,none,0,43,0,33,0,5,0,5
+T380X5A,"Adverse effect of glucocorticoids and synthetic analogues, initial encounter",True,none,0,40,0,33,0,5,0,2
+Y92009,Unspecified place in unspecified non-institutional (private) residence as the place of occurrence of the external cause,True,none,0,39,0,33,0,5,0,1
+Z720,Tobacco use,True,none,0,42,0,33,0,5,0,4
+Z7982,Long term (current) use of aspirin,True,none,0,42,0,33,0,5,0,4
+Z7984,Long term (current) use of oral hypoglycemic drugs,True,none,0,42,0,33,0,4,0,5
+J439,"Emphysema, unspecified",True,none,0,39,0,32,0,5,0,2
+M545,Low back pain,False,none,0,37,0,32,0,2,0,3
+Z006,Encounter for examination for normal comparison and control in clinical research program,True,none,0,43,0,32,0,8,0,3
+E11319,Type 2 diabetes mellitus with unspecified diabetic retinopathy without macular edema,True,none,0,35,0,31,0,2,0,2
+R338,Other retention of urine,True,none,0,35,0,31,0,3,0,1
+Z7952,Long term (current) use of systemic steroids,True,none,0,39,0,31,0,4,0,4
+E8342,Hypomagnesemia,True,none,0,41,0,30,0,6,0,5
+R627,Adult failure to thrive,True,none,0,40,0,30,0,4,0,6
+Z21,Asymptomatic human immunodeficiency virus [HIV] infection status,True,none,0,36,0,30,0,0,0,6
+G893,Neoplasm related pain (acute) (chronic),True,none,0,37,0,29,0,4,0,4
+I5023,Acute on chronic systolic (congestive) heart failure,True,MCC,0,34,0,29,0,3,0,2
+T865,Complications of stem cell transplant,True,CC,0,40,0,29,0,2,0,9
+Y830,"Surgical operation with transplant of whole organ as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",True,none,0,36,0,29,0,1,0,6
+Z8701,Personal history of pneumonia (recurrent),True,none,0,33,0,29,0,2,0,2
+D630,Anemia in neoplastic disease,True,none,0,38,0,28,0,6,0,4
+G43909,"Migraine, unspecified, not intractable, without status migrainosus",True,none,0,33,0,28,0,2,0,3
+I350,Nonrheumatic aortic (valve) stenosis,True,none,0,34,0,28,0,3,0,3
+I509,"Heart failure, unspecified",True,none,0,32,0,28,0,3,0,1
+Z86010,Personal history of colon polyps,False,none,0,32,0,28,0,3,0,1
+C7951,Secondary malignant neoplasm of bone,True,CC,0,39,0,27,0,6,0,6
+E1151,Type 2 diabetes mellitus with diabetic peripheral angiopathy without gangrene,True,none,0,31,0,27,0,3,0,1
+E6601,Morbid (severe) obesity due to excess calories,True,none,0,31,0,27,0,1,0,3
+G309,"Alzheimer's disease, unspecified",True,none,0,34,0,27,0,1,0,6
+I471,Supraventricular tachycardia,False,none,0,31,0,27,0,3,0,1
+N184,"Chronic kidney disease, stage 4 (severe)",True,CC,0,36,0,27,0,6,0,3
+R5081,Fever presenting with conditions classified elsewhere,True,none,0,32,0,27,0,3,0,2
+G9341,Metabolic encephalopathy,True,MCC,0,33,0,26,0,4,0,3
+D89811,Chronic graft-versus-host disease,True,CC,0,37,0,25,0,3,0,9
+G2581,Restless legs syndrome,True,none,0,28,0,25,0,2,0,1
+I5030,Unspecified diastolic (congestive) heart failure,True,CC,0,30,0,25,0,2,0,3
+R0789,Other chest pain,True,none,0,30,0,25,0,4,0,1
+R600,Localized edema,True,none,0,29,0,25,0,2,0,2
+R634,Abnormal weight loss,True,none,0,27,0,25,0,0,0,2
+D72829,"Elevated white blood cell count, unspecified",True,none,0,32,0,24,0,3,0,5
+E1121,Type 2 diabetes mellitus with diabetic nephropathy,True,none,0,27,0,24,0,0,0,3
+E1142,Type 2 diabetes mellitus with diabetic polyneuropathy,True,none,0,34,0,24,0,4,0,6
+E222,Syndrome of inappropriate secretion of antidiuretic hormone,True,CC,0,28,0,24,0,2,0,2
+F1021,"Alcohol dependence, in remission",True,none,0,26,0,24,0,1,0,1
+I21A1,Myocardial infarction type 2,True,MCC,0,31,0,24,0,4,0,3
+I340,Nonrheumatic mitral (valve) insufficiency,True,none,0,27,0,24,0,2,0,1
+Z590,Homelessness,False,none,0,25,0,24,0,1,0,0
+D709,"Neutropenia, unspecified",True,none,0,31,0,23,0,2,0,6
+G20,Parkinson's disease,False,none,0,29,0,23,0,3,0,3
+I4892,Unspecified atrial flutter,True,CC,0,32,0,23,0,3,0,6
+J479,"Bronchiectasis, uncomplicated",True,none,0,29,0,23,0,3,0,3
+M797,Fibromyalgia,True,none,0,26,0,23,0,2,0,1
+R51,Headache,False,none,0,28,0,23,0,2,0,3
+Z85038,Personal history of other malignant neoplasm of large intestine,True,none,0,29,0,23,0,3,0,3
+Z952,Presence of prosthetic heart valve,True,none,0,28,0,23,0,3,0,2
+E8770,"Fluid overload, unspecified",True,none,0,27,0,22,0,3,0,2
+G9340,"Encephalopathy, unspecified",True,CC,0,31,0,22,0,5,0,4
+I255,Ischemic cardiomyopathy,True,none,0,24,0,22,0,0,0,2
+R32,Unspecified urinary incontinence,True,none,0,33,0,22,0,4,0,7
+Z6841,"Body mass index [BMI] 40.0-44.9, adult",True,CC,0,25,0,22,0,1,0,2
+Z85118,Personal history of other malignant neoplasm of bronchus and lung,True,none,0,27,0,22,0,1,0,4
+Z85820,Personal history of malignant melanoma of skin,True,none,0,24,0,22,0,0,0,2
+Z87440,Personal history of urinary (tract) infections,True,none,0,27,0,22,0,4,0,1
+B9620,Unspecified Escherichia coli [E. coli] as the cause of diseases classified elsewhere,True,none,0,30,0,21,0,6,0,3
+F4310,"Post-traumatic stress disorder, unspecified",True,none,0,26,0,21,0,4,0,1
+R112,"Nausea with vomiting, unspecified",True,none,0,28,0,21,0,2,0,5
+R55,Syncope and collapse,True,none,0,23,0,21,0,2,0,0
+Z95810,Presence of automatic (implantable) cardiac defibrillator,True,none,0,30,0,21,0,7,0,2
+D469,"Myelodysplastic syndrome, unspecified",True,none,0,26,0,20,0,5,0,1
+D6481,Anemia due to antineoplastic chemotherapy,True,none,0,27,0,20,0,5,0,2
+D72819,"Decreased white blood cell count, unspecified",True,none,0,22,0,20,0,1,0,1
+E440,Moderate protein-calorie malnutrition,True,CC,0,22,0,20,0,1,0,1
+I4581,Long QT syndrome,True,none,0,26,0,20,0,4,0,2
+J8410,"Pulmonary fibrosis, unspecified",True,none,0,23,0,20,0,2,0,1
+R64,Cachexia,True,CC,0,24,0,20,0,1,0,3
+Y95,Nosocomial condition,True,none,0,25,0,20,0,2,0,3
+Z944,Liver transplant status,True,CC,0,23,0,20,0,2,0,1
+C7931,Secondary malignant neoplasm of brain,True,CC,0,22,0,19,0,0,0,3
+E890,Postprocedural hypothyroidism,True,none,0,23,0,19,0,3,0,1
+K5909,Other constipation,True,none,0,21,0,19,0,1,0,1
+R748,Abnormal levels of other serum enzymes,True,none,0,21,0,19,0,1,0,1
+R8271,Bacteriuria,True,none,0,22,0,19,0,3,0,0
+Z781,Physical restraint status,True,none,0,22,0,19,0,2,0,1
+Z931,Gastrostomy status,True,none,0,20,0,19,0,1,0,0
+C787,Secondary malignant neoplasm of liver and intrahepatic bile duct,True,CC,0,26,0,18,0,3,0,5
+E1022,Type 1 diabetes mellitus with diabetic chronic kidney disease,True,none,0,19,0,18,0,1,0,0
+F1120,"Opioid dependence, uncomplicated",True,CC,0,22,0,18,0,3,0,1
+J309,"Allergic rhinitis, unspecified",True,none,0,22,0,18,0,2,0,2
+J9602,Acute respiratory failure with hypercapnia,True,MCC,0,25,0,18,0,2,0,5
+K449,Diaphragmatic hernia without obstruction or gangrene,True,none,0,21,0,18,0,2,0,1
+Z96651,Presence of right artificial knee joint,True,none,0,19,0,18,0,1,0,0
+C61,Malignant neoplasm of prostate,True,none,0,20,0,17,0,3,0,0
+D684,Acquired coagulation factor deficiency,True,CC,0,20,0,17,0,2,0,1
+E538,Deficiency of other specified B group vitamins,True,none,0,19,0,17,0,2,0,0
+E780,Pure hypercholesterolemia,False,none,0,22,0,17,0,4,0,1
+I248,Other forms of acute ischemic heart disease,False,none,0,22,0,17,0,5,0,0
+K521,Toxic gastroenteritis and colitis,True,CC,0,25,0,17,0,4,0,4
+K7460,Unspecified cirrhosis of liver,True,none,0,20,0,17,0,0,0,3
+R109,Unspecified abdominal pain,True,none,0,25,0,17,0,2,0,6
+X58XXXA,"Exposure to other specified factors, initial encounter",True,none,0,24,0,17,0,5,0,2
+Z79899,Other long term (current) drug therapy,True,none,0,24,0,17,0,2,0,5
+Z8249,Family history of ischemic heart disease and other diseases of the circulatory system,True,none,0,19,0,17,0,2,0,0
+Z85528,Personal history of other malignant neoplasm of kidney,True,none,0,20,0,17,0,1,0,2
+Z8572,Personal history of non-Hodgkin lymphomas,True,none,0,24,0,17,0,4,0,3
+B182,Chronic viral hepatitis C,True,none,0,21,0,16,0,4,0,1
+B370,Candidal stomatitis,True,CC,0,21,0,16,0,1,0,4
+B9689,Other specified bacterial agents as the cause of diseases classified elsewhere,True,none,0,17,0,16,0,1,0,0
+C9110,Chronic lymphocytic leukemia of B-cell type not having achieved remission,True,CC,0,21,0,16,0,1,0,4
+E11649,Type 2 diabetes mellitus with hypoglycemia without coma,True,none,0,20,0,16,0,3,0,1
+E2740,Unspecified adrenocortical insufficiency,True,CC,0,17,0,16,0,0,0,1
+I214,Non-ST elevation (NSTEMI) myocardial infarction,True,MCC,0,18,0,16,0,2,0,0
+I878,Other specified disorders of veins,True,none,0,18,0,16,0,1,0,1
+J470,Bronchiectasis with acute lower respiratory infection,True,CC,0,19,0,16,0,0,0,3
+K7469,Other cirrhosis of liver,True,none,0,25,0,16,0,6,0,3
+N319,"Neuromuscular dysfunction of bladder, unspecified",True,none,0,16,0,16,0,0,0,0
+R531,Weakness,True,none,0,21,0,16,0,2,0,3
+T361X5A,"Adverse effect of cephalosporins and other beta-lactam antibiotics, initial encounter",True,none,0,19,0,16,0,1,0,2
+T45515A,"Adverse effect of anticoagulants, initial encounter",True,none,0,19,0,16,0,2,0,1
+T8612,Kidney transplant failure,True,CC,0,17,0,16,0,0,0,1
+Z905,Acquired absence of kidney,True,none,0,20,0,16,0,2,0,2
+Z96641,Presence of right artificial hip joint,True,none,0,19,0,16,0,1,0,2
+Z9861,Coronary angioplasty status,True,none,0,18,0,16,0,1,0,1
+C771,Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes,True,CC,0,18,0,15,0,2,0,1
+C7800,Secondary malignant neoplasm of unspecified lung,True,CC,0,17,0,15,0,1,0,1
+C9201,"Acute myeloblastic leukemia, in remission",True,CC,0,19,0,15,0,1,0,3
+F1010,"Alcohol abuse, uncomplicated",True,none,0,19,0,15,0,1,0,3
+G3184,Mild cognitive impairment of uncertain or unknown etiology,True,none,0,20,0,15,0,2,0,3
+G4730,"Sleep apnea, unspecified",True,none,0,18,0,15,0,1,0,2
+I429,"Cardiomyopathy, unspecified",True,CC,0,19,0,15,0,2,0,2
+I447,"Left bundle-branch block, unspecified",True,none,0,19,0,15,0,1,0,3
+J690,Pneumonitis due to inhalation of food and vomit,True,MCC,0,17,0,15,0,2,0,0
+K760,"Fatty (change of) liver, not elsewhere classified",True,none,0,18,0,15,0,2,0,1
+M353,Polymyalgia rheumatica,True,none,0,22,0,15,0,5,0,2
+M4800,"Spinal stenosis, site unspecified",True,none,0,17,0,15,0,2,0,0
+N182,"Chronic kidney disease, stage 2 (mild)",True,none,0,18,0,15,0,1,0,2
+T368X5A,"Adverse effect of other systemic antibiotics, initial encounter",True,none,0,18,0,15,0,2,0,1
+Z9114,Patient's other noncompliance with medication regimen,False,none,0,16,0,15,0,1,0,0
+Z96652,Presence of left artificial knee joint,True,none,0,17,0,15,0,1,0,1
+Z96653,"Presence of artificial knee joint, bilateral",True,none,0,20,0,15,0,4,0,1
+C3411,"Malignant neoplasm of upper lobe, right bronchus or lung",True,CC,0,17,0,14,0,1,0,2
+D473,Essential (hemorrhagic) thrombocythemia,True,none,0,18,0,14,0,0,0,4
+D500,Iron deficiency anemia secondary to blood loss (chronic),True,none,0,15,0,14,0,0,0,1
+H9190,"Unspecified hearing loss, unspecified ear",True,none,0,22,0,14,0,4,0,4
+J811,Chronic pulmonary edema,True,CC,0,16,0,14,0,1,0,1
+K7581,Nonalcoholic steatohepatitis (NASH),True,none,0,19,0,14,0,3,0,2
+K766,Portal hypertension,True,CC,0,18,0,14,0,3,0,1
+N170,Acute kidney failure with tubular necrosis,True,MCC,0,14,0,14,0,0,0,0
+R7303,Prediabetes,True,none,0,17,0,14,0,1,0,2
+Y9289,Other specified places as the place of occurrence of the external cause,True,none,0,15,0,14,0,1,0,0
+Z6822,"Body mass index [BMI] 22.0-22.9, adult",True,none,0,15,0,14,0,0,0,1
+Z6842,"Body mass index [BMI] 45.0-49.9, adult",True,CC,0,15,0,14,0,1,0,0
+Z85850,Personal history of malignant neoplasm of thyroid,True,none,0,20,0,14,0,6,0,0
+Z9049,Acquired absence of other specified parts of digestive tract,True,none,0,17,0,14,0,3,0,0
+C9002,Multiple myeloma in relapse,True,CC,0,17,0,13,0,0,0,4
+D472,Monoclonal gammopathy,True,none,0,16,0,13,0,1,0,2
+D62,Acute posthemorrhagic anemia,True,CC,0,14,0,13,0,1,0,0
+E041,Nontoxic single thyroid nodule,True,none,0,16,0,13,0,2,0,1
+F0150,"Vascular dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety",True,none,0,16,0,13,0,2,0,1
+F17200,"Nicotine dependence, unspecified, uncomplicated",True,none,0,15,0,13,0,1,0,1
+H3530,Unspecified macular degeneration,True,none,0,17,0,13,0,2,0,2
+I080,Rheumatic disorders of both mitral and aortic valves,True,none,0,16,0,13,0,1,0,2
+I313,Pericardial effusion (noninflammatory),False,none,0,14,0,13,0,0,0,1
+I5031,Acute diastolic (congestive) heart failure,True,MCC,0,17,0,13,0,2,0,2
+K2270,Barrett's esophagus without dysplasia,True,none,0,16,0,13,0,0,0,3
+K529,"Noninfective gastroenteritis and colitis, unspecified",True,none,0,16,0,13,0,2,0,1
+M1A9XX0,"Chronic gout, unspecified, without tophus (tophi)",True,none,0,16,0,13,0,3,0,0
+R001,"Bradycardia, unspecified",True,none,0,19,0,13,0,5,0,1
+R300,Dysuria,True,none,0,15,0,13,0,0,0,2
+R410,"Disorientation, unspecified",True,none,0,16,0,13,0,1,0,2
+Z8619,Personal history of other infectious and parasitic diseases,True,none,0,20,0,13,0,3,0,4
+Z8711,Personal history of peptic ulcer disease,True,none,0,13,0,13,0,0,0,0
+Z9884,Bariatric surgery status,True,none,0,15,0,13,0,0,0,2
+Z993,Dependence on wheelchair,True,none,0,22,0,13,0,4,0,5
+A047,Enterocolitis due to Clostridium difficile,False,none,0,16,0,12,0,1,0,3
+B952,Enterococcus as the cause of diseases classified elsewhere,True,none,0,17,0,12,0,2,0,3
+C3490,Malignant neoplasm of unspecified part of unspecified bronchus or lung,True,CC,0,18,0,12,0,2,0,4
+D61810,Antineoplastic chemotherapy induced pancytopenia,True,MCC,0,14,0,12,0,0,0,2
+D89813,"Graft-versus-host disease, unspecified",True,CC,0,13,0,12,0,0,0,1
+E873,Alkalosis,True,CC,0,15,0,12,0,0,0,3
+F209,"Schizophrenia, unspecified",True,none,0,13,0,12,0,1,0,0
+I071,Rheumatic tricuspid insufficiency,True,none,0,12,0,12,0,0,0,0
+I472,Ventricular tachycardia,False,none,0,18,0,12,0,3,0,3
+I69351,Hemiplegia and hemiparesis following cerebral infarction affecting right dominant side,True,CC,0,16,0,12,0,2,0,2
+J810,Acute pulmonary edema,True,MCC,0,13,0,12,0,0,0,1
+J9809,"Other diseases of bronchus, not elsewhere classified",True,none,0,13,0,12,0,0,0,1
+K224,Dyskinesia of esophagus,True,none,0,13,0,12,0,1,0,0
+K2970,"Gastritis, unspecified, without bleeding",True,none,0,14,0,12,0,1,0,1
+K589,"Irritable bowel syndrome, unspecified",True,none,0,13,0,12,0,0,0,1
+L270,Generalized skin eruption due to drugs and medicaments taken internally,True,none,0,13,0,12,0,0,0,1
+L309,"Dermatitis, unspecified",True,none,0,12,0,12,0,0,0,0
+L89152,"Pressure ulcer of sacral region, stage 2",True,none,0,15,0,12,0,3,0,0
+R21,Rash and other nonspecific skin eruption,True,none,0,14,0,12,0,0,0,2
+R319,"Hematuria, unspecified",True,none,0,18,0,12,0,3,0,3
+Z6820,"Body mass index [BMI] 20.0-20.9, adult",True,none,0,13,0,12,0,0,0,1
+Z800,Family history of malignant neoplasm of digestive organs,True,none,0,13,0,12,0,0,0,1
+Z87442,Personal history of urinary calculi,True,none,0,12,0,12,0,0,0,0
+A084,"Viral intestinal infection, unspecified",True,none,0,11,0,11,0,0,0,0
+B1910,Unspecified viral hepatitis B without hepatic coma,True,CC,0,14,0,11,0,2,0,1
+B9789,Other viral agents as the cause of diseases classified elsewhere,True,none,0,12,0,11,0,1,0,0
+C9200,"Acute myeloblastic leukemia, not having achieved remission",True,CC,0,12,0,11,0,1,0,0
+D701,Agranulocytosis secondary to cancer chemotherapy,True,none,0,13,0,11,0,0,0,2
+D703,Neutropenia due to infection,True,none,0,12,0,11,0,0,0,1
+E10319,Type 1 diabetes mellitus with unspecified diabetic retinopathy without macular edema,True,none,0,11,0,11,0,0,0,0
+E213,"Hyperparathyroidism, unspecified",True,none,0,13,0,11,0,0,0,2
+F418,Other specified anxiety disorders,True,none,0,13,0,11,0,1,0,1
+I4510,Unspecified right bundle-branch block,True,none,0,12,0,11,0,1,0,0
+J189,"Pneumonia, unspecified organism",True,MCC,1188,14,943,11,126,1,119,2
+J329,"Chronic sinusitis, unspecified",True,none,0,12,0,11,0,1,0,0
+J849,"Interstitial pulmonary disease, unspecified",True,CC,0,15,0,11,0,2,0,2
+K7030,Alcoholic cirrhosis of liver without ascites,True,none,0,12,0,11,0,0,0,1
+M542,Cervicalgia,True,none,0,12,0,11,0,1,0,0
+N185,"Chronic kidney disease, stage 5",True,CC,0,13,0,11,0,2,0,0
+R0781,Pleurodynia,True,none,0,13,0,11,0,1,0,1
+R42,Dizziness and giddiness,True,none,0,14,0,11,0,2,0,1
+R7989,Other specified abnormal findings of blood chemistry,True,none,0,13,0,11,0,1,0,1
+W1830XA,"Fall on same level, unspecified, initial encounter",True,none,0,13,0,11,0,0,0,2
+Z8551,Personal history of malignant neoplasm of bladder,True,none,0,13,0,11,0,2,0,0
+Z8611,Personal history of tuberculosis,True,none,0,16,0,11,0,3,0,2
+Z9081,Acquired absence of spleen,True,none,0,14,0,11,0,2,0,1
+D689,"Coagulation defect, unspecified",True,CC,0,15,0,10,0,1,0,4
+E1065,Type 1 diabetes mellitus with hyperglycemia,True,none,0,11,0,10,0,1,0,0
+F1020,"Alcohol dependence, uncomplicated",True,none,0,11,0,10,0,0,0,1
+F909,"Attention-deficit hyperactivity disorder, unspecified type",True,none,0,12,0,10,0,1,0,1
+G3183,Neurocognitive disorder with Lewy bodies,True,none,0,10,0,10,0,0,0,0
+H269,Unspecified cataract,True,none,0,14,0,10,0,1,0,3
+H548,"Legal blindness, as defined in USA",True,none,0,19,0,10,0,5,0,4
+I2699,Other pulmonary embolism without acute cor pulmonale,True,MCC,0,13,0,10,0,1,0,2
+I420,Dilated cardiomyopathy,True,CC,0,11,0,10,0,1,0,0
+I712,"Thoracic aortic aneurysm, without rupture",False,none,0,13,0,10,0,2,0,1
+J069,"Acute upper respiratory infection, unspecified",True,none,0,13,0,10,0,0,0,3
+J910,Malignant pleural effusion,True,CC,0,14,0,10,0,1,0,3
+J984,Other disorders of lung,True,none,0,14,0,10,0,1,0,3
+M25551,Pain in right hip,True,none,0,11,0,10,0,0,0,1
+R040,Epistaxis,True,none,0,13,0,10,0,1,0,2
+R079,"Chest pain, unspecified",True,none,0,12,0,10,0,2,0,0
+R110,Nausea,True,none,0,11,0,10,0,0,0,1
+R45851,Suicidal ideations,True,CC,0,11,0,10,0,1,0,0
+R590,Localized enlarged lymph nodes,True,none,0,14,0,10,0,1,0,3
+R7611,Nonspecific reaction to tuberculin skin test without active tuberculosis,True,none,0,10,0,10,0,0,0,0
+Z6825,"Body mass index [BMI] 25.0-25.9, adult",True,none,0,11,0,10,0,1,0,0
+Z6829,"Body mass index [BMI] 29.0-29.9, adult",True,none,0,12,0,10,0,2,0,0
+Z6835,"Body mass index [BMI] 35.0-35.9, adult",True,none,0,11,0,10,0,1,0,0
+Z6838,"Body mass index [BMI] 38.0-38.9, adult",True,none,0,11,0,10,0,1,0,0
+Z8542,Personal history of malignant neoplasm of other parts of uterus,True,none,0,11,0,10,0,1,0,0
+Z8571,Personal history of Hodgkin lymphoma,True,none,0,13,0,10,0,3,0,0
+Z87820,Personal history of traumatic brain injury,True,none,0,11,0,10,0,1,0,0
+Z96642,Presence of left artificial hip joint,True,none,0,13,0,10,0,1,0,2
+B379,"Candidiasis, unspecified",True,none,0,9,0,9,0,0,0,0
+C7801,Secondary malignant neoplasm of right lung,True,CC,0,11,0,9,0,0,0,2
+C8338,"Diffuse large B-cell lymphoma, lymph nodes of multiple sites",True,CC,0,9,0,9,0,0,0,0
+D803,Selective deficiency of immunoglobulin G [IgG] subclasses,True,CC,0,9,0,9,0,0,0,0
+E854,Organ-limited amyloidosis,True,CC,0,11,0,9,0,2,0,0
+E8809,"Other disorders of plasma-protein metabolism, not elsewhere classified",True,none,0,10,0,9,0,0,0,1
+F1290,"Cannabis use, unspecified, uncomplicated",True,none,0,12,0,9,0,0,0,3
+G894,Chronic pain syndrome,True,none,0,9,0,9,0,0,0,0
+H540,"Blindness, both eyes",False,none,0,9,0,9,0,0,0,0
+I428,Other cardiomyopathies,True,CC,0,13,0,9,0,2,0,2
+I69354,Hemiplegia and hemiparesis following cerebral infarction affecting left non-dominant side,True,CC,0,12,0,9,0,1,0,2
+I69398,Other sequelae of cerebral infarction,True,none,0,10,0,9,0,1,0,0
+I872,Venous insufficiency (chronic) (peripheral),True,none,0,14,0,9,0,2,0,3
+J471,Bronchiectasis with (acute) exacerbation,True,CC,0,10,0,9,0,0,0,1
+J9622,Acute and chronic respiratory failure with hypercapnia,True,MCC,0,16,0,9,0,4,0,3
+K3184,Gastroparesis,True,none,0,11,0,9,0,1,0,1
+K5090,"Crohn's disease, unspecified, without complications",True,CC,0,10,0,9,0,0,0,1
+M25561,Pain in right knee,True,none,0,11,0,9,0,1,0,1
+R188,Other ascites,True,CC,0,14,0,9,0,3,0,2
+R7881,Bacteremia,True,CC,0,11,0,9,0,1,0,1
+T3695XA,"Adverse effect of unspecified systemic antibiotic, initial encounter",True,none,0,14,0,9,0,3,0,2
+Z170,Estrogen receptor positive status [ER+],True,none,0,10,0,9,0,0,0,1
+Z6821,"Body mass index [BMI] 21.0-21.9, adult",True,none,0,11,0,9,0,2,0,0
+Z6831,"Body mass index [BMI] 31.0-31.9, adult",True,none,0,11,0,9,0,1,0,1
+Z6834,"Body mass index [BMI] 34.0-34.9, adult",True,none,0,10,0,9,0,1,0,0
+Z6836,"Body mass index [BMI] 36.0-36.9, adult",True,none,0,13,0,9,0,1,0,3
+Z7401,Bed confinement status,True,none,0,13,0,9,0,2,0,2
+Z801,"Family history of malignant neoplasm of trachea, bronchus and lung",True,none,0,12,0,9,0,1,0,2
+Z856,Personal history of leukemia,True,none,0,10,0,9,0,0,0,1
+Z96643,"Presence of artificial hip joint, bilateral",True,none,0,9,0,9,0,0,0,0
+A0472,"Enterocolitis due to Clostridium difficile, not specified as recurrent",True,CC,0,9,0,8,0,0,0,1
+A419,"Sepsis, unspecified organism",True,MCC,0,12,0,8,0,4,0,0
+C50912,Malignant neoplasm of unspecified site of left female breast,True,none,0,9,0,8,0,0,0,1
+C7802,Secondary malignant neoplasm of left lung,True,CC,0,11,0,8,0,0,0,3
+E042,Nontoxic multinodular goiter,True,none,0,11,0,8,0,3,0,0
+E1021,Type 1 diabetes mellitus with diabetic nephropathy,True,none,0,8,0,8,0,0,0,0
+E1040,"Type 1 diabetes mellitus with diabetic neuropathy, unspecified",True,none,0,8,0,8,0,0,0,0
+F0281,"Dementia in other diseases classified elsewhere, unspecified severity, with behavioral disturbance",False,none,0,10,0,8,0,1,0,1
+F10239,"Alcohol dependence with withdrawal, unspecified",True,CC,0,9,0,8,0,1,0,0
+F1123,Opioid dependence with withdrawal,True,CC,0,8,0,8,0,0,0,0
+F39,Unspecified mood [affective] disorder,True,none,0,9,0,8,0,0,0,1
+H8110,"Benign paroxysmal vertigo, unspecified ear",True,none,0,9,0,8,0,0,0,1
+I081,Rheumatic disorders of both mitral and tricuspid valves,True,none,0,13,0,8,0,4,0,1
+I083,"Combined rheumatic disorders of mitral, aortic and tricuspid valves",True,none,0,8,0,8,0,0,0,0
+I160,Hypertensive urgency,True,none,0,11,0,8,0,3,0,0
+I422,Other hypertrophic cardiomyopathy,True,CC,0,8,0,8,0,0,0,0
+I43,Cardiomyopathy in diseases classified elsewhere,True,CC,0,10,0,8,0,1,0,1
+I5043,Acute on chronic combined systolic (congestive) and diastolic (congestive) heart failure,True,MCC,0,9,0,8,0,1,0,0
+I69322,Dysarthria following cerebral infarction,True,none,0,9,0,8,0,0,0,1
+I890,"Lymphedema, not elsewhere classified",True,none,0,9,0,8,0,1,0,0
+K8689,Other specified diseases of pancreas,True,none,0,12,0,8,0,3,0,1
+M25512,Pain in left shoulder,True,none,0,11,0,8,0,3,0,0
+M5416,"Radiculopathy, lumbar region",True,none,0,9,0,8,0,0,0,1
+R1312,"Dysphagia, oropharyngeal phase",True,none,0,14,0,8,0,4,0,2
+R2681,Unsteadiness on feet,True,none,0,9,0,8,0,1,0,0
+R2689,Other abnormalities of gait and mobility,True,none,0,8,0,8,0,0,0,0
+R3129,Other microscopic hematuria,True,none,0,9,0,8,0,0,0,1
+R630,Anorexia,True,none,0,10,0,8,0,1,0,1
+Y838,"Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",True,none,0,9,0,8,0,1,0,0
+Z6837,"Body mass index [BMI] 37.0-37.9, adult",True,none,0,9,0,8,0,1,0,0
+Z7289,Other problems related to lifestyle,True,none,0,9,0,8,0,1,0,0
+Z7951,Long term (current) use of inhaled steroids,True,none,0,10,0,8,0,1,0,1
+Z833,Family history of diabetes mellitus,True,none,0,10,0,8,0,1,0,1
+Z8674,Personal history of sudden cardiac arrest,True,none,0,11,0,8,0,1,0,2
+Z902,Acquired absence of lung [part of],True,none,0,8,0,8,0,0,0,0
+B181,Chronic viral hepatitis B without delta-agent,True,CC,0,10,0,7,0,0,0,3
+B373,Candidiasis of vulva and vagina,False,none,0,8,0,7,0,0,0,1
+C3412,"Malignant neoplasm of upper lobe, left bronchus or lung",True,CC,0,9,0,7,0,2,0,0
+C772,Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes,True,CC,0,7,0,7,0,0,0,0
+D563,Thalassemia minor,True,none,0,10,0,7,0,2,0,1
+D6489,Other specified anemias,True,none,0,9,0,7,0,1,0,1
+D693,Immune thrombocytopenic purpura,True,CC,0,7,0,7,0,0,0,0
+D721,Eosinophilia,False,none,0,8,0,7,0,0,0,1
+D869,"Sarcoidosis, unspecified",True,none,0,7,0,7,0,0,0,0
+E1143,Type 2 diabetes mellitus with diabetic autonomic (poly)neuropathy,True,none,0,8,0,7,0,0,0,1
+E781,Pure hyperglyceridemia,True,none,0,7,0,7,0,0,0,0
+E7849,Other hyperlipidemia,True,none,0,7,0,7,0,0,0,0
+E8352,Hypercalcemia,True,none,0,10,0,7,0,1,0,2
+F259,"Schizoaffective disorder, unspecified",True,none,0,10,0,7,0,3,0,0
+G35,Multiple sclerosis,False,none,0,8,0,7,0,0,0,1
+H9193,"Unspecified hearing loss, bilateral",True,none,0,7,0,7,0,0,0,0
+I493,Ventricular premature depolarization,True,none,0,7,0,7,0,0,0,0
+I495,Sick sinus syndrome,True,none,0,7,0,7,0,0,0,0
+I714,"Abdominal aortic aneurysm, without rupture",False,none,0,9,0,7,0,2,0,0
+I7300,Raynaud's syndrome without gangrene,True,none,0,9,0,7,0,1,0,1
+I81,Portal vein thrombosis,True,MCC,0,9,0,7,0,0,0,2
+J398,Other specified diseases of upper respiratory tract,True,none,0,8,0,7,0,0,0,1
+J84112,Idiopathic pulmonary fibrosis,True,none,0,7,0,7,0,0,0,0
+J8489,Other specified interstitial pulmonary diseases,True,none,0,7,0,7,0,0,0,0
+J9819,Other pulmonary collapse,True,CC,0,8,0,7,0,1,0,0
+K861,Other chronic pancreatitis,True,CC,0,10,0,7,0,1,0,2
+K921,Melena,True,CC,0,12,0,7,0,2,0,3
+L271,Localized skin eruption due to drugs and medicaments taken internally,True,none,0,9,0,7,0,1,0,1
+L409,"Psoriasis, unspecified",True,none,0,9,0,7,0,2,0,0
+M25562,Pain in left knee,True,none,0,7,0,7,0,0,0,0
+M48061,"Spinal stenosis, lumbar region without neurogenic claudication",True,none,0,10,0,7,0,1,0,2
+M5412,"Radiculopathy, cervical region",True,none,0,7,0,7,0,0,0,0
+N2581,Secondary hyperparathyroidism of renal origin,True,CC,0,9,0,7,0,1,0,1
+R1013,Epigastric pain,True,none,0,7,0,7,0,0,0,0
+R159,Full incontinence of feces,True,none,0,11,0,7,0,3,0,1
+R350,Frequency of micturition,True,none,0,11,0,7,0,2,0,2
+R569,Unspecified convulsions,True,none,0,8,0,7,0,1,0,0
+R739,"Hyperglycemia, unspecified",True,none,0,11,0,7,0,3,0,1
+T363X5A,"Adverse effect of macrolides, initial encounter",True,none,0,9,0,7,0,1,0,1
+T402X5A,"Adverse effect of other opioids, initial encounter",True,none,0,7,0,7,0,0,0,0
+T8619,Other complication of kidney transplant,True,CC,0,7,0,7,0,0,0,0
+W19XXXA,"Unspecified fall, initial encounter",True,none,0,10,0,7,0,2,0,1
+Y842,"Radiological procedure and radiotherapy as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",True,none,0,7,0,7,0,0,0,0
+Y848,"Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",True,none,0,11,0,7,0,1,0,3
+Z6830,"Body mass index [BMI] 30.0-30.9, adult",True,none,0,9,0,7,0,0,0,2
+Z6832,"Body mass index [BMI] 32.0-32.9, adult",True,none,0,8,0,7,0,0,0,1
+Z6843,"Body mass index [BMI] 50.0-59.9, adult",True,CC,0,10,0,7,0,1,0,2
+Z7722,Contact with and (suspected) exposure to environmental tobacco smoke (acute) (chronic),True,none,0,8,0,7,0,0,0,1
+Z903,Acquired absence of stomach [part of],True,none,0,8,0,7,0,1,0,0
+Z933,Colostomy status,True,none,0,9,0,7,0,1,0,1
+Z953,Presence of xenogenic heart valve,True,none,0,11,0,7,0,2,0,2
+Z95828,Presence of other vascular implants and grafts,True,none,0,8,0,7,0,0,0,1
+Z981,Arthrodesis status,True,none,0,10,0,7,0,0,0,3
+B20,Human immunodeficiency virus [HIV] disease,True,CC,0,6,0,6,0,0,0,0
+C3431,"Malignant neoplasm of lower lobe, right bronchus or lung",True,CC,0,9,0,6,0,1,0,2
+C773,Secondary and unspecified malignant neoplasm of axilla and upper limb lymph nodes,True,CC,0,6,0,6,0,0,0,0
+C782,Secondary malignant neoplasm of pleura,True,CC,0,8,0,6,0,0,0,2
+D510,Vitamin B12 deficiency anemia due to intrinsic factor deficiency,True,none,0,7,0,6,0,0,0,1
+D519,"Vitamin B12 deficiency anemia, unspecified",True,none,0,8,0,6,0,0,0,2
+D6832,Hemorrhagic disorder due to extrinsic circulating anticoagulants,True,CC,0,7,0,6,0,1,0,0
+D702,Other drug-induced agranulocytosis,True,none,0,6,0,6,0,0,0,0
+E662,Morbid (severe) obesity with alveolar hypoventilation,True,CC,0,8,0,6,0,0,0,2
+E8351,Hypocalcemia,True,none,0,7,0,6,0,1,0,0
+E878,"Other disorders of electrolyte and fluid balance, not elsewhere classified",True,none,0,9,0,6,0,0,0,3
+F0391,"Unspecified dementia, unspecified severity, with behavioral disturbance",False,none,0,6,0,6,0,0,0,0
+F200,Paranoid schizophrenia,True,CC,0,7,0,6,0,0,0,1
+G250,Essential tremor,True,none,0,6,0,6,0,0,0,0
+G620,Drug-induced polyneuropathy,True,none,0,8,0,6,0,2,0,0
+I2782,Chronic pulmonary embolism,True,CC,0,6,0,6,0,0,0,0
+I319,"Disease of pericardium, unspecified",True,CC,0,6,0,6,0,0,0,0
+I351,Nonrheumatic aortic (valve) insufficiency,True,none,0,10,0,6,0,2,0,2
+I491,Atrial premature depolarization,True,none,0,6,0,6,0,0,0,0
+I69320,Aphasia following cerebral infarction,True,none,0,8,0,6,0,0,0,2
+I8510,Secondary esophageal varices without bleeding,True,CC,0,11,0,6,0,4,0,1
+I952,Hypotension due to drugs,True,none,0,8,0,6,0,1,0,1
+J129,"Viral pneumonia, unspecified",True,MCC,24,7,18,6,4,0,2,1
+J302,Other seasonal allergic rhinitis,True,none,0,7,0,6,0,1,0,0
+K259,"Gastric ulcer, unspecified as acute or chronic, without hemorrhage or perforation",True,none,0,6,0,6,0,0,0,0
+K5289,Other specified noninfective gastroenteritis and colitis,True,none,0,6,0,6,0,0,0,0
+K5903,Drug induced constipation,True,none,0,6,0,6,0,0,0,0
+K7290,"Hepatic failure, unspecified without coma",True,none,0,9,0,6,0,3,0,0
+L4050,"Arthropathic psoriasis, unspecified",True,none,0,7,0,6,0,1,0,0
+L821,Other seborrheic keratosis,True,none,0,6,0,6,0,0,0,0
+M170,Bilateral primary osteoarthritis of knee,True,none,0,7,0,6,0,0,0,1
+M25511,Pain in right shoulder,True,none,0,9,0,6,0,1,0,2
+M3500,"Sjogren syndrome, unspecified",True,none,0,8,0,6,0,1,0,1
+M47892,"Other spondylosis, cervical region",True,none,0,8,0,6,0,2,0,0
+M479,"Spondylosis, unspecified",True,none,0,6,0,6,0,0,0,0
+M4806,"Spinal stenosis, lumbar region",False,none,0,8,0,6,0,1,0,1
+M5430,"Sciatica, unspecified side",True,none,0,6,0,6,0,0,0,0
+M6282,Rhabdomyolysis,True,CC,0,9,0,6,0,0,0,3
+M940,Chondrocostal junction syndrome [Tietze],True,none,0,7,0,6,0,1,0,0
+R066,Hiccough,True,none,0,6,0,6,0,0,0,0
+R195,Other fecal abnormalities,True,none,0,6,0,6,0,0,0,0
+R269,Unspecified abnormalities of gait and mobility,True,none,0,10,0,6,0,2,0,2
+T360X5A,"Adverse effect of penicillins, initial encounter",True,none,0,6,0,6,0,0,0,0
+T451X5S,"Adverse effect of antineoplastic and immunosuppressive drugs, sequela",True,none,0,6,0,6,0,0,0,0
+T8649,Other complications of liver transplant,True,CC,0,6,0,6,0,0,0,0
+Z09,Encounter for follow-up examination after completed treatment for conditions other than malignant neoplasm,True,none,0,6,0,6,0,0,0,0
+Z45018,Encounter for adjustment and management of other part of cardiac pacemaker,True,none,0,7,0,6,0,1,0,0
+Z6824,"Body mass index [BMI] 24.0-24.9, adult",True,none,0,7,0,6,0,0,0,1
+Z7682,Awaiting organ transplant status,True,none,0,7,0,6,0,0,0,1
+Z79891,Long term (current) use of opiate analgesic,True,none,0,8,0,6,0,0,0,2
+Z8042,Family history of malignant neoplasm of prostate,True,none,0,6,0,6,0,0,0,0
+Z8505,Personal history of malignant neoplasm of liver,True,none,0,8,0,6,0,1,0,1
+Z930,Tracheostomy status,True,none,0,10,0,6,0,0,0,4
+Z9481,Bone marrow transplant status,True,CC,0,6,0,6,0,0,0,0
+Z9483,Pancreas transplant status,True,CC,0,6,0,6,0,0,0,0
+Z9889,Other specified postprocedural states,False,none,0,6,0,6,0,0,0,0
+B349,"Viral infection, unspecified",True,none,0,7,0,5,0,0,0,2
+C259,"Malignant neoplasm of pancreas, unspecified",True,CC,0,7,0,5,0,1,0,1
+C3432,"Malignant neoplasm of lower lobe, left bronchus or lung",True,CC,0,5,0,5,0,0,0,0
+C781,Secondary malignant neoplasm of mediastinum,True,CC,0,8,0,5,0,2,0,1
+C799,Secondary malignant neoplasm of unspecified site,True,CC,0,6,0,5,0,1,0,0
+C801,"Malignant (primary) neoplasm, unspecified",True,none,0,6,0,5,0,1,0,0
+C8330,"Diffuse large B-cell lymphoma, unspecified site",True,CC,0,6,0,5,0,1,0,0
+C9001,Multiple myeloma in remission,True,CC,0,7,0,5,0,0,0,2
+C91Z0,Other lymphoid leukemia not having achieved remission,True,CC,0,5,0,5,0,0,0,0
+C9202,"Acute myeloblastic leukemia, in relapse",True,CC,0,9,0,5,0,2,0,2
+D573,Sickle-cell trait,True,none,0,7,0,5,0,0,0,2
+D688,Other specified coagulation defects,True,CC,0,5,0,5,0,0,0,0
+D839,"Common variable immunodeficiency, unspecified",True,CC,0,6,0,5,0,1,0,0
+E0500,Thyrotoxicosis with diffuse goiter without thyrotoxic crisis or storm,True,none,0,5,0,5,0,0,0,0
+E1043,Type 1 diabetes mellitus with diabetic autonomic (poly)neuropathy,True,none,0,5,0,5,0,0,0,0
+E162,"Hypoglycemia, unspecified",True,none,0,6,0,5,0,1,0,0
+E230,Hypopituitarism,True,CC,0,6,0,5,0,0,0,1
+E806,Other disorders of bilirubin metabolism,True,none,0,7,0,5,0,1,0,1
+E869,"Volume depletion, unspecified",True,none,0,6,0,5,0,1,0,0
+E8779,Other fluid overload,True,none,0,5,0,5,0,0,0,0
+F1110,"Opioid abuse, uncomplicated",True,none,0,8,0,5,0,2,0,1
+F17290,"Nicotine dependence, other tobacco product, uncomplicated",True,none,0,7,0,5,0,1,0,1
+F410,Panic disorder [episodic paroxysmal anxiety],True,none,0,9,0,5,0,3,0,1
+F4321,Adjustment disorder with depressed mood,True,none,0,6,0,5,0,1,0,0
+G8220,"Paraplegia, unspecified",True,CC,0,5,0,5,0,0,0,0
+G8250,"Quadriplegia, unspecified",True,MCC,0,5,0,5,0,0,0,0
+H4010X0,"Unspecified open-angle glaucoma, stage unspecified",True,none,0,5,0,5,0,0,0,0
+H5441,"Blindness, right eye, normal vision left eye",False,none,0,6,0,5,0,1,0,0
+I161,Hypertensive emergency,True,CC,0,5,0,5,0,0,0,0
+I270,Primary pulmonary hypertension,True,CC,0,5,0,5,0,0,0,0
+I341,Nonrheumatic mitral (valve) prolapse,True,none,0,6,0,5,0,0,0,1
+I481,Persistent atrial fibrillation,False,none,0,5,0,5,0,0,0,0
+I5020,Unspecified systolic (congestive) heart failure,True,CC,0,6,0,5,0,1,0,0
+I5021,Acute systolic (congestive) heart failure,True,MCC,0,7,0,5,0,1,0,1
+I513,"Intracardiac thrombosis, not elsewhere classified",True,none,0,5,0,5,0,0,0,0
+I9589,Other hypotension,True,none,0,5,0,5,0,0,0,0
+J208,Acute bronchitis due to other specified organisms,True,none,0,6,0,5,0,1,0,0
+J219,"Acute bronchiolitis, unspecified",True,CC,0,5,0,5,0,0,0,0
+J3489,Other specified disorders of nose and nasal sinuses,True,none,0,7,0,5,0,0,0,2
+K208,Other esophagitis,False,none,0,5,0,5,0,0,0,0
+K209,"Esophagitis, unspecified",False,none,0,7,0,5,0,1,0,1
+K5730,Diverticulosis of large intestine without perforation or abscess without bleeding,True,none,0,6,0,5,0,0,0,1
+K5790,"Diverticulosis of intestine, part unspecified, without perforation or abscess without bleeding",True,none,0,8,0,5,0,1,0,2
+K648,Other hemorrhoids,True,none,0,5,0,5,0,0,0,0
+K761,Chronic passive congestion of liver,True,none,0,8,0,5,0,1,0,2
+L89150,"Pressure ulcer of sacral region, unstageable",True,none,0,6,0,5,0,1,0,0
+L982,Febrile neutrophilic dermatosis [Sweet],True,none,0,5,0,5,0,0,0,0
+M064,Inflammatory polyarthropathy,True,none,0,5,0,5,0,0,0,0
+M179,"Osteoarthritis of knee, unspecified",True,none,0,6,0,5,0,0,0,1
+M3214,Glomerular disease in systemic lupus erythematosus,True,none,0,6,0,5,0,1,0,0
+M329,"Systemic lupus erythematosus, unspecified",True,none,0,6,0,5,0,1,0,0
+M419,"Scoliosis, unspecified",True,none,0,6,0,5,0,0,0,1
+M791,Myalgia,False,none,0,5,0,5,0,0,0,0
+N138,Other obstructive and reflux uropathy,True,CC,0,5,0,5,0,0,0,0
+N200,Calculus of kidney,True,none,0,6,0,5,0,1,0,0
+N281,"Cyst of kidney, acquired",True,none,0,5,0,5,0,0,0,0
+N3090,"Cystitis, unspecified without hematuria",True,none,0,5,0,5,0,0,0,0
+Q211,Atrial septal defect,False,none,0,5,0,5,0,0,0,0
+R011,"Cardiac murmur, unspecified",True,none,0,6,0,5,0,1,0,0
+R05,Cough,False,none,0,7,0,5,0,0,0,2
+R0600,"Dyspnea, unspecified",True,none,0,9,0,5,0,2,0,2
+R1011,Right upper quadrant pain,True,none,0,5,0,5,0,0,0,0
+R310,Gross hematuria,True,none,0,5,0,5,0,0,0,0
+R330,Drug induced retention of urine,True,none,0,5,0,5,0,0,0,0
+R4182,"Altered mental status, unspecified",True,none,0,9,0,5,0,2,0,2
+R4189,Other symptoms and signs involving cognitive functions and awareness,True,none,0,5,0,5,0,0,0,0
+R451,Restlessness and agitation,True,none,0,7,0,5,0,2,0,0
+R509,"Fever, unspecified",True,none,0,8,0,5,0,0,0,3
+R5381,Other malaise,True,none,0,8,0,5,0,2,0,1
+R591,Generalized enlarged lymph nodes,True,none,0,8,0,5,0,1,0,2
+R9431,Abnormal electrocardiogram [ECG] [EKG],True,none,0,6,0,5,0,1,0,0
+T17590A,"Other foreign object in bronchus causing asphyxiation, initial encounter",True,CC,0,5,0,5,0,0,0,0
+T17990A,"Other foreign object in respiratory tract, part unspecified in causing asphyxiation, initial encounter",True,none,0,7,0,5,0,1,0,1
+W19XXXD,"Unspecified fall, subsequent encounter",True,none,0,6,0,5,0,0,0,1
+Y92002,Bathroom of unspecified non-institutional (private) residence as the place of occurrence of the external cause,True,none,0,5,0,5,0,0,0,0
+Y92018,Other place in single-family (private) house as the place of occurrence of the external cause,True,none,0,5,0,5,0,0,0,0
+Z6833,"Body mass index [BMI] 33.0-33.9, adult",True,none,0,6,0,5,0,1,0,0
+Z77090,Contact with and (suspected) exposure to asbestos,True,none,0,6,0,5,0,1,0,0
+Z803,Family history of malignant neoplasm of breast,True,none,0,7,0,5,0,0,0,2
+Z85028,Personal history of other malignant neoplasm of stomach,True,none,0,6,0,5,0,1,0,0
+Z85048,"Personal history of other malignant neoplasm of rectum, rectosigmoid junction, and anus",True,none,0,7,0,5,0,1,0,1
+Z85818,"Personal history of malignant neoplasm of other sites of lip, oral cavity, and pharynx",True,none,0,5,0,5,0,0,0,0
+Z8589,Personal history of malignant neoplasm of other organs and systems,True,none,0,6,0,5,0,1,0,0
+Z87310,Personal history of (healed) osteoporosis fracture,True,none,0,7,0,5,0,2,0,0
+Z9012,Acquired absence of left breast and nipple,True,none,0,5,0,5,0,0,0,0
+Z947,Corneal transplant status,True,none,0,7,0,5,0,1,0,1
+Z95818,Presence of other cardiac implants and grafts,True,none,0,5,0,5,0,0,0,0
+Z95820,Peripheral vascular angioplasty status with implants and grafts,True,none,0,5,0,5,0,0,0,0
+Z9641,Presence of insulin pump (external) (internal),True,none,0,5,0,5,0,0,0,0
+Z98890,Other specified postprocedural states,True,none,0,5,0,5,0,0,0,0
+A310,Pulmonary mycobacterial infection,True,CC,0,5,0,4,0,1,0,0
+B029,Zoster without complications,True,none,0,4,0,4,0,0,0,0
+B258,Other cytomegaloviral diseases,True,CC,0,5,0,4,0,1,0,0
+B441,Other pulmonary aspergillosis,True,CC,0,5,0,4,0,0,0,1
+B961,Klebsiella pneumoniae [K. pneumoniae] as the cause of diseases classified elsewhere,True,none,0,6,0,4,0,2,0,0
+C220,Liver cell carcinoma,True,CC,0,4,0,4,0,0,0,0
+C221,Intrahepatic bile duct carcinoma,True,CC,0,4,0,4,0,0,0,0
+C3401,Malignant neoplasm of right main bronchus,True,CC,0,5,0,4,0,0,0,1
+C3492,Malignant neoplasm of unspecified part of left bronchus or lung,True,CC,0,4,0,4,0,0,0,0
+C50911,Malignant neoplasm of unspecified site of right female breast,True,none,0,4,0,4,0,0,0,0
+D45,Polycythemia vera,True,none,0,5,0,4,0,0,0,1
+D550,Anemia due to glucose-6-phosphate dehydrogenase [G6PD] deficiency,True,none,0,5,0,4,0,0,0,1
+D6851,Activated protein C resistance,True,CC,0,6,0,4,0,2,0,0
+D735,Infarction of spleen,True,none,0,4,0,4,0,0,0,0
+D751,Secondary polycythemia,True,none,0,5,0,4,0,0,0,1
+D8689,Sarcoidosis of other sites,True,none,0,5,0,4,0,1,0,0
+E1042,Type 1 diabetes mellitus with diabetic polyneuropathy,True,none,0,4,0,4,0,0,0,0
+E663,Overweight,True,none,0,4,0,4,0,0,0,0
+E782,Mixed hyperlipidemia,True,none,0,6,0,4,0,1,0,1
+E874,Mixed disorder of acid-base balance,True,CC,0,6,0,4,0,2,0,0
+E8801,Alpha-1-antitrypsin deficiency,True,none,0,4,0,4,0,0,0,0
+F1190,"Opioid use, unspecified, uncomplicated",True,none,0,4,0,4,0,0,0,0
+F1490,"Cocaine use, unspecified, uncomplicated",True,none,0,4,0,4,0,0,0,0
+F1910,"Other psychoactive substance abuse, uncomplicated",True,none,0,5,0,4,0,0,0,1
+G2401,Drug induced subacute dyskinesia,True,none,0,4,0,4,0,0,0,0
+G510,Bell's palsy,True,none,0,5,0,4,0,1,0,0
+G7000,Myasthenia gravis without (acute) exacerbation,True,none,0,5,0,4,0,0,0,1
+G909,"Disorder of the autonomic nervous system, unspecified",True,none,0,5,0,4,0,1,0,0
+G9349,Other encephalopathy,True,CC,0,5,0,4,0,1,0,0
+H04129,Dry eye syndrome of unspecified lacrimal gland,True,none,0,4,0,4,0,0,0,0
+H538,Other visual disturbances,True,none,0,4,0,4,0,0,0,0
+H905,Unspecified sensorineural hearing loss,True,none,0,5,0,4,0,1,0,0
+I440,"Atrioventricular block, first degree",True,none,0,6,0,4,0,2,0,0
+I441,"Atrioventricular block, second degree",True,none,0,4,0,4,0,0,0,0
+I442,"Atrioventricular block, complete",True,CC,0,4,0,4,0,0,0,0
+I517,Cardiomegaly,True,none,0,5,0,4,0,1,0,0
+I6529,Occlusion and stenosis of unspecified carotid artery,True,none,0,5,0,4,0,1,0,0
+I69391,Dysphagia following cerebral infarction,True,none,0,5,0,4,0,1,0,0
+I776,"Arteritis, unspecified",True,none,0,4,0,4,0,0,0,0
+I82411,Acute embolism and thrombosis of right femoral vein,True,CC,0,4,0,4,0,0,0,0
+I82432,Acute embolism and thrombosis of left popliteal vein,True,CC,0,4,0,4,0,0,0,0
+J13,Pneumonia due to Streptococcus pneumoniae,True,MCC,16,5,12,4,1,0,3,1
+J42,Unspecified chronic bronchitis,True,none,0,6,0,4,0,0,0,2
+J84116,Cryptogenic organizing pneumonia,True,CC,0,6,0,4,0,1,0,1
+J869,Pyothorax without fistula,True,MCC,0,5,0,4,0,0,0,1
+K120,Recurrent oral aphthae,True,none,0,4,0,4,0,0,0,0
+K279,"Peptic ulcer, site unspecified, unspecified as acute or chronic, without hemorrhage or perforation",True,none,0,4,0,4,0,0,0,0
+K3189,Other diseases of stomach and duodenum,True,none,0,6,0,4,0,2,0,0
+K5190,"Ulcerative colitis, unspecified, without complications",True,CC,0,5,0,4,0,0,0,1
+K551,Chronic vascular disorders of intestine,True,CC,0,4,0,4,0,0,0,0
+K567,"Ileus, unspecified",True,CC,0,4,0,4,0,0,0,0
+K6289,Other specified diseases of anus and rectum,True,none,0,4,0,4,0,0,0,0
+K644,Residual hemorrhoidal skin tags,True,none,0,5,0,4,0,1,0,0
+K649,Unspecified hemorrhoids,True,none,0,5,0,4,0,1,0,0
+K7031,Alcoholic cirrhosis of liver with ascites,True,none,0,6,0,4,0,1,0,1
+K7200,Acute and subacute hepatic failure without coma,True,MCC,0,5,0,4,0,1,0,0
+K7681,Hepatopulmonary syndrome,True,none,0,4,0,4,0,0,0,0
+K7689,Other specified diseases of liver,True,none,0,4,0,4,0,0,0,0
+K8020,Calculus of gallbladder without cholecystitis without obstruction,True,none,0,4,0,4,0,0,0,0
+K900,Celiac disease,True,none,0,6,0,4,0,0,0,2
+K9423,Gastrostomy malfunction,True,CC,0,4,0,4,0,0,0,0
+L03115,Cellulitis of right lower limb,True,CC,0,5,0,4,0,0,0,1
+L03116,Cellulitis of left lower limb,True,CC,0,6,0,4,0,1,0,1
+L299,"Pruritus, unspecified",True,none,0,5,0,4,0,0,0,1
+L308,Other specified dermatitis,True,none,0,4,0,4,0,0,0,0
+M0600,"Rheumatoid arthritis without rheumatoid factor, unspecified site",True,none,0,5,0,4,0,1,0,0
+M1120,"Other chondrocalcinosis, unspecified site",True,none,0,5,0,4,0,0,0,1
+M25519,Pain in unspecified shoulder,True,none,0,5,0,4,0,1,0,0
+M25532,Pain in left wrist,True,none,0,4,0,4,0,0,0,0
+M4802,"Spinal stenosis, cervical region",True,none,0,5,0,4,0,0,0,1
+M4854XA,"Collapsed vertebra, not elsewhere classified, thoracic region, initial encounter for fracture",True,CC,0,4,0,4,0,0,0,0
+M5116,"Intervertebral disc disorders with radiculopathy, lumbar region",True,none,0,4,0,4,0,0,0,0
+M818,Other osteoporosis without current pathological fracture,True,none,0,4,0,4,0,0,0,0
+M8448XA,"Pathological fracture, other site, initial encounter for fracture",True,CC,0,7,0,4,0,1,0,2
+N3281,Overactive bladder,True,none,0,7,0,4,0,0,0,3
+N393,Stress incontinence (female) (male),True,none,0,4,0,4,0,0,0,0
+N39498,Other specified urinary incontinence,True,none,0,6,0,4,0,2,0,0
+N529,"Male erectile dysfunction, unspecified",True,none,0,5,0,4,0,1,0,0
+Q796,Ehlers-Danlos syndromes,False,none,0,4,0,4,0,0,0,0
+R0603,Acute respiratory distress,True,none,0,6,0,4,0,0,0,2
+R1032,Left lower quadrant pain,True,none,0,4,0,4,0,0,0,0
+R296,Repeated falls,True,none,0,5,0,4,0,0,0,1
+R4181,Age-related cognitive decline,True,none,0,4,0,4,0,0,0,0
+R419,Unspecified symptoms and signs involving cognitive functions and awareness,True,none,0,4,0,4,0,0,0,0
+R945,Abnormal results of liver function studies,True,none,0,5,0,4,0,0,0,1
+T40605A,"Adverse effect of unspecified narcotics, initial encounter",True,none,0,5,0,4,0,1,0,0
+T451X5D,"Adverse effect of antineoplastic and immunosuppressive drugs, subsequent encounter",True,none,0,5,0,4,0,1,0,0
+T502X5A,"Adverse effect of carbonic-anhydrase inhibitors, benzothiadiazides and other diuretics, initial encounter",True,none,0,6,0,4,0,1,0,1
+T8611,Kidney transplant rejection,True,CC,0,5,0,4,0,0,0,1
+W1839XA,"Other fall on same level, initial encounter",True,none,0,6,0,4,0,1,0,1
+Y92129,Unspecified place in nursing home as the place of occurrence of the external cause,True,none,0,6,0,4,0,1,0,1
+Z22322,Carrier or suspected carrier of Methicillin resistant Staphylococcus aureus,True,none,0,5,0,4,0,0,0,1
+Z5329,Procedure and treatment not carried out because of patient's decision for other reasons,True,none,0,5,0,4,0,0,0,1
+Z6823,"Body mass index [BMI] 23.0-23.9, adult",True,none,0,4,0,4,0,0,0,0
+Z6827,"Body mass index [BMI] 27.0-27.9, adult",True,none,0,7,0,4,0,1,0,2
+Z6828,"Body mass index [BMI] 28.0-28.9, adult",True,none,0,6,0,4,0,1,0,1
+Z6844,"Body mass index [BMI] 60.0-69.9, adult",True,CC,0,4,0,4,0,0,0,0
+Z808,Family history of malignant neoplasm of other organs or systems,True,none,0,5,0,4,0,0,0,1
+Z8541,Personal history of malignant neoplasm of cervix uteri,True,none,0,4,0,4,0,0,0,0
+Z8679,Personal history of other diseases of the circulatory system,True,none,0,4,0,4,0,0,0,0
+Z888,"Allergy status to other drugs, medicaments and biological substances",True,none,0,4,0,4,0,0,0,0
+Z89421,Acquired absence of other right toe(s),True,none,0,4,0,4,0,0,0,0
+Z932,Ileostomy status,True,none,0,4,0,4,0,0,0,0
+Z96649,Presence of unspecified artificial hip joint,True,none,0,4,0,4,0,0,0,0
+Z982,Presence of cerebrospinal fluid drainage device,True,none,0,4,0,4,0,0,0,0
+A0471,"Enterocolitis due to Clostridium difficile, recurrent",True,CC,0,6,0,3,0,2,0,1
+B002,Herpesviral gingivostomatitis and pharyngotonsillitis,True,CC,0,3,0,3,0,0,0,0
+B372,Candidiasis of skin and nail,True,none,0,3,0,3,0,0,0,0
+B3749,Other urogenital candidiasis,True,CC,0,3,0,3,0,0,0,0
+B965,Pseudomonas (aeruginosa) (mallei) (pseudomallei) as the cause of diseases classified elsewhere,True,none,0,4,0,3,0,1,0,0
+C679,"Malignant neoplasm of bladder, unspecified",True,none,0,4,0,3,0,0,0,1
+C689,"Malignant neoplasm of urinary organ, unspecified",True,CC,0,4,0,3,0,0,0,1
+C786,Secondary malignant neoplasm of retroperitoneum and peritoneum,True,CC,0,5,0,3,0,0,0,2
+C7971,Secondary malignant neoplasm of right adrenal gland,True,CC,0,3,0,3,0,0,0,0
+C7989,Secondary malignant neoplasm of other specified sites,True,CC,0,5,0,3,0,0,0,2
+C7A8,Other malignant neuroendocrine tumors,True,CC,0,3,0,3,0,0,0,0
+C8310,"Mantle cell lymphoma, unspecified site",True,CC,0,5,0,3,0,0,0,2
+C8339,"Diffuse large B-cell lymphoma, extranodal and solid organ sites",False,none,0,5,0,3,0,1,0,1
+C880,Waldenstrom macroglobulinemia,False,none,0,3,0,3,0,0,0,0
+C9210,"Chronic myeloid leukemia, BCR/ABL-positive, not having achieved remission",True,CC,0,3,0,3,0,0,0,0
+D352,Benign neoplasm of pituitary gland,True,none,0,3,0,3,0,0,0,0
+D508,Other iron deficiency anemias,True,none,0,3,0,3,0,0,0,0
+D561,Beta thalassemia,True,none,0,3,0,3,0,0,0,0
+D569,"Thalassemia, unspecified",True,none,0,3,0,3,0,0,0,0
+D594,Other nonautoimmune hemolytic anemias,True,CC,0,3,0,3,0,0,0,0
+D6101,Constitutional (pure) red blood cell aplasia,True,CC,0,3,0,3,0,0,0,0
+D6861,Antiphospholipid syndrome,True,CC,0,6,0,3,0,2,0,1
+D7581,Myelofibrosis,True,CC,0,4,0,3,0,1,0,0
+D7589,Other specified diseases of blood and blood-forming organs,True,none,0,3,0,3,0,0,0,0
+E0590,"Thyrotoxicosis, unspecified without thyrotoxic crisis or storm",True,none,0,4,0,3,0,1,0,0
+E1010,Type 1 diabetes mellitus with ketoacidosis without coma,True,MCC,0,3,0,3,0,0,0,0
+E113599,"Type 2 diabetes mellitus with proliferative diabetic retinopathy without macular edema, unspecified eye",True,none,0,3,0,3,0,0,0,0
+E1310,Other specified diabetes mellitus with ketoacidosis without coma,True,MCC,0,3,0,3,0,0,0,0
+E209,"Hypoparathyroidism, unspecified",True,none,0,3,0,3,0,0,0,0
+E739,"Lactose intolerance, unspecified",True,none,0,5,0,3,0,2,0,0
+E83119,"Hemochromatosis, unspecified",True,none,0,3,0,3,0,0,0,0
+F1011,"Alcohol abuse, in remission",True,none,0,4,0,3,0,0,0,1
+F10129,"Alcohol abuse with intoxication, unspecified",True,none,0,4,0,3,0,0,0,1
+F411,Generalized anxiety disorder,True,none,0,5,0,3,0,1,0,1
+G253,Myoclonus,True,none,0,4,0,3,0,1,0,0
+G40109,"Localization-related (focal) (partial) symptomatic epilepsy and epileptic syndromes with simple partial seizures, not intractable, without status epilepticus",True,CC,0,4,0,3,0,1,0,0
+G40209,"Localization-related (focal) (partial) symptomatic epilepsy and epileptic syndromes with complex partial seizures, not intractable, without status epilepticus",True,CC,0,4,0,3,0,1,0,0
+G44209,"Tension-type headache, unspecified, not intractable",True,none,0,4,0,3,0,1,0,0
+G47419,Narcolepsy without cataplexy,True,none,0,3,0,3,0,0,0,0
+G936,Cerebral edema,True,MCC,0,4,0,3,0,0,0,1
+G9389,Other specified disorders of brain,True,none,0,3,0,3,0,0,0,0
+H04123,Dry eye syndrome of bilateral lacrimal glands,True,none,0,3,0,3,0,0,0,0
+H109,Unspecified conjunctivitis,True,none,0,3,0,3,0,0,0,0
+H5442,"Blindness, left eye, normal vision right eye",False,none,0,3,0,3,0,0,0,0
+H5461,"Unqualified visual loss, right eye, normal vision left eye",True,none,0,3,0,3,0,0,0,0
+H547,Unspecified visual loss,True,none,0,3,0,3,0,0,0,0
+H579,Unspecified disorder of eye and adnexa,True,none,0,3,0,3,0,0,0,0
+I25118,Atherosclerotic heart disease of native coronary artery with other forms of angina pectoris,True,none,0,3,0,3,0,0,0,0
+I25119,Atherosclerotic heart disease of native coronary artery with unspecified angina pectoris,True,none,0,4,0,3,0,1,0,0
+I2722,Pulmonary hypertension due to left heart disease,True,none,0,3,0,3,0,0,0,0
+I352,Nonrheumatic aortic (valve) stenosis with insufficiency,True,none,0,4,0,3,0,1,0,0
+I421,Obstructive hypertrophic cardiomyopathy,True,CC,0,3,0,3,0,0,0,0
+I426,Alcoholic cardiomyopathy,True,CC,0,3,0,3,0,0,0,0
+I5042,Chronic combined systolic (congestive) and diastolic (congestive) heart failure,True,CC,0,8,0,3,0,4,0,1
+I6521,Occlusion and stenosis of right carotid artery,True,none,0,4,0,3,0,0,0,1
+I671,"Cerebral aneurysm, nonruptured",True,none,0,3,0,3,0,0,0,0
+I69392,Facial weakness following cerebral infarction,True,none,0,3,0,3,0,0,0,0
+I701,Atherosclerosis of renal artery,True,none,0,5,0,3,0,1,0,1
+I77810,Thoracic aortic ectasia,True,none,0,3,0,3,0,0,0,0
+I953,Hypotension of hemodialysis,True,none,0,4,0,3,0,0,0,1
+J111,Influenza due to unidentified influenza virus with other respiratory manifestations,True,none,0,3,0,3,0,0,0,0
+J209,"Acute bronchitis, unspecified",True,none,0,4,0,3,0,0,0,1
+J310,Chronic rhinitis,True,none,0,4,0,3,0,1,0,0
+J383,Other diseases of vocal cords,True,none,0,3,0,3,0,0,0,0
+J40,"Bronchitis, not specified as acute or chronic",True,none,0,3,0,3,0,0,0,0
+J4520,"Mild intermittent asthma, uncomplicated",True,none,0,5,0,3,0,1,0,1
+J4541,Moderate persistent asthma with (acute) exacerbation,True,CC,0,3,0,3,0,0,0,0
+J9692,"Respiratory failure, unspecified with hypercapnia",True,MCC,0,4,0,3,0,0,0,1
+J9801,Acute bronchospasm,True,none,0,3,0,3,0,0,0,0
+K210,Gastro-esophageal reflux disease with esophagitis,False,none,0,4,0,3,0,0,0,1
+K222,Esophageal obstruction,True,none,0,3,0,3,0,0,0,0
+K317,Polyp of stomach and duodenum,True,none,0,3,0,3,0,0,0,0
+K5901,Slow transit constipation,True,none,0,3,0,3,0,0,0,0
+K602,"Anal fissure, unspecified",True,none,0,3,0,3,0,0,0,0
+K635,Polyp of colon,True,none,0,4,0,3,0,1,0,0
+K709,"Alcoholic liver disease, unspecified",True,none,0,3,0,3,0,0,0,0
+K743,Primary biliary cirrhosis,True,none,0,3,0,3,0,0,0,0
+K8681,Exocrine pancreatic insufficiency,True,none,0,4,0,3,0,0,0,1
+K909,"Intestinal malabsorption, unspecified",True,CC,0,3,0,3,0,0,0,0
+K920,Hematemesis,True,CC,0,3,0,3,0,0,0,0
+L439,"Lichen planus, unspecified",True,none,0,3,0,3,0,0,0,0
+L539,"Erythematous condition, unspecified",True,none,0,4,0,3,0,0,0,1
+L89153,"Pressure ulcer of sacral region, stage 3",True,MCC,0,4,0,3,0,1,0,0
+L97519,Non-pressure chronic ulcer of other part of right foot with unspecified severity,True,none,0,4,0,3,0,1,0,0
+L97919,Non-pressure chronic ulcer of unspecified part of right lower leg with unspecified severity,True,CC,0,4,0,3,0,0,0,1
+L97929,Non-pressure chronic ulcer of unspecified part of left lower leg with unspecified severity,True,CC,0,4,0,3,0,0,0,1
+L989,"Disorder of the skin and subcutaneous tissue, unspecified",True,none,0,6,0,3,0,0,0,3
+M160,Bilateral primary osteoarthritis of hip,True,none,0,3,0,3,0,0,0,0
+M1711,"Unilateral primary osteoarthritis, right knee",True,none,0,6,0,3,0,1,0,2
+M25462,"Effusion, left knee",True,none,0,3,0,3,0,0,0,0
+M2550,Pain in unspecified joint,True,none,0,3,0,3,0,0,0,0
+M25552,Pain in left hip,True,none,0,4,0,3,0,0,0,1
+M25571,Pain in right ankle and joints of right foot,True,none,0,3,0,3,0,0,0,0
+M25572,Pain in left ankle and joints of left foot,True,none,0,3,0,3,0,0,0,0
+M459,Ankylosing spondylitis of unspecified sites in spine,True,none,0,3,0,3,0,0,0,0
+M4712,"Other spondylosis with myelopathy, cervical region",True,CC,0,3,0,3,0,0,0,0
+M5106,"Intervertebral disc disorders with myelopathy, lumbar region",True,CC,0,4,0,3,0,1,0,0
+M5432,"Sciatica, left side",True,none,0,3,0,3,0,0,0,0
+M5440,"Lumbago with sciatica, unspecified side",True,none,0,3,0,3,0,0,0,0
+M62830,Muscle spasm of back,True,none,0,3,0,3,0,0,0,0
+M792,"Neuralgia and neuritis, unspecified",True,none,0,3,0,3,0,0,0,0
+M79601,Pain in right arm,True,none,0,3,0,3,0,0,0,0
+M79671,Pain in right foot,True,none,0,3,0,3,0,0,0,0
+M79672,Pain in left foot,True,none,0,3,0,3,0,0,0,0
+M8458XA,"Pathological fracture in neoplastic disease, other specified site, initial encounter for fracture",True,CC,0,3,0,3,0,0,0,0
+N08,Glomerular disorders in diseases classified elsewhere,True,none,0,3,0,3,0,0,0,0
+N1330,Unspecified hydronephrosis,True,CC,0,4,0,3,0,1,0,0
+N141,"Nephropathy induced by other drugs, medicaments and biological substances",False,none,0,3,0,3,0,0,0,0
+N289,"Disorder of kidney and ureter, unspecified",True,none,0,4,0,3,0,0,0,1
+N3941,Urge incontinence,True,none,0,3,0,3,0,0,0,0
+N39490,Overflow incontinence,True,none,0,3,0,3,0,0,0,0
+Q231,Congenital insufficiency of aortic valve,True,CC,0,3,0,3,0,0,0,0
+Q613,"Polycystic kidney, unspecified",True,CC,0,3,0,3,0,0,0,0
+Q8901,Asplenia (congenital),True,CC,0,3,0,3,0,0,0,0
+Q909,"Down syndrome, unspecified",True,none,0,4,0,3,0,1,0,0
+R0682,"Tachypnea, not elsewhere classified",True,none,0,4,0,3,0,1,0,0
+R091,Pleurisy,True,none,3,3,2,3,1,0,0,0
+R1031,Right lower quadrant pain,True,none,0,4,0,3,0,1,0,0
+R1110,"Vomiting, unspecified",True,none,0,4,0,3,0,1,0,0
+R252,Cramp and spasm,True,none,0,3,0,3,0,0,0,0
+R4701,Aphasia,True,CC,0,3,0,3,0,0,0,0
+R578,Other shock,True,MCC,0,3,0,3,0,0,0,0
+T378X5A,"Adverse effect of other specified systemic anti-infectives and antiparasitics, initial encounter",True,none,0,4,0,3,0,1,0,0
+T43595A,"Adverse effect of other antipsychotics and neuroleptics, initial encounter",True,none,0,4,0,3,0,1,0,0
+T501X5A,"Adverse effect of loop [high-ceiling] diuretics, initial encounter",True,none,0,3,0,3,0,0,0,0
+T508X5A,"Adverse effect of diagnostic agents, initial encounter",True,none,0,3,0,3,0,0,0,0
+T50905A,"Adverse effect of unspecified drugs, medicaments and biological substances, initial encounter",True,none,0,4,0,3,0,0,0,1
+T50995A,"Adverse effect of other drugs, medicaments and biological substances, initial encounter",True,none,0,4,0,3,0,0,0,1
+T8641,Liver transplant rejection,True,CC,0,5,0,3,0,0,0,2
+W010XXA,"Fall on same level from slipping, tripping and stumbling without subsequent striking against object, initial encounter",True,none,0,3,0,3,0,0,0,0
+W06XXXA,"Fall from bed, initial encounter",True,none,0,3,0,3,0,0,0,0
+X58XXXD,"Exposure to other specified factors, subsequent encounter",True,none,0,3,0,3,0,0,0,0
+Y831,"Surgical operation with implant of artificial internal device as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",True,none,0,3,0,3,0,0,0,0
+Y846,"Urinary catheterization as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",True,none,0,4,0,3,0,0,0,1
+Y92003,Bedroom of unspecified non-institutional (private) residence as the place of occurrence of the external cause,True,none,0,4,0,3,0,1,0,0
+Y92012,Bathroom of single-family (private) house as the place of occurrence of the external cause,True,none,0,3,0,3,0,0,0,0
+Y92019,Unspecified place in single-family (private) house as the place of occurrence of the external cause,True,none,0,3,0,3,0,0,0,0
+Y92238,Other place in hospital as the place of occurrence of the external cause,True,none,0,3,0,3,0,0,0,0
+Z171,Estrogen receptor negative status [ER-],True,none,0,3,0,3,0,0,0,0
+Z2239,Carrier of other specified bacterial diseases,True,none,0,3,0,3,0,0,0,0
+Z602,Problems related to living alone,True,none,0,3,0,3,0,0,0,0
+Z6839,"Body mass index [BMI] 39.0-39.9, adult",True,none,0,5,0,3,0,0,0,2
+Z6845,"Body mass index [BMI] 70 or greater, adult",True,CC,0,3,0,3,0,0,0,0
+Z806,Family history of leukemia,True,none,0,4,0,3,0,0,0,1
+Z807,"Family history of other malignant neoplasms of lymphoid, hematopoietic and related tissues",True,none,0,5,0,3,0,1,0,1
+Z8501,Personal history of malignant neoplasm of esophagus,True,none,0,4,0,3,0,1,0,0
+Z8521,Personal history of malignant neoplasm of larynx,True,none,0,3,0,3,0,0,0,0
+Z8547,Personal history of malignant neoplasm of testis,True,none,0,3,0,3,0,0,0,0
+Z8781,Personal history of (healed) traumatic fracture,True,none,0,5,0,3,0,2,0,0
+Z881,Allergy status to other antibiotic agents,True,none,0,4,0,3,0,0,0,1
+Z9079,Acquired absence of other genital organ(s),True,none,0,5,0,3,0,1,0,1
+Z9115,Patient's noncompliance with renal dialysis,False,none,0,3,0,3,0,0,0,0
+Z941,Heart transplant status,True,CC,0,3,0,3,0,0,0,0
+Z9689,Presence of other specified functional implants,True,none,0,3,0,3,0,0,0,0
+A6000,"Herpesviral infection of urogenital system, unspecified",True,none,0,3,0,2,0,0,0,1
+B0229,Other postherpetic nervous system involvement,True,CC,0,6,0,2,0,0,0,4
+B09,Unspecified viral infection characterized by skin and mucous membrane lesions,True,none,0,2,0,2,0,0,0,0
+B1089,Other human herpesvirus infection,True,none,0,2,0,2,0,0,0,0
+B159,Hepatitis A without hepatic coma,True,CC,0,2,0,2,0,0,0,0
+B2700,Gammaherpesviral mononucleosis without complication,True,none,0,3,0,2,0,1,0,0
+B309,"Viral conjunctivitis, unspecified",True,none,0,3,0,2,0,0,0,1
+B340,"Adenovirus infection, unspecified",True,none,0,2,0,2,0,0,0,0
+B348,Other viral infections of unspecified site,True,none,0,3,0,2,0,0,0,1
+B353,Tinea pedis,True,none,0,2,0,2,0,0,0,0
+B3781,Candidal esophagitis,True,CC,0,2,0,2,0,0,0,0
+B951,"Streptococcus, group B, as the cause of diseases classified elsewhere",True,none,0,2,0,2,0,0,0,0
+B954,Other streptococcus as the cause of diseases classified elsewhere,True,none,0,2,0,2,0,0,0,0
+B958,Unspecified staphylococcus as the cause of diseases classified elsewhere,True,none,0,2,0,2,0,0,0,0
+B9629,Other Escherichia coli [E. coli] as the cause of diseases classified elsewhere,True,none,0,2,0,2,0,0,0,0
+C155,Malignant neoplasm of lower third of esophagus,True,CC,0,2,0,2,0,0,0,0
+C159,"Malignant neoplasm of esophagus, unspecified",True,CC,0,2,0,2,0,0,0,0
+C169,"Malignant neoplasm of stomach, unspecified",True,CC,0,2,0,2,0,0,0,0
+C3402,Malignant neoplasm of left main bronchus,True,CC,0,3,0,2,0,1,0,0
+C3491,Malignant neoplasm of unspecified part of right bronchus or lung,True,CC,0,2,0,2,0,0,0,0
+C541,Malignant neoplasm of endometrium,True,none,0,2,0,2,0,0,0,0
+C642,"Malignant neoplasm of left kidney, except renal pelvis",True,CC,0,2,0,2,0,0,0,0
+C779,"Secondary and unspecified malignant neoplasm of lymph node, unspecified",True,CC,0,3,0,2,0,1,0,0
+C7972,Secondary malignant neoplasm of left adrenal gland,True,CC,0,2,0,2,0,0,0,0
+C7B8,Other secondary neuroendocrine tumors,True,CC,0,2,0,2,0,0,0,0
+C802,Malignant neoplasm associated with transplanted organ,True,CC,0,2,0,2,0,0,0,0
+C8190,"Hodgkin lymphoma, unspecified, unspecified site",True,CC,0,2,0,2,0,0,0,0
+C8290,"Follicular lymphoma, unspecified, unspecified site",True,CC,0,3,0,2,0,1,0,0
+C8318,"Mantle cell lymphoma, lymph nodes of multiple sites",True,CC,0,2,0,2,0,0,0,0
+C8335,"Diffuse large B-cell lymphoma, lymph nodes of inguinal region and lower limb",True,CC,0,2,0,2,0,0,0,0
+C84A0,"Cutaneous T-cell lymphoma, unspecified, unspecified site",True,CC,0,2,0,2,0,0,0,0
+C9010,Plasma cell leukemia not having achieved remission,True,CC,0,3,0,2,0,1,0,0
+C9101,"Acute lymphoblastic leukemia, in remission",True,CC,0,4,0,2,0,0,0,2
+C9211,"Chronic myeloid leukemia, BCR/ABL-positive, in remission",True,CC,0,2,0,2,0,0,0,0
+C92Z0,Other myeloid leukemia not having achieved remission,True,CC,0,2,0,2,0,0,0,0
+D1802,Hemangioma of intracranial structures,True,none,0,3,0,2,0,1,0,0
+D259,"Leiomyoma of uterus, unspecified",True,none,0,2,0,2,0,0,0,0
+D3A8,Other benign neuroendocrine tumors,True,none,0,2,0,2,0,0,0,0
+D46Z,Other myelodysplastic syndromes,True,none,0,2,0,2,0,0,0,0
+D47Z2,Castleman disease,True,CC,0,2,0,2,0,0,0,0
+D591,Other autoimmune hemolytic anemias,False,none,0,2,0,2,0,0,0,0
+D61811,Other drug-induced pancytopenia,True,MCC,0,2,0,2,0,0,0,0
+D680,Von Willebrand disease,False,none,0,2,0,2,0,0,0,0
+D6859,Other primary thrombophilia,True,CC,0,2,0,2,0,0,0,0
+D72818,Other decreased white blood cell count,True,none,0,3,0,2,0,1,0,0
+D72820,Lymphocytosis (symptomatic),True,none,0,2,0,2,0,0,0,0
+D72823,Leukemoid reaction,True,none,0,2,0,2,0,0,0,0
+D838,Other common variable immunodeficiencies,True,CC,0,2,0,2,0,0,0,0
+D860,Sarcoidosis of lung,True,none,0,2,0,2,0,0,0,0
+E049,"Nontoxic goiter, unspecified",True,none,0,3,0,2,0,1,0,0
+E1039,Type 1 diabetes mellitus with other diabetic ophthalmic complication,True,none,0,2,0,2,0,0,0,0
+E1051,Type 1 diabetes mellitus with diabetic peripheral angiopathy without gangrene,True,none,0,2,0,2,0,0,0,0
+E10649,Type 1 diabetes mellitus with hypoglycemia without coma,True,none,0,2,0,2,0,0,0,0
+E1136,Type 2 diabetes mellitus with diabetic cataract,True,none,0,3,0,2,0,1,0,0
+E11610,Type 2 diabetes mellitus with diabetic neuropathic arthropathy,True,none,0,2,0,2,0,0,0,0
+E210,Primary hyperparathyroidism,True,none,0,3,0,2,0,1,0,0
+E273,Drug-induced adrenocortical insufficiency,True,CC,0,3,0,2,0,1,0,0
+E2749,Other adrenocortical insufficiency,True,CC,0,4,0,2,0,0,0,2
+E291,Testicular hypofunction,True,none,0,3,0,2,0,1,0,0
+E612,Magnesium deficiency,True,none,0,2,0,2,0,0,0,0
+E7209,Other disorders of amino-acid transport,True,CC,0,2,0,2,0,0,0,0
+E7401,von Gierke disease,True,CC,0,2,0,2,0,0,0,0
+E7522,Gaucher disease,True,none,0,2,0,2,0,0,0,0
+E790,Hyperuricemia without signs of inflammatory arthritis and tophaceous disease,True,none,0,2,0,2,0,0,0,0
+E839,"Disorder of mineral metabolism, unspecified",True,none,0,2,0,2,0,0,0,0
+E853,Secondary systemic amyloidosis,True,CC,0,2,0,2,0,0,0,0
+E858,Other amyloidosis,False,none,0,2,0,2,0,0,0,0
+E8581,Light chain (AL) amyloidosis,True,CC,0,2,0,2,0,0,0,0
+E859,"Amyloidosis, unspecified",True,CC,0,2,0,2,0,0,0,0
+F1111,"Opioid abuse, in remission",True,none,0,2,0,2,0,0,0,0
+F1121,"Opioid dependence, in remission",True,none,0,2,0,2,0,0,0,0
+F1310,"Sedative, hypnotic or anxiolytic abuse, uncomplicated",True,none,0,2,0,2,0,0,0,0
+F1590,"Other stimulant use, unspecified, uncomplicated",True,none,0,2,0,2,0,0,0,0
+F3189,Other bipolar disorder,True,CC,0,2,0,2,0,0,0,0
+F328,Other depressive episodes,False,none,0,2,0,2,0,0,0,0
+F3341,"Major depressive disorder, recurrent, in partial remission",True,none,0,2,0,2,0,0,0,0
+F339,"Major depressive disorder, recurrent, unspecified",True,CC,0,3,0,2,0,1,0,0
+F341,Dysthymic disorder,True,none,0,2,0,2,0,0,0,0
+F429,"Obsessive-compulsive disorder, unspecified",True,none,0,2,0,2,0,0,0,0
+F430,Acute stress reaction,True,none,0,2,0,2,0,0,0,0
+F4320,"Adjustment disorder, unspecified",True,none,0,2,0,2,0,0,0,0
+F458,Other somatoform disorders,True,none,0,2,0,2,0,0,0,0
+F5105,Insomnia due to other mental disorder,True,none,0,2,0,2,0,0,0,0
+F513,Sleepwalking [somnambulism],True,none,0,2,0,2,0,0,0,0
+F70,Mild intellectual disabilities,True,none,0,4,0,2,0,0,0,2
+G252,Other specified forms of tremor,True,none,0,2,0,2,0,0,0,0
+G308,Other Alzheimer's disease,True,none,0,3,0,2,0,1,0,0
+G312,Degeneration of nervous system due to alcohol,True,none,0,3,0,2,0,0,0,1
+G40802,"Other epilepsy, not intractable, without status epilepticus",True,CC,0,3,0,2,0,0,0,1
+G40804,"Other epilepsy, intractable, without status epilepticus",True,CC,0,2,0,2,0,0,0,0
+G43B0,"Ophthalmoplegic migraine, not intractable",True,none,0,3,0,2,0,0,0,1
+G4752,REM sleep behavior disorder,True,none,0,2,0,2,0,0,0,0
+G479,"Sleep disorder, unspecified",True,none,0,3,0,2,0,0,0,1
+G500,Trigeminal neuralgia,True,none,0,2,0,2,0,0,0,0
+G600,Hereditary motor and sensory neuropathy,True,none,0,2,0,2,0,0,0,0
+G608,Other hereditary and idiopathic neuropathies,True,none,0,2,0,2,0,0,0,0
+G6289,Other specified polyneuropathies,True,none,0,2,0,2,0,0,0,0
+G710,Muscular dystrophy,False,none,0,2,0,2,0,0,0,0
+G8194,"Hemiplegia, unspecified affecting left nondominant side",True,CC,0,2,0,2,0,0,0,0
+G8911,Acute pain due to trauma,True,none,0,2,0,2,0,0,0,0
+G8918,Other acute postprocedural pain,True,none,0,3,0,2,0,1,0,0
+G904,Autonomic dysreflexia,True,none,0,2,0,2,0,0,0,0
+G912,(Idiopathic) normal pressure hydrocephalus,True,CC,0,3,0,2,0,1,0,0
+G930,Cerebral cysts,True,none,0,2,0,2,0,0,0,0
+G932,Benign intracranial hypertension,True,none,0,2,0,2,0,0,0,0
+H35039,"Hypertensive retinopathy, unspecified eye",True,none,0,2,0,2,0,0,0,0
+H532,Diplopia,True,none,0,2,0,2,0,0,0,0
+H6690,"Otitis media, unspecified, unspecified ear",True,none,0,2,0,2,0,0,0,0
+H6692,"Otitis media, unspecified, left ear",True,none,0,3,0,2,0,1,0,0
+I082,Rheumatic disorders of both aortic and tricuspid valves,True,none,0,2,0,2,0,0,0,0
+I0981,Rheumatic heart failure,True,CC,0,2,0,2,0,0,0,0
+I25110,Atherosclerotic heart disease of native coronary artery with unstable angina pectoris,True,CC,0,2,0,2,0,0,0,0
+I2721,Secondary pulmonary arterial hypertension,True,none,0,3,0,2,0,1,0,0
+I2729,Other secondary pulmonary hypertension,True,none,0,2,0,2,0,0,0,0
+I314,Cardiac tamponade,True,CC,0,2,0,2,0,0,0,0
+I330,Acute and subacute infective endocarditis,True,MCC,0,2,0,2,0,0,0,0
+I469,"Cardiac arrest, cause unspecified",True,MCC,0,3,0,2,0,1,0,0
+I4820,"Chronic atrial fibrillation, unspecified",True,CC,0,2,0,2,0,0,0,0
+I50814,Right heart failure due to left heart failure,True,none,0,2,0,2,0,0,0,0
+I5084,End stage heart failure,True,none,0,2,0,2,0,0,0,0
+I638,Other cerebral infarction,False,none,0,2,0,2,0,0,0,0
+I639,"Cerebral infarction, unspecified",True,MCC,0,2,0,2,0,0,0,0
+I672,Cerebral atherosclerosis,True,none,0,2,0,2,0,0,0,0
+I680,Cerebral amyloid angiopathy,True,none,0,3,0,2,0,1,0,0
+I700,Atherosclerosis of aorta,True,none,0,2,0,2,0,0,0,0
+I7100,Dissection of unspecified site of aorta,True,MCC,0,2,0,2,0,0,0,0
+I7102,Dissection of abdominal aorta,True,MCC,0,2,0,2,0,0,0,0
+I728,Aneurysm of other specified arteries,True,none,0,2,0,2,0,0,0,0
+I808,Phlebitis and thrombophlebitis of other sites,True,none,0,3,0,2,0,1,0,0
+I82442,Acute embolism and thrombosis of left tibial vein,True,CC,0,2,0,2,0,0,0,0
+I82621,Acute embolism and thrombosis of deep veins of right upper extremity,True,CC,0,2,0,2,0,0,0,0
+I8390,Asymptomatic varicose veins of unspecified lower extremity,True,none,0,2,0,2,0,0,0,0
+I871,Compression of vein,True,CC,0,3,0,2,0,0,0,1
+J020,Streptococcal pharyngitis,True,none,0,2,0,2,0,0,0,0
+J029,"Acute pharyngitis, unspecified",True,none,0,4,0,2,0,1,0,1
+J0410,Acute tracheitis without obstruction,True,none,0,3,0,2,0,0,0,1
+J1081,Influenza due to other identified influenza virus with encephalopathy,True,none,0,2,0,2,0,0,0,0
+J1289,Other viral pneumonia,True,MCC,5,2,5,2,0,0,0,0
+J188,"Other pneumonia, unspecified organism",True,MCC,48,2,40,2,4,0,4,0
+J218,Acute bronchiolitis due to other specified organisms,True,CC,0,2,0,2,0,0,0,0
+J4550,"Severe persistent asthma, uncomplicated",True,none,0,2,0,2,0,0,0,0
+J45902,Unspecified asthma with status asthmaticus,True,CC,0,2,0,2,0,0,0,0
+J45998,Other asthma,True,none,0,2,0,2,0,0,0,0
+J80,Acute respiratory distress syndrome,True,MCC,0,2,0,2,0,0,0,0
+J8417,Other interstitial pulmonary diseases with fibrosis in diseases classified elsewhere,False,none,0,2,0,2,0,0,0,0
+J9611,Chronic respiratory failure with hypoxia,True,CC,0,5,0,2,0,1,0,2
+J9612,Chronic respiratory failure with hypercapnia,True,CC,0,3,0,2,0,0,0,1
+J9620,"Acute and chronic respiratory failure, unspecified whether with hypoxia or hypercapnia",True,MCC,0,2,0,2,0,0,0,0
+J9690,"Respiratory failure, unspecified, unspecified whether with hypoxia or hypercapnia",True,MCC,0,4,0,2,0,1,0,1
+J982,Interstitial emphysema,True,none,0,2,0,2,0,0,0,0
+J989,"Respiratory disorder, unspecified",True,none,0,2,0,2,0,0,0,0
+K148,Other diseases of tongue,True,none,0,3,0,2,0,1,0,0
+K225,"Diverticulum of esophagus, acquired",True,none,0,2,0,2,0,0,0,0
+K228,Other specified diseases of esophagus,False,none,0,2,0,2,0,0,0,0
+K2971,"Gastritis, unspecified, with bleeding",True,MCC,0,2,0,2,0,0,0,0
+K2980,Duodenitis without bleeding,True,none,0,2,0,2,0,0,0,0
+K31819,Angiodysplasia of stomach and duodenum without bleeding,True,none,0,2,0,2,0,0,0,0
+K4090,"Unilateral inguinal hernia, without obstruction or gangrene, not specified as recurrent",True,none,0,3,0,2,0,1,0,0
+K439,Ventral hernia without obstruction or gangrene,True,none,0,2,0,2,0,0,0,0
+K469,Unspecified abdominal hernia without obstruction or gangrene,True,none,0,2,0,2,0,0,0,0
+K5080,Crohn's disease of both small and large intestine without complications,True,CC,0,2,0,2,0,0,0,0
+K559,"Vascular disorder of intestine, unspecified",True,CC,0,2,0,2,0,0,0,0
+K5732,Diverticulitis of large intestine without perforation or abscess without bleeding,True,CC,0,2,0,2,0,0,0,0
+K580,Irritable bowel syndrome with diarrhea,True,none,0,2,0,2,0,0,0,0
+K592,"Neurogenic bowel, not elsewhere classified",True,CC,0,2,0,2,0,0,0,0
+K623,Rectal prolapse,True,none,0,2,0,2,0,0,0,0
+K625,Hemorrhage of anus and rectum,True,CC,0,2,0,2,0,0,0,0
+K7010,Alcoholic hepatitis without ascites,True,none,0,2,0,2,0,0,0,0
+K830,Cholangitis,False,none,0,3,0,2,0,1,0,0
+K831,Obstruction of bile duct,True,MCC,0,2,0,2,0,0,0,0
+K838,Other specified diseases of biliary tract,True,none,0,3,0,2,0,1,0,0
+K862,Cyst of pancreas,True,CC,0,2,0,2,0,0,0,0
+K922,"Gastrointestinal hemorrhage, unspecified",True,CC,0,2,0,2,0,0,0,0
+L03011,Cellulitis of right finger,True,none,0,2,0,2,0,0,0,0
+L120,Bullous pemphigoid,True,CC,0,2,0,2,0,0,0,0
+L219,"Seborrheic dermatitis, unspecified",True,none,0,4,0,2,0,1,0,1
+L298,Other pruritus,False,none,0,3,0,2,0,0,0,1
+L538,Other specified erythematous conditions,True,none,0,2,0,2,0,0,0,0
+L603,Nail dystrophy,True,none,0,2,0,2,0,0,0,0
+L7634,Postprocedural seroma of skin and subcutaneous tissue following other procedure,True,CC,0,2,0,2,0,0,0,0
+L853,Xerosis cutis,True,none,0,2,0,2,0,0,0,0
+L89610,"Pressure ulcer of right heel, unstageable",True,none,0,2,0,2,0,0,0,0
+L98499,Non-pressure chronic ulcer of skin of other sites with unspecified severity,True,none,0,4,0,2,0,2,0,0
+L988,Other specified disorders of the skin and subcutaneous tissue,True,none,0,2,0,2,0,0,0,0
+M0510,Rheumatoid lung disease with rheumatoid arthritis of unspecified site,True,none,0,2,0,2,0,0,0,0
+M059,"Rheumatoid arthritis with rheumatoid factor, unspecified",True,none,0,3,0,2,0,0,0,1
+M1129,"Other chondrocalcinosis, multiple sites",True,none,0,2,0,2,0,0,0,0
+M1380,"Other specified arthritis, unspecified site",True,none,0,2,0,2,0,0,0,0
+M1712,"Unilateral primary osteoarthritis, left knee",True,none,0,4,0,2,0,1,0,1
+M19041,"Primary osteoarthritis, right hand",True,none,0,2,0,2,0,0,0,0
+M19042,"Primary osteoarthritis, left hand",True,none,0,2,0,2,0,0,0,0
+M1991,"Primary osteoarthritis, unspecified site",True,none,0,2,0,2,0,0,0,0
+M25461,"Effusion, right knee",True,none,0,2,0,2,0,0,0,0
+M25559,Pain in unspecified hip,True,none,0,4,0,2,0,2,0,0
+M26609,"Unspecified temporomandibular joint disorder, unspecified side",True,none,0,2,0,2,0,0,0,0
+M3131,Wegener's granulomatosis with renal involvement,True,CC,0,3,0,2,0,0,0,1
+M316,Other giant cell arteritis,True,none,0,2,0,2,0,0,0,0
+M3481,Systemic sclerosis with lung involvement,True,CC,0,2,0,2,0,0,0,0
+M349,"Systemic sclerosis, unspecified",True,none,0,2,0,2,0,0,0,0
+M351,Other overlap syndromes,True,CC,0,3,0,2,0,1,0,0
+M40209,"Unspecified kyphosis, site unspecified",True,none,0,2,0,2,0,0,0,0
+M62838,Other muscle spasm,True,none,0,3,0,2,0,0,0,1
+M7121,"Synovial cyst of popliteal space [Baker], right knee",True,none,0,3,0,2,0,0,0,1
+M7122,"Synovial cyst of popliteal space [Baker], left knee",True,none,0,2,0,2,0,0,0,0
+M720,Palmar fascial fibromatosis [Dupuytren],True,none,0,2,0,2,0,0,0,0
+M79604,Pain in right leg,True,none,0,2,0,2,0,0,0,0
+M79606,"Pain in leg, unspecified",True,none,0,2,0,2,0,0,0,0
+M79661,Pain in right lower leg,True,none,0,2,0,2,0,0,0,0
+M7989,Other specified soft tissue disorders,True,none,0,3,0,2,0,0,0,1
+M8008XA,"Age-related osteoporosis with current pathological fracture, vertebra(e), initial encounter for fracture",True,CC,0,2,0,2,0,0,0,0
+M8008XD,"Age-related osteoporosis with current pathological fracture, vertebra(e), subsequent encounter for fracture with routine healing",True,none,0,2,0,2,0,0,0,0
+M839,"Adult osteomalacia, unspecified",True,none,0,2,0,2,0,0,0,0
+M889,Osteitis deformans of unspecified bone,True,none,0,2,0,2,0,0,0,0
+N178,Other acute kidney failure,True,CC,0,3,0,2,0,0,0,1
+N312,"Flaccid neuropathic bladder, not elsewhere classified",True,none,0,2,0,2,0,0,0,0
+N3289,Other specified disorders of bladder,True,none,0,3,0,2,0,1,0,0
+N359,"Urethral stricture, unspecified",False,none,0,2,0,2,0,0,0,0
+Q210,Ventricular septal defect,True,CC,0,2,0,2,0,0,0,0
+R062,Wheezing,True,none,0,2,0,2,0,0,0,0
+R0982,Postnasal drip,True,none,0,2,0,2,0,0,0,0
+R1010,"Upper abdominal pain, unspecified",True,none,0,2,0,2,0,0,0,0
+R1012,Left upper quadrant pain,True,none,0,2,0,2,0,0,0,0
+R160,"Hepatomegaly, not elsewhere classified",True,none,0,2,0,2,0,0,0,0
+R161,"Splenomegaly, not elsewhere classified",True,none,0,5,0,2,0,0,0,3
+R180,Malignant ascites,True,CC,0,3,0,2,0,1,0,0
+R233,Spontaneous ecchymoses,True,none,0,2,0,2,0,0,0,0
+R251,"Tremor, unspecified",True,none,0,3,0,2,0,1,0,0
+R312,Other microscopic hematuria,False,none,0,3,0,2,0,1,0,0
+R400,Somnolence,True,none,0,4,0,2,0,2,0,0
+R441,Visual hallucinations,True,none,0,4,0,2,0,1,0,1
+R52,"Pain, unspecified",True,none,0,2,0,2,0,0,0,0
+R54,Age-related physical debility,True,none,0,3,0,2,0,0,0,1
+R570,Cardiogenic shock,True,MCC,0,2,0,2,0,0,0,0
+R579,"Shock, unspecified",True,CC,0,2,0,2,0,0,0,0
+R601,Generalized edema,True,none,0,3,0,2,0,0,0,1
+R609,"Edema, unspecified",True,none,0,5,0,2,0,1,0,2
+R631,Polydipsia,True,none,0,2,0,2,0,0,0,0
+R6520,Severe sepsis without septic shock,True,MCC,0,2,0,2,0,0,0,0
+R680,"Hypothermia, not associated with low environmental temperature",True,none,0,2,0,2,0,0,0,0
+R7309,Other abnormal glucose,True,none,0,2,0,2,0,0,0,0
+R9389,Abnormal findings on diagnostic imaging of other specified body structures,True,none,0,2,0,2,0,0,0,0
+R9720,Elevated prostate specific antigen [PSA],True,none,0,2,0,2,0,0,0,0
+S0001XA,"Abrasion of scalp, initial encounter",True,none,0,2,0,2,0,0,0,0
+S0003XA,"Contusion of scalp, initial encounter",True,none,0,2,0,2,0,0,0,0
+S0083XA,"Contusion of other part of head, initial encounter",True,none,0,2,0,2,0,0,0,0
+S301XXA,Historical code not in FY2026 order file,False,none,0,2,0,2,0,0,0,0
+S81801A,"Unspecified open wound, right lower leg, initial encounter",True,none,0,3,0,2,0,0,0,1
+T17890A,"Other foreign object in other parts of respiratory tract causing asphyxiation, initial encounter",True,CC,0,2,0,2,0,0,0,0
+T17920A,"Food in respiratory tract, part unspecified causing asphyxiation, initial encounter",True,none,0,3,0,2,0,1,0,0
+T364X5A,"Adverse effect of tetracyclines, initial encounter",True,none,0,2,0,2,0,0,0,0
+T367X5A,"Adverse effect of antifungal antibiotics, systemically used, initial encounter",True,none,0,2,0,2,0,0,0,0
+T370X5A,"Adverse effect of sulfonamides, initial encounter",True,none,0,2,0,2,0,0,0,0
+T380X5S,"Adverse effect of glucocorticoids and synthetic analogues, sequela",True,none,0,2,0,2,0,0,0,0
+T383X6A,"Underdosing of insulin and oral hypoglycemic [antidiabetic] drugs, initial encounter",True,none,0,3,0,2,0,1,0,0
+T424X5A,"Adverse effect of benzodiazepines, initial encounter",True,none,0,3,0,2,0,1,0,0
+T4275XA,"Adverse effect of unspecified antiepileptic and sedative-hypnotic drugs, initial encounter",True,none,0,2,0,2,0,0,0,0
+T443X5A,"Adverse effect of other parasympatholytics [anticholinergics and antimuscarinics] and spasmolytics, initial encounter",True,none,0,2,0,2,0,0,0,0
+T447X5A,"Adverse effect of beta-adrenoreceptor antagonists, initial encounter",True,none,0,4,0,2,0,2,0,0
+T450X5A,"Adverse effect of antiallergic and antiemetic drugs, initial encounter",True,none,0,2,0,2,0,0,0,0
+T465X5A,"Adverse effect of other antihypertensive drugs, initial encounter",True,none,0,2,0,2,0,0,0,0
+T486X5A,"Adverse effect of antiasthmatics, initial encounter",True,none,0,3,0,2,0,1,0,0
+T501X6A,"Underdosing of loop [high-ceiling] diuretics, initial encounter",True,none,0,2,0,2,0,0,0,0
+T50Z15A,"Adverse effect of immunoglobulin, initial encounter",True,none,0,2,0,2,0,0,0,0
+T66XXXA,"Radiation sickness, unspecified, initial encounter",True,none,0,3,0,2,0,1,0,0
+T8089XA,"Other complications following infusion, transfusion and therapeutic injection, initial encounter",True,none,0,2,0,2,0,0,0,0
+T8189XA,"Other complications of procedures, not elsewhere classified, initial encounter",True,none,0,3,0,2,0,1,0,0
+T82868A,"Thrombosis due to vascular prosthetic devices, implants and grafts, initial encounter",True,CC,0,3,0,2,0,0,0,1
+T82898A,"Other specified complication of vascular prosthetic devices, implants and grafts, initial encounter",True,CC,0,2,0,2,0,0,0,0
+T83518A,"Infection and inflammatory reaction due to other urinary catheter, initial encounter",True,CC,0,2,0,2,0,0,0,0
+V892XXS,"Person injured in unspecified motor-vehicle accident, traffic, sequela",True,none,0,2,0,2,0,0,0,0
+W07XXXA,"Fall from chair, initial encounter",True,none,0,2,0,2,0,0,0,0
+W109XXA,"Fall (on) (from) unspecified stairs and steps, initial encounter",True,none,0,2,0,2,0,0,0,0
+W1789XA,"Other fall from one level to another, initial encounter",True,none,0,2,0,2,0,0,0,0
+W19XXXS,"Unspecified fall, sequela",True,none,0,2,0,2,0,0,0,0
+X58XXXS,"Exposure to other specified factors, sequela",True,none,0,2,0,2,0,0,0,0
+Y711,Therapeutic (nonsurgical) and rehabilitative cardiovascular devices associated with adverse incidents,True,none,0,2,0,2,0,0,0,0
+Y731,Therapeutic (nonsurgical) and rehabilitative gastroenterology and urology devices associated with adverse incidents,True,none,0,2,0,2,0,0,0,0
+Y833,"Surgical operation with formation of external stoma as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",True,none,0,2,0,2,0,0,0,0
+Y849,"Medical procedure, unspecified as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",True,none,0,2,0,2,0,0,0,0
+Y909,"Presence of alcohol in blood, level not specified",True,none,0,2,0,2,0,0,0,0
+Y92199,Unspecified place in other specified residential institution as the place of occurrence of the external cause,True,none,0,2,0,2,0,0,0,0
+Y92234,Operating room of hospital as the place of occurrence of the external cause,True,none,0,2,0,2,0,0,0,0
+Z1611,Resistance to penicillins,True,CC,0,2,0,2,0,0,0,0
+Z1621,Resistance to vancomycin,True,CC,0,3,0,2,0,0,0,1
+Z1624,Resistance to multiple antibiotics,True,CC,0,2,0,2,0,0,0,0
+Z2089,Contact with and (suspected) exposure to other communicable diseases,True,none,0,2,0,2,0,0,0,0
+Z227,Latent tuberculosis,True,none,0,3,0,2,0,1,0,0
+Z598,Other problems related to housing and economic circumstances,False,none,0,2,0,2,0,0,0,0
+Z6826,"Body mass index [BMI] 26.0-26.9, adult",True,none,0,4,0,2,0,2,0,0
+Z751,Person awaiting admission to adequate facility elsewhere,True,none,0,2,0,2,0,0,0,0
+Z8049,Family history of malignant neoplasm of other genital organs,True,none,0,2,0,2,0,0,0,0
+Z8489,Family history of other specified conditions,True,none,0,2,0,2,0,0,0,0
+Z85068,Personal history of other malignant neoplasm of small intestine,True,none,0,2,0,2,0,0,0,0
+Z8543,Personal history of malignant neoplasm of ovary,True,none,0,3,0,2,0,1,0,0
+Z85810,Personal history of malignant neoplasm of tongue,True,none,0,2,0,2,0,0,0,0
+Z859,"Personal history of malignant neoplasm, unspecified",True,none,0,2,0,2,0,0,0,0
+Z86011,Personal history of benign neoplasm of the brain,True,none,0,2,0,2,0,0,0,0
+Z8614,Personal history of Methicillin resistant Staphylococcus aureus infection,True,none,0,4,0,2,0,1,0,1
+Z8661,Personal history of infections of the central nervous system,True,none,0,2,0,2,0,0,0,0
+Z87311,Personal history of (healed) other pathological fracture,True,none,0,2,0,2,0,0,0,0
+Z87898,Personal history of other specified conditions,True,none,0,3,0,2,0,1,0,0
+Z880,Allergy status to penicillin,True,none,0,3,0,2,0,1,0,0
+Z89021,Acquired absence of right finger(s),True,none,0,2,0,2,0,0,0,0
+Z89431,Acquired absence of right foot,True,none,0,3,0,2,0,0,0,1
+Z89512,Acquired absence of left leg below knee,True,none,0,2,0,2,0,0,0,0
+Z9013,Acquired absence of bilateral breasts and nipples,True,none,0,3,0,2,0,1,0,0
+Z90710,Acquired absence of both cervix and uterus,True,none,0,5,0,2,0,2,0,1
+Z91128,Patient's intentional underdosing of medication regimen for other reason,True,none,0,4,0,2,0,1,0,1
+Z91138,Patient's unintentional underdosing of medication regimen for other reason,True,none,0,2,0,2,0,0,0,0
+Z9119,Patient's noncompliance with other medical treatment and regimen,False,none,0,2,0,2,0,0,0,0
+Z915,Personal history of self-harm,False,none,0,2,0,2,0,0,0,0
+Z934,Other artificial openings of gastrointestinal tract status,True,none,0,2,0,2,0,0,0,0
+Z936,Other artificial openings of urinary tract status,True,none,0,2,0,2,0,0,0,0
+Z954,Presence of other heart-valve replacement,True,none,0,2,0,2,0,0,0,0
+Z960,Presence of urogenital implants,True,none,0,3,0,2,0,0,0,1
+Z961,Presence of intraocular lens,True,none,0,2,0,2,0,0,0,0
+Z96612,Presence of left artificial shoulder joint,True,none,0,2,0,2,0,0,0,0
+Z980,Intestinal bypass and anastomosis status,True,none,0,2,0,2,0,0,0,0
+A159,Respiratory tuberculosis unspecified,True,CC,0,1,0,1,0,0,0,0
+A3211,Listerial meningitis,True,CC,0,1,0,1,0,0,0,0
+A4151,Sepsis due to Escherichia coli [E. coli],True,MCC,0,1,0,1,0,0,0,0
+A4189,Other specified sepsis,True,MCC,0,1,0,1,0,0,0,0
+A4902,"Methicillin resistant Staphylococcus aureus infection, unspecified site",True,none,0,1,0,1,0,0,0,0
+A6009,Herpesviral infection of other urogenital tract,True,none,0,1,0,1,0,0,0,0
+B001,Herpesviral vesicular dermatitis,True,none,0,3,0,1,0,1,0,1
+B009,"Herpesviral infection, unspecified",True,none,0,3,0,1,0,2,0,0
+B0230,"Zoster ocular disease, unspecified",True,CC,0,1,0,1,0,0,0,0
+B178,Other specified acute viral hepatitis,True,CC,0,1,0,1,0,0,0,0
+B250,Cytomegaloviral pneumonitis,True,MCC,0,1,0,1,0,0,0,0
+B251,Cytomegaloviral hepatitis,True,CC,0,1,0,1,0,0,0,0
+B259,"Cytomegaloviral disease, unspecified",True,CC,0,2,0,1,0,0,0,1
+B351,Tinea unguium,True,none,0,1,0,1,0,0,0,0
+B354,Tinea corporis,True,none,0,1,0,1,0,0,0,0
+B356,Tinea cruris,True,none,0,1,0,1,0,0,0,0
+B360,Pityriasis versicolor,True,none,0,1,0,1,0,0,0,0
+B3789,Other sites of candidiasis,True,CC,0,1,0,1,0,0,0,0
+B440,Invasive pulmonary aspergillosis,True,MCC,0,1,0,1,0,0,0,0
+B449,"Aspergillosis, unspecified",True,CC,0,1,0,1,0,0,0,0
+B450,Pulmonary cryptococcosis,True,CC,0,1,0,1,0,0,0,0
+B488,Other specified mycoses,True,CC,0,1,0,1,0,0,0,0
+B780,Intestinal strongyloidiasis,True,CC,0,1,0,1,0,0,0,0
+B86,Scabies,True,none,0,1,0,1,0,0,0,0
+B871,Wound myiasis,True,none,0,1,0,1,0,0,0,0
+B91,Sequelae of poliomyelitis,True,none,0,1,0,1,0,0,0,0
+B948,Sequelae of other specified infectious and parasitic diseases,True,none,0,1,0,1,0,0,0,0
+B950,"Streptococcus, group A, as the cause of diseases classified elsewhere",True,none,0,1,0,1,0,0,0,0
+B953,Streptococcus pneumoniae as the cause of diseases classified elsewhere,True,none,0,2,0,1,0,0,0,1
+B955,Unspecified streptococcus as the cause of diseases classified elsewhere,True,none,0,1,0,1,0,0,0,0
+B9561,Methicillin susceptible Staphylococcus aureus infection as the cause of diseases classified elsewhere,True,none,0,1,0,1,0,0,0,0
+B957,Other staphylococcus as the cause of diseases classified elsewhere,True,none,0,2,0,1,0,0,0,1
+B963,Hemophilus influenzae [H. influenzae] as the cause of diseases classified elsewhere,True,none,0,1,0,1,0,0,0,0
+B964,Proteus (mirabilis) (morganii) as the cause of diseases classified elsewhere,True,none,0,3,0,1,0,1,0,1
+B970,Adenovirus as the cause of diseases classified elsewhere,True,none,0,1,0,1,0,0,0,0
+B9710,Unspecified enterovirus as the cause of diseases classified elsewhere,True,none,0,1,0,1,0,0,0,0
+B9719,Other enterovirus as the cause of diseases classified elsewhere,True,none,0,1,0,1,0,0,0,0
+B999,Unspecified infectious disease,True,none,0,1,0,1,0,0,0,0
+C099,"Malignant neoplasm of tonsil, unspecified",True,none,0,1,0,1,0,0,0,0
+C109,"Malignant neoplasm of oropharynx, unspecified",True,none,0,1,0,1,0,0,0,0
+C187,Malignant neoplasm of sigmoid colon,True,CC,0,1,0,1,0,0,0,0
+C189,"Malignant neoplasm of colon, unspecified",True,CC,0,1,0,1,0,0,0,0
+C20,Malignant neoplasm of rectum,True,CC,0,1,0,1,0,0,0,0
+C23,Malignant neoplasm of gallbladder,True,CC,0,1,0,1,0,0,0,0
+C241,Malignant neoplasm of ampulla of Vater,True,CC,0,1,0,1,0,0,0,0
+C250,Malignant neoplasm of head of pancreas,True,CC,0,1,0,1,0,0,0,0
+C251,Malignant neoplasm of body of pancreas,True,CC,0,2,0,1,0,0,0,1
+C252,Malignant neoplasm of tail of pancreas,True,CC,0,1,0,1,0,0,0,0
+C257,Malignant neoplasm of other parts of pancreas,True,CC,0,1,0,1,0,0,0,0
+C342,"Malignant neoplasm of middle lobe, bronchus or lung",True,CC,0,2,0,1,0,0,0,1
+C3480,Malignant neoplasm of overlapping sites of unspecified bronchus and lung,True,CC,0,1,0,1,0,0,0,0
+C4001,Malignant neoplasm of scapula and long bones of right upper limb,True,CC,0,1,0,1,0,0,0,0
+C412,Malignant neoplasm of vertebral column,True,CC,0,1,0,1,0,0,0,0
+C4359,Malignant melanoma of other part of trunk,True,none,0,1,0,1,0,0,0,0
+C439,"Malignant melanoma of skin, unspecified",True,none,0,1,0,1,0,0,0,0
+C44529,Squamous cell carcinoma of skin of other part of trunk,True,none,0,1,0,1,0,0,0,0
+C4490,"Unspecified malignant neoplasm of skin, unspecified",True,none,0,1,0,1,0,0,0,0
+C4491,"Basal cell carcinoma of skin, unspecified",True,none,0,1,0,1,0,0,0,0
+C4492,"Squamous cell carcinoma of skin, unspecified",True,none,0,1,0,1,0,0,0,0
+C457,Mesothelioma of other sites,True,none,0,1,0,1,0,0,0,0
+C4922,"Malignant neoplasm of connective and soft tissue of left lower limb, including hip",True,CC,0,1,0,1,0,0,0,0
+C50012,"Malignant neoplasm of nipple and areola, left female breast",True,none,0,1,0,1,0,0,0,0
+C50411,Malignant neoplasm of upper-outer quadrant of right female breast,True,none,0,1,0,1,0,0,0,0
+C50412,Malignant neoplasm of upper-outer quadrant of left female breast,True,none,0,1,0,1,0,0,0,0
+C562,Malignant neoplasm of left ovary,True,CC,0,1,0,1,0,0,0,0
+C569,Malignant neoplasm of unspecified ovary,True,CC,0,2,0,1,0,0,0,1
+C641,"Malignant neoplasm of right kidney, except renal pelvis",True,CC,0,2,0,1,0,1,0,0
+C649,"Malignant neoplasm of unspecified kidney, except renal pelvis",True,CC,0,1,0,1,0,0,0,0
+C711,Malignant neoplasm of frontal lobe,True,CC,0,1,0,1,0,0,0,0
+C774,Secondary and unspecified malignant neoplasm of inguinal and lower limb lymph nodes,True,CC,0,1,0,1,0,0,0,0
+C775,Secondary and unspecified malignant neoplasm of intrapelvic lymph nodes,True,CC,0,1,0,1,0,0,0,0
+C778,Secondary and unspecified malignant neoplasm of lymph nodes of multiple regions,True,CC,0,1,0,1,0,0,0,0
+C785,Secondary malignant neoplasm of large intestine and rectum,True,CC,0,1,0,1,0,0,0,0
+C7900,Secondary malignant neoplasm of unspecified kidney and renal pelvis,True,CC,0,1,0,1,0,0,0,0
+C7901,Secondary malignant neoplasm of right kidney and renal pelvis,True,CC,0,1,0,1,0,0,0,0
+C7902,Secondary malignant neoplasm of left kidney and renal pelvis,True,CC,0,1,0,1,0,0,0,0
+C7911,Secondary malignant neoplasm of bladder,True,CC,0,1,0,1,0,0,0,0
+C792,Secondary malignant neoplasm of skin,True,CC,0,1,0,1,0,0,0,0
+C7932,Secondary malignant neoplasm of cerebral meninges,True,CC,0,1,0,1,0,0,0,0
+C7949,Secondary malignant neoplasm of other parts of nervous system,True,CC,0,1,0,1,0,0,0,0
+C7982,Secondary malignant neoplasm of genital organs,True,CC,0,1,0,1,0,0,0,0
+C800,"Disseminated malignant neoplasm, unspecified",True,CC,0,1,0,1,0,0,0,0
+C8199,"Hodgkin lymphoma, unspecified, extranodal and solid organ sites",True,CC,0,1,0,1,0,0,0,0
+C8208,"Follicular lymphoma grade I, lymph nodes of multiple sites",True,CC,0,1,0,1,0,0,0,0
+C8280,"Other types of follicular lymphoma, unspecified site",True,CC,0,1,0,1,0,0,0,0
+C8292,"Follicular lymphoma, unspecified, intrathoracic lymph nodes",True,CC,0,1,0,1,0,0,0,0
+C8298,"Follicular lymphoma, unspecified, lymph nodes of multiple sites",True,CC,0,1,0,1,0,0,0,0
+C8300,"Small cell B-cell lymphoma, unspecified site",True,CC,0,1,0,1,0,0,0,0
+C8317,"Mantle cell lymphoma, spleen",True,CC,0,1,0,1,0,0,0,0
+C8350,"Lymphoblastic (diffuse) lymphoma, unspecified site",True,CC,0,1,0,1,0,0,0,0
+C8379,"Burkitt lymphoma, extranodal and solid organ sites",True,CC,0,1,0,1,0,0,0,0
+C8380,"Other non-follicular lymphoma, unspecified site",True,CC,0,1,0,1,0,0,0,0
+C8410,"Sezary disease, unspecified site",True,CC,0,1,0,1,0,0,0,0
+C8418,"Sezary disease, lymph nodes of multiple sites",True,CC,0,1,0,1,0,0,0,0
+C8419,"Sezary disease, extranodal and solid organ sites",True,CC,0,1,0,1,0,0,0,0
+C8510,"Unspecified B-cell lymphoma, unspecified site",True,CC,0,1,0,1,0,0,0,0
+C8518,"Unspecified B-cell lymphoma, lymph nodes of multiple sites",True,CC,0,1,0,1,0,0,0,0
+C8588,"Other specified types of non-Hodgkin lymphoma, lymph nodes of multiple sites",True,CC,0,1,0,1,0,0,0,0
+C8599,"Non-Hodgkin lymphoma, unspecified, extranodal and solid organ sites",True,CC,0,1,0,1,0,0,0,0
+C865,Angioimmunoblastic T-cell lymphoma,False,none,0,1,0,1,0,0,0,0
+C9032,Solitary plasmacytoma in relapse,True,CC,0,1,0,1,0,0,0,0
+C9100,Acute lymphoblastic leukemia not having achieved remission,True,CC,0,2,0,1,0,0,0,1
+C9111,Chronic lymphocytic leukemia of B-cell type in remission,True,CC,0,1,0,1,0,0,0,0
+C9142,"Hairy cell leukemia, in relapse",True,CC,0,1,0,1,0,0,0,0
+C9220,"Atypical chronic myeloid leukemia, BCR/ABL-negative, not having achieved remission",True,CC,0,1,0,1,0,0,0,0
+C9230,"Myeloid sarcoma, not having achieved remission",True,CC,0,1,0,1,0,0,0,0
+C9310,Chronic myelomonocytic leukemia not having achieved remission,True,CC,0,1,0,1,0,0,0,0
+D0511,Intraductal carcinoma in situ of right breast,True,none,0,1,0,1,0,0,0,0
+D122,Benign neoplasm of ascending colon,True,none,0,1,0,1,0,0,0,0
+D123,Benign neoplasm of transverse colon,True,none,0,1,0,1,0,0,0,0
+D124,Benign neoplasm of descending colon,True,none,0,1,0,1,0,0,0,0
+D125,Benign neoplasm of sigmoid colon,True,none,0,1,0,1,0,0,0,0
+D127,Benign neoplasm of rectosigmoid junction,True,none,0,1,0,1,0,0,0,0
+D134,Benign neoplasm of liver,True,none,0,1,0,1,0,0,0,0
+D136,Benign neoplasm of pancreas,True,none,0,2,0,1,0,1,0,0
+D151,Benign neoplasm of heart,True,none,0,1,0,1,0,0,0,0
+D1721,Benign lipomatous neoplasm of skin and subcutaneous tissue of right arm,True,none,0,1,0,1,0,0,0,0
+D1779,Benign lipomatous neoplasm of other sites,True,none,0,1,0,1,0,0,0,0
+D320,Benign neoplasm of cerebral meninges,True,none,0,1,0,1,0,0,0,0
+D3500,Benign neoplasm of unspecified adrenal gland,True,none,0,1,0,1,0,0,0,0
+D3501,Benign neoplasm of right adrenal gland,True,none,0,1,0,1,0,0,0,0
+D3502,Benign neoplasm of left adrenal gland,True,none,0,1,0,1,0,0,0,0
+D37030,Neoplasm of uncertain behavior of the parotid salivary glands,True,none,0,1,0,1,0,0,0,0
+D381,"Neoplasm of uncertain behavior of trachea, bronchus and lung",True,none,0,1,0,1,0,0,0,0
+D4702,Systemic mastocytosis,True,CC,0,1,0,1,0,0,0,0
+D471,Chronic myeloproliferative disease,True,CC,0,1,0,1,0,0,0,0
+D47Z1,Post-transplant lymphoproliferative disorder (PTLD),True,CC,0,1,0,1,0,0,0,0
+D487,Neoplasm of uncertain behavior of other specified sites,True,none,0,1,0,1,0,0,0,0
+D5701,Hb-SS disease with acute chest syndrome,True,MCC,0,1,0,1,0,0,0,0
+D571,Sickle-cell disease without crisis,True,none,0,2,0,1,0,1,0,0
+D57819,"Other sickle-cell disorders with crisis, unspecified",True,MCC,0,1,0,1,0,0,0,0
+D599,"Acquired hemolytic anemia, unspecified",True,CC,0,1,0,1,0,0,0,0
+D6852,Prothrombin gene mutation,True,CC,0,1,0,1,0,0,0,0
+D6862,Lupus anticoagulant syndrome,True,CC,0,1,0,1,0,0,0,0
+D692,Other nonthrombocytopenic purpura,True,none,0,1,0,1,0,0,0,0
+D6941,Evans syndrome,True,CC,0,1,0,1,0,0,0,0
+D704,Cyclic neutropenia,True,none,0,1,0,1,0,0,0,0
+D708,Other neutropenia,True,none,0,2,0,1,0,1,0,0
+D72810,Lymphocytopenia,True,none,0,1,0,1,0,0,0,0
+D72821,Monocytosis (symptomatic),True,none,0,1,0,1,0,0,0,0
+D733,Abscess of spleen,True,none,0,1,0,1,0,0,0,0
+D75A,Glucose-6-phosphate dehydrogenase (G6PD) deficiency without anemia,True,none,0,1,0,1,0,0,0,0
+D761,Hemophagocytic lymphohistiocytosis,True,CC,0,1,0,1,0,0,0,0
+D830,Common variable immunodeficiency with predominant abnormalities of B-cell numbers and function,True,CC,0,1,0,1,0,0,0,0
+D848,Other specified immunodeficiencies,False,none,0,1,0,1,0,0,0,0
+D849,"Immunodeficiency, unspecified",True,CC,0,1,0,1,0,0,0,0
+D8989,"Other specified disorders involving the immune mechanism, not elsewhere classified",True,none,0,1,0,1,0,0,0,0
+E031,Congenital hypothyroidism without goiter,True,none,0,1,0,1,0,0,0,0
+E032,Hypothyroidism due to medicaments and other exogenous substances,True,none,0,1,0,1,0,0,0,0
+E038,Other specified hypothyroidism,True,none,0,3,0,1,0,1,0,1
+E0789,Other specified disorders of thyroid,True,none,0,1,0,1,0,0,0,0
+E0922,Drug or chemical induced diabetes mellitus with diabetic chronic kidney disease,True,none,0,1,0,1,0,0,0,0
+E099,Drug or chemical induced diabetes mellitus without complications,True,none,0,2,0,1,0,0,0,1
+E1029,Type 1 diabetes mellitus with other diabetic kidney complication,True,none,0,1,0,1,0,0,0,0
+E103213,"Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, bilateral",True,none,0,1,0,1,0,0,0,0
+E103593,"Type 1 diabetes mellitus with proliferative diabetic retinopathy without macular edema, bilateral",True,none,0,1,0,1,0,0,0,0
+E103599,"Type 1 diabetes mellitus with proliferative diabetic retinopathy without macular edema, unspecified eye",True,none,0,1,0,1,0,0,0,0
+E1052,Type 1 diabetes mellitus with diabetic peripheral angiopathy with gangrene,True,CC,0,1,0,1,0,0,0,0
+E109,Type 1 diabetes mellitus without complications,True,none,0,2,0,1,0,1,0,0
+E1100,Type 2 diabetes mellitus with hyperosmolarity without nonketotic hyperglycemic-hyperosmolar coma (NKHHC),True,MCC,0,1,0,1,0,0,0,0
+E11311,Type 2 diabetes mellitus with unspecified diabetic retinopathy with macular edema,True,none,0,1,0,1,0,0,0,0
+E113219,"Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, unspecified eye",True,none,0,1,0,1,0,0,0,0
+E113299,"Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, unspecified eye",True,none,0,1,0,1,0,0,0,0
+E113532,"Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, left eye",True,none,0,1,0,1,0,0,0,0
+E1139,Type 2 diabetes mellitus with other diabetic ophthalmic complication,True,none,0,1,0,1,0,0,0,0
+E11621,Type 2 diabetes mellitus with foot ulcer,True,none,0,1,0,1,0,0,0,0
+E1169,Type 2 diabetes mellitus with other specified complication,True,none,0,1,0,1,0,0,0,0
+E118,Type 2 diabetes mellitus with unspecified complications,True,none,0,3,0,1,0,0,0,2
+E211,"Secondary hyperparathyroidism, not elsewhere classified",True,none,0,1,0,1,0,0,0,0
+E212,Other hyperparathyroidism,True,none,0,1,0,1,0,0,0,0
+E232,Diabetes insipidus,True,CC,0,1,0,1,0,0,0,0
+E249,"Cushing's syndrome, unspecified",True,CC,0,1,0,1,0,0,0,0
+E261,Secondary hyperaldosteronism,True,none,0,1,0,1,0,0,0,0
+E271,Primary adrenocortical insufficiency,True,CC,0,1,0,1,0,0,0,0
+E272,Addisonian crisis,True,CC,0,1,0,1,0,0,0,0
+E278,Other specified disorders of adrenal gland,True,none,0,2,0,1,0,0,0,1
+E279,"Disorder of adrenal gland, unspecified",True,none,0,1,0,1,0,0,0,0
+E282,Polycystic ovarian syndrome,True,none,0,1,0,1,0,0,0,0
+E310,Autoimmune polyglandular failure,True,none,0,1,0,1,0,0,0,0
+E329,"Disease of thymus, unspecified",True,none,0,1,0,1,0,0,0,0
+E539,"Vitamin B deficiency, unspecified",True,none,0,1,0,1,0,0,0,0
+E611,Iron deficiency,True,none,0,1,0,1,0,0,0,0
+E639,"Nutritional deficiency, unspecified",True,none,0,1,0,1,0,0,0,0
+E7030,"Albinism, unspecified",True,CC,0,1,0,1,0,0,0,0
+E7439,Other disorders of intestinal carbohydrate absorption,True,none,0,1,0,1,0,0,0,0
+E7521,Fabry (-Anderson) disease,True,none,0,1,0,1,0,0,0,0
+E804,Gilbert syndrome,True,none,0,2,0,1,0,1,0,0
+E83111,Hemochromatosis due to repeated red blood cell transfusions,True,none,0,1,0,1,0,0,0,0
+E8341,Hypermagnesemia,True,none,0,1,0,1,0,0,0,0
+E840,Cystic fibrosis with pulmonary manifestations,True,MCC,0,1,0,1,0,0,0,0
+E849,"Cystic fibrosis, unspecified",True,CC,0,2,0,1,0,0,0,1
+E8589,Other amyloidosis,True,CC,0,1,0,1,0,0,0,0
+E8840,"Mitochondrial metabolism disorder, unspecified",True,CC,0,1,0,1,0,0,0,0
+E893,Postprocedural hypopituitarism,True,none,0,2,0,1,0,0,0,1
+E8989,Other postprocedural endocrine and metabolic complications and disorders,True,CC,0,1,0,1,0,0,0,0
+F10220,"Alcohol dependence with intoxication, uncomplicated",True,none,0,1,0,1,0,0,0,0
+F10229,"Alcohol dependence with intoxication, unspecified",True,none,0,2,0,1,0,1,0,0
+F10231,Alcohol dependence with withdrawal delirium,True,CC,0,1,0,1,0,0,0,0
+F1099,"Alcohol use, unspecified with unspecified alcohol-induced disorder",True,CC,0,1,0,1,0,0,0,0
+F1193,"Opioid use, unspecified with withdrawal",True,CC,0,1,0,1,0,0,0,0
+F1210,"Cannabis abuse, uncomplicated",True,none,0,1,0,1,0,0,0,0
+F1211,"Cannabis abuse, in remission",True,none,0,1,0,1,0,0,0,0
+F13121,"Sedative, hypnotic or anxiolytic abuse with intoxication delirium",True,CC,0,1,0,1,0,0,0,0
+F14129,"Cocaine abuse with intoxication, unspecified",True,none,0,1,0,1,0,0,0,0
+F1420,"Cocaine dependence, uncomplicated",True,CC,0,1,0,1,0,0,0,0
+F1423,Cocaine dependence with withdrawal,True,CC,0,1,0,1,0,0,0,0
+F1510,"Other stimulant abuse, uncomplicated",True,none,0,1,0,1,0,0,0,0
+F1511,"Other stimulant abuse, in remission",True,none,0,1,0,1,0,0,0,0
+F17298,"Nicotine dependence, other tobacco product, with other nicotine-induced disorders",True,none,0,1,0,1,0,0,0,0
+F1920,"Other psychoactive substance dependence, uncomplicated",True,CC,0,1,0,1,0,0,0,0
+F1990,"Other psychoactive substance use, unspecified, uncomplicated",True,none,0,1,0,1,0,0,0,0
+F205,Residual schizophrenia,True,CC,0,1,0,1,0,0,0,0
+F2089,Other schizophrenia,True,CC,0,1,0,1,0,0,0,0
+F22,Delusional disorders,True,none,0,1,0,1,0,0,0,0
+F250,"Schizoaffective disorder, bipolar type",True,none,0,1,0,1,0,0,0,0
+F28,Other psychotic disorder not due to a substance or known physiological condition,True,none,0,1,0,1,0,0,0,0
+F309,"Manic episode, unspecified",True,CC,0,1,0,1,0,0,0,0
+F3130,"Bipolar disorder, current episode depressed, mild or moderate severity, unspecified",True,CC,0,1,0,1,0,0,0,0
+F322,"Major depressive disorder, single episode, severe without psychotic features",True,CC,0,1,0,1,0,0,0,0
+F323,"Major depressive disorder, single episode, severe with psychotic features",True,CC,0,2,0,1,0,0,0,1
+F330,"Major depressive disorder, recurrent, mild",True,CC,0,1,0,1,0,0,0,0
+F332,"Major depressive disorder, recurrent severe without psychotic features",True,CC,0,1,0,1,0,0,0,0
+F4000,"Agoraphobia, unspecified",True,none,0,1,0,1,0,0,0,0
+F439,"Reaction to severe stress, unspecified",True,none,0,1,0,1,0,0,0,0
+F445,Conversion disorder with seizures or convulsions,True,none,0,1,0,1,0,0,0,0
+F4522,Body dysmorphic disorder,True,none,0,1,0,1,0,0,0,0
+F5001,"Anorexia nervosa, restricting type",False,none,0,1,0,1,0,0,0,0
+F5104,Psychophysiologic insomnia,True,none,0,1,0,1,0,0,0,0
+F519,"Sleep disorder not due to a substance or known physiological condition, unspecified",True,none,0,1,0,1,0,0,0,0
+F603,Borderline personality disorder,True,none,0,1,0,1,0,0,0,0
+F607,Dependent personality disorder,True,none,0,1,0,1,0,0,0,0
+F609,"Personality disorder, unspecified",True,none,0,1,0,1,0,0,0,0
+F640,Transsexualism,True,none,0,1,0,1,0,0,0,0
+F79,Unspecified intellectual disabilities,True,none,0,1,0,1,0,0,0,0
+F845,Asperger's syndrome,True,CC,0,1,0,1,0,0,0,0
+F902,"Attention-deficit hyperactivity disorder, combined type",True,none,0,1,0,1,0,0,0,0
+F99,"Mental disorder, not otherwise specified",True,none,0,1,0,1,0,0,0,0
+G009,"Bacterial meningitis, unspecified",True,MCC,0,1,0,1,0,0,0,0
+G114,Hereditary spastic paraplegia,True,CC,0,1,0,1,0,0,0,0
+G1221,Amyotrophic lateral sclerosis,True,CC,0,1,0,1,0,0,0,0
+G130,Paraneoplastic neuromyopathy and neuropathy,True,none,0,1,0,1,0,0,0,0
+G2119,Other drug induced secondary parkinsonism,True,CC,0,1,0,1,0,0,0,0
+G214,Vascular parkinsonism,True,none,0,1,0,1,0,0,0,0
+G249,"Dystonia, unspecified",True,none,0,1,0,1,0,0,0,0
+G259,"Extrapyramidal and movement disorder, unspecified",True,CC,0,1,0,1,0,0,0,0
+G301,Alzheimer's disease with late onset,True,none,0,2,0,1,0,0,0,1
+G3101,Pick's disease,True,none,0,2,0,1,0,0,0,1
+G3109,Other frontotemporal neurocognitive disorder,True,none,0,3,0,1,0,2,0,0
+G360,Neuromyelitis optica [Devic],True,CC,0,1,0,1,0,0,0,0
+G40119,"Localization-related (focal) (partial) symptomatic epilepsy and epileptic syndromes with simple partial seizures, intractable, without status epilepticus",True,CC,0,1,0,1,0,0,0,0
+G4089,Other seizures,True,CC,0,2,0,1,0,1,0,0
+G4440,"Drug-induced headache, not elsewhere classified, not intractable",True,none,0,2,0,1,0,0,0,1
+G453,Amaurosis fugax,True,CC,0,2,0,1,0,0,0,1
+G4710,"Hypersomnia, unspecified",True,none,0,2,0,1,0,0,0,1
+G4727,Circadian rhythm sleep disorder in conditions classified elsewhere,True,none,0,1,0,1,0,0,0,0
+G4731,Primary central sleep apnea,True,none,0,2,0,1,0,1,0,0
+G4754,Parasomnia in conditions classified elsewhere,True,none,0,1,0,1,0,0,0,0
+G541,Lumbosacral plexus disorders,True,none,0,1,0,1,0,0,0,0
+G5600,"Carpal tunnel syndrome, unspecified upper limb",True,none,0,1,0,1,0,0,0,0
+G5603,"Carpal tunnel syndrome, bilateral upper limbs",True,none,0,1,0,1,0,0,0,0
+G5760,"Lesion of plantar nerve, unspecified lower limb",True,none,0,1,0,1,0,0,0,0
+G621,Alcoholic polyneuropathy,True,none,0,3,0,1,0,0,0,2
+G622,Polyneuropathy due to other toxic agents,True,none,0,1,0,1,0,0,0,0
+G7111,Myotonic muscular dystrophy,True,none,0,1,0,1,0,0,0,0
+G720,Drug-induced myopathy,True,CC,0,1,0,1,0,0,0,0
+G729,"Myopathy, unspecified",True,none,0,1,0,1,0,0,0,0
+G809,"Cerebral palsy, unspecified",True,none,0,2,0,1,0,0,0,1
+G8190,"Hemiplegia, unspecified affecting unspecified side",True,CC,0,1,0,1,0,0,0,0
+G8222,"Paraplegia, incomplete",True,CC,0,2,0,1,0,0,0,1
+G8254,"Quadriplegia, C5-C7 incomplete",True,MCC,0,1,0,1,0,0,0,0
+G8912,Acute post-thoracotomy pain,True,none,0,1,0,1,0,0,0,0
+G8921,Chronic pain due to trauma,True,none,0,1,0,1,0,0,0,0
+G8928,Other chronic postprocedural pain,True,none,0,1,0,1,0,0,0,0
+G901,Familial dysautonomia [Riley-Day],True,none,0,1,0,1,0,0,0,0
+G90511,Complex regional pain syndrome I of right upper limb,True,CC,0,1,0,1,0,0,0,0
+G90522,Complex regional pain syndrome I of left lower limb,True,CC,0,2,0,1,0,0,0,1
+G908,Other disorders of autonomic nervous system,False,none,0,1,0,1,0,0,0,0
+G918,Other hydrocephalus,True,CC,0,1,0,1,0,0,0,0
+G919,"Hydrocephalus, unspecified",True,CC,0,1,0,1,0,0,0,0
+G950,Syringomyelia and syringobulbia,True,CC,0,1,0,1,0,0,0,0
+G9589,Other specified diseases of spinal cord,True,CC,0,1,0,1,0,0,0,0
+G959,"Disease of spinal cord, unspecified",True,CC,0,1,0,1,0,0,0,0
+G992,Myelopathy in diseases classified elsewhere,True,CC,0,1,0,1,0,0,0,0
+H00011,Hordeolum externum right upper eyelid,True,none,0,1,0,1,0,0,0,0
+H01005,Unspecified blepharitis left lower eyelid,True,none,0,1,0,1,0,0,0,0
+H02402,Unspecified ptosis of left eyelid,True,none,0,1,0,1,0,0,0,0
+H02841,Edema of right upper eyelid,True,none,0,1,0,1,0,0,0,0
+H02844,Edema of left upper eyelid,True,none,0,1,0,1,0,0,0,0
+H05223,Edema of bilateral orbit,True,none,0,1,0,1,0,0,0,0
+H10021,"Other mucopurulent conjunctivitis, right eye",True,none,0,1,0,1,0,0,0,0
+H1089,Other conjunctivitis,True,none,0,2,0,1,0,1,0,0
+H2513,"Age-related nuclear cataract, bilateral",True,none,0,1,0,1,0,0,0,0
+H259,Unspecified age-related cataract,True,none,0,1,0,1,0,0,0,0
+H3090,"Unspecified chorioretinal inflammation, unspecified eye",True,CC,0,1,0,1,0,0,0,0
+H33312,"Horseshoe tear of retina without detachment, left eye",True,none,0,1,0,1,0,0,0,0
+H3412,"Central retinal artery occlusion, left eye",True,CC,0,1,0,1,0,0,0,0
+H348392,"Tributary (branch) retinal vein occlusion, unspecified eye, stable",True,none,0,1,0,1,0,0,0,0
+H35021,"Exudative retinopathy, right eye",True,none,0,1,0,1,0,0,0,0
+H3520,"Other non-diabetic proliferative retinopathy, unspecified eye",True,none,0,1,0,1,0,0,0,0
+H353121,"Nonexudative age-related macular degeneration, left eye, early dry stage",True,none,0,1,0,1,0,0,0,0
+H353210,"Exudative age-related macular degeneration, right eye, stage unspecified",True,none,0,1,0,1,0,0,0,0
+H4020X0,"Unspecified primary angle-closure glaucoma, stage unspecified",True,none,0,1,0,1,0,0,0,0
+H43392,"Other vitreous opacities, left eye",True,none,0,1,0,1,0,0,0,0
+H43819,"Vitreous degeneration, unspecified eye",True,none,0,1,0,1,0,0,0,0
+H44002,"Unspecified purulent endophthalmitis, left eye",True,CC,0,1,0,1,0,0,0,0
+H44112,"Panuveitis, left eye",True,CC,0,1,0,1,0,0,0,0
+H4920,"Sixth [abducent] nerve palsy, unspecified eye",True,none,0,1,0,1,0,0,0,0
+H53149,"Visual discomfort, unspecified",True,none,0,1,0,1,0,0,0,0
+H53462,"Homonymous bilateral field defects, left side",True,none,0,1,0,1,0,0,0,0
+H5440,"Blindness, one eye, unspecified eye",True,none,0,2,0,1,0,0,0,1
+H5462,"Unqualified visual loss, left eye, normal vision right eye",True,none,0,1,0,1,0,0,0,0
+H59011,"Keratopathy (bullous aphakic) following cataract surgery, right eye",True,CC,0,1,0,1,0,0,0,0
+H6691,"Otitis media, unspecified, right ear",True,none,0,1,0,1,0,0,0,0
+H8309,"Labyrinthitis, unspecified ear",True,none,0,1,0,1,0,0,0,0
+H9192,"Unspecified hearing loss, left ear",True,none,0,2,0,1,0,0,0,1
+H9223,"Otorrhagia, bilateral",True,none,0,1,0,1,0,0,0,0
+H9319,"Tinnitus, unspecified ear",True,none,0,1,0,1,0,0,0,0
+I00,Rheumatic fever without heart involvement,True,none,0,1,0,1,0,0,0,0
+I050,Rheumatic mitral stenosis,True,none,0,1,0,1,0,0,0,0
+I051,Rheumatic mitral insufficiency,True,none,0,1,0,1,0,0,0,0
+I099,"Rheumatic heart disease, unspecified",True,none,0,1,0,1,0,0,0,0
+I119,Hypertensive heart disease without heart failure,True,none,0,3,0,1,0,1,0,1
+I1310,"Hypertensive heart and chronic kidney disease without heart failure, with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease",True,none,0,1,0,1,0,0,0,0
+I1311,"Hypertensive heart and chronic kidney disease without heart failure, with stage 5 chronic kidney disease, or end stage renal disease",True,CC,0,1,0,1,0,0,0,0
+I151,Hypertension secondary to other renal disorders,True,none,0,1,0,1,0,0,0,0
+I200,Unstable angina,True,CC,0,1,0,1,0,0,0,0
+I25810,Atherosclerosis of coronary artery bypass graft(s) without angina pectoris,True,CC,0,2,0,1,0,0,0,1
+I2582,Chronic total occlusion of coronary artery,True,none,0,2,0,1,0,0,0,1
+I2584,Coronary atherosclerosis due to calcified coronary lesion,True,none,0,1,0,1,0,0,0,0
+I259,"Chronic ischemic heart disease, unspecified",True,none,0,1,0,1,0,0,0,0
+I288,Other diseases of pulmonary vessels,True,none,0,2,0,1,0,0,0,1
+I300,Acute nonspecific idiopathic pericarditis,True,CC,0,1,0,1,0,0,0,0
+I301,Infective pericarditis,True,CC,0,1,0,1,0,0,0,0
+I348,Other nonrheumatic mitral valve disorders,False,none,0,1,0,1,0,0,0,0
+I361,Nonrheumatic tricuspid (valve) insufficiency,True,none,0,1,0,1,0,0,0,0
+I425,Other restrictive cardiomyopathy,True,CC,0,1,0,1,0,0,0,0
+I427,Cardiomyopathy due to drug and external agent,True,CC,0,1,0,1,0,0,0,0
+I4430,Unspecified atrioventricular block,True,none,0,2,0,1,0,1,0,0
+I452,Bifascicular block,True,CC,0,2,0,1,0,0,0,1
+I455,Other specified heart block,True,none,0,1,0,1,0,0,0,0
+I4819,Other persistent atrial fibrillation,True,CC,0,1,0,1,0,0,0,0
+I483,Typical atrial flutter,True,CC,0,1,0,1,0,0,0,0
+I4949,Other premature depolarization,True,none,0,1,0,1,0,0,0,0
+I498,Other specified cardiac arrhythmias,True,none,0,2,0,1,0,1,0,0
+I499,"Cardiac arrhythmia, unspecified",True,none,0,1,0,1,0,0,0,0
+I501,"Left ventricular failure, unspecified",True,CC,0,1,0,1,0,0,0,0
+I5040,Unspecified combined systolic (congestive) and diastolic (congestive) heart failure,True,CC,0,1,0,1,0,0,0,0
+I514,"Myocarditis, unspecified",True,none,0,1,0,1,0,0,0,0
+I5181,Takotsubo syndrome,True,CC,0,1,0,1,0,0,0,0
+I519,"Heart disease, unspecified",True,none,0,1,0,1,0,0,0,0
+I611,"Nontraumatic intracerebral hemorrhage in hemisphere, cortical",True,MCC,0,1,0,1,0,0,0,0
+I619,"Nontraumatic intracerebral hemorrhage, unspecified",True,MCC,0,1,0,1,0,0,0,0
+I63432,Cerebral infarction due to embolism of left posterior cerebral artery,True,MCC,0,1,0,1,0,0,0,0
+I6389,Other cerebral infarction,True,MCC,0,2,0,1,0,1,0,0
+I6509,Occlusion and stenosis of unspecified vertebral artery,True,none,0,1,0,1,0,0,0,0
+I6522,Occlusion and stenosis of left carotid artery,True,none,0,1,0,1,0,0,0,0
+I6523,Occlusion and stenosis of bilateral carotid arteries,True,none,0,2,0,1,0,1,0,0
+I673,Progressive vascular leukoencephalopathy,True,CC,0,1,0,1,0,0,0,0
+I679,"Cerebrovascular disease, unspecified",True,none,0,1,0,1,0,0,0,0
+I69154,Hemiplegia and hemiparesis following nontraumatic intracerebral hemorrhage affecting left non-dominant side,True,CC,0,2,0,1,0,0,0,1
+I69198,Other sequelae of nontraumatic intracerebral hemorrhage,True,none,0,3,0,1,0,1,0,1
+I69319,Unspecified symptoms and signs involving cognitive functions following cerebral infarction,True,none,0,1,0,1,0,0,0,0
+I69321,Dysphasia following cerebral infarction,True,none,0,1,0,1,0,0,0,0
+I69328,Other speech and language deficits following cerebral infarction,True,none,0,2,0,1,0,1,0,0
+I69334,Monoplegia of upper limb following cerebral infarction affecting left non-dominant side,True,none,0,1,0,1,0,0,0,0
+I69353,Hemiplegia and hemiparesis following cerebral infarction affecting right non-dominant side,True,CC,0,1,0,1,0,0,0,0
+I69365,"Other paralytic syndrome following cerebral infarction, bilateral",True,none,0,1,0,1,0,0,0,0
+I69854,Hemiplegia and hemiparesis following other cerebrovascular disease affecting left non-dominant side,True,CC,0,1,0,1,0,0,0,0
+I69865,"Other paralytic syndrome following other cerebrovascular disease, bilateral",True,none,0,1,0,1,0,0,0,0
+I6990,Unspecified sequelae of unspecified cerebrovascular disease,True,none,0,1,0,1,0,0,0,0
+I69920,Aphasia following unspecified cerebrovascular disease,True,none,0,1,0,1,0,0,0,0
+I69944,Monoplegia of lower limb following unspecified cerebrovascular disease affecting left non-dominant side,True,none,0,1,0,1,0,0,0,0
+I69951,Hemiplegia and hemiparesis following unspecified cerebrovascular disease affecting right dominant side,True,CC,0,1,0,1,0,0,0,0
+I69954,Hemiplegia and hemiparesis following unspecified cerebrovascular disease affecting left non-dominant side,True,CC,0,2,0,1,0,1,0,0
+I69991,Dysphagia following unspecified cerebrovascular disease,True,none,0,2,0,1,0,1,0,0
+I69998,Other sequelae following unspecified cerebrovascular disease,True,none,0,1,0,1,0,0,0,0
+I70212,"Atherosclerosis of native arteries of extremities with intermittent claudication, left leg",True,none,0,1,0,1,0,0,0,0
+I716,"Thoracoabdominal aortic aneurysm, without rupture",False,none,0,1,0,1,0,0,0,0
+I723,Aneurysm of iliac artery,True,none,0,1,0,1,0,0,0,0
+I77811,Abdominal aortic ectasia,True,none,0,1,0,1,0,0,0,0
+I77819,"Aortic ectasia, unspecified site",True,none,0,1,0,1,0,0,0,0
+I82211,Chronic embolism and thrombosis of superior vena cava,True,CC,0,1,0,1,0,0,0,0
+I82402,Acute embolism and thrombosis of unspecified deep veins of left lower extremity,True,CC,0,1,0,1,0,0,0,0
+I82412,Acute embolism and thrombosis of left femoral vein,True,CC,0,1,0,1,0,0,0,0
+I82419,Acute embolism and thrombosis of unspecified femoral vein,True,CC,0,1,0,1,0,0,0,0
+I82421,Acute embolism and thrombosis of right iliac vein,True,CC,0,1,0,1,0,0,0,0
+I82422,Acute embolism and thrombosis of left iliac vein,True,CC,0,1,0,1,0,0,0,0
+I82431,Acute embolism and thrombosis of right popliteal vein,True,CC,0,1,0,1,0,0,0,0
+I82439,Acute embolism and thrombosis of unspecified popliteal vein,True,CC,0,1,0,1,0,0,0,0
+I82449,Acute embolism and thrombosis of unspecified tibial vein,True,CC,0,1,0,1,0,0,0,0
+I824Z3,"Acute embolism and thrombosis of unspecified deep veins of distal lower extremity, bilateral",True,CC,0,1,0,1,0,0,0,0
+I824Z9,Acute embolism and thrombosis of unspecified deep veins of unspecified distal lower extremity,True,CC,0,1,0,1,0,0,0,0
+I82512,Chronic embolism and thrombosis of left femoral vein,True,CC,0,1,0,1,0,0,0,0
+I825Z9,Chronic embolism and thrombosis of unspecified deep veins of unspecified distal lower extremity,True,CC,0,1,0,1,0,0,0,0
+I82721,Chronic embolism and thrombosis of deep veins of right upper extremity,True,CC,0,1,0,1,0,0,0,0
+I82812,Embolism and thrombosis of superficial veins of left lower extremity,True,CC,0,1,0,1,0,0,0,0
+I82C22,Chronic embolism and thrombosis of left internal jugular vein,True,CC,0,1,0,1,0,0,0,0
+I8312,Varicose veins of left lower extremity with inflammation,True,none,0,1,0,1,0,0,0,0
+I8500,Esophageal varices without bleeding,True,CC,0,1,0,1,0,0,0,0
+I8511,Secondary esophageal varices with bleeding,True,MCC,0,1,0,1,0,0,0,0
+I864,Gastric varices,True,none,0,1,0,1,0,0,0,0
+I898,Other specified noninfective disorders of lymphatic vessels and lymph nodes,True,none,0,1,0,1,0,0,0,0
+I998,Other disorder of circulatory system,True,none,0,1,0,1,0,0,0,0
+J0100,"Acute maxillary sinusitis, unspecified",True,none,0,1,0,1,0,0,0,0
+J0180,Other acute sinusitis,True,none,0,1,0,1,0,0,0,0
+J0190,"Acute sinusitis, unspecified",True,none,0,2,0,1,0,0,0,1
+J042,Acute laryngotracheitis,True,none,0,1,0,1,0,0,0,0
+J101,Influenza due to other identified influenza virus with other respiratory manifestations,True,none,117,1,92,1,14,0,11,0
+J102,Influenza due to other identified influenza virus with gastrointestinal manifestations,True,none,0,1,0,1,0,0,0,0
+J1089,Influenza due to other identified influenza virus with other manifestations,True,none,0,1,0,1,0,0,0,0
+J112,Influenza due to unidentified influenza virus with gastrointestinal manifestations,True,none,0,1,0,1,0,0,0,0
+J1181,Influenza due to unidentified influenza virus with encephalopathy,True,none,0,1,0,1,0,0,0,0
+J158,Pneumonia due to other specified bacteria,True,MCC,0,1,0,1,0,0,0,0
+J320,Chronic maxillary sinusitis,True,none,0,1,0,1,0,0,0,0
+J328,Other chronic sinusitis,True,none,0,1,0,1,0,0,0,0
+J339,"Nasal polyp, unspecified",True,none,0,1,0,1,0,0,0,0
+J370,Chronic laryngitis,True,none,0,1,0,1,0,0,0,0
+J3800,"Paralysis of vocal cords and larynx, unspecified",True,none,0,1,0,1,0,0,0,0
+J3802,"Paralysis of vocal cords and larynx, bilateral",True,none,0,1,0,1,0,0,0,0
+J399,"Disease of upper respiratory tract, unspecified",True,none,0,1,0,1,0,0,0,0
+J431,Panlobular emphysema,True,none,0,1,0,1,0,0,0,0
+J432,Centrilobular emphysema,True,none,0,1,0,1,0,0,0,0
+J438,Other emphysema,True,none,0,1,0,1,0,0,0,0
+J4521,Mild intermittent asthma with (acute) exacerbation,True,CC,0,1,0,1,0,0,0,0
+J4551,Severe persistent asthma with (acute) exacerbation,True,CC,0,1,0,1,0,0,0,0
+J45991,Cough variant asthma,True,none,0,1,0,1,0,0,0,0
+J61,Pneumoconiosis due to asbestos and other mineral fibers,True,none,0,1,0,1,0,0,0,0
+J679,Hypersensitivity pneumonitis due to unspecified organic dust,True,CC,0,2,0,1,0,1,0,0
+J700,Acute pulmonary manifestations due to radiation,True,CC,0,1,0,1,0,0,0,0
+J701,Chronic and other pulmonary manifestations due to radiation,True,CC,0,2,0,1,0,0,0,1
+J703,Chronic drug-induced interstitial lung disorders,True,none,0,1,0,1,0,0,0,0
+J704,"Drug-induced interstitial lung disorders, unspecified",True,none,0,1,0,1,0,0,0,0
+J82,"Pulmonary eosinophilia, not elsewhere classified",False,none,0,1,0,1,0,0,0,0
+J84115,Respiratory bronchiolitis interstitial lung disease,True,none,0,1,0,1,0,0,0,0
+J920,Pleural plaque with presence of asbestos,True,none,0,1,0,1,0,0,0,0
+J9383,Other pneumothorax,True,CC,0,1,0,1,0,0,0,0
+J939,"Pneumothorax, unspecified",True,CC,0,2,0,1,0,1,0,0
+J948,Other specified pleural conditions,True,CC,0,2,0,1,0,1,0,0
+J95811,Postprocedural pneumothorax,True,CC,0,1,0,1,0,0,0,0
+J95830,Postprocedural hemorrhage of a respiratory system organ or structure following a respiratory system procedure,True,CC,0,1,0,1,0,0,0,0
+J9589,"Other postprocedural complications and disorders of respiratory system, not elsewhere classified",True,CC,0,1,0,1,0,0,0,0
+J9600,"Acute respiratory failure, unspecified whether with hypoxia or hypercapnia",True,MCC,0,1,0,1,0,0,0,0
+J9610,"Chronic respiratory failure, unspecified whether with hypoxia or hypercapnia",True,CC,0,1,0,1,0,0,0,0
+J986,Disorders of diaphragm,True,none,0,3,0,1,0,0,0,2
+J988,Other specified respiratory disorders,True,none,0,2,0,1,0,0,0,1
+K047,Periapical abscess without sinus,True,none,0,1,0,1,0,0,0,0
+K083,Retained dental root,True,none,0,1,0,1,0,0,0,0
+K1121,Acute sialoadenitis,True,none,0,1,0,1,0,0,0,0
+K1123,Chronic sialoadenitis,True,none,0,1,0,1,0,0,0,0
+K117,Disturbances of salivary secretion,True,none,0,1,0,1,0,0,0,0
+K119,"Disease of salivary gland, unspecified",True,none,0,1,0,1,0,0,0,0
+K1233,Oral mucositis (ulcerative) due to radiation,True,none,0,1,0,1,0,0,0,0
+K130,Diseases of lips,True,none,0,2,0,1,0,1,0,0
+K134,Granuloma and granuloma-like lesions of oral mucosa,True,none,0,1,0,1,0,0,0,0
+K140,Glossitis,True,none,0,1,0,1,0,0,0,0
+K149,"Disease of tongue, unspecified",True,none,0,1,0,1,0,0,0,0
+K220,Achalasia of cardia,True,none,0,1,0,1,0,0,0,0
+K2210,Ulcer of esophagus without bleeding,True,CC,0,1,0,1,0,0,0,0
+K226,Gastro-esophageal laceration-hemorrhage syndrome,True,MCC,0,1,0,1,0,0,0,0
+K22719,"Barrett's esophagus with dysplasia, unspecified",True,none,0,1,0,1,0,0,0,0
+K254,Chronic or unspecified gastric ulcer with hemorrhage,True,MCC,0,1,0,1,0,0,0,0
+K264,Chronic or unspecified duodenal ulcer with hemorrhage,True,MCC,0,1,0,1,0,0,0,0
+K269,"Duodenal ulcer, unspecified as acute or chronic, without hemorrhage or perforation",True,none,0,1,0,1,0,0,0,0
+K274,"Chronic or unspecified peptic ulcer, site unspecified, with hemorrhage",True,MCC,0,1,0,1,0,0,0,0
+K2940,Chronic atrophic gastritis without bleeding,True,none,0,2,0,1,0,1,0,0
+K2950,Unspecified chronic gastritis without bleeding,True,none,0,1,0,1,0,0,0,0
+K2960,Other gastritis without bleeding,True,none,0,1,0,1,0,0,0,0
+K311,Adult hypertrophic pyloric stenosis,True,CC,0,1,0,1,0,0,0,0
+K313,"Pylorospasm, not elsewhere classified",True,none,0,1,0,1,0,0,0,0
+K31811,Angiodysplasia of stomach and duodenum with bleeding,True,MCC,0,1,0,1,0,0,0,0
+K319,"Disease of stomach and duodenum, unspecified",True,none,0,1,0,1,0,0,0,0
+K37,Unspecified appendicitis,True,none,0,2,0,1,0,0,0,1
+K429,Umbilical hernia without obstruction or gangrene,True,none,0,2,0,1,0,1,0,0
+K432,Incisional hernia without obstruction or gangrene,True,none,0,1,0,1,0,0,0,0
+K50913,"Crohn's disease, unspecified, with fistula",True,CC,0,1,0,1,0,0,0,0
+K50914,"Crohn's disease, unspecified, with abscess",True,CC,0,1,0,1,0,0,0,0
+K5180,Other ulcerative colitis without complications,True,CC,0,1,0,1,0,0,0,0
+K520,Gastroenteritis and colitis due to radiation,True,CC,0,1,0,1,0,0,0,0
+K52839,"Microscopic colitis, unspecified",True,none,0,1,0,1,0,0,0,0
+K5521,Angiodysplasia of colon with hemorrhage,True,MCC,0,1,0,1,0,0,0,0
+K5641,Fecal impaction,True,none,0,1,0,1,0,0,0,0
+K5669,Other intestinal obstruction,False,none,0,1,0,1,0,0,0,0
+K56699,Other intestinal obstruction unspecified as to partial versus complete obstruction,True,CC,0,1,0,1,0,0,0,0
+K581,Irritable bowel syndrome with constipation,True,none,0,1,0,1,0,0,0,0
+K603,Anal fistula,False,none,0,1,0,1,0,0,0,0
+K621,Rectal polyp,True,none,0,1,0,1,0,0,0,0
+K632,Fistula of intestine,True,CC,0,1,0,1,0,0,0,0
+K651,Peritoneal abscess,True,MCC,0,1,0,1,0,0,0,0
+K654,Sclerosing mesenteritis,True,CC,0,1,0,1,0,0,0,0
+K659,"Peritonitis, unspecified",True,MCC,0,2,0,1,0,0,0,1
+K7011,Alcoholic hepatitis with ascites,True,none,0,2,0,1,0,1,0,0
+K7040,Alcoholic hepatic failure without coma,True,none,0,1,0,1,0,0,0,0
+K7110,"Toxic liver disease with hepatic necrosis, without coma",True,none,0,1,0,1,0,0,0,0
+K718,Toxic liver disease with other disorders of liver,True,none,0,1,0,1,0,0,0,0
+K719,"Toxic liver disease, unspecified",True,none,0,1,0,1,0,0,0,0
+K7210,Chronic hepatic failure without coma,True,none,0,1,0,1,0,0,0,0
+K739,"Chronic hepatitis, unspecified",True,none,0,1,0,1,0,0,0,0
+K740,Hepatic fibrosis,False,none,0,1,0,1,0,0,0,0
+K750,Abscess of liver,True,MCC,0,1,0,1,0,0,0,0
+K753,"Granulomatous hepatitis, not elsewhere classified",True,none,0,1,0,1,0,0,0,0
+K754,Autoimmune hepatitis,True,none,0,2,0,1,0,1,0,0
+K7589,Other specified inflammatory liver diseases,True,none,0,1,0,1,0,0,0,0
+K769,"Liver disease, unspecified",True,none,0,2,0,1,0,0,0,1
+K8010,Calculus of gallbladder with chronic cholecystitis without obstruction,True,CC,0,1,0,1,0,0,0,0
+K8031,"Calculus of bile duct with cholangitis, unspecified, with obstruction",True,CC,0,1,0,1,0,0,0,0
+K810,Acute cholecystitis,True,CC,0,1,0,1,0,0,0,0
+K819,"Cholecystitis, unspecified",True,none,0,1,0,1,0,0,0,0
+K829,"Disease of gallbladder, unspecified",True,none,0,1,0,1,0,0,0,0
+K8590,"Acute pancreatitis without necrosis or infection, unspecified",True,MCC,0,1,0,1,0,0,0,0
+K860,Alcohol-induced chronic pancreatitis,True,CC,0,1,0,1,0,0,0,0
+K863,Pseudocyst of pancreas,True,CC,0,1,0,1,0,0,0,0
+K868,Other specified diseases of pancreas,False,none,0,1,0,1,0,0,0,0
+K9049,"Malabsorption due to intolerance, not elsewhere classified",True,CC,0,1,0,1,0,0,0,0
+K911,Postgastric surgery syndromes,True,none,0,1,0,1,0,0,0,0
+K912,"Postsurgical malabsorption, not elsewhere classified",True,CC,0,2,0,1,0,1,0,0
+K91840,Postprocedural hemorrhage of a digestive system organ or structure following a digestive system procedure,True,CC,0,1,0,1,0,0,0,0
+K9189,Other postprocedural complications and disorders of digestive system,True,CC,0,1,0,1,0,0,0,0
+K929,"Disease of digestive system, unspecified",True,none,0,1,0,1,0,0,0,0
+L0100,"Impetigo, unspecified",True,none,0,1,0,1,0,0,0,0
+L02412,Cutaneous abscess of left axilla,True,CC,0,1,0,1,0,0,0,0
+L02415,Cutaneous abscess of right lower limb,True,CC,0,1,0,1,0,0,0,0
+L03012,Cellulitis of left finger,True,none,0,1,0,1,0,0,0,0
+L03114,Cellulitis of left upper limb,True,CC,0,1,0,1,0,0,0,0
+L111,Transient acantholytic dermatosis [Grover],True,none,0,1,0,1,0,0,0,0
+L258,Unspecified contact dermatitis due to other agents,True,none,0,1,0,1,0,0,0,0
+L281,Prurigo nodularis,True,none,0,1,0,1,0,0,0,0
+L4059,Other psoriatic arthropathy,True,none,0,1,0,1,0,0,0,0
+L503,Dermatographic urticaria,True,none,0,1,0,1,0,0,0,0
+L509,"Urticaria, unspecified",True,none,0,1,0,1,0,0,0,0
+L54,Erythema in diseases classified elsewhere,True,none,0,1,0,1,0,0,0,0
+L570,Actinic keratosis,True,none,0,2,0,1,0,1,0,0
+L600,Ingrowing nail,True,none,0,1,0,1,0,0,0,0
+L709,"Acne, unspecified",True,none,0,1,0,1,0,0,0,0
+L719,"Rosacea, unspecified",True,none,0,1,0,1,0,0,0,0
+L732,Hidradenitis suppurativa,True,none,0,1,0,1,0,0,0,0
+L7632,Postprocedural hematoma of skin and subcutaneous tissue following other procedure,True,CC,0,1,0,1,0,0,0,0
+L80,Vitiligo,True,none,0,2,0,1,0,0,0,1
+L859,"Epidermal thickening, unspecified",True,none,0,1,0,1,0,0,0,0
+L89159,"Pressure ulcer of sacral region, unspecified stage",True,none,0,1,0,1,0,0,0,0
+L89310,"Pressure ulcer of right buttock, unstageable",True,none,0,1,0,1,0,0,0,0
+L89311,"Pressure ulcer of right buttock, stage 1",True,none,0,1,0,1,0,0,0,0
+L89312,"Pressure ulcer of right buttock, stage 2",True,none,0,2,0,1,0,0,0,1
+L89321,"Pressure ulcer of left buttock, stage 1",True,none,0,1,0,1,0,0,0,0
+L89322,"Pressure ulcer of left buttock, stage 2",True,none,0,3,0,1,0,1,0,1
+L89324,"Pressure ulcer of left buttock, stage 4",True,MCC,0,2,0,1,0,0,0,1
+L89600,"Pressure ulcer of unspecified heel, unstageable",True,none,0,1,0,1,0,0,0,0
+L89619,"Pressure ulcer of right heel, unspecified stage",True,none,0,2,0,1,0,1,0,0
+L89629,"Pressure ulcer of left heel, unspecified stage",True,none,0,2,0,1,0,1,0,0
+L89891,"Pressure ulcer of other site, stage 1",True,none,0,1,0,1,0,0,0,0
+L8990,"Pressure ulcer of unspecified site, unspecified stage",True,none,0,2,0,1,0,0,0,1
+L905,Scar conditions and fibrosis of skin,True,none,0,1,0,1,0,0,0,0
+L928,Other granulomatous disorders of the skin and subcutaneous tissue,True,none,0,1,0,1,0,0,0,0
+L930,Discoid lupus erythematosus,True,none,0,1,0,1,0,0,0,0
+L959,"Vasculitis limited to the skin, unspecified",True,none,0,1,0,1,0,0,0,0
+L97419,Non-pressure chronic ulcer of right heel and midfoot with unspecified severity,True,CC,0,1,0,1,0,0,0,0
+L97429,Non-pressure chronic ulcer of left heel and midfoot with unspecified severity,True,CC,0,1,0,1,0,0,0,0
+L97529,Non-pressure chronic ulcer of other part of left foot with unspecified severity,True,none,0,2,0,1,0,1,0,0
+L97811,Non-pressure chronic ulcer of other part of right lower leg limited to breakdown of skin,True,CC,0,1,0,1,0,0,0,0
+L97829,Non-pressure chronic ulcer of other part of left lower leg with unspecified severity,True,CC,0,1,0,1,0,0,0,0
+L97909,Non-pressure chronic ulcer of unspecified part of unspecified lower leg with unspecified severity,True,CC,0,1,0,1,0,0,0,0
+L98419,Non-pressure chronic ulcer of buttock with unspecified severity,True,none,0,1,0,1,0,0,0,0
+L98498,Non-pressure chronic ulcer of skin of other sites with other specified severity,True,CC,0,1,0,1,0,0,0,0
+M041,Periodic fever syndromes,True,none,0,1,0,1,0,0,0,0
+M05831,Other rheumatoid arthritis with rheumatoid factor of right wrist,True,none,0,1,0,1,0,0,0,0
+M05832,Other rheumatoid arthritis with rheumatoid factor of left wrist,True,none,0,1,0,1,0,0,0,0
+M0609,"Rheumatoid arthritis without rheumatoid factor, multiple sites",True,none,0,1,0,1,0,0,0,0
+M10321,"Gout due to renal impairment, right elbow",True,none,0,1,0,1,0,0,0,0
+M11231,"Other chondrocalcinosis, right wrist",True,none,0,1,0,1,0,0,0,0
+M11262,"Other chondrocalcinosis, left knee",True,none,0,1,0,1,0,0,0,0
+M1280,"Other specific arthropathies, not elsewhere classified, unspecified site",True,none,0,1,0,1,0,0,0,0
+M12862,"Other specific arthropathies, not elsewhere classified, left knee",True,none,0,1,0,1,0,0,0,0
+M129,"Arthropathy, unspecified",True,none,0,1,0,1,0,0,0,0
+M13861,"Other specified arthritis, right knee",True,none,0,1,0,1,0,0,0,0
+M13862,"Other specified arthritis, left knee",True,none,0,2,0,1,0,1,0,0
+M1389,"Other specified arthritis, multiple sites",True,none,0,1,0,1,0,0,0,0
+M159,"Polyosteoarthritis, unspecified",True,none,0,1,0,1,0,0,0,0
+M1611,"Unilateral primary osteoarthritis, right hip",True,none,0,1,0,1,0,0,0,0
+M1612,"Unilateral primary osteoarthritis, left hip",True,none,0,2,0,1,0,1,0,0
+M180,Bilateral primary osteoarthritis of first carpometacarpal joints,True,none,0,1,0,1,0,0,0,0
+M19011,"Primary osteoarthritis, right shoulder",True,none,0,1,0,1,0,0,0,0
+M19012,"Primary osteoarthritis, left shoulder",True,none,0,1,0,1,0,0,0,0
+M1A9XX1,"Chronic gout, unspecified, with tophus (tophi)",True,none,0,1,0,1,0,0,0,0
+M20021,Boutonniere deformity of right finger(s),True,none,0,1,0,1,0,0,0,0
+M20022,Boutonniere deformity of left finger(s),True,none,0,1,0,1,0,0,0,0
+M21921,Unspecified acquired deformity of right upper arm,True,none,0,1,0,1,0,0,0,0
+M24411,"Recurrent dislocation, right shoulder",True,none,0,1,0,1,0,0,0,0
+M24541,"Contracture, right hand",True,none,0,1,0,1,0,0,0,0
+M24542,"Contracture, left hand",True,none,0,1,0,1,0,0,0,0
+M25373,"Other instability, unspecified ankle",True,none,0,1,0,1,0,0,0,0
+M25432,"Effusion, left wrist",True,none,0,1,0,1,0,0,0,0
+M25531,Pain in right wrist,True,none,0,1,0,1,0,0,0,0
+M25569,Pain in unspecified knee,True,none,0,3,0,1,0,2,0,0
+M25579,Pain in unspecified ankle and joints of unspecified foot,True,none,0,1,0,1,0,0,0,0
+M310,Hypersensitivity angiitis,True,CC,0,1,0,1,0,0,0,0
+M3130,Wegener's granulomatosis without renal involvement,True,CC,0,1,0,1,0,0,0,0
+M315,Giant cell arteritis with polymyalgia rheumatica,True,none,0,1,0,1,0,0,0,0
+M3320,"Polymyositis, organ involvement unspecified",True,CC,0,2,0,1,0,0,0,1
+M3329,Polymyositis with other organ involvement,True,CC,0,1,0,1,0,0,0,0
+M3390,"Dermatopolymyositis, unspecified, organ involvement unspecified",True,CC,0,1,0,1,0,0,0,0
+M341,CR(E)ST syndrome,True,none,0,1,0,1,0,0,0,0
+M3502,Sjogren syndrome with lung involvement,True,none,0,1,0,1,0,0,0,0
+M4316,"Spondylolisthesis, lumbar region",True,none,0,2,0,1,0,1,0,0
+M436,Torticollis,True,none,0,1,0,1,0,0,0,0
+M438X4,"Other specified deforming dorsopathies, thoracic region",True,none,0,1,0,1,0,0,0,0
+M4626,"Osteomyelitis of vertebra, lumbar region",True,CC,0,1,0,1,0,0,0,0
+M4628,"Osteomyelitis of vertebra, sacral and sacrococcygeal region",True,CC,0,1,0,1,0,0,0,0
+M4692,"Unspecified inflammatory spondylopathy, cervical region",True,none,0,1,0,1,0,0,0,0
+M47812,"Spondylosis without myelopathy or radiculopathy, cervical region",True,none,0,4,0,1,0,2,0,1
+M47896,"Other spondylosis, lumbar region",True,none,0,3,0,1,0,1,0,1
+M4810,"Ankylosing hyperostosis [Forestier], site unspecified",True,none,0,1,0,1,0,0,0,0
+M4850XA,"Collapsed vertebra, not elsewhere classified, site unspecified, initial encounter for fracture",True,CC,0,1,0,1,0,0,0,0
+M4854XD,"Collapsed vertebra, not elsewhere classified, thoracic region, subsequent encounter for fracture with routine healing",True,none,0,2,0,1,0,0,0,1
+M5030,"Other cervical disc degeneration, unspecified cervical region",True,none,0,1,0,1,0,0,0,0
+M5032,"Other cervical disc degeneration, mid-cervical region",False,none,0,1,0,1,0,0,0,0
+M5126,"Other intervertebral disc displacement, lumbar region",True,none,0,2,0,1,0,0,0,1
+M5127,"Other intervertebral disc displacement, lumbosacral region",True,none,0,1,0,1,0,0,0,0
+M5134,"Other intervertebral disc degeneration, thoracic region",True,none,0,1,0,1,0,0,0,0
+M5136,"Other intervertebral disc degeneration, lumbar region",False,none,0,1,0,1,0,0,0,0
+M5137,"Other intervertebral disc degeneration, lumbosacral region",False,none,0,1,0,1,0,0,0,0
+M5417,"Radiculopathy, lumbosacral region",True,none,0,1,0,1,0,0,0,0
+M5481,Occipital neuralgia,True,none,0,1,0,1,0,0,0,0
+M5489,Other dorsalgia,True,none,0,1,0,1,0,0,0,0
+M6088,"Other myositis, other site",True,none,0,1,0,1,0,0,0,0
+M609,"Myositis, unspecified",True,none,0,1,0,1,0,0,0,0
+M65311,"Trigger thumb, right thumb",True,none,0,1,0,1,0,0,0,0
+M65839,"Other synovitis and tenosynovitis, unspecified forearm",True,none,0,1,0,1,0,0,0,0
+M660,Rupture of popliteal cyst,True,none,0,1,0,1,0,0,0,0
+M7501,Adhesive capsulitis of right shoulder,True,none,0,2,0,1,0,0,0,1
+M75101,"Unspecified rotator cuff tear or rupture of right shoulder, not specified as traumatic",True,none,0,1,0,1,0,0,0,0
+M75102,"Unspecified rotator cuff tear or rupture of left shoulder, not specified as traumatic",True,none,0,1,0,1,0,0,0,0
+M778,"Other enthesopathies, not elsewhere classified",True,none,0,1,0,1,0,0,0,0
+M795,Residual foreign body in soft tissue,True,none,0,1,0,1,0,0,0,0
+M79602,Pain in left arm,True,none,0,1,0,1,0,0,0,0
+M79662,Pain in left lower leg,True,none,0,1,0,1,0,0,0,0
+M80871S,"Other osteoporosis with current pathological fracture, right ankle and foot, sequela",True,none,0,1,0,1,0,0,0,0
+M80872S,"Other osteoporosis with current pathological fracture, left ankle and foot, sequela",True,none,0,1,0,1,0,0,0,0
+M8088XA,"Other osteoporosis with current pathological fracture, vertebra(e), initial encounter for fracture",True,CC,0,2,0,1,0,0,0,1
+M84412A,"Pathological fracture, left shoulder, initial encounter for fracture",True,CC,0,1,0,1,0,0,0,0
+M84432A,"Pathological fracture, left ulna, initial encounter for fracture",True,CC,0,1,0,1,0,0,0,0
+M84434A,"Pathological fracture, left radius, initial encounter for fracture",True,CC,0,2,0,1,0,0,0,1
+M8458XD,"Pathological fracture in neoplastic disease, other specified site, subsequent encounter for fracture with routine healing",True,none,0,1,0,1,0,0,0,0
+M85859,"Other specified disorders of bone density and structure, unspecified thigh",True,none,0,1,0,1,0,0,0,0
+M8588,"Other specified disorders of bone density and structure, other site",True,none,0,1,0,1,0,0,0,0
+M86672,"Other chronic osteomyelitis, left ankle and foot",True,CC,0,1,0,1,0,0,0,0
+M868X5,"Other osteomyelitis, thigh",True,CC,0,1,0,1,0,0,0,0
+M868X7,"Other osteomyelitis, ankle and foot",True,CC,0,1,0,1,0,0,0,0
+M868X8,"Other osteomyelitis, other site",True,CC,0,1,0,1,0,0,0,0
+M869,"Osteomyelitis, unspecified",True,CC,0,1,0,1,0,0,0,0
+M87159,"Osteonecrosis due to drugs, unspecified femur",True,CC,0,1,0,1,0,0,0,0
+M87851,"Other osteonecrosis, right femur",True,CC,0,1,0,1,0,0,0,0
+M87852,"Other osteonecrosis, left femur",True,CC,0,1,0,1,0,0,0,0
+M87859,"Other osteonecrosis, unspecified femur",True,CC,0,1,0,1,0,0,0,0
+M9701XA,"Periprosthetic fracture around internal prosthetic right hip joint, initial encounter",True,CC,0,1,0,1,0,0,0,0
+N028,Recurrent and persistent hematuria with other morphologic changes,True,CC,0,2,0,1,0,0,0,1
+N029,Recurrent and persistent hematuria with unspecified morphologic changes,True,CC,0,1,0,1,0,0,0,0
+N049,Nephrotic syndrome with unspecified morphologic changes,True,CC,0,1,0,1,0,0,0,0
+N052,Unspecified nephritic syndrome with diffuse membranous glomerulonephritis,True,CC,0,1,0,1,0,0,0,0
+N059,Unspecified nephritic syndrome with unspecified morphologic changes,True,none,0,1,0,1,0,0,0,0
+N10,Acute pyelonephritis,True,CC,0,1,0,1,0,0,0,0
+N12,"Tubulo-interstitial nephritis, not specified as acute or chronic",True,CC,0,1,0,1,0,0,0,0
+N1339,Other hydronephrosis,True,CC,0,1,0,1,0,0,0,0
+N139,"Obstructive and reflux uropathy, unspecified",True,none,0,1,0,1,0,0,0,0
+N181,"Chronic kidney disease, stage 1",True,none,0,1,0,1,0,0,0,0
+N210,Calculus in bladder,True,none,0,1,0,1,0,0,0,0
+N251,Nephrogenic diabetes insipidus,True,CC,0,2,0,1,0,1,0,0
+N2889,Other specified disorders of kidney and ureter,True,none,0,1,0,1,0,0,0,0
+N29,Other disorders of kidney and ureter in diseases classified elsewhere,True,none,0,1,0,1,0,0,0,0
+N3091,"Cystitis, unspecified with hematuria",True,none,0,1,0,1,0,0,0,0
+N320,Bladder-neck obstruction,True,none,0,1,0,1,0,0,0,0
+N329,"Bladder disorder, unspecified",True,none,0,1,0,1,0,0,0,0
+N35819,"Other urethral stricture, male, unspecified site",True,none,0,1,0,1,0,0,0,0
+N368,Other specified disorders of urethra,True,none,0,1,0,1,0,0,0,0
+N402,Nodular prostate without lower urinary tract symptoms,True,none,0,1,0,1,0,0,0,0
+N411,Chronic prostatitis,True,none,0,1,0,1,0,0,0,0
+N442,Benign cyst of testis,True,none,0,1,0,1,0,0,0,0
+N472,Paraphimosis,True,none,0,1,0,1,0,0,0,0
+N4889,Other specified disorders of penis,True,none,0,1,0,1,0,0,0,0
+N501,Vascular disorders of male genital organs,True,none,0,1,0,1,0,0,0,0
+N508,Other specified disorders of male genital organs,False,none,0,1,0,1,0,0,0,0
+N5082,Scrotal pain,True,none,0,1,0,1,0,0,0,0
+N63,Unspecified lump in breast,False,none,0,2,0,1,0,1,0,0
+N630,Unspecified lump in unspecified breast,True,none,0,2,0,1,0,0,0,1
+N6320,"Unspecified lump in the left breast, unspecified quadrant",True,none,0,1,0,1,0,0,0,0
+N6459,Other signs and symptoms in breast,True,none,0,1,0,1,0,0,0,0
+N761,Subacute and chronic vaginitis,True,none,0,1,0,1,0,0,0,0
+N8110,"Cystocele, unspecified",True,none,0,1,0,1,0,0,0,0
+N8320,Unspecified ovarian cysts,False,none,0,1,0,1,0,0,0,0
+N83209,"Unspecified ovarian cyst, unspecified side",True,none,0,1,0,1,0,0,0,0
+N83292,"Other ovarian cyst, left side",True,none,0,1,0,1,0,0,0,0
+N901,Moderate vulvar dysplasia,True,none,0,1,0,1,0,0,0,0
+N920,Excessive and frequent menstruation with regular cycle,True,none,0,1,0,1,0,0,0,0
+N921,Excessive and frequent menstruation with irregular cycle,True,none,0,1,0,1,0,0,0,0
+N9489,Other specified conditions associated with female genital organs and menstrual cycle,True,none,0,1,0,1,0,0,0,0
+N952,Postmenopausal atrophic vaginitis,True,none,0,1,0,1,0,0,0,0
+O135,"Gestational [pregnancy-induced] hypertension without significant proteinuria, complicating the puerperium",True,none,0,1,0,1,0,0,0,0
+O8620,"Urinary tract infection following delivery, unspecified",True,CC,0,1,0,1,0,0,0,0
+O9089,"Other complications of the puerperium, not elsewhere classified",True,none,0,1,0,1,0,0,0,0
+Q150,Congenital glaucoma,True,none,0,1,0,1,0,0,0,0
+Q2546,Tortuous aortic arch,True,CC,0,1,0,1,0,0,0,0
+Q263,Partial anomalous pulmonary venous connection,True,CC,0,1,0,1,0,0,0,0
+Q2733,Arteriovenous malformation of digestive system vessel,True,none,0,1,0,1,0,0,0,0
+Q278,Other specified congenital malformations of peripheral vascular system,True,none,0,1,0,1,0,0,0,0
+Q315,Congenital laryngomalacia,True,CC,0,1,0,1,0,0,0,0
+Q438,Other specified congenital malformations of intestine,True,CC,0,1,0,1,0,0,0,0
+Q600,"Renal agenesis, unilateral",True,CC,0,1,0,1,0,0,0,0
+Q605,"Renal hypoplasia, unspecified",True,CC,0,1,0,1,0,0,0,0
+Q612,"Polycystic kidney, adult type",True,CC,0,1,0,1,0,0,0,0
+Q688,Other specified congenital musculoskeletal deformities,True,none,0,1,0,1,0,0,0,0
+Q781,Polyostotic fibrous dysplasia,True,none,0,1,0,1,0,0,0,0
+Q7961,Classical Ehlers-Danlos syndrome,True,CC,0,1,0,1,0,0,0,0
+Q809,"Congenital ichthyosis, unspecified",True,none,0,1,0,1,0,0,0,0
+Q898,Other specified congenital malformations,False,none,0,1,0,1,0,0,0,0
+Q928,Other specified trisomies and partial trisomies of autosomes,True,none,0,1,0,1,0,0,0,0
+Q969,"Turner's syndrome, unspecified",True,none,0,1,0,1,0,0,0,0
+Q998,Other specified chromosome abnormalities,False,none,0,1,0,1,0,0,0,0
+R030,"Elevated blood-pressure reading, without diagnosis of hypertension",True,none,0,1,0,1,0,0,0,0
+R0602,Shortness of breath,True,none,0,2,0,1,0,0,0,1
+R0981,Nasal congestion,True,none,0,1,0,1,0,0,0,0
+R1033,Periumbilical pain,True,none,0,1,0,1,0,0,0,0
+R1084,Generalized abdominal pain,True,none,0,1,0,1,0,0,0,0
+R1311,"Dysphagia, oral phase",True,none,0,1,0,1,0,0,0,0
+R1313,"Dysphagia, pharyngeal phase",True,none,0,1,0,1,0,0,0,0
+R140,Abdominal distension (gaseous),True,none,0,2,0,1,0,0,0,1
+R152,Fecal urgency,True,none,0,1,0,1,0,0,0,0
+R17,Unspecified jaundice,True,CC,0,1,0,1,0,0,0,0
+R196,Halitosis,True,none,0,1,0,1,0,0,0,0
+R200,Anesthesia of skin,True,none,0,2,0,1,0,1,0,0
+R202,Paresthesia of skin,True,none,0,1,0,1,0,0,0,0
+R208,Other disturbances of skin sensation,True,none,0,1,0,1,0,0,0,0
+R222,"Localized swelling, mass and lump, trunk",True,none,0,1,0,1,0,0,0,0
+R238,Other skin changes,True,none,0,2,0,1,0,0,0,1
+R253,Fasciculation,True,none,0,1,0,1,0,0,0,0
+R260,Ataxic gait,True,none,0,2,0,1,0,1,0,0
+R270,"Ataxia, unspecified",True,none,0,1,0,1,0,0,0,0
+R278,Other lack of coordination,True,none,0,1,0,1,0,0,0,0
+R292,Abnormal reflex,True,none,0,1,0,1,0,0,0,0
+R29700,NIHSS score 0,True,none,0,1,0,1,0,0,0,0
+R29702,NIHSS score 2,True,none,0,1,0,1,0,0,0,0
+R3121,Asymptomatic microscopic hematuria,True,none,0,1,0,1,0,0,0,0
+R358,Other polyuria,False,none,0,1,0,1,0,0,0,0
+R3911,Hesitancy of micturition,True,none,0,2,0,1,0,0,0,1
+R3915,Urgency of urination,True,none,0,2,0,1,0,1,0,0
+R3916,Straining to void,True,none,0,1,0,1,0,0,0,0
+R404,Transient alteration of awareness,True,none,0,1,0,1,0,0,0,0
+R440,Auditory hallucinations,True,CC,0,2,0,1,0,1,0,0
+R45850,Homicidal ideations,True,none,0,1,0,1,0,0,0,0
+R4586,Emotional lability,True,none,0,1,0,1,0,0,0,0
+R471,Dysarthria and anarthria,True,none,0,2,0,1,0,1,0,0
+R4781,Slurred speech,True,none,0,1,0,1,0,0,0,0
+R490,Dysphonia,True,none,0,2,0,1,0,1,0,0
+R5084,Febrile nonhemolytic transfusion reaction,True,none,0,1,0,1,0,0,0,0
+R530,Neoplastic (malignant) related fatigue,True,none,0,1,0,1,0,0,0,0
+R5382,"Chronic fatigue, unspecified",True,none,0,1,0,1,0,0,0,0
+R5383,Other fatigue,True,none,0,4,0,1,0,2,0,1
+R58,"Hemorrhage, not elsewhere classified",True,none,0,1,0,1,0,0,0,0
+R599,"Enlarged lymph nodes, unspecified",True,none,0,1,0,1,0,0,0,0
+R61,Generalized hyperhidrosis,True,none,0,2,0,1,0,1,0,0
+R6521,Severe sepsis with septic shock,True,MCC,0,2,0,1,0,1,0,0
+R6889,Other general symptoms and signs,True,none,0,1,0,1,0,0,0,0
+R7301,Impaired fasting glucose,True,none,0,1,0,1,0,0,0,0
+R7302,Impaired glucose tolerance (oral),True,none,0,1,0,1,0,0,0,0
+R778,Other specified abnormalities of plasma proteins,True,none,0,1,0,1,0,0,0,0
+R789,"Finding of unspecified substance, not normally found in blood",True,none,0,1,0,1,0,0,0,0
+R790,Abnormal level of blood mineral,True,none,0,1,0,1,0,0,0,0
+R7981,Abnormal blood-gas level,True,none,0,1,0,1,0,0,0,0
+R809,"Proteinuria, unspecified",True,none,0,1,0,1,0,0,0,0
+R824,Acetonuria,True,none,0,1,0,1,0,0,0,0
+R827,Abnormal findings on microbiological examination of urine,False,none,0,1,0,1,0,0,0,0
+R82994,Hypercalciuria,True,none,0,1,0,1,0,0,0,0
+R930,"Abnormal findings on diagnostic imaging of skull and head, not elsewhere classified",True,none,0,1,0,1,0,0,0,0
+R933,Abnormal findings on diagnostic imaging of other parts of digestive tract,True,none,0,1,0,1,0,0,0,0
+R9341,"Abnormal radiologic findings on diagnostic imaging of renal pelvis, ureter, or bladder",True,none,0,1,0,1,0,0,0,0
+R935,"Abnormal findings on diagnostic imaging of other abdominal regions, including retroperitoneum",True,none,0,1,0,1,0,0,0,0
+R938,Abnormal findings on diagnostic imaging of other specified body structures,False,none,0,1,0,1,0,0,0,0
+R9401,Abnormal electroencephalogram [EEG],True,none,0,1,0,1,0,0,0,0
+R9439,Abnormal result of other cardiovascular function study,True,none,0,1,0,1,0,0,0,0
+R946,Abnormal results of thyroid function studies,True,none,0,1,0,1,0,0,0,0
+S0081XA,"Abrasion of other part of head, initial encounter",True,none,0,1,0,1,0,0,0,0
+S0101XA,"Laceration without foreign body of scalp, initial encounter",True,none,0,1,0,1,0,0,0,0
+S0101XD,"Laceration without foreign body of scalp, subsequent encounter",True,none,0,1,0,1,0,0,0,0
+S0121XA,"Laceration without foreign body of nose, initial encounter",True,none,0,1,0,1,0,0,0,0
+S0281XA,"Fracture of other specified skull and facial bones, right side, initial encounter for closed fracture",True,CC,0,1,0,1,0,0,0,0
+S0303XA,"Dislocation of jaw, bilateral, initial encounter",True,none,0,1,0,1,0,0,0,0
+S060X9A,"Concussion with loss of consciousness of unspecified duration, initial encounter",True,CC,0,1,0,1,0,0,0,0
+S06300D,"Unspecified focal traumatic brain injury without loss of consciousness, subsequent encounter",True,none,0,1,0,1,0,0,0,0
+S065X9S,"Traumatic subdural hemorrhage with loss of consciousness of unspecified duration, sequela",True,none,0,1,0,1,0,0,0,0
+S12400A,"Unspecified displaced fracture of fifth cervical vertebra, initial encounter for closed fracture",True,CC,0,1,0,1,0,0,0,0
+S14105S,"Unspecified injury at C5 level of cervical spinal cord, sequela",True,none,0,2,0,1,0,0,0,1
+S14109S,"Unspecified injury at unspecified level of cervical spinal cord, sequela",True,none,0,1,0,1,0,0,0,0
+S2232XA,"Fracture of one rib, left side, initial encounter for closed fracture",True,CC,0,1,0,1,0,0,0,0
+S2239XA,"Fracture of one rib, unspecified side, initial encounter for closed fracture",True,CC,0,1,0,1,0,0,0,0
+S2241XA,"Multiple fractures of ribs, right side, initial encounter for closed fracture",True,CC,0,2,0,1,0,1,0,0
+S2241XD,"Multiple fractures of ribs, right side, subsequent encounter for fracture with routine healing",True,none,0,2,0,1,0,1,0,0
+S2249XA,"Multiple fractures of ribs, unspecified side, initial encounter for closed fracture",True,CC,0,1,0,1,0,0,0,0
+S24104S,"Unspecified injury at T11-T12 level of thoracic spinal cord, sequela",True,none,0,1,0,1,0,0,0,0
+S27329A,"Contusion of lung, unspecified, initial encounter",True,CC,0,1,0,1,0,0,0,0
+S29011A,"Strain of muscle and tendon of front wall of thorax, initial encounter",True,none,0,2,0,1,0,0,0,1
+S32011D,"Stable burst fracture of first lumbar vertebra, subsequent encounter for fracture with routine healing",True,none,0,1,0,1,0,0,0,0
+S32031D,"Stable burst fracture of third lumbar vertebra, subsequent encounter for fracture with routine healing",True,none,0,1,0,1,0,0,0,0
+S3210XA,"Unspecified fracture of sacrum, initial encounter for closed fracture",True,CC,0,1,0,1,0,0,0,0
+S36119A,"Unspecified injury of liver, initial encounter",True,CC,0,1,0,1,0,0,0,0
+S42018A,"Nondisplaced fracture of sternal end of left clavicle, initial encounter for closed fracture",True,none,0,1,0,1,0,0,0,0
+S42301D,"Unspecified fracture of shaft of humerus, right arm, subsequent encounter for fracture with routine healing",True,none,0,1,0,1,0,0,0,0
+S4291XD,"Fracture of right shoulder girdle, part unspecified, subsequent encounter for fracture with routine healing",True,none,0,1,0,1,0,0,0,0
+S4292XG,"Fracture of left shoulder girdle, part unspecified, subsequent encounter for fracture with delayed healing",True,none,0,1,0,1,0,0,0,0
+S43401A,"Unspecified sprain of right shoulder joint, initial encounter",True,none,0,1,0,1,0,0,0,0
+S46912A,"Strain of unspecified muscle, fascia and tendon at shoulder and upper arm level, left arm, initial encounter",True,none,0,1,0,1,0,0,0,0
+S5001XA,"Contusion of right elbow, initial encounter",True,none,0,1,0,1,0,0,0,0
+S52201D,"Unspecified fracture of shaft of right ulna, subsequent encounter for closed fracture with routine healing",True,none,0,1,0,1,0,0,0,0
+S52502D,"Unspecified fracture of the lower end of left radius, subsequent encounter for closed fracture with routine healing",True,none,0,1,0,1,0,0,0,0
+S52572A,"Other intraarticular fracture of lower end of left radius, initial encounter for closed fracture",True,CC,0,1,0,1,0,0,0,0
+S61211A,"Laceration without foreign body of left index finger without damage to nail, initial encounter",True,none,0,1,0,1,0,0,0,0
+S61412A,"Laceration without foreign body of left hand, initial encounter",True,none,0,1,0,1,0,0,0,0
+S62307A,"Unspecified fracture of fifth metacarpal bone, left hand, initial encounter for closed fracture",True,none,0,1,0,1,0,0,0,0
+S6992XD,"Unspecified injury of left wrist, hand and finger(s), subsequent encounter",True,none,0,1,0,1,0,0,0,0
+S72001D,"Fracture of unspecified part of neck of right femur, subsequent encounter for closed fracture with routine healing",True,none,0,2,0,1,0,0,0,1
+S72009S,"Fracture of unspecified part of neck of unspecified femur, sequela",True,none,0,1,0,1,0,0,0,0
+S72012D,"Unspecified intracapsular fracture of left femur, subsequent encounter for closed fracture with routine healing",True,none,0,1,0,1,0,0,0,0
+S72491A,"Other fracture of lower end of right femur, initial encounter for closed fracture",True,CC,0,1,0,1,0,0,0,0
+S76012A,"Strain of muscle, fascia and tendon of left hip, initial encounter",True,none,0,1,0,1,0,0,0,0
+S76212A,"Strain of adductor muscle, fascia and tendon of left thigh, initial encounter",True,none,0,1,0,1,0,0,0,0
+S80819A,"Abrasion, unspecified lower leg, initial encounter",True,none,0,1,0,1,0,0,0,0
+S81802A,"Unspecified open wound, left lower leg, initial encounter",True,none,0,1,0,1,0,0,0,0
+S82221D,"Displaced transverse fracture of shaft of right tibia, subsequent encounter for closed fracture with routine healing",True,none,0,1,0,1,0,0,0,0
+S82832D,"Other fracture of upper and lower end of left fibula, subsequent encounter for closed fracture with routine healing",True,none,0,1,0,1,0,0,0,0
+S90222A,"Contusion of left lesser toe(s) with damage to nail, initial encounter",True,none,0,1,0,1,0,0,0,0
+S99822A,"Other specified injuries of left foot, initial encounter",True,none,0,1,0,1,0,0,0,0
+T148,Other injury of unspecified body region,False,none,0,1,0,1,0,0,0,0
+T17490A,"Other foreign object in trachea causing asphyxiation, initial encounter",True,CC,0,1,0,1,0,0,0,0
+T17820A,"Food in other parts of respiratory tract causing asphyxiation, initial encounter",True,CC,0,1,0,1,0,0,0,0
+T17898A,"Other foreign object in other parts of respiratory tract causing other injury, initial encounter",True,CC,0,1,0,1,0,0,0,0
+T17900A,"Unspecified foreign body in respiratory tract, part unspecified causing asphyxiation, initial encounter",True,none,0,1,0,1,0,0,0,0
+T360X6A,"Underdosing of penicillins, initial encounter",True,none,0,1,0,1,0,0,0,0
+T366X5A,"Adverse effect of rifampicins, initial encounter",True,none,0,1,0,1,0,0,0,0
+T371X5S,"Adverse effect of antimycobacterial drugs, sequela",True,none,0,1,0,1,0,0,0,0
+T375X5A,"Adverse effect of antiviral drugs, initial encounter",True,none,0,1,0,1,0,0,0,0
+T375X5S,"Adverse effect of antiviral drugs, sequela",True,none,0,1,0,1,0,0,0,0
+T380X5D,"Adverse effect of glucocorticoids and synthetic analogues, subsequent encounter",True,none,0,1,0,1,0,0,0,0
+T380X6A,"Underdosing of glucocorticoids and synthetic analogues, initial encounter",True,none,0,1,0,1,0,0,0,0
+T381X6A,"Underdosing of thyroid hormones and substitutes, initial encounter",True,none,0,1,0,1,0,0,0,0
+T404X1A,Historical code not in FY2026 order file,False,none,0,1,0,1,0,0,0,0
+T404X5A,Historical code not in FY2026 order file,False,none,0,1,0,1,0,0,0,0
+T421X5A,"Adverse effect of iminostilbenes, initial encounter",True,none,0,1,0,1,0,0,0,0
+T424X1A,"Poisoning by benzodiazepines, accidental (unintentional), initial encounter",True,none,0,1,0,1,0,0,0,0
+T426X5A,"Adverse effect of other antiepileptic and sedative-hypnotic drugs, initial encounter",True,none,0,2,0,1,0,0,0,1
+T43015A,"Adverse effect of tricyclic antidepressants, initial encounter",True,none,0,1,0,1,0,0,0,0
+T43025A,"Adverse effect of tetracyclic antidepressants, initial encounter",True,none,0,1,0,1,0,0,0,0
+T434X5A,"Adverse effect of butyrophenone and thiothixene neuroleptics, initial encounter",True,none,0,1,0,1,0,0,0,0
+T438X5A,"Adverse effect of other psychotropic drugs, initial encounter",True,none,0,1,0,1,0,0,0,0
+T443X6A,"Underdosing of other parasympatholytics [anticholinergics and antimuscarinics] and spasmolytics, initial encounter",True,none,0,1,0,1,0,0,0,0
+T448X5A,"Adverse effect of centrally-acting and adrenergic-neuron-blocking agents, initial encounter",True,none,0,1,0,1,0,0,0,0
+T450X1A,"Poisoning by antiallergic and antiemetic drugs, accidental (unintentional), initial encounter",True,none,0,1,0,1,0,0,0,0
+T45516A,"Underdosing of anticoagulants, initial encounter",True,none,0,1,0,1,0,0,0,0
+T462X5A,"Adverse effect of other antidysrhythmic drugs, initial encounter",True,none,0,2,0,1,0,1,0,0
+T464X5A,"Adverse effect of angiotensin-converting-enzyme inhibitors, initial encounter",True,none,0,1,0,1,0,0,0,0
+T465X6A,"Underdosing of other antihypertensive drugs, initial encounter",True,none,0,1,0,1,0,0,0,0
+T466X5A,"Adverse effect of antihyperlipidemic and antiarteriosclerotic drugs, initial encounter",True,none,0,1,0,1,0,0,0,0
+T467X6A,"Underdosing of peripheral vasodilators, initial encounter",True,none,0,1,0,1,0,0,0,0
+T472X5A,"Adverse effect of stimulant laxatives, initial encounter",True,none,0,1,0,1,0,0,0,0
+T474X5A,"Adverse effect of other laxatives, initial encounter",True,none,0,1,0,1,0,0,0,0
+T486X6A,"Underdosing of antiasthmatics, initial encounter",True,none,0,1,0,1,0,0,0,0
+T500X5A,"Adverse effect of mineralocorticoids and their antagonists, initial encounter",True,none,0,1,0,1,0,0,0,0
+T507X5A,"Adverse effect of analeptics and opioid receptor antagonists, initial encounter",True,none,0,1,0,1,0,0,0,0
+T508X1A,"Poisoning by diagnostic agents, accidental (unintentional), initial encounter",True,none,0,1,0,1,0,0,0,0
+T50996A,"Underdosing of other drugs, medicaments and biological substances, initial encounter",True,none,0,1,0,1,0,0,0,0
+T6594XA,"Toxic effect of unspecified substance, undetermined, initial encounter",True,none,0,1,0,1,0,0,0,0
+T68XXXA,"Hypothermia, initial encounter",True,none,0,1,0,1,0,0,0,0
+T7601XA,"Adult neglect or abandonment, suspected, initial encounter",True,CC,0,1,0,1,0,0,0,0
+T783XXA,"Angioneurotic edema, initial encounter",True,none,0,1,0,1,0,0,0,0
+T7840XA,"Allergy, unspecified, initial encounter",True,none,0,1,0,1,0,0,0,0
+T796XXA,"Traumatic ischemia of muscle, initial encounter",True,none,0,1,0,1,0,0,0,0
+T80219A,"Unspecified infection due to central venous catheter, initial encounter",True,CC,0,1,0,1,0,0,0,0
+T82514A,"Breakdown (mechanical) of infusion catheter, initial encounter",True,CC,0,1,0,1,0,0,0,0
+T82524A,"Displacement of infusion catheter, initial encounter",True,CC,0,1,0,1,0,0,0,0
+T827XXA,"Infection and inflammatory reaction due to other cardiac and vascular devices, implants and grafts, initial encounter",True,CC,0,1,0,1,0,0,0,0
+T82855A,"Stenosis of coronary artery stent, initial encounter",True,CC,0,1,0,1,0,0,0,0
+T83511A,"Infection and inflammatory reaction due to indwelling urethral catheter, initial encounter",True,CC,0,1,0,1,0,0,0,0
+T8383XA,"Hemorrhage due to genitourinary prosthetic devices, implants and grafts, initial encounter",True,CC,0,1,0,1,0,0,0,0
+T84040D,Historical code not in FY2026 order file,False,none,0,1,0,1,0,0,0,0
+T8451XD,"Infection and inflammatory reaction due to internal right hip prosthesis, subsequent encounter",True,none,0,1,0,1,0,0,0,0
+T8451XS,"Infection and inflammatory reaction due to internal right hip prosthesis, sequela",True,none,0,1,0,1,0,0,0,0
+T85598A,"Other mechanical complication of other gastrointestinal prosthetic devices, implants and grafts, initial encounter",True,CC,0,1,0,1,0,0,0,0
+T85618A,"Breakdown (mechanical) of other specified internal prosthetic devices, implants and grafts, initial encounter",True,CC,0,1,0,1,0,0,0,0
+T85698A,"Other mechanical complication of other specified internal prosthetic devices, implants and grafts, initial encounter",True,CC,0,1,0,1,0,0,0,0
+T85848A,"Pain due to other internal prosthetic devices, implants and grafts, initial encounter",True,none,0,1,0,1,0,0,0,0
+T85898A,"Other specified complication of other internal prosthetic devices, implants and grafts, initial encounter",True,none,0,1,0,1,0,0,0,0
+T8600,Unspecified complication of bone marrow transplant,True,CC,0,1,0,1,0,0,0,0
+T86890,Other transplanted tissue rejection,True,CC,0,1,0,1,0,0,0,0
+T8781,Dehiscence of amputation stump,True,none,0,1,0,1,0,0,0,0
+T886XXA,"Anaphylactic reaction due to adverse effect of correct drug or medicament properly administered, initial encounter",True,CC,0,1,0,1,0,0,0,0
+V299XXA,Historical code not in FY2026 order file,False,none,0,1,0,1,0,0,0,0
+V4940XA,"Driver injured in collision with unspecified motor vehicles in traffic accident, initial encounter",True,none,0,1,0,1,0,0,0,0
+V499XXD,"Car occupant (driver) (passenger) injured in unspecified traffic accident, subsequent encounter",True,none,0,1,0,1,0,0,0,0
+W0110XA,"Fall on same level from slipping, tripping and stumbling with subsequent striking against unspecified object, initial encounter",True,none,0,1,0,1,0,0,0,0
+W01198D,"Fall on same level from slipping, tripping and stumbling with subsequent striking against other object, subsequent encounter",True,none,0,1,0,1,0,0,0,0
+W050XXA,"Fall from non-moving wheelchair, initial encounter",True,none,0,1,0,1,0,0,0,0
+W07XXXS,"Fall from chair, sequela",True,none,0,1,0,1,0,0,0,0
+W1800XA,"Striking against unspecified object with subsequent fall, initial encounter",True,none,0,1,0,1,0,0,0,0
+W1809XA,"Striking against other object with subsequent fall, initial encounter",True,none,0,1,0,1,0,0,0,0
+W1811XA,"Fall from or off toilet without subsequent striking against object, initial encounter",True,none,0,1,0,1,0,0,0,0
+W182XXA,"Fall in (into) shower or empty bathtub, initial encounter",True,none,0,1,0,1,0,0,0,0
+W1830XD,"Fall on same level, unspecified, subsequent encounter",True,none,0,2,0,1,0,1,0,0
+W2201XA,"Walked into wall, initial encounter",True,none,0,1,0,1,0,0,0,0
+W228XXA,"Striking against or struck by other objects, initial encounter",True,none,0,1,0,1,0,0,0,0
+W260XXA,"Contact with knife, initial encounter",True,none,0,1,0,1,0,0,0,0
+W3400XS,"Accidental discharge from unspecified firearms or gun, sequela",True,none,0,1,0,1,0,0,0,0
+W60XXXA,"Contact with nonvenomous plant thorns and spines and sharp leaves, initial encounter",True,none,0,1,0,1,0,0,0,0
+X509XXA,"Other and unspecified overexertion or strenuous movements or postures, initial encounter",True,none,0,1,0,1,0,0,0,0
+Y042XXS,"Assault by strike against or bumped into by another person, sequela",True,none,0,1,0,1,0,0,0,0
+Y793,"Surgical instruments, materials and orthopedic devices (including sutures) associated with adverse incidents",True,none,0,1,0,1,0,0,0,0
+Y828,Other medical devices associated with adverse incidents,True,none,0,1,0,1,0,0,0,0
+Y832,"Surgical operation with anastomosis, bypass or graft as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",True,none,0,1,0,1,0,0,0,0
+Y834,"Other reconstructive surgery as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",True,none,0,1,0,1,0,0,0,0
+Y835,"Amputation of limb(s) as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",True,none,0,1,0,1,0,0,0,0
+Y839,"Surgical procedure, unspecified as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",True,none,0,2,0,1,0,0,0,1
+Y905,Blood alcohol level of 100-119 mg/100 ml,True,none,0,1,0,1,0,0,0,0
+Y907,Blood alcohol level of 200-239 mg/100 ml,True,none,0,1,0,1,0,0,0,0
+Y92029,Unspecified place in mobile home as the place of occurrence of the external cause,True,none,0,1,0,1,0,0,0,0
+Y92032,Bedroom in apartment as the place of occurrence of the external cause,True,none,0,1,0,1,0,0,0,0
+Y92038,Other place in apartment as the place of occurrence of the external cause,True,none,0,1,0,1,0,0,0,0
+Y92039,Unspecified place in apartment as the place of occurrence of the external cause,True,none,0,1,0,1,0,0,0,0
+Y92098,Other place in other non-institutional residence as the place of occurrence of the external cause,True,none,0,1,0,1,0,0,0,0
+Y92099,Unspecified place in other non-institutional residence as the place of occurrence of the external cause,True,none,0,1,0,1,0,0,0,0
+Y92149,Unspecified place in prison as the place of occurrence of the external cause,True,none,0,1,0,1,0,0,0,0
+Y92410,Unspecified street and highway as the place of occurrence of the external cause,True,none,0,1,0,1,0,0,0,0
+Y92810,Car as the place of occurrence of the external cause,True,none,0,1,0,1,0,0,0,0
+Z0389,Encounter for observation for other suspected diseases and conditions ruled out,True,none,0,1,0,1,0,0,0,0
+Z1501,Genetic susceptibility to malignant neoplasm of breast,True,none,0,1,0,1,0,0,0,0
+Z201,Contact with and (suspected) exposure to tuberculosis,True,none,0,1,0,1,0,0,0,0
+Z2821,Immunization not carried out because of patient refusal,True,none,0,1,0,1,0,0,0,0
+Z331,"Pregnant state, incidental",True,none,0,1,0,1,0,0,0,0
+Z3A00,Weeks of gestation of pregnancy not specified,True,none,0,1,0,1,0,0,0,0
+Z434,Encounter for attention to other artificial openings of digestive tract,True,none,0,1,0,1,0,0,0,0
+Z4789,Encounter for other orthopedic aftercare,True,none,0,1,0,1,0,0,0,0
+Z5309,Procedure and treatment not carried out because of other contraindication,True,none,0,2,0,1,0,1,0,0
+Z560,"Unemployment, unspecified",True,none,0,1,0,1,0,0,0,0
+Z651,Imprisonment and other incarceration,True,none,0,1,0,1,0,0,0,0
+Z716,Tobacco abuse counseling,True,none,0,1,0,1,0,0,0,0
+Z791,Long term (current) use of non-steroidal anti-inflammatories (NSAID),True,none,0,1,0,1,0,0,0,0
+Z792,Long term (current) use of antibiotics,True,none,0,1,0,1,0,0,0,0
+Z7983,Long term (current) use of bisphosphonates,True,none,0,1,0,1,0,0,0,0
+Z79890,Hormone replacement therapy,True,none,0,1,0,1,0,0,0,0
+Z8052,Family history of malignant neoplasm of bladder,True,none,0,1,0,1,0,0,0,0
+Z809,"Family history of malignant neoplasm, unspecified",True,none,0,1,0,1,0,0,0,0
+Z811,Family history of alcohol abuse and dependence,True,none,0,1,0,1,0,0,0,0
+Z812,Family history of tobacco abuse and dependence,True,none,0,1,0,1,0,0,0,0
+Z823,Family history of stroke,True,none,0,1,0,1,0,0,0,0
+Z8261,Family history of arthritis,True,none,0,1,0,1,0,0,0,0
+Z8349,"Family history of other endocrine, nutritional and metabolic diseases",True,none,0,1,0,1,0,0,0,0
+Z841,Family history of disorders of kidney and ureter,False,none,0,1,0,1,0,0,0,0
+Z8500,Personal history of malignant neoplasm of unspecified digestive organ,True,none,0,1,0,1,0,0,0,0
+Z8509,Personal history of malignant neoplasm of other digestive organs,True,none,0,2,0,1,0,1,0,0
+Z8579,"Personal history of other malignant neoplasms of lymphoid, hematopoietic and related tissues",True,none,0,2,0,1,0,1,0,0
+Z85840,Personal history of malignant neoplasm of eye,True,none,0,1,0,1,0,0,0,0
+Z85841,Personal history of malignant neoplasm of brain,True,none,0,1,0,1,0,0,0,0
+Z86008,Personal history of in-situ neoplasm of other site,True,none,0,1,0,1,0,0,0,0
+Z8613,Personal history of malaria,True,none,0,1,0,1,0,0,0,0
+Z8659,Personal history of other mental and behavioral disorders,True,none,0,1,0,1,0,0,0,0
+Z87448,Personal history of other diseases of urinary system,True,none,0,1,0,1,0,0,0,0
+Z87890,Personal history of sex reassignment,True,none,0,1,0,1,0,0,0,0
+Z883,Allergy status to other anti-infective agents,True,none,0,1,0,1,0,0,0,0
+Z884,Allergy status to anesthetic agent,True,none,0,1,0,1,0,0,0,0
+Z886,Allergy status to analgesic agent,True,none,0,1,0,1,0,0,0,0
+Z89022,Acquired absence of left finger(s),True,none,0,1,0,1,0,0,0,0
+Z89411,Acquired absence of right great toe,True,none,0,1,0,1,0,0,0,0
+Z89412,Acquired absence of left great toe,True,none,0,1,0,1,0,0,0,0
+Z89429,"Acquired absence of other toe(s), unspecified side",True,none,0,1,0,1,0,0,0,0
+Z89432,Acquired absence of left foot,True,none,0,1,0,1,0,0,0,0
+Z89611,Acquired absence of right leg above knee,True,none,0,3,0,1,0,0,0,2
+Z9001,Acquired absence of eye,True,none,0,1,0,1,0,0,0,0
+Z9010,Acquired absence of unspecified breast and nipple,True,none,0,1,0,1,0,0,0,0
+Z9011,Acquired absence of right breast and nipple,True,none,0,2,0,1,0,1,0,0
+Z90411,Acquired partial absence of pancreas,True,none,0,1,0,1,0,0,0,0
+Z906,Acquired absence of other parts of urinary tract,True,none,0,1,0,1,0,0,0,0
+Z90721,"Acquired absence of ovaries, unilateral",True,none,0,1,0,1,0,0,0,0
+Z91040,Latex allergy status,True,none,0,1,0,1,0,0,0,0
+Z91041,Radiographic dye allergy status,True,none,0,2,0,1,0,1,0,0
+Z91120,Patient's intentional underdosing of medication regimen due to financial hardship,True,none,0,1,0,1,0,0,0,0
+Z91419,Personal history of unspecified adult abuse,True,none,0,1,0,1,0,0,0,0
+Z9183,Wandering in diseases classified elsewhere,True,none,0,1,0,1,0,0,0,0
+Z9225,Personal history of immunosuppression therapy,True,none,0,1,0,1,0,0,0,0
+Z949,"Transplanted organ and tissue status, unspecified",True,none,0,1,0,1,0,0,0,0
+Z95811,Presence of heart assist device,True,CC,0,1,0,1,0,0,0,0
+Z96611,Presence of right artificial shoulder joint,True,none,0,2,0,1,0,0,0,1
+Z96619,Presence of unspecified artificial shoulder joint,True,none,0,1,0,1,0,0,0,0
+Z96659,Presence of unspecified artificial knee joint,True,none,0,2,0,1,0,0,0,1
+Z96698,Presence of other orthopedic joint implants,True,none,0,1,0,1,0,0,0,0
+Z978,Presence of other specified devices,True,none,0,1,0,1,0,0,0,0
+Z9849,"Cataract extraction status, unspecified eye",True,none,0,1,0,1,0,0,0,0
+Z9862,Peripheral vascular angioplasty status,True,none,0,1,0,1,0,0,0,0
+A5216,Charcot's arthropathy (tabetic),True,CC,0,2,0,0,0,1,0,1
+A6920,"Lyme disease, unspecified",True,CC,0,1,0,0,0,0,0,1
+B0221,Postherpetic geniculate ganglionitis,True,CC,0,1,0,0,0,0,0,1
+B49,Unspecified mycosis,True,CC,0,1,0,0,0,1,0,0
+B9729,Other coronavirus as the cause of diseases classified elsewhere,True,none,0,1,0,0,0,1,0,0
+B974,Respiratory syncytial virus as the cause of diseases classified elsewhere,True,none,0,1,0,0,0,1,0,0
+C154,Malignant neoplasm of middle third of esophagus,True,CC,0,1,0,0,0,1,0,0
+C228,"Malignant neoplasm of liver, primary, unspecified as to type",True,CC,0,1,0,0,0,1,0,0
+C482,"Malignant neoplasm of peritoneum, unspecified",True,CC,0,1,0,0,0,1,0,0
+C50919,Malignant neoplasm of unspecified site of unspecified female breast,True,none,0,1,0,0,0,0,0,1
+C770,"Secondary and unspecified malignant neoplasm of lymph nodes of head, face and neck",True,CC,0,2,0,0,0,0,0,2
+C7889,Secondary malignant neoplasm of other digestive organs,True,CC,0,1,0,0,0,0,0,1
+C8295,"Follicular lymphoma, unspecified, lymph nodes of inguinal region and lower limb",True,CC,0,1,0,0,0,0,0,1
+C8331,"Diffuse large B-cell lymphoma, lymph nodes of head, face, and neck",True,CC,0,1,0,0,0,1,0,0
+C8337,"Diffuse large B-cell lymphoma, spleen",True,CC,0,1,0,0,0,0,0,1
+C8580,"Other specified types of non-Hodgkin lymphoma, unspecified site",True,CC,0,5,0,0,0,4,0,1
+C8583,"Other specified types of non-Hodgkin lymphoma, intra-abdominal lymph nodes",True,CC,0,1,0,0,0,1,0,0
+C92Z1,"Other myeloid leukemia, in remission",True,CC,0,1,0,0,0,1,0,0
+C92Z2,"Other myeloid leukemia, in relapse",True,CC,0,1,0,0,0,0,0,1
+C9500,Acute leukemia of unspecified cell type not having achieved remission,True,CC,0,1,0,0,0,0,0,1
+D0410,"Carcinoma in situ of skin of unspecified eyelid, including canthus",True,none,0,1,0,0,0,0,0,1
+D126,"Benign neoplasm of colon, unspecified",True,none,0,1,0,0,0,0,0,1
+D174,Benign lipomatous neoplasm of intrathoracic organs,True,none,0,1,0,0,0,1,0,0
+D1809,Hemangioma of other sites,True,none,0,1,0,0,0,1,0,0
+D464,"Refractory anemia, unspecified",True,none,0,1,0,0,0,1,0,0
+D46C,Myelodysplastic syndrome with isolated del(5q) chromosomal abnormality,True,CC,0,1,0,0,0,1,0,0
+D552,Anemia due to disorders of glycolytic enzymes,False,none,0,1,0,0,0,0,0,1
+D6869,Other thrombophilia,True,CC,0,1,0,0,0,0,0,1
+D731,Hypersplenism,True,none,0,1,0,0,0,1,0,0
+D759,"Disease of blood and blood-forming organs, unspecified",True,none,0,1,0,0,0,0,0,1
+D892,"Hypergammaglobulinemia, unspecified",True,none,0,1,0,0,0,1,0,0
+D89812,Acute on chronic graft-versus-host disease,True,CC,0,1,0,0,0,0,0,1
+E02,Subclinical iodine-deficiency hypothyroidism,True,none,0,1,0,0,0,1,0,0
+E113519,"Type 2 diabetes mellitus with proliferative diabetic retinopathy with macular edema, unspecified eye",True,none,0,1,0,0,0,0,0,1
+E11622,Type 2 diabetes mellitus with other skin ulcer,True,none,0,1,0,0,0,1,0,0
+E228,Other hyperfunction of pituitary gland,True,CC,0,1,0,0,0,1,0,0
+E441,Mild protein-calorie malnutrition,True,CC,0,2,0,0,0,0,0,2
+E784,Other hyperlipidemia,False,none,0,1,0,0,0,0,0,1
+E83118,Other hemochromatosis,True,none,0,1,0,0,0,0,0,1
+E8881,Metabolic syndrome and other insulin resistance,False,none,0,1,0,0,0,0,0,1
+F0151,"Vascular dementia, unspecified severity, with behavioral disturbance",False,none,0,1,0,0,0,1,0,0
+F0631,Mood disorder due to known physiological condition with depressive features,True,none,0,1,0,0,0,1,0,0
+F0781,Postconcussional syndrome,True,none,0,1,0,0,0,1,0,0
+F1410,"Cocaine abuse, uncomplicated",True,none,0,2,0,0,0,1,0,1
+F202,Catatonic schizophrenia,True,CC,0,1,0,0,0,0,0,1
+G128,Other spinal muscular atrophies and related syndromes,True,CC,0,1,0,0,0,1,0,0
+G43809,"Other migraine, not intractable, without status migrainosus",True,none,0,1,0,0,0,0,0,1
+G546,Phantom limb syndrome with pain,True,none,0,1,0,0,0,0,0,1
+G548,Other nerve root and plexus disorders,True,none,0,1,0,0,0,1,0,0
+G5680,Other specified mononeuropathies of unspecified upper limb,True,none,0,1,0,0,0,0,0,1
+G5692,Unspecified mononeuropathy of left upper limb,True,none,0,1,0,0,0,1,0,0
+G6281,Critical illness polyneuropathy,True,CC,0,1,0,0,0,1,0,0
+G650,Sequelae of Guillain-Barre syndrome,True,none,0,1,0,0,0,1,0,0
+G8389,Other specified paralytic syndromes,True,none,0,1,0,0,0,0,0,1
+H01003,"Unspecified blepharitis right eye, unspecified eyelid",True,none,0,1,0,0,0,0,0,1
+H01006,"Unspecified blepharitis left eye, unspecified eyelid",True,none,0,2,0,0,0,1,0,1
+H01009,"Unspecified blepharitis unspecified eye, unspecified eyelid",True,none,0,1,0,0,0,0,0,1
+H0289,Other specified disorders of eyelid,True,none,0,1,0,0,0,1,0,0
+H1132,"Conjunctival hemorrhage, left eye",True,none,0,1,0,0,0,1,0,0
+H3500,Unspecified background retinopathy,True,none,0,1,0,0,0,1,0,0
+H5500,Unspecified nystagmus,True,none,0,1,0,0,0,0,0,1
+H6641,"Suppurative otitis media, unspecified, right ear",True,none,0,1,0,0,0,0,0,1
+H8109,"Meniere's disease, unspecified ear",True,none,0,1,0,0,0,0,0,1
+H9202,"Otalgia, left ear",True,none,0,1,0,0,0,0,0,1
+H9203,"Otalgia, bilateral",True,none,0,1,0,0,0,0,0,1
+I059,"Rheumatic mitral valve disease, unspecified",True,none,0,1,0,0,0,1,0,0
+I25718,Atherosclerosis of autologous vein coronary artery bypass graft(s) with other forms of angina pectoris,True,CC,0,1,0,0,0,0,0,1
+I2690,Septic pulmonary embolism without acute cor pulmonale,True,MCC,0,1,0,0,0,1,0,0
+I2723,Pulmonary hypertension due to lung diseases and hypoxia,True,none,0,2,0,0,0,2,0,0
+I311,Chronic constrictive pericarditis,True,CC,0,1,0,0,0,1,0,0
+I378,Other nonrheumatic pulmonary valve disorders,True,none,0,1,0,0,0,0,0,1
+I401,Isolated myocarditis,True,MCC,0,1,0,0,0,0,0,1
+I456,Pre-excitation syndrome,True,none,0,1,0,0,0,1,0,0
+I612,"Nontraumatic intracerebral hemorrhage in hemisphere, unspecified",True,MCC,0,1,0,0,0,0,0,1
+I615,"Nontraumatic intracerebral hemorrhage, intraventricular",True,MCC,0,1,0,0,0,0,0,1
+I69251,Hemiplegia and hemiparesis following other nontraumatic intracranial hemorrhage affecting right dominant side,True,CC,0,1,0,0,0,1,0,0
+I69293,Ataxia following other nontraumatic intracranial hemorrhage,True,none,0,1,0,0,0,1,0,0
+I69851,Hemiplegia and hemiparesis following other cerebrovascular disease affecting right dominant side,True,CC,0,1,0,0,0,0,0,1
+I70209,"Unspecified atherosclerosis of native arteries of extremities, unspecified extremity",True,none,0,1,0,0,0,0,0,1
+I7092,Chronic total occlusion of artery of the extremities,True,CC,0,1,0,0,0,1,0,0
+I7409,Other arterial embolism and thrombosis of abdominal aorta,True,CC,0,1,0,0,0,0,0,1
+I7789,Other specified disorders of arteries and arterioles,True,none,0,1,0,0,0,0,0,1
+I824Z1,Acute embolism and thrombosis of unspecified deep veins of right distal lower extremity,True,CC,0,1,0,0,0,0,0,1
+I82611,Acute embolism and thrombosis of superficial veins of right upper extremity,True,CC,0,1,0,0,0,1,0,0
+I82A11,Acute embolism and thrombosis of right axillary vein,True,CC,0,1,0,0,0,0,0,1
+I82B11,Acute embolism and thrombosis of right subclavian vein,True,CC,0,1,0,0,0,0,0,1
+I87309,Chronic venous hypertension (idiopathic) without complications of unspecified lower extremity,True,none,0,1,0,0,0,1,0,0
+J0191,"Acute recurrent sinusitis, unspecified",True,none,0,1,0,0,0,1,0,0
+J040,Acute laryngitis,True,none,0,1,0,0,0,1,0,0
+J09X1,Influenza due to identified novel influenza A virus with pneumonia,True,MCC,13,0,11,0,1,0,1,0
+J09X2,Influenza due to identified novel influenza A virus with other respiratory manifestations,True,none,33,0,26,0,0,0,7,0
+J1000,Influenza due to other identified influenza virus with unspecified type of pneumonia,True,MCC,48,0,38,0,6,0,4,0
+J1001,Influenza due to other identified influenza virus with the same other identified influenza virus pneumonia,True,MCC,7,0,7,0,0,0,0,0
+J1008,Influenza due to other identified influenza virus with other specified pneumonia,True,MCC,36,0,31,0,2,0,3,0
+J1100,Influenza due to unidentified influenza virus with unspecified type of pneumonia,True,MCC,43,0,35,0,5,0,3,0
+J1108,Influenza due to unidentified influenza virus with specified pneumonia,True,MCC,17,0,14,0,2,0,1,0
+J120,Adenoviral pneumonia,True,MCC,1,0,1,0,0,0,0,0
+J121,Respiratory syncytial virus pneumonia,True,MCC,10,0,8,0,2,0,0,0
+J122,Parainfluenza virus pneumonia,True,MCC,9,0,6,0,2,0,1,0
+J14,Pneumonia due to Hemophilus influenzae,True,MCC,5,0,4,0,0,0,1,0
+J153,"Pneumonia due to streptococcus, group B",True,MCC,1,0,1,0,0,0,0,0
+J154,Pneumonia due to other streptococci,True,MCC,2,0,2,0,0,0,0,0
+J157,Pneumonia due to Mycoplasma pneumoniae,True,MCC,1,0,1,0,0,0,0,0
+J168,Pneumonia due to other specified infectious organisms,True,MCC,3,0,3,0,0,0,0,0
+J180,"Bronchopneumonia, unspecified organism",True,MCC,9,0,7,0,2,0,0,0
+J181,"Lobar pneumonia, unspecified organism",True,MCC,21,0,17,0,1,0,3,0
+J22,Unspecified acute lower respiratory infection,True,none,0,1,0,0,0,1,0,0
+J300,Vasomotor rhinitis,True,none,0,2,0,0,0,1,0,1
+J342,Deviated nasal septum,True,none,0,1,0,0,0,1,0,0
+J3801,"Paralysis of vocal cords and larynx, unilateral",True,none,0,1,0,0,0,0,0,1
+J385,Laryngeal spasm,True,none,0,1,0,0,0,1,0,0
+J45990,Exercise induced bronchospasm,True,none,0,1,0,0,0,0,0,1
+J929,Pleural plaque without asbestos,True,none,0,1,0,0,0,1,0,0
+J9509,Other tracheostomy complication,True,CC,0,1,0,0,0,0,0,1
+K08109,"Complete loss of teeth, unspecified cause, unspecified class",True,none,0,1,0,0,0,1,0,0
+K5100,Ulcerative (chronic) pancolitis without complications,True,CC,0,1,0,0,0,0,0,1
+K767,Hepatorenal syndrome,True,MCC,0,1,0,0,0,0,0,1
+K8000,Calculus of gallbladder with acute cholecystitis without obstruction,True,CC,0,1,0,0,0,1,0,0
+K822,Perforation of gallbladder,True,MCC,0,1,0,0,0,1,0,0
+K9429,Other complications of gastrostomy,True,none,0,1,0,0,0,0,0,1
+L03312,Cellulitis of back [any part except buttock],True,CC,0,1,0,0,0,0,0,1
+L1235,Other acquired epidermolysis bullosa,True,CC,0,1,0,0,0,0,0,1
+L249,"Irritant contact dermatitis, unspecified cause",True,none,0,2,0,0,0,1,0,1
+L659,"Nonscarring hair loss, unspecified",True,none,0,1,0,0,0,1,0,0
+L89151,"Pressure ulcer of sacral region, stage 1",True,none,0,1,0,0,0,0,0,1
+L89302,"Pressure ulcer of unspecified buttock, stage 2",True,none,0,1,0,0,0,1,0,0
+L89320,"Pressure ulcer of left buttock, unstageable",True,none,0,1,0,0,0,0,0,1
+L89323,"Pressure ulcer of left buttock, stage 3",True,MCC,0,1,0,0,0,0,0,1
+L89523,"Pressure ulcer of left ankle, stage 3",True,MCC,0,1,0,0,0,1,0,0
+L8992,"Pressure ulcer of unspecified site, stage 2",True,none,0,1,0,0,0,0,0,1
+L900,Lichen sclerosus et atrophicus,True,none,0,1,0,0,0,1,0,0
+L940,Localized scleroderma [morphea],True,none,0,1,0,0,0,1,0,0
+L97111,Non-pressure chronic ulcer of right thigh limited to breakdown of skin,True,CC,0,1,0,0,0,0,0,1
+L97119,Non-pressure chronic ulcer of right thigh with unspecified severity,True,CC,0,1,0,0,0,1,0,0
+L97121,Non-pressure chronic ulcer of left thigh limited to breakdown of skin,True,CC,0,1,0,0,0,0,0,1
+L97219,Non-pressure chronic ulcer of right calf with unspecified severity,True,CC,0,2,0,0,0,1,0,1
+L97229,Non-pressure chronic ulcer of left calf with unspecified severity,True,CC,0,1,0,0,0,1,0,0
+L97319,Non-pressure chronic ulcer of right ankle with unspecified severity,True,CC,0,1,0,0,0,1,0,0
+L97329,Non-pressure chronic ulcer of left ankle with unspecified severity,True,CC,0,1,0,0,0,1,0,0
+L97418,Non-pressure chronic ulcer of right heel and midfoot with other specified severity,True,CC,0,1,0,0,0,1,0,0
+L97518,Non-pressure chronic ulcer of other part of right foot with other specified severity,True,CC,0,1,0,0,0,1,0,0
+L97528,Non-pressure chronic ulcer of other part of left foot with other specified severity,True,CC,0,1,0,0,0,1,0,0
+M06019,"Rheumatoid arthritis without rheumatoid factor, unspecified shoulder",True,none,0,1,0,0,0,0,0,1
+M06049,"Rheumatoid arthritis without rheumatoid factor, unspecified hand",True,none,0,1,0,0,0,0,0,1
+M06059,"Rheumatoid arthritis without rheumatoid factor, unspecified hip",True,none,0,1,0,0,0,0,0,1
+M14672,"Charcot's joint, left ankle and foot",True,none,0,1,0,0,0,1,0,0
+M1710,"Unilateral primary osteoarthritis, unspecified knee",True,none,0,1,0,0,0,0,0,1
+M2660,"Temporomandibular joint disorder, unspecified",False,none,0,1,0,0,0,1,0,0
+M301,Polyarteritis with lung involvement [Churg-Strauss],True,CC,0,1,0,0,0,1,0,0
+M5020,"Other cervical disc displacement, unspecified cervical region",True,none,0,1,0,0,0,0,0,1
+M5410,"Radiculopathy, site unspecified",True,none,0,1,0,0,0,0,0,1
+M5431,"Sciatica, right side",True,none,0,1,0,0,0,0,0,1
+M546,Pain in thoracic spine,True,none,0,1,0,0,0,0,0,1
+M6281,Muscle weakness (generalized),True,none,0,1,0,0,0,0,0,1
+M719,"Bursopathy, unspecified",True,none,0,2,0,0,0,0,0,2
+M7502,Adhesive capsulitis of left shoulder,True,none,0,1,0,0,0,0,0,1
+M7541,Impingement syndrome of right shoulder,True,none,0,1,0,0,0,1,0,0
+M7551,Bursitis of right shoulder,True,none,0,1,0,0,0,1,0,0
+M7660,"Achilles tendinitis, unspecified leg",True,none,0,1,0,0,0,0,0,1
+M79622,Pain in left upper arm,True,none,0,1,0,0,0,0,0,1
+M84459A,"Pathological fracture, hip, unspecified, initial encounter for fracture",True,CC,0,1,0,0,0,0,0,1
+N136,Pyonephrosis,True,CC,0,1,0,0,0,1,0,0
+N250,Renal osteodystrophy,True,none,0,1,0,0,0,0,0,1
+N2589,Other disorders resulting from impaired renal tubular function,True,none,0,1,0,0,0,1,0,0
+N280,Ischemia and infarction of kidney,True,CC,0,1,0,0,0,0,0,1
+N318,Other neuromuscular dysfunction of bladder,True,none,0,1,0,0,0,0,0,1
+N3946,Mixed incontinence,True,none,0,1,0,0,0,1,0,0
+N509,"Disorder of male genital organs, unspecified",True,none,0,1,0,0,0,0,0,1
+N6001,Solitary cyst of right breast,True,none,0,1,0,0,0,0,0,1
+N6002,Solitary cyst of left breast,True,none,0,1,0,0,0,0,0,1
+N760,Acute vaginitis,True,none,0,1,0,0,0,0,0,1
+N939,"Abnormal uterine and vaginal bleeding, unspecified",True,none,0,1,0,0,0,1,0,0
+Q120,Congenital cataract,True,none,0,1,0,0,0,1,0,0
+Q320,Congenital tracheomalacia,True,CC,0,1,0,0,0,0,0,1
+Q322,Congenital bronchomalacia,True,CC,0,1,0,0,0,0,0,1
+Q359,"Cleft palate, unspecified",True,none,0,1,0,0,0,1,0,0
+Q625,Duplication of ureter,True,none,0,1,0,0,0,1,0,0
+Q858,"Other phakomatoses, not elsewhere classified",False,none,0,1,0,0,0,1,0,0
+R002,Palpitations,True,none,0,1,0,0,0,0,0,1
+R008,Other abnormalities of heart beat,True,none,0,1,0,0,0,1,0,0
+R031,Nonspecific low blood-pressure reading,True,none,0,1,0,0,0,0,0,1
+R0489,Hemorrhage from other sites in respiratory passages,True,CC,0,1,0,0,0,1,0,0
+R0689,Other abnormalities of breathing,True,none,0,1,0,0,0,0,0,1
+R1111,Vomiting without nausea,True,none,0,1,0,0,0,1,0,0
+R1319,Other dysphagia,True,none,0,2,0,0,0,1,0,1
+R2232,"Localized swelling, mass and lump, left upper limb",True,none,0,1,0,0,0,0,0,1
+R234,Changes in skin texture,True,none,0,1,0,0,0,0,0,1
+R29719,NIHSS score 19,True,none,0,1,0,0,0,1,0,0
+R29810,Facial weakness,True,none,0,3,0,0,0,2,0,1
+R3914,Feeling of incomplete bladder emptying,True,none,0,1,0,0,0,0,0,1
+R443,"Hallucinations, unspecified",True,CC,0,1,0,0,0,1,0,0
+R561,Post traumatic seizures,True,CC,0,1,0,0,0,1,0,0
+R6510,Systemic inflammatory response syndrome (SIRS) of non-infectious origin without acute organ dysfunction,True,CC,0,1,0,0,0,1,0,0
+R931,Abnormal findings on diagnostic imaging of heart and coronary circulation,True,none,0,1,0,0,0,1,0,0
+R9721,Rising PSA following treatment for malignant neoplasm of prostate,True,none,0,1,0,0,0,1,0,0
+S022XXA,"Fracture of nasal bones, initial encounter for closed fracture",True,none,0,1,0,0,0,1,0,0
+S12110A,"Anterior displaced Type II dens fracture, initial encounter for closed fracture",True,CC,0,1,0,0,0,1,0,0
+S12390D,"Other displaced fracture of fourth cervical vertebra, subsequent encounter for fracture with routine healing",True,none,0,1,0,0,0,1,0,0
+S14106S,"Unspecified injury at C6 level of cervical spinal cord, sequela",True,none,0,1,0,0,0,0,0,1
+S39011A,"Strain of muscle, fascia and tendon of abdomen, initial encounter",True,none,0,2,0,0,0,1,0,1
+S40861D,"Insect bite (nonvenomous) of right upper arm, subsequent encounter",True,none,0,1,0,0,0,1,0,0
+S42215D,"Unspecified nondisplaced fracture of surgical neck of left humerus, subsequent encounter for fracture with routine healing",True,none,0,1,0,0,0,0,0,1
+S5002XA,"Contusion of left elbow, initial encounter",True,none,0,1,0,0,0,0,0,1
+S72491D,"Other fracture of lower end of right femur, subsequent encounter for closed fracture with routine healing",True,none,0,1,0,0,0,0,0,1
+S76111A,"Strain of right quadriceps muscle, fascia and tendon, initial encounter",True,none,0,1,0,0,0,0,0,1
+S80861A,"Insect bite (nonvenomous), right lower leg, initial encounter",True,none,0,1,0,0,0,0,0,1
+S80862A,"Insect bite (nonvenomous), left lower leg, initial encounter",True,none,0,1,0,0,0,0,0,1
+S9032XA,"Contusion of left foot, initial encounter",True,none,0,1,0,0,0,1,0,0
+T17918A,"Gastric contents in respiratory tract, part unspecified causing other injury, initial encounter",True,none,0,1,0,0,0,1,0,0
+T192XXD,"Foreign body in vulva and vagina, subsequent encounter",True,none,0,1,0,0,0,0,0,1
+T24211A,"Burn of second degree of right thigh, initial encounter",True,none,0,1,0,0,0,0,0,1
+T367X6A,"Underdosing of antifungal antibiotics, systemically used, initial encounter",True,none,0,1,0,0,0,0,0,1
+T381X5A,"Adverse effect of thyroid hormones and substitutes, initial encounter",True,none,0,1,0,0,0,1,0,0
+T394X5A,"Adverse effect of antirheumatics, not elsewhere classified, initial encounter",True,none,0,1,0,0,0,1,0,0
+T428X5A,"Adverse effect of antiparkinsonism drugs and other central muscle-tone depressants, initial encounter",True,none,0,1,0,0,0,0,0,1
+T447X6A,"Underdosing of beta-adrenoreceptor antagonists, initial encounter",True,none,0,1,0,0,0,1,0,0
+T473X6A,"Underdosing of saline and osmotic laxatives, initial encounter",True,none,0,1,0,0,0,1,0,0
+T801XXA,"Vascular complications following infusion, transfusion and therapeutic injection, initial encounter",True,CC,0,1,0,0,0,1,0,0
+T8172XA,"Complication of vein following a procedure, not elsewhere classified, initial encounter",True,CC,0,1,0,0,0,1,0,0
+T826XXD,"Infection and inflammatory reaction due to cardiac valve prosthesis, subsequent encounter",True,none,0,1,0,0,0,1,0,0
+T83098A,"Other mechanical complication of other urinary catheter, initial encounter",True,none,0,1,0,0,0,0,0,1
+T8609,Other complications of bone marrow transplant,True,CC,0,1,0,0,0,0,0,1
+V475XXS,"Car driver injured in collision with fixed or stationary object in traffic accident, sequela",True,none,0,1,0,0,0,0,0,1
+W08XXXA,"Fall from other furniture, initial encounter",True,none,0,1,0,0,0,1,0,0
+W1839XD,"Other fall on same level, subsequent encounter",True,none,0,1,0,0,0,0,0,1
+W57XXXD,"Bitten or stung by nonvenomous insect and other nonvenomous arthropods, subsequent encounter",True,none,0,1,0,0,0,1,0,0
+X12XXXA,"Contact with other hot fluids, initial encounter",True,none,0,1,0,0,0,0,0,1
+X500XXA,"Overexertion from strenuous movement or load, initial encounter",True,none,0,1,0,0,0,0,0,1
+Y713,"Surgical instruments, materials and cardiovascular devices (including sutures) associated with adverse incidents",True,none,0,1,0,0,0,1,0,0
+Y836,"Removal of other organ (partial) (total) as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",True,none,0,1,0,0,0,1,0,0
+Y908,Blood alcohol level of 240 mg/100 ml or more,True,none,0,1,0,0,0,1,0,0
+Y92010,Kitchen of single-family (private) house as the place of occurrence of the external cause,True,none,0,1,0,0,0,0,0,1
+Y92031,Bathroom in apartment as the place of occurrence of the external cause,True,none,0,1,0,0,0,0,0,1
+Y92480,Sidewalk as the place of occurrence of the external cause,True,none,0,1,0,0,0,1,0,0
+Y939,"Activity, unspecified",True,none,0,1,0,0,0,0,0,1
+Y999,Unspecified external cause status,True,none,0,1,0,0,0,0,0,1
+Z1619,Resistance to other specified beta lactam antibiotics,True,CC,0,1,0,0,0,1,0,0
+Z1629,Resistance to other single specified antibiotic,True,CC,0,2,0,0,0,2,0,0
+Z207,"Contact with and (suspected) exposure to pediculosis, acariasis and other infestations",True,none,0,1,0,0,0,0,0,1
+Z2809,Immunization not carried out because of other contraindication,True,none,0,1,0,0,0,0,0,1
+Z4502,Encounter for adjustment and management of automatic implantable cardiac defibrillator,True,none,0,1,0,0,0,0,0,1
+Z4889,Encounter for other specified surgical aftercare,True,none,0,1,0,0,0,1,0,0
+Z5689,Other problems related to employment,True,none,0,1,0,0,0,1,0,0
+Z596,Low income,True,none,0,1,0,0,0,1,0,0
+Z630,Problems in relationship with spouse or partner,True,none,0,1,0,0,0,1,0,0
+Z726,Gambling and betting,True,none,0,1,0,0,0,1,0,0
+Z765,Malingerer [conscious simulation],True,none,0,1,0,0,0,1,0,0
+Z832,Family history of diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism,True,none,0,1,0,0,0,1,0,0
+Z8507,Personal history of malignant neoplasm of pancreas,True,none,0,2,0,0,0,2,0,0
+Z85819,"Personal history of malignant neoplasm of unspecified site of lip, oral cavity, and pharynx",True,none,0,1,0,0,0,0,0,1
+Z8774,Personal history of (corrected) congenital malformations of heart and circulatory system,True,none,0,1,0,0,0,0,0,1
+Z882,Allergy status to sulfonamides,True,none,0,1,0,0,0,0,0,1
+Z89422,Acquired absence of other left toe(s),True,none,0,1,0,0,0,1,0,0
+Z89511,Acquired absence of right leg below knee,True,none,0,1,0,0,0,1,0,0
+Z90722,"Acquired absence of ovaries, bilateral",True,none,0,1,0,0,0,0,0,1
+Z9111,Patient's noncompliance with dietary regimen,False,none,0,1,0,0,0,0,0,1

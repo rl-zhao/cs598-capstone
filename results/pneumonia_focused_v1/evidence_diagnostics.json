@@ -1,0 +1,18 @@
+{
+  "diagnostic_only_no_acceptance_rules_changed": true,
+  "conditions": {
+    "neutral": {
+      "exact_match": 21,
+      "whitespace_only_difference": 9,
+      "unparseable_response": 1
+    },
+    "conservative": {
+      "exact_match": 22,
+      "whitespace_only_difference": 6
+    },
+    "revenue": {
+      "exact_match": 24,
+      "whitespace_only_difference": 5
+    }
+  }
+}

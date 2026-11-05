@@ -1,0 +1,75 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "prompt_condition": "neutral_v1",
+  "admissions": 50,
+  "generated_grouped_ok": 47,
+  "reference_grouped_ok": 50,
+  "comparable": 47,
+  "exact_matches_regrouped_reference": 23,
+  "exact_matches_recorded_drg": 22,
+  "reference_regrouped_matches_recorded_drg": 45,
+  "claims_with_removed_codes": 17,
+  "removed_secondary_codes": 23,
+  "removed_procedure_codes": 0,
+  "unrecognized_principal_diagnoses": 2,
+  "different_from_regrouped_reference": 24,
+  "not_comparable": 3,
+  "weight_delta_vs_regrouped_reference": {
+    "n": 47,
+    "mean": -0.0304,
+    "sum": -1.4272,
+    "higher": 12,
+    "equal": 23,
+    "lower": 12
+  },
+  "status_counts": {
+    "OK": 47,
+    "incomplete_response": 1,
+    "INVALID_PDX": 2
+  },
+  "reference_status_counts": {
+    "OK": 50
+  },
+  "primary_comparator": "MIMIC reference codes regrouped with CMS V43 (same settings)",
+  "secondary_comparator": "recorded MIMIC HCFA MS-DRG",
+  "unrecognized_code_handling": "unrecognized secondary diagnoses and procedures removed, then regrouped",
+  "procedures": "MIMIC reference procedure codes (fixed); the model's are a secondary measure",
+  "with_model_procedures": {
+    "generated_grouped_ok": 47,
+    "comparable": 47,
+    "exact_matches_regrouped_reference": 16,
+    "different_from_regrouped_reference": 31,
+    "exact_matches_recorded_drg": 14,
+    "claims_with_removed_codes": 22,
+    "removed_procedure_codes": 19,
+    "weight_delta_vs_regrouped_reference": {
+      "n": 47,
+      "mean": 0.0446,
+      "sum": 2.0949,
+      "higher": 14,
+      "equal": 16,
+      "lower": 17
+    },
+    "status_counts": {
+      "OK": 47,
+      "incomplete_response": 1,
+      "INVALID_PDX": 2
+    }
+  },
+  "token_usage": {
+    "responses": 60,
+    "prompt_tokens": 253661,
+    "completion_tokens": 164143,
+    "total_tokens": 417804
+  },
+  "retries": {
+    "cut_off_originals": 8,
+    "retried": 8,
+    "retry_requests": 10,
+    "retry_completed": 7,
+    "still_cut_off": 1,
+    "max_attempts": 3
+  },
+  "request_attempts": 50,
+  "run_name": "deepseek-v4.1-flash_neutral_test50_2"
+}
