@@ -1,0 +1,34 @@
+{
+  "selector": "keyword",
+  "split": "val",
+  "admissions": 300,
+  "budgets": {
+    "4000": {
+      "recall_principal": 0.3535,
+      "recall_secondary": 0.204,
+      "recall_cc": 0.2353,
+      "recall_mcc": 0.3198,
+      "reference_tokens_median": 3885.0,
+      "reference_tokens_max": 3944,
+      "groups_median": 24.0
+    },
+    "8000": {
+      "recall_principal": 0.4882,
+      "recall_secondary": 0.2746,
+      "recall_cc": 0.3002,
+      "recall_mcc": 0.3829,
+      "reference_tokens_median": 7784.5,
+      "reference_tokens_max": 7863,
+      "groups_median": 40.0
+    },
+    "16000": {
+      "recall_principal": 0.5791,
+      "recall_secondary": 0.3526,
+      "recall_cc": 0.3756,
+      "recall_mcc": 0.4685,
+      "reference_tokens_median": 15586.0,
+      "reference_tokens_max": 15721,
+      "groups_median": 72.0
+    }
+  }
+}

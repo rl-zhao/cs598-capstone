@@ -138,6 +138,38 @@ def sample_checks(
     return checks
 
 
+def pinned_harnesses(repo_root: Path) -> dict[str, dict]:
+    path = repo_root / "configs" / "harness_fingerprints.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def harness_checks(repo_root: Path, harness_root: Path, names: Iterable[str], current_sample_inputs) -> list[Check]:
+    """Each harness against its pinned fingerprint, and against the sample on this machine.
+
+    The folder is row-level and not in the repository, so teammates receive it separately.
+    ``current_sample_inputs(n)`` returns the inputs fingerprint of the first n local samples.
+    """
+    from harness.code_tree import CodeTree
+    from harness.store import MANIFEST, load_harness
+
+    pinned = pinned_harnesses(repo_root)
+    tree = None
+    checks: list[Check] = []
+    for name in names:
+        directory = harness_root / name
+        label = f"{name} from {display_path(directory, repo_root)}"
+        if not (directory / MANIFEST).is_file():
+            checks.append(Check("Harness", label, "MISSING", "get this folder from whoever generated it"))
+            continue
+        tree = tree or CodeTree.from_order_file(repo_root / "reference" / "icd10cm_order_2026.txt")
+        harness = load_harness(directory, tree)
+        checks.append(check_value("Harness", label, harness.fingerprint, pinned.get(name, {}).get("fingerprint")))
+        checks.append(check_value(
+            "Harness", f"{name} built for this sample", harness.sample_inputs, current_sample_inputs(len(harness.references)),
+        ))
+    return checks
+
+
 def recorded_sample_sizes(repo_root: Path) -> list[int]:
     """Sample sizes with pinned fingerprints, ascending."""
     keys = _config(repo_root, "sample_fingerprints.json")

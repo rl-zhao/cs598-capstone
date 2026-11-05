@@ -132,6 +132,8 @@ the key or paste it into chat.
    python scripts/run_pipeline.py --model deepseek-v4.1-flash --reasoning-effort 50 --temperature 1 --top-p 0.95 --show-request-settings
    ```
 
+Optional code-reference harness (selectors, pinning, MedJev setup): [docs/harness.md](docs/harness.md).
+
 Preflight: run this standalone any time (for example after setup or regenerating the cohort) to
 confirm that the expected MIMIC, CMS reference and sample files are in place and match the
 pinned SHA-256 checksums. It makes no Lumen requests and exits non-zero on any mismatch.

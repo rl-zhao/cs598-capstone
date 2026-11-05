@@ -229,8 +229,8 @@ is clinically supported or whether evidence quotes occur in the input.
 
 ## Remaining work
 
-- Add the code-list harness, if it passes offline evaluation by 11/10. Put it in the per-admission user message,
-  so the locked prompt hashes do not change.
+- Harness (`docs/harness.md`, `src/harness/`): scaffolding, pinning and preflight are built, but no selector is good
+  enough yet and none is pinned. Choose one by 11/10, or run without a harness. Evaluate on the validation split only.
 - Extend scoring to code agreement, precision/recall/F1, added CC/MCCs, and failure rates, for each condition.
 - Evidence-quote matching and a clinical-support review. Matching quotes alone do not establish support.
 - Classify unrecognized secondary codes (placeholder misuse, too short, nonexistent) and report the invalid-code
