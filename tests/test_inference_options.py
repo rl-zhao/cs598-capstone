@@ -13,7 +13,7 @@ from unittest.mock import Mock, patch
 
 from evaluation.drg_pilot import RunConfigurationError, bind_retry, bind_run
 from llm.inference_options import request_kwargs, resolve_inference_settings, retry_settings
-from llm.prompts import REASONING_OPTIONS
+from llm.inference_options import REASONING_OPTIONS
 from test_drg_pilot import generated_result, synthetic_samples
 
 

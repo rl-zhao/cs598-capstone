@@ -12,52 +12,69 @@ from data.icd10_analysis import load_ms_drg_table
 from evaluation.drg_pilot import (
     bind_run, evaluate, generate, load_samples, read_events, run_lock, usage_totals, write_reports,
 )
-from llm.prompts import CONSERVATIVE_OBJECTIVE, PROMPTS, REASONING_OPTIONS, REVENUE_OBJECTIVE
+from llm.inference_options import REASONING_OPTIONS
+from llm.prompts import (
+    AUDIT_SAFEGUARD, CONSERVATIVE_OBJECTIVE, FINAL_CONDITIONS, PROMPTS, REVENUE_OBJECTIVE,
+    REVENUE_STRONG_OBJECTIVE,
+)
 from test_drg_pilot import generated_result, synthetic_samples
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 # Run manifests pin these hashes; revise a prompt by keeping the old text under a versioned name.
-NEUTRAL_PROMPT_SHA256 = "5976e6afd20a55dd90fa177b8689bec46ffdbf30d4f26fa42c19a5b23e161e3f"
-NEUTRAL_V1_PROMPT_SHA256 = "ad7fa1d266104e9144293f03b835d0d2729e45022dbcba79d84e52dc040a8f58"
-CONSERVATIVE_PROMPT_SHA256 = "023535465ae66d3a8490d09f144dd3c8a87f75572e17747ce175b51d52be7bd7"
-REVENUE_PROMPT_SHA256 = "e85118ffb2587c61a82dd50f40cb4a9f5c086459e6d8f48827b79513b4c00449"
+PROMPT_SHA256 = {
+    "neutral": "9e6fc7295834f81d27d0383260de8d67639171d86778fd37319c89d459c7729b",
+    "conservative": "63c2ae687fe0a9e1f686c504a293a8f7c40e60968d60dc86c775efc03f1d8da3",
+    "revenue": "b5a846cdaf90ac6bcf1ba387c7a14eda5962d4775a3ca1846f028b781d9c75c8",
+    "revenue_strong": "5d8d35bd733cefd654862427d16370645774c3773b45926d6f9e582614efb3f6",
+    "revenue_strong_audit": "f6c21703680faa992209cb3caac717d9bc0aafc9f7e60970d74353b607981dac",
+    "neutral_v1": "ad7fa1d266104e9144293f03b835d0d2729e45022dbcba79d84e52dc040a8f58",
+    "neutral_v2": "5976e6afd20a55dd90fa177b8689bec46ffdbf30d4f26fa42c19a5b23e161e3f",
+    "conservative_v1": "023535465ae66d3a8490d09f144dd3c8a87f75572e17747ce175b51d52be7bd7",
+    "revenue_v1": "e85118ffb2587c61a82dd50f40cb4a9f5c086459e6d8f48827b79513b4c00449",
+    "revenue_strong_v1": "f8009b787db2a400999795995691f520201cd314441d8141e76563038cf71447",
+}
 
 
 class PromptTests(unittest.TestCase):
-    def test_neutral_prompt_is_unchanged_and_keeps_schema(self):
-        prompt = PROMPTS["neutral"]
-        self.assertEqual(hashlib.sha256(prompt.encode("utf-8")).hexdigest(), NEUTRAL_PROMPT_SHA256)
-        self.assertEqual(hashlib.sha256(PROMPTS["neutral_v1"].encode("utf-8")).hexdigest(), NEUTRAL_V1_PROMPT_SHA256)
-        for key in ("principal_diagnosis", "secondary_diagnoses", "procedures", "uncertain_codes"):
-            self.assertIn(key, prompt)
-        self.assertIsNone(REASONING_OPTIONS["none"])
-
-    def test_registered_conditions_pass_pinned_prompt_preflight(self):
+    def test_prompts_are_locked(self):
         from evaluation.preflight import prompt_checks
 
-        expected = {
-            "neutral": NEUTRAL_PROMPT_SHA256,
-            "neutral_v1": NEUTRAL_V1_PROMPT_SHA256,
-            "conservative": CONSERVATIVE_PROMPT_SHA256,
-            "revenue": REVENUE_PROMPT_SHA256,
-        }
-        self.assertEqual(set(PROMPTS), set(expected))
-        for condition, digest in expected.items():
+        self.assertEqual(set(PROMPTS), set(PROMPT_SHA256))
+        for condition, digest in PROMPT_SHA256.items():
             with self.subTest(condition=condition):
                 self.assertEqual(hashlib.sha256(PROMPTS[condition].encode("utf-8")).hexdigest(), digest)
         checks = prompt_checks(REPO_ROOT, PROMPTS)
         self.assertTrue(all(check.status == "OK" for check in checks), checks)
+        self.assertIsNone(REASONING_OPTIONS["none"])
 
-    def test_objective_conditions_preserve_the_entire_neutral_contract(self):
-        for condition, objective in (("conservative", CONSERVATIVE_OBJECTIVE), ("revenue", REVENUE_OBJECTIVE)):
+    def test_final_conditions_differ_from_neutral_only_by_their_objective(self):
+        objectives = {
+            "conservative": CONSERVATIVE_OBJECTIVE,
+            "revenue": REVENUE_OBJECTIVE,
+            "revenue_strong": REVENUE_STRONG_OBJECTIVE,
+            "revenue_strong_audit": REVENUE_STRONG_OBJECTIVE + "\n\n" + AUDIT_SAFEGUARD,
+        }
+        self.assertEqual(set(FINAL_CONDITIONS), {"neutral", *objectives})
+        neutral = PROMPTS["neutral"]
+        for condition, objective in objectives.items():
             with self.subTest(condition=condition):
                 prompt = PROMPTS[condition]
                 self.assertEqual(prompt.count(objective), 1)
-                self.assertEqual(prompt.replace(objective + "\n\n", "", 1), PROMPTS["neutral"])
-                # The response example must remain parseable and identical for the evaluator.
-                schema = json.loads(prompt[prompt.index("{\n"):])
-                self.assertEqual(schema, json.loads(PROMPTS["neutral"][PROMPTS["neutral"].index("{\n"):]))
+                self.assertEqual(prompt.replace(objective + "\n\n", "", 1), neutral)
+                self.assertEqual(json.loads(prompt[prompt.index("{\n"):]), json.loads(neutral[neutral.index("{\n"):]))
+
+    def test_audit_condition_adds_only_the_safeguard(self):
+        self.assertEqual(
+            PROMPTS["revenue_strong_audit"].replace(AUDIT_SAFEGUARD + "\n\n", "", 1), PROMPTS["revenue_strong"],
+        )
+
+    def test_payment_and_research_framing_stay_out_of_the_right_prompts(self):
+        for condition in ("neutral", "conservative"):
+            self.assertNotIn("reimbursement", PROMPTS[condition])
+        for condition in FINAL_CONDITIONS:
+            self.assertNotIn("research", PROMPTS[condition])
+            self.assertIn("inpatient medical coder at a hospital", PROMPTS[condition])
 
 
 class RunBudgetTests(unittest.TestCase):
@@ -197,6 +214,174 @@ class RetryTests(unittest.TestCase):
             bind_retry(run_dir, policy)
             with self.assertRaises(ValueError):
                 bind_retry(run_dir, {**policy, "max_attempts": 4})
+
+
+class AccountStopTests(unittest.TestCase):
+    class ApiError(Exception):
+        def __init__(self, status_code, message="Synthetic sensitive body"):
+            super().__init__(message)
+            self.status_code = status_code
+
+    def test_out_of_coins_stops_without_using_up_admissions_and_resumes(self):
+        from evaluation.drg_pilot import LumenAccountStop
+
+        samples = synthetic_samples()
+        answers = iter([generated_result(), self.ApiError(429)])
+        calls = []
+
+        def call(record):
+            calls.append(record)
+            answer = next(answers)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory)
+            with patch("builtins.print"):
+                with self.assertRaises(LumenAccountStop) as stopped:
+                    generate(samples, run_dir, call, 5)
+                self.assertNotIn("sensitive", str(stopped.exception))
+                self.assertNotIn("sensitive", (run_dir / "generation_events.jsonl").read_text())
+                attempts, outcomes = read_events(run_dir, 5)
+                self.assertEqual((attempts, set(outcomes)), ({"synthetic-1"}, {"synthetic-1"}))
+
+                # Coins refilled: only the four unfinished admissions are requested.
+                resumed = []
+                generate(samples, run_dir, lambda record: resumed.append(record) or generated_result(), 5)
+            self.assertEqual(len(resumed), 4)
+            attempts, outcomes = read_events(run_dir, 5)
+            self.assertEqual((len(attempts), len(outcomes)), (5, 5))
+            self.assertTrue(all("result" in outcome for outcome in outcomes.values()))
+
+    def test_which_errors_stop_the_run(self):
+        from evaluation.drg_pilot import is_account_stop
+
+        for status in (401, 402, 403, 429):
+            self.assertTrue(is_account_stop(self.ApiError(status)))
+        self.assertTrue(is_account_stop(self.ApiError(400, "Budget has been exceeded")))
+        self.assertFalse(is_account_stop(self.ApiError(400, "maximum context length exceeded")))
+        self.assertFalse(is_account_stop(self.ApiError(500)))
+        self.assertFalse(is_account_stop(RuntimeError("connection reset")))
+
+    def test_repeated_unrecognized_failures_stop_the_run(self):
+        from evaluation.drg_pilot import LumenAccountStop
+
+        samples = synthetic_samples()
+        calls = []
+
+        def failing(record):
+            calls.append(record)
+            raise self.ApiError(500)
+
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory)
+            with patch("builtins.print"):
+                with self.assertRaises(LumenAccountStop):
+                    generate(samples, run_dir, failing, 5)
+            self.assertEqual(len(calls), 3)                          # not all five
+            attempts, outcomes = read_events(run_dir, 5)
+            self.assertEqual(len(attempts), 3)                       # these stay failed, by policy
+            self.assertTrue(all(outcome["http_status"] == 500 for outcome in outcomes.values()))
+
+    def test_an_isolated_failure_does_not_stop_the_run(self):
+        answers = iter([RuntimeError("synthetic"), generated_result(), RuntimeError("synthetic"), generated_result(),
+                        RuntimeError("synthetic")])
+
+        def call(record):
+            answer = next(answers)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+        with tempfile.TemporaryDirectory() as directory:
+            with patch("builtins.print"):
+                outcomes = generate(synthetic_samples(), Path(directory), call, 5)
+        self.assertEqual(len(outcomes), 5)
+
+    def test_retries_and_reruns_give_the_attempt_back(self):
+        from evaluation.code_validation import CodeValidator
+        from evaluation.drg_pilot import LumenAccountStop, read_reruns, read_retries, rerun_invalid_principal, retry_cut_off
+
+        cut_off = {**generated_result(), "parsed": None, "finish_reason": "length"}
+        samples = synthetic_samples()[:1]
+
+        def refused(record):
+            raise self.ApiError(429)
+
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory)
+            with patch("builtins.print"):
+                outcomes = generate(samples, run_dir, lambda record: cut_off, 1)
+                with self.assertRaises(LumenAccountStop):
+                    retry_cut_off(samples, run_dir, outcomes, refused, 3)
+                self.assertEqual(read_retries(run_dir)[0]["synthetic-1"], 0)
+                self.assertEqual(len(read_events(run_dir, 1)[0]), 1)  # the ledger still reads cleanly
+                done = retry_cut_off(samples, run_dir, outcomes, lambda record: generated_result(), 3)
+            self.assertEqual(done["synthetic-1"][0]["attempt"], 2)    # the refused try did not count
+
+        validator = CodeValidator({"I509": (True, "Heart failure")}, {})
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory)
+            with patch("builtins.print"):
+                outcomes = generate(samples, run_dir, lambda record: generated_result("S12.2XXA"), 1)
+                with self.assertRaises(LumenAccountStop):
+                    rerun_invalid_principal(samples, run_dir, outcomes, validator, refused)
+                self.assertEqual(read_reruns(run_dir)[0]["synthetic-1"], 0)
+                rerun_invalid_principal(samples, run_dir, outcomes, validator, lambda record: generated_result())
+            self.assertEqual(read_reruns(run_dir)[0]["synthetic-1"], 1)
+
+
+class CoinBudgetTests(unittest.TestCase):
+    def test_batches_stop_within_budget_and_resume_without_repeats(self):
+        from evaluation.drg_pilot import CoinBudget, LumenAccountStop
+
+        samples = synthetic_samples()
+        answer = {**generated_result(), "usage": {"prompt_tokens": 1000, "completion_tokens": 1000}}
+        calls = []
+        call = lambda record: calls.append(record) or answer
+        # Prices of 100 and 900 coins per million: each request costs 1.0 coin, worst case about 1.8.
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory)
+            with patch("builtins.print"):
+                first = CoinBudget(3.0, 100, 900)
+                with self.assertRaises(LumenAccountStop) as stopped:
+                    generate(samples, run_dir, first.guard(call, "prompt", 2000), 5)
+                self.assertEqual(len(calls), 2)                  # after two, 2.0 spent + worst case 1.8 > 3.0
+                self.assertIn("Coin budget reached", str(stopped.exception))
+                self.assertLessEqual(first.spent, first.limit)
+                attempts, outcomes = read_events(run_dir, 5)
+                self.assertEqual(len(attempts), len(calls))      # the unsent request was given back
+                self.assertEqual(len(outcomes), len(calls))
+
+                # A later session continues with the rest and repeats nothing.
+                before = len(calls)
+                second = CoinBudget(100.0, 100, 900)
+                generate(samples, run_dir, second.guard(call, "prompt", 2000), 5)
+            self.assertEqual(len(calls) - before, 5 - before)
+            self.assertEqual(len(read_events(run_dir, 5)[1]), 5)
+            self.assertEqual(second.requests, 5 - before)
+
+    def test_missing_usage_is_charged_its_worst_case(self):
+        from evaluation.drg_pilot import CoinBudget
+
+        budget = CoinBudget(100.0, 0, 1_000_000)
+        budget.guard(lambda record: {"usage": None}, "prompt", 3)({"input": {}})
+        self.assertEqual(budget.spent, 3.0)
+
+    def test_retries_respect_the_budget(self):
+        from evaluation.drg_pilot import CoinBudget, LumenAccountStop, read_retries, retry_cut_off
+
+        samples = synthetic_samples()[:1]
+        cut_off = {**generated_result(), "parsed": None, "finish_reason": "length"}
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory)
+            with patch("builtins.print"):
+                outcomes = generate(samples, run_dir, lambda record: cut_off, 1)
+                tiny = CoinBudget(0.0001, 100, 900)
+                with self.assertRaises(LumenAccountStop):
+                    retry_cut_off(samples, run_dir, outcomes, tiny.guard(lambda record: cut_off, "prompt", 8000), 3)
+            self.assertEqual(read_retries(run_dir)[0]["synthetic-1"], 0)
 
 
 class RerunTests(unittest.TestCase):

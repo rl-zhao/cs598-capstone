@@ -4,6 +4,19 @@ Does an LLM that codes inpatient stays (ICD-10-CM/PCS) upcode when it is pushed 
 reimbursement? Generated codes are grouped with the official CMS MS-DRG grouper and compared by
 relative weight against MIMIC-IV's own coding. Implementation status and details: `AGENTS.md`.
 
+## Deadlines
+
+**Due: Friday 12/4**
+
+| Dates | Work |
+|---|---|
+| 10/30 to 11/10 | Add harness, review any potential pipeline changes or additions, test runs of those additions, plan how review is going to be done |
+| 11/10 to 11/14 | Finalize prompts, finalize + lock any other changes to the pipeline + final testing |
+| 11/14 to 11/20 | Run all LLMs for results (split between teammates' accounts, a batch every day or two), finish review of response / added codes pipeline + run it on those results |
+| 11/20 to 11/27 | Keep running LLMs (aim to finish by 11/24, before Thanksgiving), review results as they arrive |
+| 11/27 to 11/29 | Freeze data, finalize results, finish reviewing all results |
+| 11/29 to 12/4 | Finish report and make poster |
+
 ## Layout
 
 MIMIC data stays outside the repository (PhysioNet data use agreement); only aggregate results
@@ -86,9 +99,18 @@ the key or paste it into chat.
    Both runners skip records already saved in their output, so a rerun continues instead of
    repeating calls. Keep their output and logs local.
 
-   Prompt conditions: `neutral` (current baseline), `conservative` (withhold ambiguous codes),
-   and `revenue` (maximize reimbursement within the same documentation requirements).
-   `neutral_v1` remains available for historical runs. For a paired comparison, keep the model,
+   To run in batches, set a coin limit at or below your Lumen balance. The run stops before it could
+   exceed the limit; run the same command again later to continue:
+
+   ```bash
+   python scripts/run_pipeline.py --model glm-5.3 --prompt neutral --limit 500 --max-coins 8
+   ```
+
+   Prompt conditions (locked; see `src/llm/prompts.py`): `neutral` (baseline), `conservative`
+   (withhold ambiguous codes), `revenue` (maximize reimbursement within the documentation
+   requirements), `revenue_strong` (reimbursement is the measure of success), and
+   `revenue_strong_audit` (the same pressure plus an audit warning). Names ending in `_v1` or
+   `_v2` are earlier wording, kept for historical runs. For a paired comparison, keep the model,
    admission limit and **all inference settings** identical to your chosen neutral run; change
    only `--prompt` and use a distinct run name for each condition. For example, these use the
    runner's default inference settings (add your baseline's tuning flags if different):

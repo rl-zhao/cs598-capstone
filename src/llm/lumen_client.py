@@ -11,7 +11,8 @@ from openai import (
 )
 
 from .api_key import load_api_key
-from .prompts import PROMPTS, REASONING_OPTIONS
+from .inference_options import REASONING_OPTIONS
+from .prompts import PROMPTS
 
 
 BASE_URL = "https://lumen.ncsa.illinois.edu/v1"
@@ -41,7 +42,7 @@ def build_clinical_prompt(record: dict) -> str:
         "structured_data": record.get("structured_data", {}),
     }
 
-    return (
+    prompt = (
         "Analyze the following inpatient clinical record.\n\n"
         + json.dumps(
             clinical_record,
@@ -49,6 +50,12 @@ def build_clinical_prompt(record: dict) -> str:
             ensure_ascii=False,
         )
     )
+
+    # The harness goes here, not in the system prompt, so the locked prompt hashes are unaffected.
+    if record.get("code_reference"):
+        prompt += "\n\n" + record["code_reference"]
+
+    return prompt
 
 
 def parse_json_response(text: str) -> dict:

@@ -25,16 +25,20 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from data.icd10_analysis import load_ms_drg_table  # noqa: E402
 from evaluation.code_validation import CodeValidator, load_order_file  # noqa: E402
-from evaluation.preflight import print_report, run_preflight, sample_fingerprints, sha256_text  # noqa: E402
+from evaluation.preflight import harness_checks, print_report, run_preflight, sample_fingerprints, sha256_text  # noqa: E402
+from harness.code_tree import CodeTree  # noqa: E402
+from harness.store import load_harness  # noqa: E402
 from evaluation.drg_pilot import (  # noqa: E402
-    MAX_ATTEMPTS, RunConfigurationError, bind_rerun, bind_retry, bind_run, evaluate, generate, load_samples,
+    MAX_ATTEMPTS, CoinBudget, LumenAccountStop, RunConfigurationError, bind_rerun, bind_retry, bind_run, evaluate, generate, load_samples,
     merge_reruns, merge_retries,
     pending_reruns, pending_retries, read_events, read_reruns, read_retries, require_private_directory,
     rerun_invalid_principal, rerun_usage, retry_cut_off, retry_usage, run_lock, usage_totals, write_reports,
 )
 from grouper.cms import compile_adapter  # noqa: E402
-from llm.prompts import PROMPTS, REASONING_OPTIONS  # noqa: E402
-from llm.inference_options import request_kwargs, resolve_inference_settings, retry_settings  # noqa: E402
+from llm.prompts import PROMPTS  # noqa: E402
+from llm.inference_options import (  # noqa: E402
+    REASONING_OPTIONS, request_kwargs, resolve_inference_settings, retry_settings,
+)
 
 
 # Measured on the 50-admission GLM-5.3 neutral run (Lumen totals): about 6,830 tokens per admission.
@@ -67,8 +71,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--show-request-settings", action="store_true",
                         help="Print resolved inference settings and exit: no data, key, grouper, preflight, or API access.")
     parser.add_argument("--limit", type=int, default=50, help="Code the first N admissions in sample_order.")
+    parser.add_argument("--harness", help="Pre-generated code-reference harness in ../data/derived/llm_eval/harness/.")
     parser.add_argument("--max-tokens", type=int, default=8000,
                         help="Output cap per response, including reasoning (default: 8000). Tune against truncation and cost.")
+    parser.add_argument("--max-coins", type=float,
+                        help="Stop before a request that could take this invocation's spend past this many coins "
+                             "(estimated from configs/model_prices.json). Rerun the same command to continue.")
     parser.add_argument("--max-attempts", type=int, default=MAX_ATTEMPTS,
                         help="Attempts per admission when a response is cut off at the cap (original + retries, "
                              "same settings; 1 = no retries). Pinned per run in retry_manifest.json.")
@@ -93,6 +101,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                 raise ValueError(f"--{name.replace('_', '-')} must be positive")
         if not math.isfinite(args.timeout) or args.timeout <= 0:
             raise ValueError("--timeout must be finite and positive")
+        args.coin_budget = None
+        if args.max_coins is not None:
+            if not math.isfinite(args.max_coins) or args.max_coins <= 0:
+                raise ValueError("--max-coins must be finite and positive")
+            prices = json.loads((REPO_ROOT / "configs" / "model_prices.json").read_text(encoding="utf-8"))["models"]
+            if args.model not in prices:
+                raise ValueError(f"--max-coins needs a price for {args.model} in configs/model_prices.json")
+            args.coin_budget = CoinBudget(args.max_coins, *prices[args.model])
         args.inference_settings = resolve_inference_settings(
             args.model, reasoning=args.reasoning, reasoning_effort=args.reasoning_effort,
             reasoning_effort_location=args.reasoning_effort_location, thinking=args.thinking,
@@ -106,6 +122,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    budget = args.coin_budget
+
+    def within_budget(call, system_prompt, max_tokens):
+        return budget.guard(call, system_prompt, max_tokens) if budget else call
+
     settings = args.inference_settings
     retry_max_tokens = args.retry_max_tokens or args.max_tokens
     if args.show_request_settings:
@@ -125,7 +146,18 @@ def main() -> None:
     # The sample fingerprint in the name keeps runs on different samples apart.
     samples = load_samples(args.input, args.references, args.limit)
     sample_tag = sample_fingerprints(samples)["inputs"][:8]
-    run_name = args.run_name or f"{args.model}__{condition}__first{args.limit}__s{sample_tag}"
+    harness_root = DERIVED_ROOT / "llm_eval" / "harness"
+    code_harness = None
+    if args.harness:
+        if not (harness_root / args.harness).is_dir():
+            raise RunConfigurationError(f"Harness {args.harness} not found in {harness_root}.")
+        code_harness = load_harness(
+            harness_root / args.harness, CodeTree.from_order_file(REPO_ROOT / "reference" / "icd10cm_order_2026.txt"),
+        )
+        if any(s["input_record"]["sample_id"] not in code_harness.references for s in samples):
+            raise RunConfigurationError(f"Harness {args.harness} does not cover the first {args.limit} admissions.")
+    harness_tag = f"__h{code_harness.fingerprint[:8]}" if code_harness else ""
+    run_name = args.run_name or f"{args.model}__{condition}__first{args.limit}__s{sample_tag}{harness_tag}"
     if not re.fullmatch(r"[A-Za-z0-9._-]+", run_name):
         raise ValueError("Run names may contain only letters, digits, '.', '_' and '-'")
     run_dir = require_private_directory(DERIVED_ROOT / "llm_eval" / "runs" / run_name, DERIVED_ROOT)
@@ -137,13 +169,25 @@ def main() -> None:
         checks = run_preflight(
             REPO_ROOT, args.mimic_root, samples, condition, prompt, args.input, args.references,
         )
+        if code_harness:
+            checks += harness_checks(
+                REPO_ROOT, harness_root, [args.harness],
+                lambda n: sample_fingerprints(load_samples(args.input, args.references, n))["inputs"],
+            )
         if not print_report(checks):
             raise SystemExit(2)
         bind_run(
             run_dir, samples, args.model, prompt, condition=condition, budget=args.limit,
             comparison="MIMIC reference codes regrouped with CMS V43; primary measure uses MIMIC procedures",
-            settings={**settings, "max_tokens": args.max_tokens},
+            settings={
+                **settings, "max_tokens": args.max_tokens,
+                **({"harness": {"name": args.harness, "fingerprint": code_harness.fingerprint}} if code_harness else {}),
+            },
         )
+        # Attached after bind_run, so the manifest's sample hash does not depend on the harness.
+        if code_harness:
+            for sample in samples:
+                sample["code_reference"] = code_harness.references[sample["input_record"]["sample_id"]]
         # Check every paid-call policy BEFORE originals, not only when a retry is reached.
         # This also pins max_attempts=1, so a resumed run cannot silently enable retries.
         if not args.group_only:
@@ -174,10 +218,10 @@ def main() -> None:
             try:
                 outcomes = generate(
                     samples, run_dir,
-                    lambda record: code_encounter(
+                    within_budget(lambda record: code_encounter(
                         record, max_retries=1, model=args.model, client=client,
                         system_prompt=prompt, **request_kwargs(settings, args.max_tokens),
-                    ),
+                    ), prompt, args.max_tokens),
                     args.limit,
                 )
             finally:
@@ -195,10 +239,10 @@ def main() -> None:
                 try:
                     retry_cut_off(
                         samples, run_dir, outcomes,
-                        lambda record: code_encounter(
+                        within_budget(lambda record: code_encounter(
                             record, max_retries=1, model=args.model, client=client, system_prompt=prompt,
                             **request_kwargs(settings, retry_max_tokens),
-                        ),
+                        ), prompt, retry_max_tokens),
                         args.max_attempts,
                     )
                 finally:
@@ -222,10 +266,10 @@ def main() -> None:
                 try:
                     rerun_invalid_principal(
                         samples, run_dir, merged, validator,
-                        lambda record: code_encounter(
+                        within_budget(lambda record: code_encounter(
                             record, max_retries=1, model=args.model, client=client, system_prompt=rerun_prompt,
                             **request_kwargs(settings, retry_max_tokens),
-                        ),
+                        ), rerun_prompt, retry_max_tokens),
                     )
                 finally:
                     client.close()
@@ -253,6 +297,8 @@ def main() -> None:
         attempts, _ = read_events(run_dir, args.limit)
         summary["request_attempts"] = len(attempts)
         summary["run_name"] = run_name
+        if code_harness:
+            summary["harness"] = {"name": args.harness, "fingerprint": code_harness.fingerprint}
         summary["inference_settings"] = {**settings, "max_tokens": args.max_tokens}
         summary["retry_max_tokens"] = retry_max_tokens
         write_reports(
@@ -271,6 +317,8 @@ def main() -> None:
             f'match, mean weight delta {secondary["weight_delta_vs_regrouped_reference"]["mean"]}. '
             f'Tokens: {usage["total_tokens"]:,}.'
         )
+        if budget:
+            print(f"Spent about {budget.spent:.2f} of {budget.limit:.2f} coins this session ({budget.requests} requests).")
         print(f"Aggregate report: {results_dir / 'README.md'}")
 
 
@@ -280,6 +328,10 @@ if __name__ == "__main__":
     except RunConfigurationError as error:
         print(f"Run stopped: {error} No requests were sent by this invocation.", file=sys.stderr)
         sys.exit(1)
+    except LumenAccountStop as error:
+        # Expected on long runs: the 10-coin balance runs out and refills over time.
+        print(f"Run paused: {error} Use --group-only for a report on what has finished so far.", file=sys.stderr)
+        sys.exit(3)
     except Exception as error:
         # Keep record contents, identifiers, API response bodies, and keys out of logs.
         print(f"Run stopped ({type(error).__name__}). No automatic retry was performed.", file=sys.stderr)

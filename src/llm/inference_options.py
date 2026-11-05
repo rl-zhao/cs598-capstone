@@ -10,7 +10,17 @@ from copy import deepcopy
 import math
 from typing import Any, Mapping
 
-from .prompts import REASONING_OPTIONS
+# Model-specific request options sent as ``extra_body``.
+# GLM-5.3 always thinks; ``reasoning_effort`` only sets the budget: "low", "high" or "max" (the
+# default when omitted or given any other value, such as "none" or "minimal"). Lumen ignores
+# "thinking". "glm-low" is the smallest budget and what all runs so far used; its dict is pinned in
+# their manifests, so leave it unchanged. ``clear_thinking`` only affects multi-turn chats; pass
+# clear_thinking=true if a prompt condition ever sends earlier assistant turns back.
+REASONING_OPTIONS = {
+    "glm-low": {"thinking": {"type": "enabled"}, "reasoning_effort": "low"},
+    "glm-high": {"reasoning_effort": "high"},
+    "none": None,  # send nothing: the model's default (GLM-5.3: max)
+}
 
 
 def _in_range(name: str, value: float, minimum: float, maximum: float, *, open_min: bool = False) -> None:

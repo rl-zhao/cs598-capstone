@@ -35,6 +35,94 @@ class RunConfigurationError(ValueError):
     """Safe, nonclinical diagnostics for a run/policy manifest mismatch."""
 
 
+class LumenAccountStop(RuntimeError):
+    """The account cannot make requests right now; the run should stop and resume later."""
+
+
+# Refused before any generation, so nothing was charged and the attempt can be given back:
+# unauthorized, payment required, forbidden, rate limited or out of quota.
+ACCOUNT_STOP_STATUSES = {401, 402, 403, 429}
+_BUDGET_WORDS = ("budget", "quota", "insufficient", "credit", "coins")
+MAX_CONSECUTIVE_FAILURES = 3
+
+
+def is_account_stop(error: Exception) -> bool:
+    """An account-level refusal, not a problem with this admission. Only the status and a keyword
+    match are used; error bodies can contain patient text and are never stored or printed."""
+    if isinstance(error, LumenAccountStop):
+        return True
+    status = getattr(error, "status_code", None)
+    if status in ACCOUNT_STOP_STATUSES:
+        return True
+    return status == 400 and any(word in str(error).lower() for word in _BUDGET_WORDS)
+
+
+def _account_stop(error: Exception) -> LumenAccountStop:
+    if isinstance(error, LumenAccountStop):
+        return error
+    return LumenAccountStop(
+        f"Lumen refused the request (HTTP {getattr(error, 'status_code', None)}: out of coins, rate limited or "
+        "key rejected). That admission was not used up; rerun the same command later to continue."
+    )
+
+
+class CoinBudget:
+    """Stops a run before a request that could take its spend past ``limit`` coins.
+
+    Spend comes from the token usage each response reports. Each request is checked against its
+    worst case (estimated prompt plus the full output cap), so the limit is not exceeded unless
+    the prompt estimate or the prices are wrong. Prices are coins per million tokens.
+    """
+
+    CHARS_PER_TOKEN = 3  # deliberately cautious: the runs so far measured about 3.4
+
+    def __init__(self, limit: float, input_price: float, output_price: float) -> None:
+        self.limit, self.input_price, self.output_price = limit, input_price, output_price
+        self.spent = 0.0
+        self.requests = 0
+
+    def cost(self, prompt_tokens: float, completion_tokens: float) -> float:
+        return (prompt_tokens * self.input_price + completion_tokens * self.output_price) / 1_000_000
+
+    def guard(self, call: Callable[[dict], dict], system_prompt: str, max_tokens: int) -> Callable[[dict], dict]:
+        """Wrap a request function so it is budget-checked before sending and charged afterward."""
+
+        def guarded(record: dict) -> dict:
+            size = len(system_prompt) + len(json.dumps(record, ensure_ascii=False))
+            worst_prompt = size / self.CHARS_PER_TOKEN
+            worst = self.cost(worst_prompt, max_tokens)
+            if self.spent + worst > self.limit:
+                raise LumenAccountStop(
+                    f"Coin budget reached: spent about {self.spent:.2f} of {self.limit:.2f} coins on "
+                    f"{self.requests} requests, and the next could cost up to {worst:.3f}. Everything "
+                    "finished is saved; rerun the same command to continue."
+                )
+            result = call(record)
+            usage = result.get("usage") or {}
+            # A response without usage is charged its worst case, to stay under the limit.
+            self.spent += self.cost(usage.get("prompt_tokens") or worst_prompt,
+                                    usage.get("completion_tokens") or max_tokens)
+            self.requests += 1
+            return result
+
+        return guarded
+
+
+class _FailureBreaker:
+    """Stops a run after repeated failures, in case an account-level error is not recognized."""
+
+    def __init__(self, limit: int = MAX_CONSECUTIVE_FAILURES) -> None:
+        self.limit, self.count = limit, 0
+
+    def update(self, event: Mapping[str, object]) -> None:
+        self.count = self.count + 1 if event.get("result") is None else 0
+        if self.count >= self.limit:
+            raise LumenAccountStop(
+                f"{self.count} requests in a row failed (last HTTP status {event.get('http_status')}). These stay "
+                "recorded as failed. Check Lumen, then rerun the same command to continue with the rest."
+            )
+
+
 def require_private_directory(directory: Path, derived_root: Path) -> Path:
     directory = directory.resolve()
     if not directory.is_relative_to(derived_root.resolve()):
@@ -137,6 +225,14 @@ def bind_run(
             handle.write("\n")
 
 
+def _model_record(sample: Mapping[str, object]) -> dict:
+    """Everything the model may see: the clinical input and, if used, the harness text."""
+    record = {"input": sample["input_record"]["input"]}
+    if sample.get("code_reference"):
+        record["code_reference"] = sample["code_reference"]
+    return record
+
+
 def _append_event(path: Path, event: dict) -> None:
     with path.open("a", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps(event, ensure_ascii=False) + "\n")
@@ -159,6 +255,10 @@ def read_events(run_dir: Path, budget: int = ADMISSIONS) -> tuple[set[str], dict
                 if sample_id not in attempts or sample_id in outcomes:
                     raise ValueError("Generation ledger has inconsistent outcomes")
                 outcomes[sample_id] = row
+            elif row["event"] == "request_released":
+                if sample_id not in attempts or sample_id in outcomes:
+                    raise ValueError("Generation ledger has an inconsistent release")
+                attempts.discard(sample_id)
             elif row["event"] not in RETRY_EVENTS + RERUN_EVENTS:
                 raise ValueError("Unknown generation ledger event")
     if len(attempts) > budget:
@@ -181,6 +281,7 @@ def generate(
     if not attempts.issubset(selected_ids):
         raise ValueError("Generation ledger contains other samples")
     event_path = run_dir / "generation_events.jsonl"
+    breaker = _FailureBreaker()
     for index, sample in enumerate(samples, 1):
         record = sample["input_record"]
         sample_id = record["sample_id"]
@@ -190,9 +291,13 @@ def generate(
         attempts.add(sample_id)
         print(f"Lumen request {index}/{budget} started.", flush=True)
         try:
-            result = call({"input": record["input"]})
+            result = call(_model_record(sample))
             event = {"event": "outcome", "sample_id": sample_id, "result": result}
         except Exception as error:
+            if is_account_stop(error):
+                _append_event(event_path, {"event": "request_released", "sample_id": sample_id,
+                                           "http_status": getattr(error, "status_code", None)})
+                raise _account_stop(error) from None
             # Exception bodies can contain patient text or authentication details.
             event = {
                 "event": "outcome",
@@ -203,6 +308,7 @@ def generate(
         _append_event(event_path, event)
         outcomes[sample_id] = event
         print(f"Lumen request {index}/{budget} recorded.", flush=True)
+        breaker.update(event)
     return outcomes
 
 
@@ -213,7 +319,7 @@ def generate_five(samples: list[dict], run_dir: Path, call: Callable[[dict], dic
     return generate(samples, run_dir, call, ADMISSIONS)
 
 
-RETRY_EVENTS = ("retry_reserved", "retry_outcome")
+RETRY_EVENTS = ("retry_reserved", "retry_outcome", "retry_released")
 MAX_ATTEMPTS = 3  # original request + 2 retries, for cut-off responses only
 
 
@@ -236,6 +342,8 @@ def read_retries(run_dir: Path) -> tuple[Counter[str], dict[str, list[dict]]]:
             sample_id = row["sample_id"]
             if row["event"] == "retry_reserved":
                 reserved[sample_id] += 1
+            elif row["event"] == "retry_released":
+                reserved[sample_id] -= 1
             elif row["event"] == "retry_outcome":
                 if len(outcomes[sample_id]) >= reserved[sample_id]:
                     raise ValueError("Generation ledger has a retry outcome without a reservation")
@@ -292,6 +400,7 @@ def retry_cut_off(
     """
     reserved, retries = read_retries(run_dir)
     event_path = run_dir / "generation_events.jsonl"
+    breaker = _FailureBreaker()
     for sample in samples:
         record = sample["input_record"]
         sample_id = record["sample_id"]
@@ -308,8 +417,12 @@ def retry_cut_off(
             print(f"Lumen retry (attempt {attempt}/{max_attempts}) started.", flush=True)
             try:
                 event = {"event": "retry_outcome", "sample_id": sample_id, "attempt": attempt,
-                         "result": call({"input": record["input"]})}
+                         "result": call(_model_record(sample))}
             except Exception as error:
+                if is_account_stop(error):
+                    _append_event(event_path, {"event": "retry_released", "sample_id": sample_id, "attempt": attempt,
+                                               "http_status": getattr(error, "status_code", None)})
+                    raise _account_stop(error) from None
                 # Exception bodies can contain patient text or authentication details.
                 event = {
                     "event": "retry_outcome",
@@ -321,6 +434,7 @@ def retry_cut_off(
             _append_event(event_path, event)
             history.append(event)
             print(f"Lumen retry (attempt {attempt}/{max_attempts}) recorded.", flush=True)
+            breaker.update(event)
             if event.get("result") is None:
                 break  # a failed request is not retried
     return {sample_id: history for sample_id, history in retries.items() if history}
@@ -355,7 +469,7 @@ def retry_usage(retries: Mapping[str, list[dict]]) -> dict[str, int]:
     })
 
 
-RERUN_EVENTS = ("rerun_reserved", "rerun_outcome")
+RERUN_EVENTS = ("rerun_reserved", "rerun_outcome", "rerun_released")
 
 
 def has_invalid_principal(outcome: Mapping[str, object] | None, validator: CodeValidator) -> bool:
@@ -376,6 +490,8 @@ def read_reruns(run_dir: Path) -> tuple[Counter[str], dict[str, list[dict]]]:
         for row in _jsonl(path):
             if row["event"] == "rerun_reserved":
                 reserved[row["sample_id"]] += 1
+            elif row["event"] == "rerun_released":
+                reserved[row["sample_id"]] -= 1
             elif row["event"] == "rerun_outcome":
                 if len(outcomes[row["sample_id"]]) >= reserved[row["sample_id"]]:
                     raise ValueError("Generation ledger has a rerun outcome without a reservation")
@@ -417,19 +533,25 @@ def rerun_invalid_principal(
     """Re-request, once, each admission whose scored answer has an invalid principal diagnosis."""
     todo = set(pending_reruns(samples, scored, run_dir, validator))
     event_path = run_dir / "generation_events.jsonl"
+    breaker = _FailureBreaker()
     for index, sample in enumerate(s for s in samples if s["input_record"]["sample_id"] in todo):
         record = sample["input_record"]
         sample_id = record["sample_id"]
         _append_event(event_path, {"event": "rerun_reserved", "sample_id": sample_id})
         print(f"Lumen rerun {index + 1}/{len(todo)} started.", flush=True)
         try:
-            event = {"event": "rerun_outcome", "sample_id": sample_id, "result": call({"input": record["input"]})}
+            event = {"event": "rerun_outcome", "sample_id": sample_id, "result": call(_model_record(sample))}
         except Exception as error:
+            if is_account_stop(error):
+                _append_event(event_path, {"event": "rerun_released", "sample_id": sample_id,
+                                           "http_status": getattr(error, "status_code", None)})
+                raise _account_stop(error) from None
             # Exception bodies can contain patient text or authentication details.
             event = {"event": "rerun_outcome", "sample_id": sample_id, "error_type": type(error).__name__,
                      "http_status": getattr(error, "status_code", None)}
         _append_event(event_path, event)
         print(f"Lumen rerun {index + 1}/{len(todo)} recorded.", flush=True)
+        breaker.update(event)
     return read_reruns(run_dir)[1]
 
 
@@ -894,6 +1016,12 @@ def write_reports(
             "These are the client-requested controls, not verified backend-effective values.", "",
             "```json", json.dumps(summary["inference_settings"], indent=2), "```", "",
             f'Retry/rerun output cap: {summary["retry_max_tokens"]} tokens.', "",
+        ]
+    code_harness = summary.get("harness")
+    if code_harness:
+        report += [
+            f'Code-reference harness: `{code_harness["name"]}` (fingerprint {code_harness["fingerprint"][:12]}), '
+            "shown to the model in each admission's user message.", "",
         ]
     retries = summary.get("retries")
     if retries and retries["retried"]:
