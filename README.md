@@ -153,6 +153,12 @@ Preflight: run this standalone any time (for example after setup or regenerating
 confirm that the expected MIMIC, CMS reference and sample files are in place and match the
 pinned SHA-256 checksums. It makes no Lumen requests and exits non-zero on any mismatch.
 
+The general pipeline's aggregate `summary.json` includes `evidence_quote_audit`: counts of
+reported diagnosis quotes that occur in the input note after whitespace normalization, missing
+evidence, and unavailable responses. This audit does not change grouping or establish clinical
+support. It is calculated on saved scored responses; replaying existing runs requires their
+provenance checks to pass and may be blocked by pinned source hashes.
+
 ```bash
 python scripts/preflight.py
 ```

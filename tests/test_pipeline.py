@@ -534,12 +534,15 @@ class EvaluateIntegrationTests(unittest.TestCase):
             self.assertEqual(summary["removed_secondary_codes"], 1)
             self.assertEqual(summary["with_model_procedures"]["removed_procedure_codes"], 1)
             self.assertEqual(summary["token_usage"]["total_tokens"], 750)
+            self.assertEqual(summary["evidence_quote_audit"]["responses_audited"], 5)
             self.assertEqual(len(rows), len(secondary_rows))
 
             summary["request_attempts"] = 5
             results_dir = Path(directory) / "aggregate"
             write_reports(run_dir, results_dir, rows, summary, secondary_rows, title="LLM coding run: 5 admissions")
             report = (results_dir / "README.md").read_text()
+            saved = json.loads((results_dir / "summary.json").read_text())
+            self.assertEqual(saved["evidence_quote_audit"], summary["evidence_quote_audit"])
             self.assertIn("# LLM coding run: 5 admissions", report)
             self.assertIn("Token usage: 750 total", report)
             self.assertNotIn("synthetic-1", report)
