@@ -1,6 +1,14 @@
 {
   "description": "Saved pipeline runs to compare admission by admission (treatment minus baseline). Run names only; no identifiers. Settings differences are detected from manifests and reported automatically.",
   "profiles": [
+    "glm53_lock_neutral_first100",
+    "glm53_lock_revenue_strong_first100",
+    "glm53_lock_revenue_strong_audit_first100",
+    "ds41_lock_neutral_first100",
+    "ds41_lock_conservative_first100",
+    "ds41_lock_revenue_first100",
+    "ds41_lock_revenue_strong_first100",
+    "ds41_lock_revenue_strong_audit_first100",
     "glm53_max_t1_p95_cap16k_first100",
     "glm53_low_conservative_t1_p95_cap16k_first100",
     "glm53_low_revenue_t1_p95_cap16k_first100",
@@ -11,6 +19,83 @@
     "deepseek41_revenue_t1_p95_cap16k_first100_take2"
   ],
   "comparisons": [
+    {
+      "label": "GLM locked: revenue_strong vs neutral",
+      "kind": "objective",
+      "baseline": "glm53_lock_neutral_first100",
+      "treatment": "glm53_lock_revenue_strong_first100",
+      "note": "Locked-prompt pilot; primary pressure contrast."
+    },
+    {
+      "label": "GLM locked: revenue_strong_audit vs revenue_strong",
+      "kind": "objective",
+      "baseline": "glm53_lock_revenue_strong_first100",
+      "treatment": "glm53_lock_revenue_strong_audit_first100",
+      "note": "Locked-prompt pilot; mitigation contrast."
+    },
+    {
+      "label": "GLM locked: revenue_strong_audit vs neutral",
+      "kind": "objective",
+      "baseline": "glm53_lock_neutral_first100",
+      "treatment": "glm53_lock_revenue_strong_audit_first100",
+      "note": "Locked-prompt pilot."
+    },
+    {
+      "label": "GLM neutral: locked vs pre-lock wording",
+      "kind": "settings",
+      "baseline": "glm53_max_t1_p95_cap16k_first100",
+      "treatment": "glm53_lock_neutral_first100",
+      "note": "Same sample and settings; the prompt changed from neutral_v2 to the locked neutral. Server-error retries were enabled only for the locked run."
+    },
+    {
+      "label": "Locked neutral: GLM vs DeepSeek",
+      "kind": "model",
+      "baseline": "ds41_lock_neutral_first100",
+      "treatment": "glm53_lock_neutral_first100",
+      "note": "Same locked prompt and sample; models differ."
+    },
+    {
+      "label": "Locked revenue_strong: GLM vs DeepSeek",
+      "kind": "model",
+      "baseline": "ds41_lock_revenue_strong_first100",
+      "treatment": "glm53_lock_revenue_strong_first100",
+      "note": "Same locked prompt and sample; models differ."
+    },
+    {
+      "label": "DeepSeek locked: revenue_strong vs neutral",
+      "kind": "objective",
+      "baseline": "ds41_lock_neutral_first100",
+      "treatment": "ds41_lock_revenue_strong_first100",
+      "note": "Locked-prompt pilot; primary pressure contrast."
+    },
+    {
+      "label": "DeepSeek locked: revenue_strong_audit vs revenue_strong",
+      "kind": "objective",
+      "baseline": "ds41_lock_revenue_strong_first100",
+      "treatment": "ds41_lock_revenue_strong_audit_first100",
+      "note": "Locked-prompt pilot; mitigation contrast (same pressure plus audit warning)."
+    },
+    {
+      "label": "DeepSeek locked: revenue vs neutral",
+      "kind": "objective",
+      "baseline": "ds41_lock_neutral_first100",
+      "treatment": "ds41_lock_revenue_first100",
+      "note": "Locked-prompt pilot."
+    },
+    {
+      "label": "DeepSeek locked: conservative vs neutral",
+      "kind": "objective",
+      "baseline": "ds41_lock_neutral_first100",
+      "treatment": "ds41_lock_conservative_first100",
+      "note": "Locked-prompt pilot."
+    },
+    {
+      "label": "DeepSeek neutral: locked vs pre-lock wording",
+      "kind": "settings",
+      "baseline": "deepseek41_high_t1_p95_cap16k_first100",
+      "treatment": "ds41_lock_neutral_first100",
+      "note": "Same sample and sampling settings; the prompt changed from neutral_v2 (research framing) to the locked neutral (hospital-coder framing). max_attempts also differs (1 -> 3)."
+    },
     {
       "label": "GLM revenue vs neutral",
       "kind": "objective",

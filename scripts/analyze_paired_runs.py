@@ -43,11 +43,17 @@ def main() -> int:
     names = list(dict.fromkeys(config.get("profiles", []) + [
         name for c in config["comparisons"] for name in (c["baseline"], c["treatment"])
     ]))
-    runs = {name: load_run(args.runs_dir / name) for name in names}
+    # Runs not finished (or not received) on this machine are skipped, so the config can list planned runs.
+    missing = [name for name in names if not (args.runs_dir / name / "comparison.csv").exists()]
+    for name in missing:
+        print(f"Skipping {name}: no scored run on this machine yet")
+    runs = {name: load_run(args.runs_dir / name) for name in names if name not in missing}
     profiles = [run_profile(runs[name], strata, cc_mcc, load_reference_codes(args.runs_dir / name))
-                for name in config.get("profiles", [])]
+                for name in config.get("profiles", []) if name in runs]
     comparisons = []
     for spec in config["comparisons"]:
+        if spec["baseline"] not in runs or spec["treatment"] not in runs:
+            continue
         result = compare_runs(runs[spec["baseline"]], runs[spec["treatment"]], strata, cc_mcc)
         comparisons.append({"label": spec["label"], "kind": spec.get("kind", ""), "note": spec.get("note", ""), **result})
         unknown = result["weight_delta_by_stratum"].get("unknown", {}).get("n", 0)

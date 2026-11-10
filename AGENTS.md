@@ -156,7 +156,17 @@ under Project. A DRG or weight difference alone does not establish upcoding.
 - Each request is reserved in the ledger before sending, so reruns continue rather than repeat.
 - Responses cut off at the output cap are retried with the same settings, up to `--max-attempts`
   (default 3), stopping at the first completed attempt, which is the one scored. Other failed requests
-  are never retried.
+  are never retried, except as below.
+- `--server-error-retries N` (opt-in, default 0) re-sends an original request that failed with HTTP 500,
+  502, 503 or 504 up to N times with the same prompt and settings; the first response becomes the
+  admission's original (then the cut-off retry rules apply). Connection errors and timeouts are excluded
+  because the backend may still have generated a response. Each retry is reserved in the ledger
+  (`server_retry_*` events); the policy is pinned in `server_retry_manifest.json`. Added 2026-11-05 after
+  the locked DeepSeek pilot lost 8-15 admissions per run to HTTP 500s that rose with note length (short
+  third 0.09, long third 1.12 failures per admission over 5 runs) on admissions that succeeded before the
+  lock, so missingness was not random. Use the same N for every condition of a comparison;
+  `analyze_paired_runs.py` lists a differing N as a settings difference. Ask the user before applying it
+  to an existing run: it sends paid requests.
 - `--max-coins N` is the normal way to run in batches: it stops before a request whose worst case could
   pass N, with exit code 3, and rerunning the same command continues. Set N to at most the balance
   shown in Lumen. It isn't remembered between invocations. Prices are in `configs/model_prices.json`;

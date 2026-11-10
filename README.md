@@ -108,6 +108,10 @@ the key or paste it into chat.
    python scripts/run_pipeline.py --model glm-5.3 --prompt neutral --limit 500 --max-coins 8
    ```
 
+   Lumen has been returning HTTP 500 errors on long notes. To re-send those requests (and only those;
+   paid, same settings, pinned per run), add `--server-error-retries 2` to the command. Use the same
+   value for every condition you will compare.
+
    Prompt conditions (locked; see `src/llm/prompts.py`): `neutral` (baseline), `conservative`
    (withhold ambiguous codes), `revenue` (maximize reimbursement within the documentation
    requirements), `revenue_strong` (reimbursement is the measure of success), and

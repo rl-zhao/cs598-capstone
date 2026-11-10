@@ -216,6 +216,88 @@ class RetryTests(unittest.TestCase):
                 bind_retry(run_dir, {**policy, "max_attempts": 4})
 
 
+class ServerErrorRetryTests(unittest.TestCase):
+    class ApiError(Exception):
+        def __init__(self, status_code, message="Synthetic sensitive body"):
+            super().__init__(message)
+            self.status_code = status_code
+
+    def _responder(self, answers, calls):
+        answers = iter(answers)
+
+        def call(record):
+            calls.append(record)
+            answer = next(answers)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+        return call
+
+    def test_only_server_errors_are_resent_within_the_limit(self):
+        from evaluation.drg_pilot import (
+            merge_server_retries, pending_server_retries, read_server_retries, retry_server_errors,
+        )
+
+        samples = synthetic_samples()[:4]
+        # Originals: 1 server error, 2 completed, 3 server error, 4 connection error (no status: may be charged).
+        originals = [self.ApiError(500), generated_result(), self.ApiError(503), self.ApiError(None)]
+        # Server retries in call order: s1 answers on retry 1; s3 fails twice with 500.
+        resent = [generated_result("I214"), self.ApiError(500), self.ApiError(500)]
+        calls = []
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory)
+            with patch("builtins.print"):
+                outcomes = generate(samples, run_dir, self._responder(originals, []), 4)
+                self.assertEqual(pending_server_retries(samples, outcomes, run_dir, 2), 4)
+                retry = self._responder(resent, calls)
+                retry_server_errors(samples, run_dir, outcomes, retry, 2)
+                retry_server_errors(samples, run_dir, outcomes, retry, 2)   # rerun: limit reached, no calls
+            self.assertEqual(len(calls), 3)
+            self.assertEqual(set(calls[0]), {"input"})
+            self.assertEqual(pending_server_retries(samples, outcomes, run_dir, 2), 0)
+            self.assertEqual(len(read_events(run_dir, 4)[0]), 4)            # not original attempts
+            reserved, history = read_server_retries(run_dir)
+            self.assertEqual(dict(reserved), {"synthetic-1": 1, "synthetic-3": 2})
+            merged, stats = merge_server_retries(outcomes, history)
+            self.assertEqual(stats, {"server_error_originals": 2, "server_retried": 2,
+                                     "server_retry_requests": 3, "server_retry_recovered": 1})
+            self.assertEqual(merged["synthetic-1"]["event"], "outcome")
+            self.assertEqual(merged["synthetic-1"]["result"]["parsed"]["principal_diagnosis"]["code"], "I214")
+            self.assertIsNone(merged["synthetic-3"].get("result"))
+            self.assertIsNone(merged["synthetic-4"].get("result"))
+            ledger = (run_dir / "generation_events.jsonl").read_text(encoding="utf-8")
+            self.assertNotIn("Synthetic sensitive body", ledger)
+
+    def test_interrupted_and_refused_server_retries(self):
+        from evaluation.drg_pilot import LumenAccountStop, read_server_retries, retry_server_errors
+
+        samples = synthetic_samples()[:1]
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory)
+            with patch("builtins.print"):
+                outcomes = generate(samples, run_dir, self._responder([self.ApiError(502)], []), 1)
+                with self.assertRaises(LumenAccountStop):                   # out of coins: attempt given back
+                    retry_server_errors(samples, run_dir, outcomes, self._responder([self.ApiError(429)], []), 2)
+                self.assertEqual(read_server_retries(run_dir)[0]["synthetic-1"], 0)
+                with (run_dir / "generation_events.jsonl").open("a", encoding="utf-8") as handle:
+                    handle.write(json.dumps({"event": "server_retry_reserved", "sample_id": "synthetic-1"}) + "\n")
+                calls = []
+                done = retry_server_errors(samples, run_dir, outcomes, self._responder([generated_result()], calls), 2)
+            self.assertEqual(len(calls), 1)                                 # the interrupted one counted
+            self.assertEqual(done["synthetic-1"][0]["attempt"], 2)
+            self.assertEqual(len(read_events(run_dir, 1)[0]), 1)            # ledger still reads cleanly
+
+    def test_server_retry_policy_is_pinned(self):
+        from evaluation.drg_pilot import bind_server_retry
+
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory)
+            bind_server_retry(run_dir, 2, {"temperature": 1.0})
+            bind_server_retry(run_dir, 2, {"temperature": 1.0})
+            with self.assertRaises(ValueError):
+                bind_server_retry(run_dir, 3, {"temperature": 1.0})
+
+
 class AccountStopTests(unittest.TestCase):
     class ApiError(Exception):
         def __init__(self, status_code, message="Synthetic sensitive body"):

@@ -259,7 +259,7 @@ def read_events(run_dir: Path, budget: int = ADMISSIONS) -> tuple[set[str], dict
                 if sample_id not in attempts or sample_id in outcomes:
                     raise ValueError("Generation ledger has an inconsistent release")
                 attempts.discard(sample_id)
-            elif row["event"] not in RETRY_EVENTS + RERUN_EVENTS:
+            elif row["event"] not in RETRY_EVENTS + RERUN_EVENTS + SERVER_RETRY_EVENTS:
                 raise ValueError("Unknown generation ledger event")
     if len(attempts) > budget:
         raise ValueError("The request budget has already been exceeded")
@@ -467,6 +467,143 @@ def retry_usage(retries: Mapping[str, list[dict]]) -> dict[str, int]:
         f"{sample_id}#{index}": retry for sample_id, history in retries.items()
         for index, retry in enumerate(history)
     })
+
+
+SERVER_RETRY_EVENTS = ("server_retry_reserved", "server_retry_outcome", "server_retry_released")
+# Server-side errors: Lumen answered with an error instead of a completion. Connection errors and
+# timeouts are excluded because the backend may still have generated (and charged) a response.
+SERVER_ERROR_STATUSES = {500, 502, 503, 504}
+SERVER_RETRY_TRIGGER = "original request failed with HTTP 500, 502, 503 or 504"
+
+
+def is_server_error(outcome: Mapping[str, object] | None) -> bool:
+    """A recorded request that failed with a server-side HTTP error (no response)."""
+    return (outcome is not None and outcome.get("result") is None
+            and outcome.get("http_status") in SERVER_ERROR_STATUSES)
+
+
+def read_server_retries(run_dir: Path) -> tuple[Counter[str], dict[str, list[dict]]]:
+    """Server-error retry reservations per admission and their outcomes, in order.
+
+    A reservation without an outcome (an interrupted request) still counts against the limit.
+    """
+    reserved: Counter[str] = Counter()
+    outcomes: dict[str, list[dict]] = defaultdict(list)
+    path = run_dir / "generation_events.jsonl"
+    if path.exists():
+        for row in _jsonl(path):
+            sample_id = row["sample_id"]
+            if row["event"] == "server_retry_reserved":
+                reserved[sample_id] += 1
+            elif row["event"] == "server_retry_released":
+                reserved[sample_id] -= 1
+            elif row["event"] == "server_retry_outcome":
+                if len(outcomes[sample_id]) >= reserved[sample_id]:
+                    raise ValueError("Generation ledger has a server retry outcome without a reservation")
+                outcomes[sample_id].append(row)
+    return reserved, dict(outcomes)
+
+
+def bind_server_retry(run_dir: Path, max_retries: int, settings: Mapping[str, object]) -> None:
+    """Pin the server-error retry policy for a run (opt-in; absent means no server retries)."""
+    path = run_dir / "server_retry_manifest.json"
+    manifest = {"trigger": SERVER_RETRY_TRIGGER, "max_server_retries": max_retries, **settings}
+    if path.exists():
+        if json.loads(path.read_text(encoding="utf-8")) != manifest:
+            raise RunConfigurationError(
+                "Server-error retry policy mismatch. Keep the original --server-error-retries and settings "
+                "or use a new --run-name."
+            )
+    else:
+        with path.open("x", encoding="utf-8", newline="\n") as handle:
+            json.dump(manifest, handle, indent=2)
+            handle.write("\n")
+
+
+def _server_retry_due(outcome: dict | None, history: list[dict], reserved: int, max_retries: int) -> bool:
+    latest = history[-1] if history else outcome
+    # Stop at the first response, or at any failure that is not a server error (it may have been charged).
+    return is_server_error(latest) and reserved < max_retries
+
+
+def pending_server_retries(
+    samples: list[dict], outcomes: Mapping[str, dict], run_dir: Path, max_retries: int,
+) -> int:
+    """How many more server-error retry requests the policy could still send (upper bound)."""
+    reserved, retries = read_server_retries(run_dir)
+    total = 0
+    for sample in samples:
+        sample_id = sample["input_record"]["sample_id"]
+        history = retries.get(sample_id, [])
+        if _server_retry_due(outcomes.get(sample_id), history, reserved[sample_id], max_retries):
+            total += max_retries - reserved[sample_id]
+    return total
+
+
+def retry_server_errors(
+    samples: list[dict],
+    run_dir: Path,
+    outcomes: Mapping[str, dict],
+    call: Callable[[dict], dict],
+    max_retries: int,
+) -> dict[str, list[dict]]:
+    """Re-send originals that failed with a server error, up to ``max_retries`` times each.
+
+    Opt-in and pinned per run. Each retry is reserved durably before sending; an interrupted
+    retry counts against the limit, and a retry that fails other than with a server error ends
+    retrying for that admission.
+    """
+    reserved, retries = read_server_retries(run_dir)
+    event_path = run_dir / "generation_events.jsonl"
+    breaker = _FailureBreaker()
+    for sample in samples:
+        sample_id = sample["input_record"]["sample_id"]
+        history = retries.setdefault(sample_id, [])
+        while _server_retry_due(outcomes.get(sample_id), history, reserved[sample_id], max_retries):
+            attempt = 1 + reserved[sample_id]
+            _append_event(event_path, {"event": "server_retry_reserved", "sample_id": sample_id, "attempt": attempt})
+            reserved[sample_id] += 1
+            print(f"Lumen server-error retry ({attempt}/{max_retries}) started.", flush=True)
+            try:
+                event = {"event": "server_retry_outcome", "sample_id": sample_id, "attempt": attempt,
+                         "result": call(_model_record(sample))}
+            except Exception as error:
+                if is_account_stop(error):
+                    _append_event(event_path, {"event": "server_retry_released", "sample_id": sample_id,
+                                               "attempt": attempt, "http_status": getattr(error, "status_code", None)})
+                    raise _account_stop(error) from None
+                # Exception bodies can contain patient text or authentication details.
+                event = {"event": "server_retry_outcome", "sample_id": sample_id, "attempt": attempt,
+                         "error_type": type(error).__name__, "http_status": getattr(error, "status_code", None)}
+            _append_event(event_path, event)
+            history.append(event)
+            print(f"Lumen server-error retry ({attempt}/{max_retries}) recorded.", flush=True)
+            breaker.update(event)
+    return {sample_id: history for sample_id, history in retries.items() if history}
+
+
+def merge_server_retries(
+    outcomes: Mapping[str, dict], retries: Mapping[str, list[dict]],
+) -> tuple[dict[str, dict], dict]:
+    """Use the first response of a server-error retry as the admission's original; summarize."""
+    merged = dict(outcomes)
+    recovered = 0
+    for sample_id, history in retries.items():
+        responses = [retry for retry in history if retry.get("result") is not None]
+        if responses:
+            merged[sample_id] = {**responses[0], "event": "outcome"}
+            recovered += 1
+    stats = {
+        "server_error_originals": sum(is_server_error(outcome) for outcome in outcomes.values()),
+        "server_retried": len(retries),
+        "server_retry_requests": sum(len(history) for history in retries.values()),
+        "server_retry_recovered": recovered,
+    }
+    return merged, stats
+
+
+def server_retry_usage(retries: Mapping[str, list[dict]]) -> dict[str, int]:
+    return usage_totals({f"{sample_id}#{i}": r for sample_id, history in retries.items() for i, r in enumerate(history)})
 
 
 RERUN_EVENTS = ("rerun_reserved", "rerun_outcome", "rerun_released")
@@ -1031,6 +1168,14 @@ def write_reports(
             f' {retries["retried"]} admissions, {retries["retry_requests"]} retry requests; completed on a retry:'
             f' {retries["retry_completed"]}; still cut off: {retries["still_cut_off"]}. Retried admissions are'
             " flagged in the private comparison.", "",
+        ]
+    server = summary.get("server_retries")
+    if server and server["server_retried"]:
+        report += [
+            f'Original requests that failed with a server error (HTTP 5xx): {server["server_error_originals"]}.'
+            f' Re-sent with the run\'s settings (opt-in, up to {server.get("max_server_retries", "?")} times each):'
+            f' {server["server_retried"]} admissions, {server["server_retry_requests"]} requests; answered on a'
+            f' retry: {server["server_retry_recovered"]}. Retried admissions are flagged in the private comparison.', "",
         ]
     reruns = summary.get("reruns")
     if reruns and reruns["reran"]:

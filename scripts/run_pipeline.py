@@ -6,7 +6,7 @@ prompt condition, groups the codes with the official CMS grouper (unrecognized
 codes removed), regroups MIMIC's reference codes with the same settings, and writes
 aggregate results. Each admission gets one original request per run; truncated
 responses may get bounded retries. Resumes use the ledger, and failed requests
-are not retried. A preflight first checks the SHA-256 of the source data, CMS
+are not retried unless --server-error-retries opts in for HTTP 5xx errors. A preflight first checks the SHA-256 of the source data, CMS
 tables, prompt and sample and stops before any request if one does not match.
 """
 
@@ -29,10 +29,11 @@ from evaluation.preflight import harness_checks, print_report, run_preflight, sa
 from harness.code_tree import CodeTree  # noqa: E402
 from harness.store import load_harness  # noqa: E402
 from evaluation.drg_pilot import (  # noqa: E402
-    MAX_ATTEMPTS, CoinBudget, LumenAccountStop, RunConfigurationError, bind_rerun, bind_retry, bind_run, evaluate, generate, load_samples,
-    merge_reruns, merge_retries,
-    pending_reruns, pending_retries, read_events, read_reruns, read_retries, require_private_directory,
-    rerun_invalid_principal, rerun_usage, retry_cut_off, retry_usage, run_lock, usage_totals, write_reports,
+    MAX_ATTEMPTS, CoinBudget, LumenAccountStop, RunConfigurationError, bind_rerun, bind_retry, bind_run,
+    bind_server_retry, evaluate, generate, load_samples, merge_reruns, merge_retries, merge_server_retries,
+    pending_reruns, pending_retries, pending_server_retries, read_events, read_reruns, read_retries,
+    read_server_retries, require_private_directory, rerun_invalid_principal, rerun_usage, retry_cut_off,
+    retry_server_errors, retry_usage, run_lock, server_retry_usage, usage_totals, write_reports,
 )
 from grouper.cms import compile_adapter  # noqa: E402
 from llm.prompts import PROMPTS  # noqa: E402
@@ -80,6 +81,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--max-attempts", type=int, default=MAX_ATTEMPTS,
                         help="Attempts per admission when a response is cut off at the cap (original + retries, "
                              "same settings; 1 = no retries). Pinned per run in retry_manifest.json.")
+    parser.add_argument("--server-error-retries", type=int, default=0, metavar="N",
+                        help="Opt-in: re-send an original request that failed with HTTP 500/502/503/504 up to N "
+                             "times (paid requests; same prompt and settings; pinned in server_retry_manifest.json). "
+                             "Default 0: failed requests are never re-sent. Use the same N for every condition.")
     parser.add_argument("--retry-max-tokens", type=int,
                         help="Output cap for retries (default: --max-tokens).")
     parser.add_argument("--rerun-invalid-principal", metavar="CONDITION", choices=sorted(PROMPTS),
@@ -99,6 +104,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
             value = getattr(args, name)
             if value is not None and value < 1:
                 raise ValueError(f"--{name.replace('_', '-')} must be positive")
+        if args.server_error_retries < 0:
+            raise ValueError("--server-error-retries must be 0 or more")
         if not math.isfinite(args.timeout) or args.timeout <= 0:
             raise ValueError("--timeout must be finite and positive")
         args.coin_budget = None
@@ -134,7 +141,8 @@ def main() -> None:
             "model": args.model, "settings": settings,
             "original_request_options": request_kwargs(settings, args.max_tokens),
             "retry_request_options": request_kwargs(settings, retry_max_tokens),
-            "max_attempts": args.max_attempts, "timeout_seconds": args.timeout,
+            "max_attempts": args.max_attempts, "server_error_retries": args.server_error_retries,
+            "timeout_seconds": args.timeout,
             "note": "Requested controls only; backend support/effective values are not verified. No requests sent.",
         }, indent=2))
         return
@@ -192,6 +200,8 @@ def main() -> None:
         # This also pins max_attempts=1, so a resumed run cannot silently enable retries.
         if not args.group_only:
             bind_retry(run_dir, {"max_attempts": args.max_attempts, **retry_settings(settings, retry_max_tokens)})
+            if args.server_error_retries:
+                bind_server_retry(run_dir, args.server_error_retries, {**settings, "max_tokens": args.max_tokens})
             if args.rerun_invalid_principal:
                 bind_rerun(run_dir, {
                     "condition": args.rerun_invalid_principal,
@@ -226,6 +236,29 @@ def main() -> None:
                 )
             finally:
                 client.close()
+
+        # Opt-in: originals that failed with a server error are re-sent with the original settings.
+        originals = outcomes
+        if not args.group_only and args.server_error_retries:
+            to_resend = pending_server_retries(samples, originals, run_dir, args.server_error_retries)
+            if to_resend:
+                print(f"Up to {to_resend} retry requests for server errors.", flush=True)
+                from llm.lumen_client import code_encounter, get_client
+
+                client = get_client(env_file=args.env_file).with_options(max_retries=0, timeout=args.timeout)
+                try:
+                    retry_server_errors(
+                        samples, run_dir, originals,
+                        within_budget(lambda record: code_encounter(
+                            record, max_retries=1, model=args.model, client=client,
+                            system_prompt=prompt, **request_kwargs(settings, args.max_tokens),
+                        ), prompt, args.max_tokens),
+                        args.server_error_retries,
+                    )
+                finally:
+                    client.close()
+        _, server_retries = read_server_retries(run_dir)
+        outcomes, server_stats = merge_server_retries(originals, server_retries)
 
         # Automatic retries: a response cut off at the cap is retried with the
         # run's own settings until one completes or --max-attempts is reached.
@@ -283,10 +316,10 @@ def main() -> None:
         weights = {drg: item.weight for drg, item in ms_drgs.items()}
         rows, summary, model_procedure_rows = evaluate(
             samples, scored, run_dir, classes_dir, library_dir, weights, args.model, condition,
-            retried=set(retries), reran=set(reruns),
+            retried=set(retries) | set(server_retries), reran=set(reruns),
         )
         # Token usage counts every paid response: originals and retries.
-        parts = (usage_totals(outcomes), retry_usage(retries), rerun_usage(reruns))
+        parts = (usage_totals(originals), server_retry_usage(server_retries), retry_usage(retries), rerun_usage(reruns))
         summary["token_usage"] = {key: sum(part[key] for part in parts) for key in parts[0]}
         if reruns:
             summary["reruns"] = {**rerun_stats, "condition": rerun_condition}
@@ -294,6 +327,10 @@ def main() -> None:
         if policy_path.exists():
             retry_stats["max_attempts"] = json.loads(policy_path.read_text(encoding="utf-8"))["max_attempts"]
         summary["retries"] = retry_stats
+        server_policy = run_dir / "server_retry_manifest.json"
+        if server_policy.exists():
+            server_stats["max_server_retries"] = json.loads(server_policy.read_text(encoding="utf-8"))["max_server_retries"]
+            summary["server_retries"] = server_stats
         attempts, _ = read_events(run_dir, args.limit)
         summary["request_attempts"] = len(attempts)
         summary["run_name"] = run_name

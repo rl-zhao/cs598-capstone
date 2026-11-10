@@ -83,6 +83,9 @@ def load_run(run_dir: Path) -> Run:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     retry_path = run_dir / "retry_manifest.json"
     retry_manifest = json.loads(retry_path.read_text(encoding="utf-8")) if retry_path.exists() else {}
+    server_path = run_dir / "server_retry_manifest.json"
+    server = json.loads(server_path.read_text(encoding="utf-8")) if server_path.exists() else {}
+    retry_manifest["server_error_retries"] = server.get("max_server_retries", 0)
     generated = read_grouper_output(run_dir / "generated_grouper_output_fixed_procedures.tsv")
     reference = read_grouper_output(run_dir / "reference_grouper_output.tsv")
     claims = _read_tsv(run_dir / "generated_claims_fixed_procedures.tsv")
@@ -135,10 +138,12 @@ def settings_differences(a: Run, b: Run) -> dict[str, list]:
     """Generation/retry settings that differ between two runs (nonclinical)."""
     left = _flatten({"settings": a.manifest.get("settings"), "model": a.model,
                      "max_attempts": a.retry_manifest.get("max_attempts"),
-                     "retry_max_tokens": a.retry_manifest.get("max_tokens")})
+                     "retry_max_tokens": a.retry_manifest.get("max_tokens"),
+                     "server_error_retries": a.retry_manifest.get("server_error_retries", 0)})
     right = _flatten({"settings": b.manifest.get("settings"), "model": b.model,
                       "max_attempts": b.retry_manifest.get("max_attempts"),
-                      "retry_max_tokens": b.retry_manifest.get("max_tokens")})
+                      "retry_max_tokens": b.retry_manifest.get("max_tokens"),
+                      "server_error_retries": b.retry_manifest.get("server_error_retries", 0)})
     return {key: [left.get(key), right.get(key)] for key in sorted(set(left) | set(right))
             if left.get(key) != right.get(key)}
 
