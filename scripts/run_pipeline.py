@@ -318,6 +318,8 @@ def main() -> None:
             samples, scored, run_dir, classes_dir, library_dir, weights, args.model, condition,
             retried=set(retries) | set(server_retries), reran=set(reruns),
         )
+        from evaluation.quote_audit import audit_quotes
+        summary["evidence_quote_audit"] = audit_quotes(samples, scored)
         # Token usage counts every paid response: originals and retries.
         parts = (usage_totals(originals), server_retry_usage(server_retries), retry_usage(retries), rerun_usage(reruns))
         summary["token_usage"] = {key: sum(part[key] for part in parts) for key in parts[0]}

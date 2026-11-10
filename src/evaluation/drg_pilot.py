@@ -25,7 +25,6 @@ from typing import Callable, Mapping
 
 from data.icd10_analysis import normalize_code, normalize_drg
 from evaluation.code_validation import VALID, CodeValidator, extract_coding
-from evaluation.quote_audit import audit_quotes
 from grouper.cms import INPUT_HEADER, run_grouper
 
 
@@ -1048,7 +1047,6 @@ def evaluate(
     summary["procedures"] = PRIMARY_PROCEDURES
     summary["with_model_procedures"] = {key: model_procedure_summary[key] for key in MODEL_PROCEDURE_KEYS}
     summary["token_usage"] = usage_totals(outcomes)
-    summary["evidence_quote_audit"] = audit_quotes(samples, outcomes)
     for table in (rows, model_procedure_rows):
         for row in table:
             row["retried"] = row["sample_id"] in (retried or set())

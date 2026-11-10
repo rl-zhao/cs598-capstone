@@ -534,6 +534,8 @@ class EvaluateIntegrationTests(unittest.TestCase):
             self.assertEqual(summary["removed_secondary_codes"], 1)
             self.assertEqual(summary["with_model_procedures"]["removed_procedure_codes"], 1)
             self.assertEqual(summary["token_usage"]["total_tokens"], 750)
+            from evaluation.quote_audit import audit_quotes
+            summary["evidence_quote_audit"] = audit_quotes(samples, outcomes)
             self.assertEqual(summary["evidence_quote_audit"]["responses_audited"], 5)
             self.assertEqual(len(rows), len(secondary_rows))
 
