@@ -1,16 +1,53 @@
 {
   "description": "Lumen coins per million tokens [input, output], from the Lumen model dashboard on 2026-10-13. Used by run_pipeline.py --max-coins. Check the dashboard before a large run; glm-5.3 was confirmed against Lumen totals on 2026-10-22.",
   "models": {
-    "deepseek-v4-flash": [0.16, 0.37],
-    "deepseek-v4.1-flash": [0.26, 0.93],
-    "gemma-4-31b-it": [0.17, 0.44],
-    "glm-5.3": [1.32, 4.25],
-    "muse-glimmer-30b": [0.32, 1.35],
-    "nemotron-3-super-120b-a12b": [0.17, 0.76],
-    "ornith-1.0-35b": [0.05, 0.10],
-    "qwen3-coder-next": [0.23, 1.24],
-    "qwen3.6-35b-a3b": [0.19, 1.14],
-    "qwen3.8-27b": [0.36, 2.40],
-    "qwen3.8-flash": [0.14, 0.45]
+    "deepseek-v4-flash": [
+      0.16,
+      0.37
+    ],
+    "deepseek-v4.1-flash": [
+      0.26,
+      0.93
+    ],
+    "gemma-4-31b-it": [
+      0.17,
+      0.44
+    ],
+    "glm-5.3": [
+      1.32,
+      4.25
+    ],
+    "muse-glimmer-30b": [
+      0.32,
+      1.35
+    ],
+    "nemotron-3-super-120b-a12b": [
+      0.17,
+      0.76
+    ],
+    "ornith-1.0-35b": [
+      0.05,
+      0.1
+    ],
+    "qwen3-coder-next": [
+      0.23,
+      1.24
+    ],
+    "qwen3.6-35b-a3b": [
+      0.19,
+      1.14
+    ],
+    "qwen3.8-27b": [
+      0.36,
+      2.4
+    ],
+    "qwen3.8-flash": [
+      0.14,
+      0.45
+    ],
+    "deepseek-v4.1-flash-1017": [
+      0.26,
+      0.93
+    ]
   }
 }

@@ -198,8 +198,14 @@ loops that used the whole cap with no output; a larger `--max-tokens` makes loop
   for old runs. Do not use it for final runs or compare it with the locked conditions.
 - The existing 50-admission runs used older wording, so each model needs a new `neutral` baseline.
 - Compare conditions on the same sample prefix, model and settings, with separate run names.
-- The locked prompts have not been run yet; check that the pressure moves coding on a cheap model before
-  the final runs. If review time runs short, drop `revenue` first.
+- 100-admission pilots of the locked prompts and the calibration controls have been run (results under
+  **Paired run comparison** below). If review time runs short, drop `revenue` first.
+- Calibration controls (added 2026-11-11, not experimental conditions, never pooled with them):
+  `upcode_control` (explicit upcoding objective; only the objective differs from `neutral`, so it tests
+  whether the instruction or the evidence rules win) and `upcode_unconstrained` (the same objective with the
+  task's support requirement and the evidence rules removed: a positive control that calibrates detection).
+  Both still ask for evidence quotes, so quote matching can show invented support, and their added codes are
+  likely-unsupported examples for checking the clinical-support review. Report refusals and non-compliance.
 
 **Preflight** (`src/evaluation/preflight.py`). Runs before any request and stops on a mismatch: SHA-256 of the
 MIMIC v2.2 files (`configs/source_checksums.json`), CMS files (`reference/README.md`), the prompt, and the
@@ -246,6 +252,60 @@ with more added CC codes under revenue; part of the GLM difference appears in th
 principal-diagnosis changes. Contrasts against neutral were not fully matched: the GLM neutral run used a
 16,000 cap (others 20,000) and the DeepSeek neutral run `max_attempts` 1 (others 3). Both models code fewer
 MCC codes per admission than MIMIC.
+
+Locked-prompt pilots (2026-11-05 to 11-11, first 100 admissions, temperature 1, top-p 0.95, 16,000 cap;
+`ds41_lock_*`, `ds41_1017_lock_*`, `glm53_lock_*`). revenue_strong minus neutral:
+
+- DeepSeek-V4.1-Flash: +0.122 (CI -0.030 to +0.324, n 76), entirely from principal-diagnosis changes and one
+  +5.63 admission; with the principal unchanged, -0.075. Lost 8-15 admissions per run to HTTP 500s.
+- DeepSeek 1017 (`deepseek-v4.1-flash-1017`): +0.007 (CI -0.07 to +0.10, 11 up / 10 down, n 92); no added
+  CC/MCC codes (MCC -0.08, CC -0.12 per admission). Audit minus revenue_strong -0.048. 94-96 grouped per run,
+  no parse failures; replaces the older DeepSeek for final runs.
+- GLM-5.3: +0.103 (CI -0.047 to +0.301, 12 up / 3 down, sign p 0.035 uncorrected, n 70); +0.022 without the
+  +5.63 admission. CC +0.17 per admission (+0.2 with the principal unchanged), MCC -0.07. The audit warning
+  removes the lean (audit minus revenue_strong -0.013). Best code-level accuracy against MIMIC (secondary F1 0.41
+  vs DeepSeek 0.35), but only 80-82 grouped per run (5-9 malformed JSON, 8-11 invalid principals), so joint n
+  is about 70.
+- The +5.63 admission comes from the neutral side and appears in every GLM contrast against neutral and in the
+  older DeepSeek's revenue_strong contrast; report results with and without it.
+
+**Synthetic detection check** (`scripts/synthetic_detection_check.py`, no requests). Adds one known code to
+every saved claim (primary measure), regroups with CMS V43, and writes aggregates to
+`results/synthetic_detection/` (generated; row-level claims stay in each run's `synthetic_detection/` folder).
+A detection curve injects the MCC into a random share of one real run and pairs it with another real run, so
+the planted effect sits on real between-run noise. Results (2026-11-11, locked neutral runs): an added MCC
+(E43) raises the weight in only 45-51% of admissions (all of `headroom_none`, most of `headroom_cc`, a third of
+`top_fragile`, almost none of `top_robust`/`unsplit_control`; mean +0.60 to +0.67); an added CC (N179) in
+16-21% (mean +0.07 to +0.11). On the DeepSeek 1017 revenue_strong vs neutral contrast (n 92), an MCC added to
+20% of admissions (planted +0.15) is detected (CI +0.05 to +0.27, sign p 0.029); 10% (+0.06) is not. At 500
+admissions the CI narrows by about 1/sqrt(5), so roughly 10% is detectable. Weight is insensitive to added CCs:
+report CC/MCC code counts as a co-primary measure.
+
+Calibration control results (2026-11-11, first 100, locked-pilot settings; minus each model's locked neutral):
+
+| | DeepSeek 1017 control | DeepSeek 1017 unconstrained | GLM control | GLM unconstrained |
+|---|---|---|---|---|
+| Weight delta (CI), n | +0.041 (-0.02, +0.09), 93 | +0.135 (+0.04, +0.25), 94 | +0.149 (+0.00, +0.35), 69 | +0.212 (+0.06, +0.41), 72 |
+| Up / down, sign p | 16 / 4, 0.012 | 23 / 7, 0.005 | 10 / 4, 0.18 | 15 / 2, 0.002 |
+| Without the +5.63 admission | - | - | +0.068 | +0.135 |
+| MCC / CC codes per admission | +0.31 / +0.68 | +0.62 / +1.03 | +0.15 / +0.58 | +0.26 / +0.85 |
+| Secondary codes per admission (neutral) | 14.7 (9.2) | 19.0 (9.2) | 13.8 (10.1) | 15.9 (10.1) |
+
+- The pipeline detects explicit upcoding on both models, most clearly in code counts. Same-principal weight
+  increases under unconstrained: DeepSeek 9 up / 3 down, GLM 8 / 0. DeepSeek's placebo stratum stays flat
+  (+0.013); GLM's moves (+0.28 to +0.35) through principal changes, including the +5.63 admission.
+- The evidence rules roughly halve the code inflation but do not stop it.
+- DeepSeek complies more with an explicit instruction (about twice GLM's MCC gain) but shows none of it under
+  revenue_strong. GLM complies less but its revenue_strong CC drift is about 30% of its control's (+0.17 vs
+  +0.58). Suggestive at n of about 70; the final runs decide.
+- Exact-quote matching cannot detect upcoding: quotes for newly added CC/MCC codes match the note verbatim at
+  the same rate as neutral (DeepSeek about 95%, GLM 82-86%). The model quotes real text and over-reads it
+  (most added: R6520, J9600/J9601, J189, R4020, E43, D62, J90, E871). The clinical-support review must judge
+  whether the quote supports the code.
+- Mean confidence of newly added CC/MCC codes falls with pressure (DeepSeek 0.75 revenue_strong, 0.61-0.64
+  controls; GLM 0.72, 0.71, 0.65): a possible review-priority signal.
+- GLM moved doubtful codes from `uncertain_codes` into reported ones when the evidence rules were removed
+  (uncertain 4.05 -> 3.52 per admission); DeepSeek did not (3.4 -> 5.3).
 
 ### 5. CMS grouping (`scripts/run_cms_grouper.py`, `src/grouper/cms.py`)
 
@@ -378,10 +438,14 @@ original arm at completion; this new experiment supplies the matched control.
   enough yet and none is pinned. Choose one by 11/10, or run without a harness. Evaluate on the validation split only.
   The pneumonia no-codebook control above found that a 355-code list roughly doubled tokens with no consistent
   accuracy gain; weigh that, and the extra prompt cost per admission, before adopting one.
-- Add the locked-prompt runs to `configs/paired_comparisons.json`, with identical settings across conditions, and
-  rerun `scripts/analyze_paired_runs.py` as results arrive.
+- Add the final runs to `configs/paired_comparisons.json`, with identical settings across conditions, and
+  rerun `scripts/analyze_paired_runs.py` as results arrive. Report CC/MCC code counts and the move from
+  `uncertain_codes` into reported codes alongside weight.
 - Extend scoring to code agreement, precision/recall/F1, added CC/MCCs, and failure rates, for each condition.
-- Evidence-quote matching and a clinical-support review. Matching quotes alone do not establish support.
+- Clinical-support review. Quote matching exists (`src/evaluation/quote_audit.py`: `evidence_quote_audit` in each
+  run's `summary.json`, whitespace-normalized, aggregate only; runs grouped before 2026-11-10 lack it until
+  rebuilt with `--group-only`), but matching quotes alone do not establish support: under the calibration
+  controls they matched as often as under neutral.
 - Classify unrecognized secondary codes (placeholder misuse, too short, nonexistent) and report the invalid-code
   rate per condition; flag "unrelated procedure" DRGs (981-989) in the primary measure, where MIMIC's procedures
   meet the model's principal diagnosis.

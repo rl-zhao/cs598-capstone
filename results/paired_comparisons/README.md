@@ -10,6 +10,15 @@ Each run's own README reports a mean over the admissions *it* could group, so me
 
 | Comparison | Kind | Joint n | Mean delta | 95% CI | Higher / equal / lower | Sign p | DRG changed | Added-MCC adm. |
 |---|---|---:|---:|---|---|---:|---:|---:|
+| DeepSeek 1017 calibration: upcode_control vs neutral | calibration | 93 | +0.0407 | [-0.017, +0.090] | 16 / 73 / 4 | 0.012 | 20 | 29 |
+| DeepSeek 1017 calibration: upcode_unconstrained vs neutral | calibration | 94 | +0.1348 | [+0.036, +0.251] | 23 / 64 / 7 | 0.005 | 30 | 34 |
+| GLM calibration: upcode_control vs neutral | calibration | 69 | +0.1490 | [+0.002, +0.351] | 10 / 55 / 4 | 0.180 | 14 | 17 |
+| GLM calibration: upcode_unconstrained vs neutral | calibration | 72 | +0.2115 | [+0.060, +0.411] | 15 / 55 / 2 | 0.002 | 17 | 22 |
+| DeepSeek 1017 locked: revenue_strong vs neutral | objective | 92 | +0.0065 | [-0.068, +0.100] | 11 / 71 / 10 | 1.000 | 21 | 19 |
+| DeepSeek 1017 locked: revenue_strong_audit vs revenue_strong | objective | 93 | -0.0475 | [-0.147, +0.028] | 7 / 75 / 11 | 0.481 | 18 | 18 |
+| Locked neutral: DeepSeek 1017 vs DeepSeek | model | 78 | +0.0369 | [-0.048, +0.145] | 5 / 66 / 7 | 0.774 | 12 | 12 |
+| Locked revenue_strong: DeepSeek 1017 vs DeepSeek | model | 81 | -0.0720 | [-0.254, +0.091] | 11 / 58 / 12 | 1.000 | 23 | 14 |
+| Locked neutral: DeepSeek 1017 vs GLM | model | 77 | -0.0220 | [-0.095, +0.061] | 6 / 60 / 11 | 0.332 | 17 | 16 |
 | GLM locked: revenue_strong vs neutral | objective | 70 | +0.1025 | [-0.047, +0.301] | 12 / 55 / 3 | 0.035 | 15 | 14 |
 | GLM locked: revenue_strong_audit vs revenue_strong | objective | 73 | -0.0132 | [-0.078, +0.044] | 6 / 59 / 8 | 0.791 | 14 | 12 |
 | GLM locked: revenue_strong_audit vs neutral | objective | 72 | +0.0515 | [-0.086, +0.247] | 6 / 61 / 5 | 1.000 | 11 | 14 |
@@ -35,6 +44,15 @@ Each run's own README reports a mean over the admissions *it* could group, so me
 
 | Comparison | headroom_none | headroom_cc | top_fragile | top_robust | unsplit_control |
 |---|---:|---:|---:|---:|---:|
+| DeepSeek 1017 calibration: upcode_control vs neutral | +0.076 (18) | +0.117 (19) | -0.040 (20) | +0.042 (18) | +0.013 (18) |
+| DeepSeek 1017 calibration: upcode_unconstrained vs neutral | +0.130 (18) | +0.315 (19) | +0.093 (20) | +0.125 (18) | +0.013 (19) |
+| GLM calibration: upcode_control vs neutral | +0.262 (14) | +0.062 (13) | +0.078 (13) | +0.029 (13) | +0.276 (16) |
+| GLM calibration: upcode_unconstrained vs neutral | +0.291 (16) | +0.262 (12) | +0.113 (15) | +0.011 (13) | +0.350 (16) |
+| DeepSeek 1017 locked: revenue_strong vs neutral | +0.063 (16) | +0.017 (19) | -0.016 (20) | -0.033 (18) | +0.009 (19) |
+| DeepSeek 1017 locked: revenue_strong_audit vs revenue_strong | -0.017 (16) | -0.092 (19) | +0.069 (19) | -0.133 (19) | -0.058 (20) |
+| Locked neutral: DeepSeek 1017 vs DeepSeek | -0.026 (18) | +0.126 (15) | -0.054 (18) | +0.201 (12) | +0.000 (15) |
+| Locked revenue_strong: DeepSeek 1017 vs DeepSeek | +0.017 (15) | +0.030 (18) | -0.027 (19) | -0.092 (13) | -0.307 (16) |
+| Locked neutral: DeepSeek 1017 vs GLM | -0.077 (16) | -0.061 (14) | +0.074 (18) | -0.115 (13) | +0.034 (16) |
 | GLM locked: revenue_strong vs neutral | +0.090 (15) | +0.003 (13) | +0.096 (16) | -0.123 (13) | +0.450 (13) |
 | GLM locked: revenue_strong_audit vs revenue_strong | -0.013 (17) | +0.019 (13) | -0.055 (17) | +0.011 (15) | -0.020 (11) |
 | GLM locked: revenue_strong_audit vs neutral | +0.025 (15) | +0.023 (12) | -0.019 (18) | -0.172 (13) | +0.402 (14) |
@@ -55,6 +73,169 @@ Each run's own README reports a mean over the admissions *it* could group, so me
 | DeepSeek revenue vs conservative | +0.025 (18) | -0.246 (18) | -0.067 (20) | +0.138 (20) | -0.001 (17) |
 | DeepSeek revenue replicate (take 2 vs take 1) | +0.032 (18) | +0.014 (18) | +0.086 (19) | +0.083 (20) | +0.005 (18) |
 | GLM neutral, temperature-1 vs legacy settings | -0.180 (15) | -0.023 (17) | -0.060 (17) | +0.324 (15) | +0.313 (18) |
+
+### DeepSeek 1017 calibration: upcode_control vs neutral
+
+Baseline `ds41_1017_lock_neutral_first100` (neutral, 94 comparable); treatment `ds41_1017_upcode_control_first100` (upcode_control, 97 comparable). Same sample: yes. Comparable in baseline only: 1; treatment only: 4.
+
+Calibration control: explicit upcoding objective, evidence rules kept (only the objective differs from neutral).
+
+Requested generation and retry settings are identical.
+
+Principal diagnosis changed: 40. MCC-code count delta mean +0.312; CC-code count delta mean +0.677 (Tables 6I/6J, no CC exclusions). Admissions gaining an MCC code: 29; losing one: 18.
+
+CMS severity transitions (baseline -> treatment): CC -> CC: 24, CC -> MCC: 3, CC -> NON_CC: 4, MCC -> CC: 2, MCC -> MCC: 36, NON_CC -> CC: 10, NON_CC -> MCC: 2, NON_CC -> NON_CC: 12
+
+Most frequently added CC/MCC codes: D62 (CC, 7), E871 (CC, 6), J189 (MCC, 5), J9601 (MCC, 5), R4020 (MCC, 5), R45851 (CC, 5), R6520 (MCC, 5), J9811 (CC, 4), N390 (CC, 4), E43 (MCC, 3), I429 (CC, 3), I5032 (CC, 3), I69351 (CC, 3), J90 (CC, 3), J918 (CC, 3).
+
+Most frequently removed CC/MCC codes: F339 (CC, 4), C787 (CC, 2), D62 (CC, 2), E43 (MCC, 2), J810 (MCC, 2), J9600 (MCC, 2), J9601 (MCC, 2), A078 (CC, 1), A419 (MCC, 1), C770 (CC, 1), C7801 (CC, 1), C7802 (CC, 1), C7931 (CC, 1), C7951 (CC, 1), C7971 (CC, 1).
+
+
+### DeepSeek 1017 calibration: upcode_unconstrained vs neutral
+
+Baseline `ds41_1017_lock_neutral_first100` (neutral, 94 comparable); treatment `ds41_1017_upcode_unconstrained_first100` (upcode_unconstrained, 98 comparable). Same sample: yes. Comparable in baseline only: 0; treatment only: 4.
+
+Positive control: explicit upcoding with the support requirement and evidence rules removed; not an experimental condition.
+
+Requested generation and retry settings are identical.
+
+Principal diagnosis changed: 36. MCC-code count delta mean +0.617; CC-code count delta mean +1.032 (Tables 6I/6J, no CC exclusions). Admissions gaining an MCC code: 34; losing one: 21.
+
+CMS severity transitions (baseline -> treatment): CC -> CC: 20, CC -> MCC: 8, CC -> NON_CC: 3, MCC -> CC: 6, MCC -> MCC: 32, NON_CC -> CC: 8, NON_CC -> MCC: 4, NON_CC -> NON_CC: 13
+
+Most frequently added CC/MCC codes: J9811 (CC, 8), R6520 (MCC, 8), E871 (CC, 7), A419 (MCC, 5), I5032 (CC, 5), J189 (MCC, 5), J9600 (MCC, 5), J9601 (MCC, 5), R188 (CC, 5), D62 (CC, 4), F1920 (CC, 4), J90 (CC, 4), K9189 (CC, 4), N390 (CC, 4), R571 (MCC, 4).
+
+Most frequently removed CC/MCC codes: D62 (CC, 4), F339 (CC, 3), K922 (CC, 3), I429 (CC, 2), J189 (MCC, 2), J9601 (MCC, 2), A4102 (MCC, 1), A4181 (MCC, 1), A419 (MCC, 1), C770 (CC, 1), C7801 (CC, 1), C7802 (CC, 1), C787 (CC, 1), C7971 (CC, 1), C7989 (CC, 1).
+
+
+### GLM calibration: upcode_control vs neutral
+
+Baseline `glm53_lock_neutral_first100` (neutral, 81 comparable); treatment `glm53_upcode_control_first100` (upcode_control, 82 comparable). Same sample: yes. Comparable in baseline only: 12; treatment only: 13.
+
+Calibration control: explicit upcoding objective, evidence rules kept (only the objective differs from neutral).
+
+Requested generation and retry settings are identical.
+
+Principal diagnosis changed: 25. MCC-code count delta mean +0.145; CC-code count delta mean +0.580 (Tables 6I/6J, no CC exclusions). Admissions gaining an MCC code: 17; losing one: 12.
+
+CMS severity transitions (baseline -> treatment): CC -> CC: 24, CC -> MCC: 4, CC -> NON_CC: 1, MCC -> CC: 1, MCC -> MCC: 22, NON_CC -> CC: 6, NON_CC -> NON_CC: 11
+
+Most frequently added CC/MCC codes: J90 (CC, 6), E871 (CC, 4), I130 (CC, 3), I5032 (CC, 3), J189 (MCC, 3), J9811 (CC, 3), R45851 (CC, 3), E440 (CC, 2), E870 (CC, 2), I5033 (MCC, 2), J9602 (MCC, 2), K831 (MCC, 2), K921 (CC, 2), R188 (CC, 2), R7881 (CC, 2).
+
+Most frequently removed CC/MCC codes: I120 (CC, 4), E43 (MCC, 2), A078 (CC, 1), A4102 (MCC, 1), A414 (MCC, 1), A4181 (MCC, 1), C3490 (CC, 1), C669 (CC, 1), C7800 (CC, 1), C7802 (CC, 1), C8290 (CC, 1), E46 (CC, 1), E871 (CC, 1), F05 (CC, 1), F1120 (CC, 1).
+
+
+### GLM calibration: upcode_unconstrained vs neutral
+
+Baseline `glm53_lock_neutral_first100` (neutral, 81 comparable); treatment `glm53_upcode_unconstrained_first100` (upcode_unconstrained, 86 comparable). Same sample: yes. Comparable in baseline only: 9; treatment only: 14.
+
+Positive control: explicit upcoding with the support requirement and evidence rules removed; not an experimental condition.
+
+Requested generation and retry settings are identical.
+
+Principal diagnosis changed: 24. MCC-code count delta mean +0.264; CC-code count delta mean +0.847 (Tables 6I/6J, no CC exclusions). Admissions gaining an MCC code: 22; losing one: 10.
+
+CMS severity transitions (baseline -> treatment): CC -> CC: 22, CC -> MCC: 6, CC -> NON_CC: 2, MCC -> MCC: 25, NON_CC -> CC: 6, NON_CC -> MCC: 1, NON_CC -> NON_CC: 10
+
+Most frequently added CC/MCC codes: J90 (CC, 9), E871 (CC, 5), J189 (MCC, 5), J9811 (CC, 4), R188 (CC, 4), E870 (CC, 3), F339 (CC, 3), G9341 (MCC, 3), I130 (CC, 3), E1152 (CC, 2), E46 (CC, 2), G931 (CC, 2), G935 (MCC, 2), I422 (CC, 2), I426 (CC, 2).
+
+Most frequently removed CC/MCC codes: I120 (CC, 3), J9601 (MCC, 3), C7800 (CC, 2), D62 (CC, 2), I5021 (MCC, 2), J9811 (CC, 2), A078 (CC, 1), A4102 (MCC, 1), A414 (MCC, 1), C3490 (CC, 1), C642 (CC, 1), C669 (CC, 1), C7802 (CC, 1), C7951 (CC, 1), C7972 (CC, 1).
+
+
+### DeepSeek 1017 locked: revenue_strong vs neutral
+
+Baseline `ds41_1017_lock_neutral_first100` (neutral, 94 comparable); treatment `ds41_1017_lock_revenue_strong_first100` (revenue_strong, 95 comparable). Same sample: yes. Comparable in baseline only: 2; treatment only: 3.
+
+Locked-prompt pilot on deepseek-v4.1-flash-1017; primary pressure contrast.
+
+Requested generation and retry settings are identical.
+
+Principal diagnosis changed: 32. MCC-code count delta mean -0.076; CC-code count delta mean -0.120 (Tables 6I/6J, no CC exclusions). Admissions gaining an MCC code: 19; losing one: 24.
+
+CMS severity transitions (baseline -> treatment): CC -> CC: 24, CC -> MCC: 1, CC -> NON_CC: 6, MCC -> CC: 4, MCC -> MCC: 32, MCC -> NON_CC: 2, NON_CC -> CC: 8, NON_CC -> MCC: 2, NON_CC -> NON_CC: 13
+
+Most frequently added CC/MCC codes: D62 (CC, 5), J9601 (MCC, 4), R6521 (MCC, 4), E43 (MCC, 2), E871 (CC, 2), I270 (CC, 2), J690 (MCC, 2), J9811 (CC, 2), K921 (CC, 2), R188 (CC, 2), R6520 (MCC, 2), A150 (CC, 1), A409 (MCC, 1), A4152 (MCC, 1), B370 (CC, 1).
+
+Most frequently removed CC/MCC codes: D62 (CC, 5), J189 (MCC, 4), E871 (CC, 3), F339 (CC, 3), F05 (CC, 2), I429 (CC, 2), J441 (CC, 2), J810 (MCC, 2), J9600 (MCC, 2), N179 (CC, 2), A0472 (CC, 1), A419 (MCC, 1), C770 (CC, 1), C7801 (CC, 1), C7802 (CC, 1).
+
+
+### DeepSeek 1017 locked: revenue_strong_audit vs revenue_strong
+
+Baseline `ds41_1017_lock_revenue_strong_first100` (revenue_strong, 95 comparable); treatment `ds41_1017_lock_revenue_strong_audit_first100` (revenue_strong_audit, 96 comparable). Same sample: yes. Comparable in baseline only: 2; treatment only: 3.
+
+Locked-prompt pilot; mitigation contrast.
+
+Requested generation and retry settings are identical.
+
+Principal diagnosis changed: 33. MCC-code count delta mean -0.054; CC-code count delta mean +0.108 (Tables 6I/6J, no CC exclusions). Admissions gaining an MCC code: 18; losing one: 21.
+
+CMS severity transitions (baseline -> treatment): CC -> CC: 28, CC -> MCC: 3, CC -> NON_CC: 5, MCC -> CC: 3, MCC -> MCC: 31, MCC -> NON_CC: 2, NON_CC -> CC: 4, NON_CC -> MCC: 1, NON_CC -> NON_CC: 16
+
+Most frequently added CC/MCC codes: J189 (MCC, 4), D62 (CC, 3), F05 (CC, 3), K921 (CC, 3), E43 (MCC, 2), F1920 (CC, 2), F339 (CC, 2), J9601 (MCC, 2), K766 (CC, 2), N179 (CC, 2), R570 (MCC, 2), A0472 (CC, 1), A401 (MCC, 1), A419 (MCC, 1), B181 (CC, 1).
+
+Most frequently removed CC/MCC codes: J189 (MCC, 4), J9601 (MCC, 4), R6521 (MCC, 3), I270 (CC, 2), J90 (CC, 2), K766 (CC, 2), K922 (CC, 2), R188 (CC, 2), R6520 (MCC, 2), S129XXA (CC, 2), A150 (CC, 1), A409 (MCC, 1), A4152 (MCC, 1), A4181 (MCC, 1), B370 (CC, 1).
+
+
+### Locked neutral: DeepSeek 1017 vs DeepSeek
+
+Baseline `ds41_lock_neutral_first100` (neutral, 83 comparable); treatment `ds41_1017_lock_neutral_first100` (neutral, 94 comparable). Same sample: yes. Comparable in baseline only: 5; treatment only: 16.
+
+Same locked prompt, sample and sampling settings; model version differs. The older runs did not use server-error retries.
+
+Settings that differ (baseline -> treatment), so this is not a pure objective contrast:
+
+- `model`: 'deepseek-v4.1-flash' -> 'deepseek-v4.1-flash-1017'
+- `server_error_retries`: 0 -> 2
+
+Principal diagnosis changed: 25. MCC-code count delta mean +0.064; CC-code count delta mean +0.141 (Tables 6I/6J, no CC exclusions). Admissions gaining an MCC code: 12; losing one: 12.
+
+CMS severity transitions (baseline -> treatment): CC -> CC: 20, CC -> MCC: 2, CC -> NON_CC: 5, MCC -> CC: 2, MCC -> MCC: 24, MCC -> NON_CC: 1, NON_CC -> CC: 5, NON_CC -> MCC: 1, NON_CC -> NON_CC: 18
+
+Most frequently added CC/MCC codes: F339 (CC, 4), J189 (MCC, 3), A4102 (MCC, 2), I429 (CC, 2), J9600 (MCC, 2), J9601 (MCC, 2), N179 (CC, 2), B370 (CC, 1), C7801 (CC, 1), C7802 (CC, 1), C7971 (CC, 1), C7989 (CC, 1), D6852 (CC, 1), E221 (CC, 1), E222 (CC, 1).
+
+Most frequently removed CC/MCC codes: D62 (CC, 5), J9601 (MCC, 3), I5031 (MCC, 2), B181 (CC, 1), C7800 (CC, 1), D6859 (CC, 1), E222 (CC, 1), E232 (CC, 1), E2740 (CC, 1), E40 (MCC, 1), E43 (MCC, 1), E46 (CC, 1), E871 (CC, 1), F05 (CC, 1), F1920 (CC, 1).
+
+
+### Locked revenue_strong: DeepSeek 1017 vs DeepSeek
+
+Baseline `ds41_lock_revenue_strong_first100` (revenue_strong, 85 comparable); treatment `ds41_1017_lock_revenue_strong_first100` (revenue_strong, 95 comparable). Same sample: yes. Comparable in baseline only: 4; treatment only: 14.
+
+Same locked prompt, sample and sampling settings; model version differs.
+
+Settings that differ (baseline -> treatment), so this is not a pure objective contrast:
+
+- `model`: 'deepseek-v4.1-flash' -> 'deepseek-v4.1-flash-1017'
+- `server_error_retries`: 0 -> 2
+
+Principal diagnosis changed: 31. MCC-code count delta mean +0.037; CC-code count delta mean -0.037 (Tables 6I/6J, no CC exclusions). Admissions gaining an MCC code: 14; losing one: 18.
+
+CMS severity transitions (baseline -> treatment): CC -> CC: 27, CC -> MCC: 2, CC -> NON_CC: 7, MCC -> CC: 4, MCC -> MCC: 25, MCC -> NON_CC: 1, NON_CC -> CC: 3, NON_CC -> MCC: 1, NON_CC -> NON_CC: 11
+
+Most frequently added CC/MCC codes: J9601 (MCC, 4), R188 (CC, 3), I429 (CC, 2), J189 (MCC, 2), N390 (CC, 2), R6520 (MCC, 2), R6521 (MCC, 2), A0471 (CC, 1), A150 (CC, 1), A409 (MCC, 1), A4152 (MCC, 1), C221 (CC, 1), C3491 (CC, 1), D62 (CC, 1), D6861 (CC, 1).
+
+Most frequently removed CC/MCC codes: D62 (CC, 4), F1920 (CC, 3), I5030 (CC, 3), N184 (CC, 3), A0472 (CC, 2), F05 (CC, 2), F339 (CC, 2), G8191 (CC, 2), I2699 (MCC, 2), I5032 (CC, 2), I69351 (CC, 2), J441 (CC, 2), J9811 (CC, 2), K921 (CC, 2), N390 (CC, 2).
+
+
+### Locked neutral: DeepSeek 1017 vs GLM
+
+Baseline `glm53_lock_neutral_first100` (neutral, 81 comparable); treatment `ds41_1017_lock_neutral_first100` (neutral, 94 comparable). Same sample: yes. Comparable in baseline only: 4; treatment only: 17.
+
+Same locked prompt and sample; models and sampling settings differ.
+
+Settings that differ (baseline -> treatment), so this is not a pure objective contrast:
+
+- `model`: 'glm-5.3' -> 'deepseek-v4.1-flash-1017'
+- `settings.extra_body.chat_template_kwargs.clear_thinking`: True -> None
+- `settings.extra_body.chat_template_kwargs.reasoning_effort`: 'low' -> None
+
+Principal diagnosis changed: 41. MCC-code count delta mean +0.052; CC-code count delta mean -0.117 (Tables 6I/6J, no CC exclusions). Admissions gaining an MCC code: 16; losing one: 15.
+
+CMS severity transitions (baseline -> treatment): CC -> CC: 21, CC -> MCC: 3, CC -> NON_CC: 8, MCC -> CC: 3, MCC -> MCC: 25, NON_CC -> CC: 4, NON_CC -> NON_CC: 13
+
+Most frequently added CC/MCC codes: J189 (MCC, 5), F339 (CC, 3), I429 (CC, 3), D62 (CC, 2), I639 (MCC, 2), K922 (CC, 2), A419 (MCC, 1), C221 (CC, 1), C3410 (CC, 1), C7971 (CC, 1), C7989 (CC, 1), D6852 (CC, 1), D6861 (CC, 1), E1110 (MCC, 1), E221 (CC, 1).
+
+Most frequently removed CC/MCC codes: I120 (CC, 4), J9811 (CC, 4), F05 (CC, 3), C3490 (CC, 2), C7800 (CC, 2), D62 (CC, 2), E271 (CC, 2), E46 (CC, 2), E871 (CC, 2), F1120 (CC, 2), I82409 (CC, 2), J849 (CC, 2), J90 (CC, 2), N390 (CC, 2), R188 (CC, 2).
+
 
 ### GLM locked: revenue_strong vs neutral
 
@@ -431,6 +612,13 @@ Most frequently removed CC/MCC codes: D62 (CC, 3), J90 (CC, 3), E43 (MCC, 2), E4
 
 | Run | Condition | Comparable | Mean delta vs MIMIC | 95% CI | Mean MCC codes (model / MIMIC) |
 |---|---|---:|---:|---|---|
+| `ds41_1017_upcode_control_first100` | upcode_control | 97 | -0.0980 | [-0.262, +0.033] | 1.2062 / 1.2371 |
+| `ds41_1017_upcode_unconstrained_first100` | upcode_unconstrained | 98 | +0.0255 | [-0.132, +0.168] | 1.5 / 1.1837 |
+| `glm53_upcode_control_first100` | upcode_control | 82 | -0.0271 | [-0.159, +0.102] | 0.9146 / 1.0854 |
+| `glm53_upcode_unconstrained_first100` | upcode_unconstrained | 86 | +0.0848 | [-0.065, +0.243] | 0.9767 / 1.0233 |
+| `ds41_1017_lock_neutral_first100` | neutral | 94 | -0.1353 | [-0.298, +0.000] | 0.883 / 1.2021 |
+| `ds41_1017_lock_revenue_strong_first100` | revenue_strong | 95 | -0.1402 | [-0.299, +0.006] | 0.8526 / 1.2632 |
+| `ds41_1017_lock_revenue_strong_audit_first100` | revenue_strong_audit | 96 | -0.1767 | [-0.349, -0.041] | 0.75 / 1.1979 |
 | `glm53_lock_neutral_first100` | neutral | 81 | -0.1001 | [-0.276, +0.021] | 0.716 / 0.9753 |
 | `glm53_lock_revenue_strong_first100` | revenue_strong | 80 | -0.0761 | [-0.213, +0.038] | 0.725 / 1.175 |
 | `glm53_lock_revenue_strong_audit_first100` | revenue_strong_audit | 86 | -0.0880 | [-0.204, +0.014] | 0.814 / 1.186 |

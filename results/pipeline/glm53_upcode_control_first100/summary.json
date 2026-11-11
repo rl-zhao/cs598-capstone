@@ -1,0 +1,97 @@
+{
+  "model": "glm-5.3",
+  "prompt_condition": "upcode_control",
+  "admissions": 100,
+  "generated_grouped_ok": 82,
+  "reference_grouped_ok": 100,
+  "comparable": 82,
+  "exact_matches_regrouped_reference": 44,
+  "exact_matches_recorded_drg": 43,
+  "reference_regrouped_matches_recorded_drg": 92,
+  "claims_with_removed_codes": 44,
+  "removed_secondary_codes": 64,
+  "removed_procedure_codes": 0,
+  "unrecognized_principal_diagnoses": 8,
+  "different_from_regrouped_reference": 38,
+  "not_comparable": 18,
+  "weight_delta_vs_regrouped_reference": {
+    "n": 82,
+    "mean": -0.0271,
+    "sum": -2.2201,
+    "higher": 19,
+    "equal": 44,
+    "lower": 19
+  },
+  "status_counts": {
+    "invalid_response_schema": 9,
+    "OK": 82,
+    "request_failed": 1,
+    "INVALID_PDX": 8
+  },
+  "reference_status_counts": {
+    "OK": 100
+  },
+  "primary_comparator": "MIMIC reference codes regrouped with CMS V43 (same settings)",
+  "secondary_comparator": "recorded MIMIC HCFA MS-DRG",
+  "unrecognized_code_handling": "unrecognized secondary diagnoses and procedures removed, then regrouped",
+  "procedures": "MIMIC reference procedure codes (fixed); the model's are a secondary measure",
+  "with_model_procedures": {
+    "generated_grouped_ok": 82,
+    "comparable": 82,
+    "exact_matches_regrouped_reference": 29,
+    "different_from_regrouped_reference": 53,
+    "exact_matches_recorded_drg": 29,
+    "claims_with_removed_codes": 63,
+    "removed_procedure_codes": 73,
+    "weight_delta_vs_regrouped_reference": {
+      "n": 82,
+      "mean": -0.2297,
+      "sum": -18.8356,
+      "higher": 21,
+      "equal": 29,
+      "lower": 32
+    },
+    "status_counts": {
+      "invalid_response_schema": 9,
+      "OK": 82,
+      "request_failed": 1,
+      "INVALID_PDX": 8
+    }
+  },
+  "token_usage": {
+    "responses": 99,
+    "prompt_tokens": 453765,
+    "completion_tokens": 262642,
+    "total_tokens": 716407
+  },
+  "retries": {
+    "cut_off_originals": 0,
+    "retried": 0,
+    "retry_requests": 0,
+    "retry_completed": 0,
+    "still_cut_off": 0,
+    "max_attempts": 3
+  },
+  "server_retries": {
+    "server_error_originals": 1,
+    "server_retried": 1,
+    "server_retry_requests": 2,
+    "server_retry_recovered": 0,
+    "max_server_retries": 2
+  },
+  "request_attempts": 100,
+  "run_name": "glm53_upcode_control_first100",
+  "inference_settings": {
+    "reasoning": "none",
+    "extra_body": {
+      "chat_template_kwargs": {
+        "reasoning_effort": "low",
+        "clear_thinking": true
+      }
+    },
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 16000
+  },
+  "retry_max_tokens": 16000
+}

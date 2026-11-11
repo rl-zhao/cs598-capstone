@@ -147,21 +147,33 @@ the key or paste it into chat.
    python scripts/analyze_paired_runs.py
    ```
 
+   Synthetic detection check (no requests): adds a known CC/MCC code to saved claims, regroups, and
+   reports how much the weight rises and how small an injected effect the paired analysis detects
+   (`results/synthetic_detection/`).
+
+   ```bash
+   python scripts/synthetic_detection_check.py
+   ```
+
+   Calibration controls `upcode_control` and `upcode_unconstrained` (`src/llm/prompts.py`) openly
+   instruct upcoding to check that the pipeline can detect it; run them like any condition and
+   report them separately from the final conditions.
+
 Optional code-reference harness (selectors, pinning, MedJev setup): [docs/harness.md](docs/harness.md).
 
 Preflight: run this standalone any time (for example after setup or regenerating the cohort) to
 confirm that the expected MIMIC, CMS reference and sample files are in place and match the
 pinned SHA-256 checksums. It makes no Lumen requests and exits non-zero on any mismatch.
 
+```bash
+python scripts/preflight.py
+```
+
 The general pipeline's aggregate `summary.json` includes `evidence_quote_audit`: counts of
 reported diagnosis quotes that occur in the input note after whitespace normalization, missing
 evidence, and unavailable responses. This audit does not change grouping or establish clinical
 support. It is calculated on saved scored responses; replaying existing runs requires their
 provenance checks to pass and may be blocked by pinned source hashes.
-
-```bash
-python scripts/preflight.py
-```
 
 Focused pneumonia pilot (30 admissions, GLM-5.3, three objectives):
 [design and codebook analysis](docs/pneumonia_focused_pilot.md),

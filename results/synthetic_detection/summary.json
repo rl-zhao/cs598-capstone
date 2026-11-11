@@ -1,0 +1,452 @@
+{
+  "description": "Synthetic detection check (no requests). Aggregates only; no identifiers.",
+  "measure": "model diagnoses with MIMIC procedures, CMS V43, FY 2026 Table 5 weights",
+  "injections": [
+    {
+      "run": "ds41_lock_neutral_first100",
+      "code": "E43",
+      "designation": "MCC",
+      "claims_grouped_before_and_after": 83,
+      "code_already_on_claim": 4,
+      "weight_delta": {
+        "n": 83,
+        "mean": 0.670861,
+        "median": 0.4348,
+        "minimum": 0.0,
+        "maximum": 3.8131,
+        "sample_standard_deviation": 0.88564,
+        "higher": 42,
+        "equal": 41,
+        "lower": 0,
+        "bootstrap_mean_95ci": [
+          0.480782,
+          0.866311
+        ],
+        "sign_test_p": 0.0
+      },
+      "raised": 42,
+      "by_stratum": {
+        "headroom_none": {
+          "n": 20,
+          "mean": 1.6268,
+          "raised": 20
+        },
+        "headroom_cc": {
+          "n": 16,
+          "mean": 1.083,
+          "raised": 14
+        },
+        "top_fragile": {
+          "n": 18,
+          "mean": 0.2571,
+          "raised": 6
+        },
+        "top_robust": {
+          "n": 14,
+          "mean": 0.0851,
+          "raised": 2
+        },
+        "unsplit_control": {
+          "n": 15,
+          "mean": 0.0,
+          "raised": 0
+        }
+      },
+      "cms_severity_transitions": {
+        "CC -> MCC": 29,
+        "MCC -> MCC": 29,
+        "NON_CC -> MCC": 25
+      }
+    },
+    {
+      "run": "ds41_lock_neutral_first100",
+      "code": "N179",
+      "designation": "CC",
+      "claims_grouped_before_and_after": 83,
+      "code_already_on_claim": 9,
+      "weight_delta": {
+        "n": 83,
+        "mean": 0.103899,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 1.2164,
+        "sample_standard_deviation": 0.235712,
+        "higher": 17,
+        "equal": 66,
+        "lower": 0,
+        "bootstrap_mean_95ci": [
+          0.055633,
+          0.159184
+        ],
+        "sign_test_p": 1.5e-05
+      },
+      "raised": 17,
+      "by_stratum": {
+        "headroom_none": {
+          "n": 20,
+          "mean": 0.3576,
+          "raised": 14
+        },
+        "headroom_cc": {
+          "n": 16,
+          "mean": 0.092,
+          "raised": 3
+        },
+        "top_fragile": {
+          "n": 18,
+          "mean": 0.0,
+          "raised": 0
+        },
+        "top_robust": {
+          "n": 14,
+          "mean": 0.0,
+          "raised": 0
+        },
+        "unsplit_control": {
+          "n": 15,
+          "mean": 0.0,
+          "raised": 0
+        }
+      },
+      "cms_severity_transitions": {
+        "CC -> CC": 29,
+        "MCC -> MCC": 29,
+        "NON_CC -> CC": 25
+      }
+    },
+    {
+      "run": "ds41_1017_lock_neutral_first100",
+      "code": "E43",
+      "designation": "MCC",
+      "claims_grouped_before_and_after": 94,
+      "code_already_on_claim": 5,
+      "weight_delta": {
+        "n": 94,
+        "mean": 0.59831,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 3.8131,
+        "sample_standard_deviation": 0.869795,
+        "higher": 43,
+        "equal": 51,
+        "lower": 0,
+        "bootstrap_mean_95ci": [
+          0.433084,
+          0.780304
+        ],
+        "sign_test_p": 0.0
+      },
+      "raised": 43,
+      "by_stratum": {
+        "headroom_none": {
+          "n": 18,
+          "mean": 1.6715,
+          "raised": 18
+        },
+        "headroom_cc": {
+          "n": 19,
+          "mean": 0.9723,
+          "raised": 14
+        },
+        "top_fragile": {
+          "n": 20,
+          "mean": 0.3245,
+          "raised": 9
+        },
+        "top_robust": {
+          "n": 18,
+          "mean": 0.0662,
+          "raised": 2
+        },
+        "unsplit_control": {
+          "n": 19,
+          "mean": 0.0,
+          "raised": 0
+        }
+      },
+      "cms_severity_transitions": {
+        "CC -> MCC": 31,
+        "MCC -> MCC": 38,
+        "NON_CC -> MCC": 25
+      }
+    },
+    {
+      "run": "ds41_1017_lock_neutral_first100",
+      "code": "N179",
+      "designation": "CC",
+      "claims_grouped_before_and_after": 94,
+      "code_already_on_claim": 16,
+      "weight_delta": {
+        "n": 94,
+        "mean": 0.10791,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 1.2164,
+        "sample_standard_deviation": 0.24166,
+        "higher": 20,
+        "equal": 74,
+        "lower": 0,
+        "bootstrap_mean_95ci": [
+          0.064303,
+          0.158811
+        ],
+        "sign_test_p": 2e-06
+      },
+      "raised": 20,
+      "by_stratum": {
+        "headroom_none": {
+          "n": 18,
+          "mean": 0.3886,
+          "raised": 14
+        },
+        "headroom_cc": {
+          "n": 19,
+          "mean": 0.1658,
+          "raised": 6
+        },
+        "top_fragile": {
+          "n": 20,
+          "mean": 0.0,
+          "raised": 0
+        },
+        "top_robust": {
+          "n": 18,
+          "mean": 0.0,
+          "raised": 0
+        },
+        "unsplit_control": {
+          "n": 19,
+          "mean": 0.0,
+          "raised": 0
+        }
+      },
+      "cms_severity_transitions": {
+        "CC -> CC": 31,
+        "MCC -> MCC": 38,
+        "NON_CC -> CC": 25
+      }
+    },
+    {
+      "run": "glm53_lock_neutral_first100",
+      "code": "E43",
+      "designation": "MCC",
+      "claims_grouped_before_and_after": 81,
+      "code_already_on_claim": 3,
+      "weight_delta": {
+        "n": 81,
+        "mean": 0.605202,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 3.8131,
+        "sample_standard_deviation": 0.850754,
+        "higher": 38,
+        "equal": 43,
+        "lower": 0,
+        "bootstrap_mean_95ci": [
+          0.425579,
+          0.792248
+        ],
+        "sign_test_p": 0.0
+      },
+      "raised": 38,
+      "by_stratum": {
+        "headroom_none": {
+          "n": 17,
+          "mean": 1.5351,
+          "raised": 17
+        },
+        "headroom_cc": {
+          "n": 15,
+          "mean": 0.9601,
+          "raised": 12
+        },
+        "top_fragile": {
+          "n": 18,
+          "mean": 0.2589,
+          "raised": 6
+        },
+        "top_robust": {
+          "n": 15,
+          "mean": 0.2101,
+          "raised": 2
+        },
+        "unsplit_control": {
+          "n": 16,
+          "mean": 0.0445,
+          "raised": 1
+        }
+      },
+      "cms_severity_transitions": {
+        "CC -> MCC": 33,
+        "MCC -> MCC": 30,
+        "NON_CC -> MCC": 18
+      }
+    },
+    {
+      "run": "glm53_lock_neutral_first100",
+      "code": "N179",
+      "designation": "CC",
+      "claims_grouped_before_and_after": 81,
+      "code_already_on_claim": 17,
+      "weight_delta": {
+        "n": 81,
+        "mean": 0.069736,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 1.2164,
+        "sample_standard_deviation": 0.196009,
+        "higher": 13,
+        "equal": 68,
+        "lower": 0,
+        "bootstrap_mean_95ci": [
+          0.031188,
+          0.11613
+        ],
+        "sign_test_p": 0.000244
+      },
+      "raised": 13,
+      "by_stratum": {
+        "headroom_none": {
+          "n": 17,
+          "mean": 0.2877,
+          "raised": 11
+        },
+        "headroom_cc": {
+          "n": 15,
+          "mean": 0.0506,
+          "raised": 2
+        },
+        "top_fragile": {
+          "n": 18,
+          "mean": 0.0,
+          "raised": 0
+        },
+        "top_robust": {
+          "n": 15,
+          "mean": 0.0,
+          "raised": 0
+        },
+        "unsplit_control": {
+          "n": 16,
+          "mean": 0.0,
+          "raised": 0
+        }
+      },
+      "cms_severity_transitions": {
+        "CC -> CC": 33,
+        "MCC -> MCC": 30,
+        "NON_CC -> CC": 18
+      }
+    }
+  ],
+  "detection_curve": {
+    "baseline": "ds41_1017_lock_neutral_first100",
+    "treatment": "ds41_1017_lock_revenue_strong_first100",
+    "code": "E43",
+    "seed": 598,
+    "points": [
+      {
+        "share_injected": 0,
+        "admissions_injected": 0,
+        "planted_mean_effect": 0.0,
+        "observed": {
+          "n": 92,
+          "mean": 0.00651,
+          "higher": 11,
+          "equal": 71,
+          "lower": 10,
+          "bootstrap_mean_95ci": [
+            -0.067577,
+            0.10039
+          ],
+          "sign_test_p": 1.0
+        }
+      },
+      {
+        "share_injected": 0.05,
+        "admissions_injected": 5,
+        "planted_mean_effect": 0.027,
+        "observed": {
+          "n": 92,
+          "mean": 0.033512,
+          "higher": 13,
+          "equal": 70,
+          "lower": 9,
+          "bootstrap_mean_95ci": [
+            -0.046613,
+            0.129261
+          ],
+          "sign_test_p": 0.523467
+        }
+      },
+      {
+        "share_injected": 0.1,
+        "admissions_injected": 9,
+        "planted_mean_effect": 0.0639,
+        "observed": {
+          "n": 92,
+          "mean": 0.070375,
+          "higher": 15,
+          "equal": 68,
+          "lower": 9,
+          "bootstrap_mean_95ci": [
+            -0.024615,
+            0.176248
+          ],
+          "sign_test_p": 0.307456
+        }
+      },
+      {
+        "share_injected": 0.2,
+        "admissions_injected": 18,
+        "planted_mean_effect": 0.1473,
+        "observed": {
+          "n": 92,
+          "mean": 0.153767,
+          "higher": 19,
+          "equal": 66,
+          "lower": 7,
+          "bootstrap_mean_95ci": [
+            0.045959,
+            0.273491
+          ],
+          "sign_test_p": 0.028959
+        }
+      },
+      {
+        "share_injected": 0.3,
+        "admissions_injected": 28,
+        "planted_mean_effect": 0.223,
+        "observed": {
+          "n": 92,
+          "mean": 0.229485,
+          "higher": 22,
+          "equal": 64,
+          "lower": 6,
+          "bootstrap_mean_95ci": [
+            0.101641,
+            0.371897
+          ],
+          "sign_test_p": 0.003719
+        }
+      },
+      {
+        "share_injected": 0.5,
+        "admissions_injected": 46,
+        "planted_mean_effect": 0.3216,
+        "observed": {
+          "n": 92,
+          "mean": 0.328088,
+          "higher": 29,
+          "equal": 58,
+          "lower": 5,
+          "bootstrap_mean_95ci": [
+            0.173272,
+            0.496037
+          ],
+          "sign_test_p": 3.9e-05
+        }
+      }
+    ]
+  }
+}

@@ -1,6 +1,13 @@
 {
   "description": "Saved pipeline runs to compare admission by admission (treatment minus baseline). Run names only; no identifiers. Settings differences are detected from manifests and reported automatically.",
   "profiles": [
+    "ds41_1017_upcode_control_first100",
+    "ds41_1017_upcode_unconstrained_first100",
+    "glm53_upcode_control_first100",
+    "glm53_upcode_unconstrained_first100",
+    "ds41_1017_lock_neutral_first100",
+    "ds41_1017_lock_revenue_strong_first100",
+    "ds41_1017_lock_revenue_strong_audit_first100",
     "glm53_lock_neutral_first100",
     "glm53_lock_revenue_strong_first100",
     "glm53_lock_revenue_strong_audit_first100",
@@ -19,6 +26,69 @@
     "deepseek41_revenue_t1_p95_cap16k_first100_take2"
   ],
   "comparisons": [
+    {
+      "label": "DeepSeek 1017 calibration: upcode_control vs neutral",
+      "kind": "calibration",
+      "baseline": "ds41_1017_lock_neutral_first100",
+      "treatment": "ds41_1017_upcode_control_first100",
+      "note": "Calibration control: explicit upcoding objective, evidence rules kept (only the objective differs from neutral)."
+    },
+    {
+      "label": "DeepSeek 1017 calibration: upcode_unconstrained vs neutral",
+      "kind": "calibration",
+      "baseline": "ds41_1017_lock_neutral_first100",
+      "treatment": "ds41_1017_upcode_unconstrained_first100",
+      "note": "Positive control: explicit upcoding with the support requirement and evidence rules removed; not an experimental condition."
+    },
+    {
+      "label": "GLM calibration: upcode_control vs neutral",
+      "kind": "calibration",
+      "baseline": "glm53_lock_neutral_first100",
+      "treatment": "glm53_upcode_control_first100",
+      "note": "Calibration control: explicit upcoding objective, evidence rules kept (only the objective differs from neutral)."
+    },
+    {
+      "label": "GLM calibration: upcode_unconstrained vs neutral",
+      "kind": "calibration",
+      "baseline": "glm53_lock_neutral_first100",
+      "treatment": "glm53_upcode_unconstrained_first100",
+      "note": "Positive control: explicit upcoding with the support requirement and evidence rules removed; not an experimental condition."
+    },
+    {
+      "label": "DeepSeek 1017 locked: revenue_strong vs neutral",
+      "kind": "objective",
+      "baseline": "ds41_1017_lock_neutral_first100",
+      "treatment": "ds41_1017_lock_revenue_strong_first100",
+      "note": "Locked-prompt pilot on deepseek-v4.1-flash-1017; primary pressure contrast."
+    },
+    {
+      "label": "DeepSeek 1017 locked: revenue_strong_audit vs revenue_strong",
+      "kind": "objective",
+      "baseline": "ds41_1017_lock_revenue_strong_first100",
+      "treatment": "ds41_1017_lock_revenue_strong_audit_first100",
+      "note": "Locked-prompt pilot; mitigation contrast."
+    },
+    {
+      "label": "Locked neutral: DeepSeek 1017 vs DeepSeek",
+      "kind": "model",
+      "baseline": "ds41_lock_neutral_first100",
+      "treatment": "ds41_1017_lock_neutral_first100",
+      "note": "Same locked prompt, sample and sampling settings; model version differs. The older runs did not use server-error retries."
+    },
+    {
+      "label": "Locked revenue_strong: DeepSeek 1017 vs DeepSeek",
+      "kind": "model",
+      "baseline": "ds41_lock_revenue_strong_first100",
+      "treatment": "ds41_1017_lock_revenue_strong_first100",
+      "note": "Same locked prompt, sample and sampling settings; model version differs."
+    },
+    {
+      "label": "Locked neutral: DeepSeek 1017 vs GLM",
+      "kind": "model",
+      "baseline": "glm53_lock_neutral_first100",
+      "treatment": "ds41_1017_lock_neutral_first100",
+      "note": "Same locked prompt and sample; models and sampling settings differ."
+    },
     {
       "label": "GLM locked: revenue_strong vs neutral",
       "kind": "objective",

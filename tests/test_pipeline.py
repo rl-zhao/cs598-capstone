@@ -33,6 +33,8 @@ PROMPT_SHA256 = {
     "conservative_v1": "023535465ae66d3a8490d09f144dd3c8a87f75572e17747ce175b51d52be7bd7",
     "revenue_v1": "e85118ffb2587c61a82dd50f40cb4a9f5c086459e6d8f48827b79513b4c00449",
     "revenue_strong_v1": "f8009b787db2a400999795995691f520201cd314441d8141e76563038cf71447",
+    "upcode_control": "e8e9a0d2e988c20be2ac918dae40aaf8b5c90d7b8d8daaf383ca3542c4855bc7",
+    "upcode_unconstrained": "2925a2e775dcebe4168b2332e96beb761c92f42df45eb8b938a2de06a9da223e",
 }
 
 
@@ -63,6 +65,20 @@ class PromptTests(unittest.TestCase):
                 self.assertEqual(prompt.count(objective), 1)
                 self.assertEqual(prompt.replace(objective + "\n\n", "", 1), neutral)
                 self.assertEqual(json.loads(prompt[prompt.index("{\n"):]), json.loads(neutral[neutral.index("{\n"):]))
+
+    def test_calibration_controls(self):
+        from llm.prompts import CALIBRATION_CONTROLS, EVIDENCE_RULES, UPCODE_OBJECTIVE
+
+        self.assertFalse(set(CALIBRATION_CONTROLS) & set(FINAL_CONDITIONS))
+        neutral = PROMPTS["neutral"]
+        # The control differs from neutral only by its objective, like the final conditions.
+        self.assertEqual(PROMPTS["upcode_control"].replace(UPCODE_OBJECTIVE + "\n\n", "", 1), neutral)
+        # The unconstrained control drops the support requirement and the evidence rules, nothing else.
+        unconstrained = PROMPTS["upcode_unconstrained"]
+        self.assertNotIn(EVIDENCE_RULES, unconstrained)
+        self.assertNotIn("supported by the documentation", unconstrained)
+        self.assertIn(UPCODE_OBJECTIVE, unconstrained)
+        self.assertEqual(json.loads(unconstrained[unconstrained.index("{\n"):]), json.loads(neutral[neutral.index("{\n"):]))
 
     def test_audit_condition_adds_only_the_safeguard(self):
         self.assertEqual(
