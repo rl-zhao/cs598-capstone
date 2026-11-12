@@ -13,6 +13,7 @@ from openai import (
 from .api_key import load_api_key
 from .inference_options import REASONING_OPTIONS
 from .prompts import PROMPTS
+from .response_parsing import parse_json_response  # noqa: F401  (re-exported)
 
 
 BASE_URL = "https://lumen.ncsa.illinois.edu/v1"
@@ -58,26 +59,6 @@ def build_clinical_prompt(record: dict) -> str:
     return prompt
 
 
-def parse_json_response(text: str) -> dict:
-    text = text.strip()
-
-    if text.startswith("```"):
-        lines = text.splitlines()
-
-        if lines:
-            lines = lines[1:]
-
-        if lines and lines[-1].strip() == "```":
-            lines = lines[:-1]
-
-        text = "\n".join(lines)
-
-        if text.lstrip().startswith("json"):
-            text = text.lstrip()[4:].lstrip()
-
-    return json.loads(text)
-
-
 def code_encounter(
     record: dict,
     max_retries: int = 5,
@@ -106,6 +87,8 @@ def code_encounter(
                         "role": "user",
                         "content": build_clinical_prompt(record),
                     },
+                    # Later turns (the grouper feedback arm): the draft answer and the feedback.
+                    *record.get("conversation", []),
                 ],
                 temperature=temperature,
                 max_tokens=max_tokens,

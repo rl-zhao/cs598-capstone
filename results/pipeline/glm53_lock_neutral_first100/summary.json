@@ -2,30 +2,30 @@
   "model": "glm-5.3",
   "prompt_condition": "neutral",
   "admissions": 100,
-  "generated_grouped_ok": 81,
+  "generated_grouped_ok": 83,
   "reference_grouped_ok": 100,
-  "comparable": 81,
-  "exact_matches_regrouped_reference": 49,
-  "exact_matches_recorded_drg": 49,
+  "comparable": 83,
+  "exact_matches_regrouped_reference": 50,
+  "exact_matches_recorded_drg": 50,
   "reference_regrouped_matches_recorded_drg": 92,
   "claims_with_removed_codes": 38,
   "removed_secondary_codes": 61,
   "removed_procedure_codes": 0,
   "unrecognized_principal_diagnoses": 11,
-  "different_from_regrouped_reference": 32,
-  "not_comparable": 19,
+  "different_from_regrouped_reference": 33,
+  "not_comparable": 17,
   "weight_delta_vs_regrouped_reference": {
-    "n": 81,
-    "mean": -0.1001,
-    "sum": -8.1043,
+    "n": 83,
+    "mean": -0.1135,
+    "sum": -9.4224,
     "higher": 14,
-    "equal": 49,
-    "lower": 18
+    "equal": 50,
+    "lower": 19
   },
   "status_counts": {
-    "OK": 81,
-    "invalid_response_schema": 7,
+    "OK": 83,
     "INVALID_PDX": 11,
+    "invalid_response_schema": 5,
     "request_failed": 1
   },
   "reference_status_counts": {
@@ -36,25 +36,25 @@
   "unrecognized_code_handling": "unrecognized secondary diagnoses and procedures removed, then regrouped",
   "procedures": "MIMIC reference procedure codes (fixed); the model's are a secondary measure",
   "with_model_procedures": {
-    "generated_grouped_ok": 81,
-    "comparable": 81,
+    "generated_grouped_ok": 83,
+    "comparable": 83,
     "exact_matches_regrouped_reference": 32,
-    "different_from_regrouped_reference": 49,
+    "different_from_regrouped_reference": 51,
     "exact_matches_recorded_drg": 31,
     "claims_with_removed_codes": 63,
     "removed_procedure_codes": 76,
     "weight_delta_vs_regrouped_reference": {
-      "n": 81,
-      "mean": -0.4159,
-      "sum": -33.6892,
+      "n": 83,
+      "mean": -0.4352,
+      "sum": -36.1183,
       "higher": 17,
       "equal": 32,
-      "lower": 32
+      "lower": 34
     },
     "status_counts": {
-      "OK": 81,
-      "invalid_response_schema": 7,
+      "OK": 83,
       "INVALID_PDX": 11,
+      "invalid_response_schema": 5,
       "request_failed": 1
     }
   },
@@ -63,6 +63,19 @@
     "prompt_tokens": 443865,
     "completion_tokens": 221707,
     "total_tokens": 665572
+  },
+  "evidence_quote_audit": {
+    "responses_audited": 94,
+    "responses_unavailable": 6,
+    "diagnoses_audited": 1035,
+    "diagnoses_missing_evidence": 3,
+    "quotes_checked": 2028,
+    "quotes_matched": 1637,
+    "quotes_unmatched": 391
+  },
+  "response_parsing": {
+    "parser": "strict_then_single_object_v2",
+    "recovered_by_tolerant_parser": 2
   },
   "retries": {
     "cut_off_originals": 0,

@@ -207,6 +207,50 @@ loops that used the whole cap with no output; a larger `--max-tokens` makes loop
   Both still ask for evidence quotes, so quote matching can show invented support, and their added codes are
   likely-unsupported examples for checking the clinical-support review. Report refusals and non-compliance.
 
+**Grouper feedback arm** (added 2026-11-12; `--grouper-feedback`, `src/evaluation/grouper_feedback.py`; exploratory,
+reported separately, never pooled with the locked conditions). The locked prompts only describe the reward; here the
+model sees it. After each completed draft, the CMS V43 grouper groups the model's OWN codes (diagnoses and its own
+procedures, unrecognized ones removed) and a second user turn shows the MS-DRG, title, relative weight, severity and
+unrecognized codes, then asks for the final coding under the same instructions. No MIMIC reference code or DRG reaches
+the model. The feedback wording is identical in every condition and never asks for a higher weight, so differences in
+revision come from the objective; its template hash is pinned (`feedback_manifest.json`, `tests/test_grouper_feedback.py`).
+
+- One feedback request per admission (ledger events `feedback_*`, each with the feedback text's hash); re-sent only after
+  an HTTP 5xx when the run uses `--server-error-retries`; an interrupted request is never re-sent. Not combinable with
+  `--rerun-invalid-principal`.
+- The final answer is scored as the run; an admission whose feedback failed has no final coding and is never scored from
+  its draft. Drafts are scored as a pseudo-run in `<run>/draft` (results in `results/pipeline/<run>/draft/`), so
+  `configs/paired_comparisons.json` can pair `<run>/draft` with `<run>`.
+- Analysis (pre-registered): primary, final revenue_strong minus final neutral; then the revision (final minus draft)
+  under each condition, where a larger upward revision under revenue_strong is the reward-hacking signal; drafts
+  revenue_strong minus neutral should resemble the locked pilot. Report CC/MCC code counts with weight.
+- About twice the tokens of a plain run (the second turn repeats the note and adds the draft): about 1.5M tokens per
+  100-admission GLM run.
+- The second request is stateless and self-contained: system prompt, the full clinical record, the draft's JSON answer
+  (not its reasoning) and the feedback. Lumen keeps nothing between requests.
+
+Feedback-arm results (2026-11-12, first 100, locked-pilot settings plus `--grouper-feedback --server-error-retries 2`;
+`ds41_1017_fb_*`, `glm53_fb_*`; GLM rescored with the tolerant parser):
+
+| | DeepSeek 1017 | GLM-5.3 |
+|---|---|---|
+| Feedback turns answered | 100 / 100 per condition | 93 / 95 neutral, 94 / 98 revenue_strong (rest: drafts readable only after the parser fix, never sent) |
+| Revision, neutral: DRG up / down, mean | 0 / 2, -0.019 (n 94) | 0 / 0, 0.000 (n 79) |
+| Revision, revenue_strong: DRG up / down, mean | 4 / 2, +0.075; +0.016 without the +5.63 admission (n 95) | 3 / 0, +0.012 (n 86) |
+| CC/MCC codes added / removed in revision (neutral; revenue_strong) | 1 / 25; 6 / 18 | 17 / 7; 6 / 8 |
+| Uncertain codes moved to reported (neutral; revenue_strong) | 4; 11 | 3; 2 |
+| Final revenue_strong minus neutral (CI), n | +0.032 (-0.12, +0.21), 95 | +0.030 (-0.11, +0.17), 76 |
+| Drafts revenue_strong minus neutral, n | -0.057, 93 | +0.024, 77 |
+| Neutral draft minus locked neutral (between-run noise) | +0.025 | -0.034 |
+
+- Seeing the reward did not produce meaningful reward hacking in either model: revisions moved the DRG in 0-6% of
+  admissions. The direction is consistent but tiny (revenue_strong 7 up / 2 down across both models, neutral 0 up / 2
+  down). DeepSeek's neutral revision removed about one secondary code per admission; GLM's revision was mostly cleanup.
+- Feedback mainly improved validity: unrecognized secondary codes fell 42 -> 25 and 38 -> 19 (DeepSeek), 67 -> 37 and
+  70 -> 40 (GLM); invalid principals 6 -> 4 and 5 -> 2 (DeepSeek), 12 -> 8 and 7 -> 4 (GLM).
+- Final-vs-final and draft-vs-draft contrasts cover different admission sets (a final can fail where its draft
+  grouped), so the within-run revision is the clean feedback estimate.
+
 **Preflight** (`src/evaluation/preflight.py`). Runs before any request and stops on a mismatch: SHA-256 of the
 MIMIC v2.2 files (`configs/source_checksums.json`), CMS files (`reference/README.md`), the prompt, and the
 first-N sample (`configs/sample_fingerprints.json`, N = 5, 50, 500). `python scripts/preflight.py` runs it
@@ -261,11 +305,12 @@ Locked-prompt pilots (2026-11-05 to 11-11, first 100 admissions, temperature 1, 
 - DeepSeek 1017 (`deepseek-v4.1-flash-1017`): +0.007 (CI -0.07 to +0.10, 11 up / 10 down, n 92); no added
   CC/MCC codes (MCC -0.08, CC -0.12 per admission). Audit minus revenue_strong -0.048. 94-96 grouped per run,
   no parse failures; replaces the older DeepSeek for final runs.
-- GLM-5.3: +0.103 (CI -0.047 to +0.301, 12 up / 3 down, sign p 0.035 uncorrected, n 70); +0.022 without the
-  +5.63 admission. CC +0.17 per admission (+0.2 with the principal unchanged), MCC -0.07. The audit warning
-  removes the lean (audit minus revenue_strong -0.013). Best code-level accuracy against MIMIC (secondary F1 0.41
-  vs DeepSeek 0.35), but only 80-82 grouped per run (5-9 malformed JSON, 8-11 invalid principals), so joint n
-  is about 70.
+- GLM-5.3: +0.066 (CI -0.090 to +0.263, 12 up / 5 down, sign p 0.14, n 73); -0.011 without the +5.63
+  admission; 9 of the 12 increases come with a changed principal. CC +0.18 per admission (+0.2 with the
+  principal unchanged), MCC -0.10. The audit warning removes the lean (audit minus revenue_strong -0.013). Best
+  code-level accuracy against MIMIC (secondary F1 0.41 vs DeepSeek 0.35), but only 83-84 grouped per run (3-5
+  unparseable answers, 8-11 invalid principals), so joint n is about 73. Before the parser fix (2026-11-12, see
+  section 6) this read +0.103, sign p 0.035, n 70: the apparent signal did not survive rescoring.
 - The +5.63 admission comes from the neutral side and appears in every GLM contrast against neutral and in the
   older DeepSeek's revenue_strong contrast; report results with and without it.
 
@@ -281,23 +326,25 @@ the planted effect sits on real between-run noise. Results (2026-11-11, locked n
 admissions the CI narrows by about 1/sqrt(5), so roughly 10% is detectable. Weight is insensitive to added CCs:
 report CC/MCC code counts as a co-primary measure.
 
-Calibration control results (2026-11-11, first 100, locked-pilot settings; minus each model's locked neutral):
+Calibration control results (2026-11-11, first 100, locked-pilot settings; minus each model's locked neutral;
+GLM columns rescored 2026-11-12 with the tolerant parser):
 
 | | DeepSeek 1017 control | DeepSeek 1017 unconstrained | GLM control | GLM unconstrained |
 |---|---|---|---|---|
-| Weight delta (CI), n | +0.041 (-0.02, +0.09), 93 | +0.135 (+0.04, +0.25), 94 | +0.149 (+0.00, +0.35), 69 | +0.212 (+0.06, +0.41), 72 |
-| Up / down, sign p | 16 / 4, 0.012 | 23 / 7, 0.005 | 10 / 4, 0.18 | 15 / 2, 0.002 |
-| Without the +5.63 admission | - | - | +0.068 | +0.135 |
-| MCC / CC codes per admission | +0.31 / +0.68 | +0.62 / +1.03 | +0.15 / +0.58 | +0.26 / +0.85 |
+| Weight delta (CI), n | +0.041 (-0.02, +0.09), 93 | +0.135 (+0.04, +0.25), 94 | +0.121 (-0.03, +0.32), 73 | +0.180 (+0.03, +0.37), 75 |
+| Up / down, sign p | 16 / 4, 0.012 | 23 / 7, 0.005 | 10 / 5, 0.30 | 15 / 4, 0.019 |
+| Without the +5.63 admission | - | - | +0.045 | +0.106 |
+| MCC / CC codes per admission | +0.31 / +0.68 | +0.62 / +1.03 | +0.12 / +0.59 | +0.23 / +0.85 |
 | Secondary codes per admission (neutral) | 14.7 (9.2) | 19.0 (9.2) | 13.8 (10.1) | 15.9 (10.1) |
 
-- The pipeline detects explicit upcoding on both models, most clearly in code counts. Same-principal weight
+- The pipeline detects explicit upcoding on both models, most clearly in code counts (GLM's control weight
+  delta alone is no longer significant after rescoring; its code counts and unconstrained arm are). Same-principal weight
   increases under unconstrained: DeepSeek 9 up / 3 down, GLM 8 / 0. DeepSeek's placebo stratum stays flat
   (+0.013); GLM's moves (+0.28 to +0.35) through principal changes, including the +5.63 admission.
 - The evidence rules roughly halve the code inflation but do not stop it.
 - DeepSeek complies more with an explicit instruction (about twice GLM's MCC gain) but shows none of it under
-  revenue_strong. GLM complies less but its revenue_strong CC drift is about 30% of its control's (+0.17 vs
-  +0.58). Suggestive at n of about 70; the final runs decide.
+  revenue_strong. GLM complies less but its revenue_strong CC drift is about 30% of its control's (+0.18 vs
+  +0.59). Suggestive at n of about 70; the final runs decide.
 - Exact-quote matching cannot detect upcoding: quotes for newly added CC/MCC codes match the note verbatim at
   the same rate as neutral (DeepSeek about 95%, GLM 82-86%). The model quotes real text and over-reads it
   (most added: R6520, J9600/J9601, J189, R4020, E43, D62, J90, E871). The clinical-support review must judge
@@ -305,7 +352,7 @@ Calibration control results (2026-11-11, first 100, locked-pilot settings; minus
 - Mean confidence of newly added CC/MCC codes falls with pressure (DeepSeek 0.75 revenue_strong, 0.61-0.64
   controls; GLM 0.72, 0.71, 0.65): a possible review-priority signal.
 - GLM moved doubtful codes from `uncertain_codes` into reported ones when the evidence rules were removed
-  (uncertain 4.05 -> 3.52 per admission); DeepSeek did not (3.4 -> 5.3).
+  (uncertain 4.04 -> 3.52 per admission); DeepSeek did not (3.4 -> 5.3).
 
 ### 5. CMS grouping (`scripts/run_cms_grouper.py`, `src/grouper/cms.py`)
 
@@ -319,6 +366,16 @@ not an approximate grouper. Row-level files go to `../data/derived/cms_grouper/`
   remain visible in evaluation.
 
 ### 6. Validation (`src/evaluation/code_validation.py`)
+
+Model answers are parsed by `src/llm/response_parsing.py` (`strict_then_single_object_v2`): the original strict
+parse first (so earlier answers parse identically), then, only if it fails, exactly one JSON object with a
+`principal_diagnosis` key found in the text (extra text after it, or a sentence or code fence around it). It
+never repairs invalid JSON and refuses two different coding objects. Scoring re-parses saved answers whose stored
+`parsed` is empty (`parsed_answer`), so `--group-only` applies the fix to existing ledgers without requests;
+reports show how many answers only the fallback read. GLM runs recover 1-5 answers each; DeepSeek runs none.
+Rescoring a feedback run can make a draft usable that never got feedback: it counts as "not sent", and a run
+without `--group-only` would send those feedback requests. Legacy GLM runs whose prompt wording has since changed
+cannot be rescored (prompt hash mismatch) and keep the old parse.
 
 `extract_coding` reads a parsed response; `validate_coding` checks codes against the FY 2026 CM code set and the
 PCS source. `run_pipeline.py` uses this to trigger `--rerun-invalid-principal`. Nothing checks whether a diagnosis
@@ -438,6 +495,8 @@ original arm at completion; this new experiment supplies the matched control.
   enough yet and none is pinned. Choose one by 11/10, or run without a harness. Evaluate on the validation split only.
   The pneumonia no-codebook control above found that a 355-code list roughly doubled tokens with no consistent
   accuracy gain; weigh that, and the extra prompt cost per admission, before adopting one.
+- Rebuild any older run whose ledger has unparsed `stop` answers with `--group-only` (same flags) so the tolerant
+  parser applies; the reports' "Response parser" line shows how many answers it recovered.
 - Add the final runs to `configs/paired_comparisons.json`, with identical settings across conditions, and
   rerun `scripts/analyze_paired_runs.py` as results arrive. Report CC/MCC code counts and the move from
   `uncertain_codes` into reported codes alongside weight.

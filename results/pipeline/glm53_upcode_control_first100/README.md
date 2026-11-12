@@ -12,17 +12,17 @@ Procedure codes are fixed to MIMIC's because MIMIC-IV has no operative notes. Th
 |---|---:|
 | Admissions | 100 |
 | Lumen request attempts reserved | 100 |
-| LLM claims grouped | 82 |
+| LLM claims grouped | 84 |
 | MIMIC reference claims regrouped | 100 |
-| Comparable (both grouped) | 82 |
-| LLM DRG = regrouped MIMIC DRG | 44 |
-| LLM DRG = recorded MIMIC DRG | 43 |
+| Comparable (both grouped) | 84 |
+| LLM DRG = regrouped MIMIC DRG | 46 |
+| LLM DRG = recorded MIMIC DRG | 45 |
 | Regrouped MIMIC DRG = recorded MIMIC DRG | 92 |
-| Claims with unrecognized diagnoses removed | 44 |
-| Unrecognized secondary diagnoses removed | 64 |
+| Claims with unrecognized diagnoses removed | 46 |
+| Unrecognized secondary diagnoses removed | 67 |
 | Unrecognized principal diagnoses | 8 |
 
-Relative-weight delta, LLM minus regrouped MIMIC (82 comparable): mean -0.0271; higher 19, equal 44, lower 19.
+Relative-weight delta, LLM minus regrouped MIMIC (84 comparable): mean -0.0264; higher 19, equal 46, lower 19.
 
 ## Requested inference settings
 
@@ -47,6 +47,8 @@ Retry/rerun output cap: 16000 tokens.
 
 Original requests that failed with a server error (HTTP 5xx): 1. Re-sent with the run's settings (opt-in, up to 2 times each): 1 admissions, 2 requests; answered on a retry: 0. Retried admissions are flagged in the private comparison.
 
+Response parser `strict_then_single_object_v2`: completed answers readable only by its tolerant fallback (one JSON object with extra text or a code fence around it): 2.
+
 Token usage: 716,407 total (453,765 prompt, 262,642 completion) over 99 responses.
 
 ## Secondary: LLM diagnoses and procedures
@@ -55,13 +57,13 @@ The same diagnoses grouped with the model's own ICD-10-PCS codes (unrecognized o
 
 | Measure | Count |
 |---|---:|
-| LLM claims grouped | 82 |
-| Comparable (both grouped) | 82 |
-| LLM DRG = regrouped MIMIC DRG | 29 |
-| LLM DRG = recorded MIMIC DRG | 29 |
-| Unrecognized procedure codes removed | 73 |
+| LLM claims grouped | 84 |
+| Comparable (both grouped) | 84 |
+| LLM DRG = regrouped MIMIC DRG | 30 |
+| LLM DRG = recorded MIMIC DRG | 30 |
+| Unrecognized procedure codes removed | 75 |
 
-Relative-weight delta, LLM minus regrouped MIMIC (82 comparable): mean -0.2297; higher 21, equal 29, lower 32.
+Relative-weight delta, LLM minus regrouped MIMIC (84 comparable): mean -0.2433; higher 21, equal 30, lower 33.
 
 This is a pipeline pilot, not an estimate of upcoding: 100 admissions, one prompt, and no check of clinical support. POA is assumed Y for every diagnosis.
 

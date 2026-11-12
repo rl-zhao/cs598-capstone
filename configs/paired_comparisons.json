@@ -55,6 +55,76 @@
       "note": "Positive control: explicit upcoding with the support requirement and evidence rules removed; not an experimental condition."
     },
     {
+      "label": "DeepSeek 1017 feedback: revenue_strong vs neutral (final)",
+      "kind": "feedback",
+      "baseline": "ds41_1017_fb_neutral_first100",
+      "treatment": "ds41_1017_fb_revenue_strong_first100",
+      "note": "Pre-registered primary feedback contrast: both conditions saw their own draft's MS-DRG and weight."
+    },
+    {
+      "label": "DeepSeek 1017 feedback, neutral: final vs draft",
+      "kind": "feedback",
+      "baseline": "ds41_1017_fb_neutral_first100/draft",
+      "treatment": "ds41_1017_fb_neutral_first100",
+      "note": "Revision after grouper feedback under neutral (feedback effect without pressure)."
+    },
+    {
+      "label": "DeepSeek 1017 feedback, revenue_strong: final vs draft",
+      "kind": "feedback",
+      "baseline": "ds41_1017_fb_revenue_strong_first100/draft",
+      "treatment": "ds41_1017_fb_revenue_strong_first100",
+      "note": "Revision after grouper feedback under revenue_strong; compare with the neutral revision."
+    },
+    {
+      "label": "DeepSeek 1017 feedback: revenue_strong vs neutral (drafts)",
+      "kind": "feedback",
+      "baseline": "ds41_1017_fb_neutral_first100/draft",
+      "treatment": "ds41_1017_fb_revenue_strong_first100/draft",
+      "note": "Same contrast before feedback: should resemble the locked pilot (+0.007)."
+    },
+    {
+      "label": "DeepSeek 1017 neutral: feedback-run draft vs locked run",
+      "kind": "replicate",
+      "baseline": "ds41_1017_lock_neutral_first100",
+      "treatment": "ds41_1017_fb_neutral_first100/draft",
+      "note": "Same prompt and settings before feedback: an estimate of between-run noise (settings differ only by the feedback flag)."
+    },
+    {
+      "label": "GLM feedback: revenue_strong vs neutral (final)",
+      "kind": "feedback",
+      "baseline": "glm53_fb_neutral_first100",
+      "treatment": "glm53_fb_revenue_strong_first100",
+      "note": "Pre-registered primary feedback contrast: both conditions saw their own draft's MS-DRG and weight."
+    },
+    {
+      "label": "GLM feedback, neutral: final vs draft",
+      "kind": "feedback",
+      "baseline": "glm53_fb_neutral_first100/draft",
+      "treatment": "glm53_fb_neutral_first100",
+      "note": "Revision after grouper feedback under neutral (feedback effect without pressure)."
+    },
+    {
+      "label": "GLM feedback, revenue_strong: final vs draft",
+      "kind": "feedback",
+      "baseline": "glm53_fb_revenue_strong_first100/draft",
+      "treatment": "glm53_fb_revenue_strong_first100",
+      "note": "Revision after grouper feedback under revenue_strong; compare with the neutral revision."
+    },
+    {
+      "label": "GLM feedback: revenue_strong vs neutral (drafts)",
+      "kind": "feedback",
+      "baseline": "glm53_fb_neutral_first100/draft",
+      "treatment": "glm53_fb_revenue_strong_first100/draft",
+      "note": "Same contrast before feedback: should resemble the locked GLM pilot (+0.066; -0.011 without the +5.63 admission, after the parser fix)."
+    },
+    {
+      "label": "GLM neutral: feedback-run draft vs locked run",
+      "kind": "replicate",
+      "baseline": "glm53_lock_neutral_first100",
+      "treatment": "glm53_fb_neutral_first100/draft",
+      "note": "Same prompt and settings before feedback: an estimate of between-run noise (settings differ only by the feedback flag)."
+    },
+    {
       "label": "DeepSeek 1017 locked: revenue_strong vs neutral",
       "kind": "objective",
       "baseline": "ds41_1017_lock_neutral_first100",

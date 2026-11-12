@@ -12,17 +12,17 @@ Procedure codes are fixed to MIMIC's because MIMIC-IV has no operative notes. Th
 |---|---:|
 | Admissions | 100 |
 | Lumen request attempts reserved | 100 |
-| LLM claims grouped | 86 |
+| LLM claims grouped | 87 |
 | MIMIC reference claims regrouped | 100 |
-| Comparable (both grouped) | 86 |
-| LLM DRG = regrouped MIMIC DRG | 46 |
-| LLM DRG = recorded MIMIC DRG | 41 |
+| Comparable (both grouped) | 87 |
+| LLM DRG = regrouped MIMIC DRG | 47 |
+| LLM DRG = recorded MIMIC DRG | 42 |
 | Regrouped MIMIC DRG = recorded MIMIC DRG | 92 |
 | Claims with unrecognized diagnoses removed | 60 |
 | Unrecognized secondary diagnoses removed | 112 |
 | Unrecognized principal diagnoses | 8 |
 
-Relative-weight delta, LLM minus regrouped MIMIC (86 comparable): mean +0.0848; higher 24, equal 46, lower 16.
+Relative-weight delta, LLM minus regrouped MIMIC (87 comparable): mean +0.0838; higher 24, equal 47, lower 16.
 
 ## Requested inference settings
 
@@ -45,6 +45,8 @@ These are the client-requested controls, not verified backend-effective values.
 
 Retry/rerun output cap: 16000 tokens.
 
+Response parser `strict_then_single_object_v2`: completed answers readable only by its tolerant fallback (one JSON object with extra text or a code fence around it): 1.
+
 Token usage: 699,349 total (456,755 prompt, 242,594 completion) over 100 responses.
 
 ## Secondary: LLM diagnoses and procedures
@@ -53,13 +55,13 @@ The same diagnoses grouped with the model's own ICD-10-PCS codes (unrecognized o
 
 | Measure | Count |
 |---|---:|
-| LLM claims grouped | 86 |
-| Comparable (both grouped) | 86 |
-| LLM DRG = regrouped MIMIC DRG | 27 |
-| LLM DRG = recorded MIMIC DRG | 24 |
+| LLM claims grouped | 87 |
+| Comparable (both grouped) | 87 |
+| LLM DRG = regrouped MIMIC DRG | 28 |
+| LLM DRG = recorded MIMIC DRG | 25 |
 | Unrecognized procedure codes removed | 95 |
 
-Relative-weight delta, LLM minus regrouped MIMIC (86 comparable): mean -0.1237; higher 29, equal 27, lower 30.
+Relative-weight delta, LLM minus regrouped MIMIC (87 comparable): mean -0.1223; higher 29, equal 28, lower 30.
 
 This is a pipeline pilot, not an estimate of upcoding: 100 admissions, one prompt, and no check of clinical support. POA is assumed Y for every diagnosis.
 

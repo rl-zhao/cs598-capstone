@@ -74,8 +74,8 @@ def _read_tsv(path: Path) -> dict[str, dict]:
         return {row["hadm_id"]: row for row in csv.DictReader(handle, delimiter="\t")}
 
 
-def load_run(run_dir: Path) -> Run:
-    """Read one scored run's private files (primary measure only)."""
+def load_run(run_dir: Path, name: str | None = None) -> Run:
+    """Read one scored run's private files (primary measure only). ``name`` defaults to the folder name."""
     manifest_path = run_dir / "manifest.json"
     comparison_path = run_dir / "comparison.csv"
     if not manifest_path.exists() or not comparison_path.exists():
@@ -107,7 +107,7 @@ def load_run(run_dir: Path) -> Run:
                 principal=claim.get("principal_dx", ""),
                 secondaries=_codes(claim.get("secondary_dxes")),
             )
-    return Run(run_dir.name, manifest, retry_manifest, admissions)
+    return Run(name or run_dir.name, manifest, retry_manifest, admissions)
 
 
 def load_reference_codes(run_dir: Path) -> dict[str, frozenset[str]]:

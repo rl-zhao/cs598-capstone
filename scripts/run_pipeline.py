@@ -35,6 +35,10 @@ from evaluation.drg_pilot import (  # noqa: E402
     read_server_retries, require_private_directory, rerun_invalid_principal, rerun_usage, retry_cut_off,
     retry_server_errors, retry_usage, run_lock, server_retry_usage, usage_totals, write_reports,
 )
+from evaluation.grouper_feedback import (  # noqa: E402
+    FEEDBACK_VERSION, bind_feedback, draft_feedback, draft_to_final, feedback_usage, merge_feedback,
+    pending_feedback, read_feedback, request_feedback,
+)
 from grouper.cms import compile_adapter  # noqa: E402
 from llm.prompts import PROMPTS  # noqa: E402
 from llm.inference_options import (  # noqa: E402
@@ -44,6 +48,15 @@ from llm.inference_options import (  # noqa: E402
 
 # Measured on the 50-admission GLM-5.3 neutral run (Lumen totals): about 6,830 tokens per admission.
 TOKENS_PER_ADMISSION = 6_830
+
+
+def parsing_stats(outcomes: dict) -> dict:
+    """Parser version, and completed answers only the tolerant fallback could read (re-parsed from raw text)."""
+    from llm.response_parsing import PARSER_VERSION, recovered_by_parser
+
+    results = [(o or {}).get("result") or {} for o in outcomes.values()]
+    return {"parser": PARSER_VERSION, "recovered_by_tolerant_parser": sum(
+        recovered_by_parser(r) for r in results if r.get("finish_reason") == "stop")}
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -90,6 +103,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--rerun-invalid-principal", metavar="CONDITION", choices=sorted(PROMPTS),
                         help="Re-request, once, each admission whose answer has an invalid principal diagnosis, "
                              "with this prompt condition (paid requests; pinned in rerun_manifest.json).")
+    parser.add_argument("--grouper-feedback", action="store_true",
+                        help="Exploratory arm: after each draft, show the model the MS-DRG and weight the CMS grouper "
+                             "gives its own codes and ask for its final coding (one extra paid request per admission; "
+                             "pinned in feedback_manifest.json). Drafts are scored in <run>/draft. Not a locked condition.")
     parser.add_argument("--run-name", help="Default: <model>__<condition>__first<N>__s<sample fingerprint>.")
     parser.add_argument("--input", type=Path, default=DERIVED_ROOT / "llm_eval" / "llm_inputs.jsonl")
     parser.add_argument("--references", type=Path, default=DERIVED_ROOT / "llm_eval" / "llm_references.jsonl")
@@ -106,6 +123,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                 raise ValueError(f"--{name.replace('_', '-')} must be positive")
         if args.server_error_retries < 0:
             raise ValueError("--server-error-retries must be 0 or more")
+        if args.grouper_feedback and args.rerun_invalid_principal:
+            raise ValueError("--grouper-feedback cannot be combined with --rerun-invalid-principal")
         if not math.isfinite(args.timeout) or args.timeout <= 0:
             raise ValueError("--timeout must be finite and positive")
         args.coin_budget = None
@@ -142,7 +161,7 @@ def main() -> None:
             "original_request_options": request_kwargs(settings, args.max_tokens),
             "retry_request_options": request_kwargs(settings, retry_max_tokens),
             "max_attempts": args.max_attempts, "server_error_retries": args.server_error_retries,
-            "timeout_seconds": args.timeout,
+            "timeout_seconds": args.timeout, "grouper_feedback": args.grouper_feedback,
             "note": "Requested controls only; backend support/effective values are not verified. No requests sent.",
         }, indent=2))
         return
@@ -189,6 +208,7 @@ def main() -> None:
             comparison="MIMIC reference codes regrouped with CMS V43; primary measure uses MIMIC procedures",
             settings={
                 **settings, "max_tokens": args.max_tokens,
+                **({"grouper_feedback": FEEDBACK_VERSION} if args.grouper_feedback else {}),
                 **({"harness": {"name": args.harness, "fingerprint": code_harness.fingerprint}} if code_harness else {}),
             },
         )
@@ -202,6 +222,8 @@ def main() -> None:
             bind_retry(run_dir, {"max_attempts": args.max_attempts, **retry_settings(settings, retry_max_tokens)})
             if args.server_error_retries:
                 bind_server_retry(run_dir, args.server_error_retries, {**settings, "max_tokens": args.max_tokens})
+            if args.grouper_feedback:
+                bind_feedback(run_dir, 1 + args.server_error_retries, {**settings, "max_tokens": args.max_tokens})
             if args.rerun_invalid_principal:
                 bind_rerun(run_dir, {
                     "condition": args.rerun_invalid_principal,
@@ -282,6 +304,40 @@ def main() -> None:
                     client.close()
         _, retries = read_retries(run_dir)
         merged, retry_stats = merge_retries(outcomes, retries)
+        ms_drgs, _ = load_ms_drg_table(REPO_ROOT / "reference" / "CMS-1833-F Table 5.xlsx")
+        weights = {drg: item.weight for drg, item in ms_drgs.items()}
+
+        # Exploratory grouper feedback arm: score the drafts (in <run>/draft), show each completed draft its
+        # MS-DRG and weight from the model's own codes, and use the answer as the final coding.
+        feedback, feedback_stats, draft_report = {}, None, None
+        if args.grouper_feedback:
+            draft_dir = run_dir / "draft"
+            draft_dir.mkdir(exist_ok=True)
+            draft_report = evaluate(
+                samples, merged, draft_dir, classes_dir, library_dir, weights, args.model, condition,
+                retried=set(retries) | set(server_retries),
+            )
+            messages = draft_feedback(samples, draft_dir, weights)
+            to_send = pending_feedback(samples, messages, run_dir, 1 + args.server_error_retries)
+            print(f"{len(messages)} drafts get grouper feedback; {to_send} feedback requests to send.", flush=True)
+            if to_send and not args.group_only:
+                from llm.lumen_client import code_encounter, get_client
+
+                client = get_client(env_file=args.env_file).with_options(max_retries=0, timeout=args.timeout)
+                try:
+                    request_feedback(
+                        samples, run_dir, merged, messages,
+                        within_budget(lambda record: code_encounter(
+                            record, max_retries=1, model=args.model, client=client,
+                            system_prompt=prompt, **request_kwargs(settings, args.max_tokens),
+                        ), prompt, args.max_tokens),
+                        1 + args.server_error_retries,
+                    )
+                finally:
+                    client.close()
+            _, feedback, _ = read_feedback(run_dir)
+            drafts = merged
+            merged, feedback_stats = merge_feedback(drafts, feedback, messages)
 
         # Optional reruns: an answer whose principal diagnosis is not a valid FY 2026 code makes the
         # claim ungroupable, so it is re-requested once with the given (revised) prompt.
@@ -312,16 +368,16 @@ def main() -> None:
             rerun_condition = json.loads(rerun_policy.read_text(encoding="utf-8"))["condition"]
         scored, rerun_stats = merge_reruns(merged, reruns, validator)
 
-        ms_drgs, _ = load_ms_drg_table(REPO_ROOT / "reference" / "CMS-1833-F Table 5.xlsx")
-        weights = {drg: item.weight for drg, item in ms_drgs.items()}
         rows, summary, model_procedure_rows = evaluate(
             samples, scored, run_dir, classes_dir, library_dir, weights, args.model, condition,
             retried=set(retries) | set(server_retries), reran=set(reruns),
         )
         from evaluation.quote_audit import audit_quotes
         summary["evidence_quote_audit"] = audit_quotes(samples, scored)
+        summary["response_parsing"] = parsing_stats(scored)
         # Token usage counts every paid response: originals and retries.
-        parts = (usage_totals(originals), server_retry_usage(server_retries), retry_usage(retries), rerun_usage(reruns))
+        draft_parts = (usage_totals(originals), server_retry_usage(server_retries), retry_usage(retries))
+        parts = (*draft_parts, rerun_usage(reruns), feedback_usage(feedback))
         summary["token_usage"] = {key: sum(part[key] for part in parts) for key in parts[0]}
         if reruns:
             summary["reruns"] = {**rerun_stats, "condition": rerun_condition}
@@ -340,9 +396,33 @@ def main() -> None:
             summary["harness"] = {"name": args.harness, "fingerprint": code_harness.fingerprint}
         summary["inference_settings"] = {**settings, "max_tokens": args.max_tokens}
         summary["retry_max_tokens"] = retry_max_tokens
+        if draft_report:
+            draft_rows, draft_summary, draft_model_procedure_rows = draft_report
+            summary["grouper_feedback"] = {"version": FEEDBACK_VERSION, **feedback_stats,
+                                           "draft_to_final": draft_to_final(draft_rows, rows)}
+            # The drafts as a pseudo-run, so analyze_paired_runs.py can pair "<run>/draft" with "<run>".
+            manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+            (draft_dir / "manifest.json").write_text(json.dumps({**manifest, "stage": "draft"}, indent=2) + "\n",
+                                                     encoding="utf-8", newline="\n")
+            for name in ("retry_manifest.json", "server_retry_manifest.json"):
+                if (run_dir / name).exists():
+                    (draft_dir / name).write_text((run_dir / name).read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+            draft_summary.update({
+                "evidence_quote_audit": audit_quotes(samples, drafts),
+                "response_parsing": parsing_stats(drafts),
+                "token_usage": {key: sum(part[key] for part in draft_parts) for key in draft_parts[0]},
+                "retries": retry_stats, "request_attempts": summary["request_attempts"],
+                "run_name": f"{run_name}/draft", "inference_settings": summary["inference_settings"],
+                "retry_max_tokens": retry_max_tokens,
+                **({"server_retries": summary["server_retries"]} if "server_retries" in summary else {}),
+            })
+            write_reports(
+                draft_dir, results_dir / "draft", draft_rows, draft_summary, draft_model_procedure_rows,
+                title=f"LLM coding run: {args.limit} admissions (drafts, before grouper feedback)",
+            )
         write_reports(
             run_dir, results_dir, rows, summary, model_procedure_rows,
-            title=f"LLM coding run: {args.limit} admissions",
+            title=f"LLM coding run: {args.limit} admissions" + (" (final, after grouper feedback)" if draft_report else ""),
         )
         delta = summary["weight_delta_vs_regrouped_reference"]
         secondary = summary["with_model_procedures"]

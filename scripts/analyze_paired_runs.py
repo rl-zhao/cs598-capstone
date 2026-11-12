@@ -47,7 +47,7 @@ def main() -> int:
     missing = [name for name in names if not (args.runs_dir / name / "comparison.csv").exists()]
     for name in missing:
         print(f"Skipping {name}: no scored run on this machine yet")
-    runs = {name: load_run(args.runs_dir / name) for name in names if name not in missing}
+    runs = {name: load_run(args.runs_dir / name, name) for name in names if name not in missing}
     profiles = [run_profile(runs[name], strata, cc_mcc, load_reference_codes(args.runs_dir / name))
                 for name in config.get("profiles", []) if name in runs]
     comparisons = []

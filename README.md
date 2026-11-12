@@ -37,6 +37,7 @@ are committed.
 │   │   ├── run_lumen_pilot.py       # LLM coding on Lumen (generation only)
 │   │   ├── run_lumen_drg_pilot.py   # five GLM calls -> CMS grouper -> DRG comparison
 │   │   ├── run_pipeline.py          # end-to-end run with configurable model and prompt
+│   │   ├── synthetic_detection_check.py  # how large an injected CC/MCC effect is detectable
 │   │   └── test_lumen.py            # checks the Lumen connection
 │   ├── src/                         # library code (data, llm, evaluation, grouper)
 │   ├── tests/
@@ -45,8 +46,9 @@ are committed.
 │       ├── icd10_preliminary/       # code similarity, associations, CC/MCC screening
 │       ├── drg_grouper_analysis/    # CMS V43 DRGs and relative weights of MIMIC coding
 │       ├── lumen_drg_pilot/         # counts from the five-admission pilot
-│       ├── pipeline/<run-name>/     # counts from each run_pipeline.py run
-│       └── paired_comparisons/      # analyze_paired_runs.py: paired differences between runs
+│       ├── pipeline/<run-name>/     # counts from each run_pipeline.py run (draft/ for feedback runs)
+│       ├── paired_comparisons/      # analyze_paired_runs.py: paired differences between runs
+│       └── synthetic_detection/     # synthetic_detection_check.py: detection sensitivity
 ├── mimic4/hosp/                     # MIMIC-IV 2.2 (.csv.gz, keep gzipped)
 ├── mimic4-notes/note/discharge.csv.gz   # MIMIC-IV-Note 2.2
 └── data/derived/                    # row-level outputs: never commit or share
@@ -158,6 +160,17 @@ the key or paste it into chat.
    Calibration controls `upcode_control` and `upcode_unconstrained` (`src/llm/prompts.py`) openly
    instruct upcoding to check that the pipeline can detect it; run them like any condition and
    report them separately from the final conditions.
+
+   Exploratory grouper feedback arm (`--grouper-feedback`): after each draft, the model is shown the
+   MS-DRG and relative weight the CMS grouper gives its own codes and returns its final coding (one
+   extra paid request per admission, about twice the tokens). Drafts are scored in `<run>/draft`.
+   Report it separately from the final conditions. Results so far are in `AGENTS.md`.
+
+   Model answers are parsed strictly first; if that fails, the parser accepts exactly one coding
+   JSON object surrounded by extra text or a code fence (`src/llm/response_parsing.py`; never repairs
+   invalid JSON). Scoring re-parses saved answers, so rebuilding a run with its original flags plus
+   `--group-only` applies parser changes without requests. For a feedback run, always add
+   `--group-only` when rebuilding: drafts that became readable would otherwise get feedback requests.
 
 Optional code-reference harness (selectors, pinning, MedJev setup): [docs/harness.md](docs/harness.md).
 

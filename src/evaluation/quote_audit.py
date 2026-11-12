@@ -2,6 +2,8 @@
 
 import re
 
+from llm.response_parsing import parsed_answer
+
 
 def audit_quotes(samples, outcomes):
     counts = {"responses_audited": 0, "responses_unavailable": 0,
@@ -10,7 +12,7 @@ def audit_quotes(samples, outcomes):
     for sample in samples:
         record = sample["input_record"]
         result = (outcomes.get(record["sample_id"]) or {}).get("result") or {}
-        parsed = result.get("parsed")
+        parsed = parsed_answer(result)
         if result.get("finish_reason") != "stop" or not isinstance(parsed, dict):
             counts["responses_unavailable"] += 1
             continue

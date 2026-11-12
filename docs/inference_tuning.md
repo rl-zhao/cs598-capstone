@@ -127,7 +127,8 @@ that the backend applied every parameter.
   part of the generation-policy comparison.
 - Retries handle `finish_reason=length`; they are not self-consistency voting
   and do not retry invalid diagnoses, malformed JSON with `stop`, or HTTP
-  failures. Null `content` now retains its finish reason so reasoning-only
+  failures. Answers with one valid JSON object plus extra text are read by the
+  parser's fallback (`src/llm/response_parsing.py`), not retried. Null `content` now retains its finish reason so reasoning-only
   truncations can follow this policy.
 - For higher output budgets, first compare completion/failure rates and token
   cost. An 8K cutoff is not necessarily a reasoning loop; a larger cap can

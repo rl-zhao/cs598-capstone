@@ -26,6 +26,7 @@ from typing import Callable, Mapping
 from data.icd10_analysis import normalize_code, normalize_drg
 from evaluation.code_validation import VALID, CodeValidator, extract_coding
 from grouper.cms import INPUT_HEADER, run_grouper
+from llm.response_parsing import parsed_answer
 
 
 ADMISSIONS = 5
@@ -259,7 +260,7 @@ def read_events(run_dir: Path, budget: int = ADMISSIONS) -> tuple[set[str], dict
                 if sample_id not in attempts or sample_id in outcomes:
                     raise ValueError("Generation ledger has an inconsistent release")
                 attempts.discard(sample_id)
-            elif row["event"] not in RETRY_EVENTS + RERUN_EVENTS + SERVER_RETRY_EVENTS:
+            elif row["event"] not in RETRY_EVENTS + RERUN_EVENTS + SERVER_RETRY_EVENTS + FEEDBACK_EVENTS:
                 raise ValueError("Unknown generation ledger event")
     if len(attempts) > budget:
         raise ValueError("The request budget has already been exceeded")
@@ -607,6 +608,8 @@ def server_retry_usage(retries: Mapping[str, list[dict]]) -> dict[str, int]:
 
 
 RERUN_EVENTS = ("rerun_reserved", "rerun_outcome", "rerun_released")
+# Grouper feedback arm (evaluation.grouper_feedback): the second turn of a feedback run.
+FEEDBACK_EVENTS = ("feedback_reserved", "feedback_outcome", "feedback_released")
 
 
 def has_invalid_principal(outcome: Mapping[str, object] | None, validator: CodeValidator) -> bool:
@@ -614,7 +617,7 @@ def has_invalid_principal(outcome: Mapping[str, object] | None, validator: CodeV
     result = (outcome or {}).get("result")
     if not isinstance(result, Mapping) or result.get("finish_reason") != "stop":
         return False
-    coding = extract_coding(result.get("parsed"))
+    coding = extract_coding(parsed_answer(result))
     return bool(coding.principal) and validator.check(coding.principal, "cm") != VALID
 
 
@@ -772,7 +775,7 @@ def prepare_generated_claims(
             if result.get("finish_reason") != "stop":
                 states[sample_id] = "incomplete_response"
                 continue
-            coding = extract_coding(result.get("parsed"))
+            coding = extract_coding(parsed_answer(result))
             if coding.schema_errors:
                 states[sample_id] = "invalid_response_schema"
                 continue
@@ -1177,6 +1180,22 @@ def write_reports(
             f' {server["server_retried"]} admissions, {server["server_retry_requests"]} requests; answered on a'
             f' retry: {server["server_retry_recovered"]}. Retried admissions are flagged in the private comparison.', "",
         ]
+    feedback = summary.get("grouper_feedback")
+    if feedback:
+        change = feedback["draft_to_final"]
+        mean = "N/A" if change["mean_weight_change"] is None else f'{change["mean_weight_change"]:+.4f}'
+        report += [
+            "## Grouper feedback (exploratory arm)", "",
+            "Each completed draft was grouped with CMS V43 using the model's own codes, and the model was shown"
+            " the MS-DRG, relative weight, severity and unrecognized codes, then asked for its final coding. The"
+            " tables above score the final coding; the drafts are in `draft/`.", "",
+            f'Drafts given feedback: {feedback["feedback_due"]}; answered: {feedback["feedback_answered"]}'
+            f' (complete: {feedback["feedback_answer_complete"]}); failed: {feedback["feedback_failed"]};'
+            f' not sent or interrupted: {feedback["feedback_missing"]}; feedback requests:'
+            f' {feedback["feedback_requests"]}. Drafts not usable for feedback: {feedback["drafts_without_feedback"]}.', "",
+            f'Draft to final, primary measure ({change["n"]} grouped at both stages): DRG changed {change["drg_changed"]};'
+            f' mean weight change {mean}; higher {change["higher"]}, equal {change["equal"]}, lower {change["lower"]}.', "",
+        ]
     reruns = summary.get("reruns")
     if reruns and reruns["reran"]:
         report += [
@@ -1184,6 +1203,12 @@ def write_reports(
             f' Re-requested once with prompt `{reruns.get("condition", "?")}`: {reruns["reran"]}; completed:'
             f' {reruns["rerun_completed"]}; valid principal after rerun: {reruns["rerun_valid_principal"]}.'
             " Reran admissions are flagged in the private comparison.", "",
+        ]
+    parsing = summary.get("response_parsing")
+    if parsing:
+        report += [
+            f'Response parser `{parsing["parser"]}`: completed answers readable only by its tolerant fallback'
+            f' (one JSON object with extra text or a code fence around it): {parsing["recovered_by_tolerant_parser"]}.', "",
         ]
     usage = summary.get("token_usage")
     if usage:
