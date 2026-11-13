@@ -3,9 +3,11 @@
 
     python scripts/final_runs.py raymond --balance 9.5     # run, spending at most 9.5 coins
     python scripts/final_runs.py raymond --status           # progress table only; no requests
+    python scripts/final_runs.py raymond --balance 9.5 --optional   # also your optional runs, after the core ones
     python scripts/final_runs.py all --verify               # postflight of every planned run on this machine
 
-Reads your assigned runs from configs/final_runs.json. For each run, in order, it starts run_pipeline.py with
+Reads your assigned runs from configs/final_runs.json: your core runs ('people'), then, only with --optional,
+your optional runs ('optional'; extra models run if time and coins allow). For each run, in order, it starts run_pipeline.py with
 the run's pinned settings, then scripts/rerun_invalid_principals.py, and redraws the table from the ledgers
 every few seconds. Everything resumes from the ledgers, so stopping (Ctrl+C, a closed laptop, a crash) and
 rerunning never repeats a request. The pipeline itself applies every retry rule in AGENTS.md:
@@ -55,6 +57,18 @@ def run_name(model_key: str, condition: str, limit: int) -> str:
     return f"final_{model_key}_{condition}_first{limit}"
 
 
+def is_locked(plan: dict) -> bool:
+    """Final-run requests are sent only once the plan's status no longer says PROVISIONAL."""
+    return not plan.get("status", "").upper().startswith("PROVISIONAL")
+
+
+def assignments(plan: dict, person: str, include_optional: bool = True) -> list[tuple[str, str, bool]]:
+    """(model key, condition, optional) for one person: core runs first, then optional ones."""
+    core = [(key, condition, False) for key, condition in plan["people"].get(person, [])]
+    extra = [(key, condition, True) for key, condition in plan.get("optional", {}).get(person, [])]
+    return core + (extra if include_optional else [])
+
+
 def _tokens(event: dict) -> tuple[int, int]:
     usage = (event.get("result") or {}).get("usage") or {}
     return usage.get("prompt_tokens") or 0, usage.get("completion_tokens") or 0
@@ -95,14 +109,16 @@ def progress(name: str, limit: int, price: tuple[float, float]) -> dict:
     return row
 
 
-def render(person: str, rows: list[dict], status: str, limit: int, estimates: list[float]) -> str:
+def render_table(person: str, rows: list[dict], status: str, limit: int, estimates: list[float],
+           optional: list[bool] | None = None) -> str:
     headers = ("Run", "State", "Originals", "Answered", "Failed", "Interrupted", "Cut off", "Cut-off retries",
                "5xx retries", "Principal retries", "Coins", "Est. left")
     table = [headers]
-    for row, estimate in zip(rows, estimates):
+    for index, (row, estimate) in enumerate(zip(rows, estimates)):
+        label = row["run"] + (" (optional)" if optional and optional[index] else "")
         left = 0.0 if row["state"] == "done" else max(0.0, (limit - row["originals"]) * estimate)
         table.append((
-            row["run"], row["state"], f'{row["originals"]}/{limit}', str(row["answered"]), str(row["failed"]),
+            label, row["state"], f'{row["originals"]}/{limit}', str(row["answered"]), str(row["failed"]),
             str(row["interrupted"]), str(row["cut_off_now"]), str(row["cut_off_retries"]),
             str(row["server_retries"]), str(row["principal_retries"]), f'{row["coins"]:.2f}', f"{left:.2f}",
         ))
@@ -113,7 +129,10 @@ def render(person: str, rows: list[dict], status: str, limit: int, estimates: li
         if index == 0:
             lines.append("  ".join("-" * width for width in widths))
     total = sum(row["coins"] for row in rows)
-    lines += ["", f"Coins spent on these runs so far: {total:.2f}", "", status]
+    lines += ["", f"Coins spent on these runs so far: {total:.2f}"]
+    if optional and any(optional):
+        lines.append("Optional runs start only with --optional, after every core run is done.")
+    lines += ["", status]
     return "\n".join(lines)
 
 
@@ -246,18 +265,23 @@ def verify_run(plan: dict, key: str, condition: str, samples: list[dict], valida
 
 def verify(plan: dict) -> int:
     """Check every planned run on this machine. Exit 0: all complete and matching; 1: a mismatch;
-    3: no mismatch, but some run is not started, not received or unfinished."""
+    3: no mismatch, but some core run is not started, not received or unfinished. An optional run that has
+    not started here is listed but changes nothing; once started, it is checked like a core run."""
     validator = CodeValidator(load_order_file(REPO_ROOT / "reference" / "icd10cm_order_2026.txt"), {})
     samples = load_samples(DERIVED_ROOT / "llm_eval" / "llm_inputs.jsonl",
                            DERIVED_ROOT / "llm_eval" / "llm_references.jsonl", plan["limit"])
     worst = "OK"
     rank = {"OK": 0, "INCOMPLETE": 1, "MISMATCH": 2}
-    for person, runs in plan["people"].items():
-        for key, condition in runs:
+    people = list(dict.fromkeys([*plan["people"], *plan.get("optional", {})]))
+    for person in people:
+        for key, condition, optional in assignments(plan, person):
             report = verify_run(plan, key, condition, samples, validator)
             state = "MISMATCH" if report["mismatches"] else "INCOMPLETE" if report["incomplete"] else "OK"
+            if optional and not (RUNS / report["run"] / "manifest.json").exists():
+                print(f"{'SKIPPED':10} {report['run']}  ({person}, optional, not started here)")
+                continue
             worst = max(worst, state, key=rank.get)
-            print(f"{state:10} {report['run']}  ({person})")
+            print(f"{state:10} {report['run']}  ({person}{', optional' if optional else ''})")
             for line in report["mismatches"] + report["incomplete"] + report["notes"]:
                 print(f"           - {line}")
     print()
@@ -272,6 +296,8 @@ def main() -> None:
     parser.add_argument("person", help="Your name as listed in configs/final_runs.json.")
     parser.add_argument("--balance", type=float, help="Coins you can spend now (at most your Lumen balance).")
     parser.add_argument("--status", action="store_true", help="Show progress only; make no requests.")
+    parser.add_argument("--optional", action="store_true",
+                        help="After your core runs, also run your optional runs (extra models, if time and coins allow).")
     parser.add_argument("--verify", action="store_true",
                         help="Postflight of every planned run on this machine, received folders included: settings "
                              "match the plan and nothing is still owed. Use 'all' as the person. No requests.")
@@ -286,16 +312,26 @@ def main() -> None:
     if args.person not in plan["people"]:
         parser.error(f"unknown person; choose from {', '.join(plan['people'])}")
     limit = plan["limit"]
-    assigned = [(key, condition, run_name(key, condition, limit)) for key, condition in plan["people"][args.person]]
-    price = {key: tuple(prices[plan["models"][key]["model"]]) for key, _, _ in assigned}
-    estimates = [plan["models"][key]["coins_per_admission"] for key, _, _ in assigned]
+    # The table always lists optional runs; they are only started with --optional.
+    shown = [(key, condition, run_name(key, condition, limit), optional)
+             for key, condition, optional in assignments(plan, args.person)]
+    assigned = [(key, condition, name) for key, condition, name, optional in shown if args.optional or not optional]
+    price = {key: tuple(prices[plan["models"][key]["model"]]) for key, _, _, _ in shown}
+    estimates = [plan["models"][key]["coins_per_admission"] for key, _, _, _ in shown]
+    flags = [optional for *_, optional in shown]
 
     def rows() -> list[dict]:
-        return [progress(name, limit, price[key]) for key, _, name in assigned]
+        return [progress(name, limit, price[key]) for key, _, name, _ in shown]
+
+    def table(status: str) -> str:
+        return render_table(args.person, rows(), status, limit, estimates, flags)
 
     if args.status:
-        print(render(args.person, rows(), plan["status"], limit, estimates))
+        print(table(plan["status"]))
         return
+    if not is_locked(plan):
+        parser.error("the plan is not locked yet (configs/final_runs.json status starts with PROVISIONAL); "
+                     "no final-run requests are sent until it is. --status and --verify still work.")
     if args.balance is None or args.balance <= 0:
         parser.error("--balance is required: the coins you can spend now, at most your Lumen balance")
 
@@ -320,21 +356,22 @@ def main() -> None:
         for label, command in steps:
             budget = remaining()
             if budget <= 0.05:
-                redraw(render(args.person, rows(), "Balance used up. Rerun later with your new balance.", limit, estimates))
+                redraw(table("Balance used up. Rerun later with your new balance."))
                 sys.exit(3)
             message = f"{name}: {label} (up to {budget:.2f} coins left this session). Log: {log}"
             code = run_step([*command, "--max-coins", f"{budget:.2f}"], log,
-                            lambda: redraw(render(args.person, rows(), message, limit, estimates)))
+                            lambda: redraw(table(message)))
             if code == 3:
-                redraw(render(args.person, rows(), f"Paused: {last_line(log)}\nRerun the same command later.", limit, estimates))
+                redraw(table(f"Paused: {last_line(log)}\nRerun the same command later."))
                 sys.exit(3)
             if code != 0:
-                redraw(render(args.person, rows(), f"Stopped ({label}, exit {code}): {last_line(log)}\n"
-                              f"Nothing is lost. Check the log, fix the cause, then rerun.", limit, estimates))
+                redraw(table(f"Stopped ({label}, exit {code}): {last_line(log)}\n"
+                              f"Nothing is lost. Check the log, fix the cause, then rerun."))
                 sys.exit(code)
         (RUNS / name / STATE_FILE).write_text(json.dumps({"done": True, "finished": time.strftime("%Y-%m-%d %H:%M")}) + "\n",
                                               encoding="utf-8")
-    redraw(render(args.person, rows(), "All assigned runs are done. Share the run folders as AGENTS.md describes.", limit, estimates))
+    done = "All assigned runs are done." if args.optional or not any(flags) else         "All core runs are done. If time and coins allow, rerun with --optional for your optional runs."
+    redraw(table(f"{done} Share the run folders as AGENTS.md describes."))
 
 
 if __name__ == "__main__":

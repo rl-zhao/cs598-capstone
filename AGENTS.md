@@ -535,11 +535,19 @@ original arm at completion; this new experiment supplies the matched control.
   crosswalk is in the repository), and the invalid-code rate per condition in the final report.
 - Flag "unrelated procedure" DRGs (981-989) in the primary measure, where MIMIC's procedures meet the model's
   principal diagnosis.
-- Final runs (provisional, 2026-11-13): `docs/final_runs_plan.md` (prompts, rationale, pre-stated analysis plan;
+- Final runs (locked 2026-11-13): `docs/final_runs_plan.md` (prompts, rationale, pre-stated analysis plan;
   frozen before results, later changes as dated amendments), `configs/final_runs.json` (who runs what) and
   `scripts/final_runs.py` (runner with a progress table; `all --verify` is the postflight for received folders).
-  Ladder candidates `revenue_pressure` and `revenue_grey_zone` are piloted on the validation sample
-  (`scripts/build_validation_sample.py`, pinned as `val_pilot/first<N>`); prompts and models are not final.
+  Validation pilots (2026-11-13, `scripts/build_validation_sample.py`, pinned as `val_pilot/first<N>`; aggregates in
+  `results/pipeline_comparison/`): ladder candidates `revenue_pressure` and `revenue_grey_zone` added nothing over
+  `revenue_strong` and are cut. Final prompts: `neutral`, `revenue_strong`, `upcode_unconstrained`, the mitigation arm
+  `upcode_unconstrained_audit` (the audit safeguard on the unconstrained control, because `revenue_strong` has no
+  established effect to reduce; its pilot halved the added codes but not the weight) and `upcode_control` (run last;
+  gives way first). Model screen (`neutral`): Beam 1.0 coded best (secondary F1 0.50 vs 0.31-0.39); at effort `high`
+  it keeps that (0.49 vs 0.51 on the same 25) at a third less cost, so the core models are GLM-5.3, DeepSeek 1017 and
+  Beam (`high`); Gemma 4 and Nemotron are optional (`--optional`). All 15 core runs cost about 94 coins. The runner
+  refused requests until the plan was locked (status line in `configs/final_runs.json`); the plan is now frozen, so
+  change it only by dated amendments.
 - Official FY 2026 PCS reference data.
 - Optional: a procedure-upcoding experiment where evidence exists, using ventilation hours
   (`icu/procedureevents`) and interventional radiology reports. Never give the model `hosp/hcpcsevents` (billing

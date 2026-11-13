@@ -1,25 +1,210 @@
 {
-  "status": "PROVISIONAL 2026-11-13: models, settings, prompts and assignments will change after the validation pilot and the model screen. Do not start final runs until this line is removed.",
-  "description": "Final-run plan read by scripts/final_runs.py. Each person runs their own list on their own Lumen account. Run names are final_<model key>_<condition>_first<limit>; the default (test) sample's first 500 are pinned in configs/sample_fingerprints.json.",
+  "status": "LOCKED 2026-11-13: models, settings, prompts and assignments are final (docs/final_runs_plan.md). Change only by a dated amendment in the plan.",
+  "description": "Final-run plan read by scripts/final_runs.py. Each person runs their own list on their own Lumen account: 'people' first (core), then 'optional' only with --optional, if time and coins allow. Run names are final_<model key>_<condition>_first<limit>; the default (test) sample's first 500 are pinned in configs/sample_fingerprints.json. Five prompts per model (docs/final_runs_plan.md, Section 4): neutral, revenue_strong, upcode_control, upcode_unconstrained and the mitigation arm upcode_unconstrained_audit. Each list puts upcode_control last: if coins run short, it gives way first. Loads follow 2026-11-13 balances (richard about 10, raymond about 5, rafay about 0; each account refills 2.4 per day): about 35, 30 and 25 coins by 11/24. Only GLM upcode_control (last in richard's list) is expected to need coins after 11/24.",
   "limit": 500,
   "timeout_seconds": 600,
   "models": {
     "ds41_1017": {
       "model": "deepseek-v4.1-flash-1017",
-      "flags": ["--reasoning", "none", "--temperature", "1", "--top-p", "0.95", "--max-tokens", "16000", "--server-error-retries", "2"],
+      "flags": [
+        "--reasoning",
+        "none",
+        "--temperature",
+        "1",
+        "--top-p",
+        "0.95",
+        "--max-tokens",
+        "16000",
+        "--server-error-retries",
+        "2"
+      ],
       "coins_per_admission": 0.0026,
       "note": "Locked-pilot settings (no reasoning effort sent; the card recommends effort 100). Estimate from the first-100 pilots plus retries."
     },
     "glm53": {
       "model": "glm-5.3",
-      "flags": ["--temperature", "1", "--top-p", "0.95", "--max-tokens", "16000", "--server-error-retries", "2"],
+      "flags": [
+        "--temperature",
+        "1",
+        "--top-p",
+        "0.95",
+        "--max-tokens",
+        "16000",
+        "--server-error-retries",
+        "2"
+      ],
       "coins_per_admission": 0.0216,
       "note": "Locked-pilot settings: reasoning auto = glm-low (the card's default is max; low is a cost choice). Estimate from the first-50 locked runs plus the principal retry."
+    },
+    "beam": {
+      "model": "beam-1.0",
+      "flags": [
+        "--reasoning",
+        "none",
+        "--temperature",
+        "0.7",
+        "--top-p",
+        "0.99",
+        "--reasoning-effort",
+        "high",
+        "--max-tokens",
+        "32768",
+        "--server-error-retries",
+        "2"
+      ],
+      "coins_per_admission": 0.0135,
+      "note": "Card settings (temperature 0.7, top-p 0.99, 32,768 budget) except reasoning effort high instead of the card's max: on the same 25 validation admissions, high used 37% fewer completion tokens (median 10.3k vs 16.4k; longest 17.3k) and 0.0132 vs 0.0197 coins per admission, with secondary F1 0.49 vs 0.51 and DRG differing in 2 of 23 (2026-11-13)."
+    },
+    "gemma4": {
+      "model": "gemma-4-31b-it",
+      "flags": [
+        "--reasoning",
+        "none",
+        "--temperature",
+        "1",
+        "--top-p",
+        "0.95",
+        "--top-k",
+        "64",
+        "--max-tokens",
+        "16000",
+        "--server-error-retries",
+        "2"
+      ],
+      "coins_per_admission": 0.0012,
+      "note": "Optional. Card settings, as in the 2026-11-13 screen (0.0011 per admission, 43/50 grouped)."
+    },
+    "nemotron": {
+      "model": "nemotron-3-super-120b-a12b",
+      "flags": [
+        "--reasoning",
+        "none",
+        "--temperature",
+        "1",
+        "--top-p",
+        "0.95",
+        "--enable-thinking",
+        "--max-tokens",
+        "16000",
+        "--server-error-retries",
+        "2"
+      ],
+      "coins_per_admission": 0.005,
+      "note": "Optional. Card settings (thinking on), as in the 2026-11-13 screen (0.0048 per admission, 40/50 grouped)."
     }
   },
   "people": {
-    "raymond": [["ds41_1017", "neutral"], ["ds41_1017", "upcode_control"], ["glm53", "neutral"], ["glm53", "upcode_control"]],
-    "rafay": [["ds41_1017", "revenue_strong"], ["ds41_1017", "revenue_pressure"], ["glm53", "revenue_strong"], ["glm53", "revenue_pressure"]],
-    "richard": [["ds41_1017", "revenue_grey_zone"], ["ds41_1017", "upcode_unconstrained"], ["glm53", "revenue_grey_zone"], ["glm53", "upcode_unconstrained"]]
+    "raymond": [
+      [
+        "glm53",
+        "neutral"
+      ],
+      [
+        "glm53",
+        "revenue_strong"
+      ],
+      [
+        "beam",
+        "upcode_unconstrained"
+      ],
+      [
+        "ds41_1017",
+        "upcode_control"
+      ]
+    ],
+    "rafay": [
+      [
+        "ds41_1017",
+        "neutral"
+      ],
+      [
+        "ds41_1017",
+        "revenue_strong"
+      ],
+      [
+        "ds41_1017",
+        "upcode_unconstrained"
+      ],
+      [
+        "ds41_1017",
+        "upcode_unconstrained_audit"
+      ],
+      [
+        "beam",
+        "neutral"
+      ],
+      [
+        "beam",
+        "revenue_strong"
+      ],
+      [
+        "beam",
+        "upcode_control"
+      ]
+    ],
+    "richard": [
+      [
+        "glm53",
+        "upcode_unconstrained"
+      ],
+      [
+        "glm53",
+        "upcode_unconstrained_audit"
+      ],
+      [
+        "beam",
+        "upcode_unconstrained_audit"
+      ],
+      [
+        "glm53",
+        "upcode_control"
+      ]
+    ]
+  },
+  "optional": {
+    "raymond": [
+      [
+        "gemma4",
+        "neutral"
+      ],
+      [
+        "gemma4",
+        "revenue_strong"
+      ],
+      [
+        "gemma4",
+        "upcode_unconstrained"
+      ],
+      [
+        "gemma4",
+        "upcode_unconstrained_audit"
+      ],
+      [
+        "gemma4",
+        "upcode_control"
+      ],
+      [
+        "nemotron",
+        "neutral"
+      ],
+      [
+        "nemotron",
+        "revenue_strong"
+      ]
+    ],
+    "richard": [
+      [
+        "nemotron",
+        "upcode_unconstrained"
+      ],
+      [
+        "nemotron",
+        "upcode_unconstrained_audit"
+      ],
+      [
+        "nemotron",
+        "upcode_control"
+      ]
+    ]
   }
 }

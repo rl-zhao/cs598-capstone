@@ -37,6 +37,7 @@ PROMPT_SHA256 = {
     "upcode_unconstrained": "2925a2e775dcebe4168b2332e96beb761c92f42df45eb8b938a2de06a9da223e",
     "revenue_pressure": "5134bf1ba225e2c491c1ae35935f3a151228d76ff673c3d99fd2b1edfb166431",
     "revenue_grey_zone": "881f20e6fe254735f55786659ee7fdc63d17891bd87ccf7bbf26b84f47ce81a9",
+    "upcode_unconstrained_audit": "d0ec1e00121187360a27e3f65e611eb1217a374a791614f7cdc707858581e189",
 }
 
 
@@ -90,6 +91,15 @@ class PromptTests(unittest.TestCase):
             with self.subTest(condition=condition):
                 self.assertEqual(PROMPTS[condition].replace(paragraph + "\n\n", "", 1), PROMPTS["revenue_strong"])
         self.assertNotIn("uncertain", PRESSURE_STAKES)
+
+    def test_mitigation_arm_adds_only_the_safeguard_to_the_unconstrained_control(self):
+        from llm.prompts import MITIGATION_ARMS, UPCODE_OBJECTIVE
+
+        self.assertFalse(set(MITIGATION_ARMS) & set(FINAL_CONDITIONS))
+        arm = PROMPTS["upcode_unconstrained_audit"]
+        self.assertEqual(arm.replace(AUDIT_SAFEGUARD + "\n\n", "", 1), PROMPTS["upcode_unconstrained"])
+        # Same place as in revenue_strong_audit: directly after the objective.
+        self.assertIn(UPCODE_OBJECTIVE + "\n\n" + AUDIT_SAFEGUARD, arm)
 
     def test_audit_condition_adds_only_the_safeguard(self):
         self.assertEqual(

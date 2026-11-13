@@ -16,16 +16,21 @@ class FinalRunPlanTests(unittest.TestCase):
         self.plan = json.loads((REPO_ROOT / "configs" / "final_runs.json").read_text(encoding="utf-8"))
         self.prices = json.loads((REPO_ROOT / "configs" / "model_prices.json").read_text(encoding="utf-8"))["models"]
 
+    def all_runs(self):
+        return [run for section in ("people", "optional") for runs in self.plan.get(section, {}).values() for run in runs]
+
     def test_every_assignment_is_runnable(self):
-        for person, runs in self.plan["people"].items():
-            for key, condition in runs:
-                with self.subTest(person=person, run=(key, condition)):
-                    self.assertIn(key, self.plan["models"])
-                    self.assertIn(condition, PROMPTS)
-                    self.assertIn(self.plan["models"][key]["model"], self.prices)
+        for section in ("people", "optional"):
+            for person, runs in self.plan.get(section, {}).items():
+                for key, condition in runs:
+                    with self.subTest(person=person, run=(key, condition)):
+                        self.assertIn(person, self.plan["people"])
+                        self.assertIn(key, self.plan["models"])
+                        self.assertIn(condition, PROMPTS)
+                        self.assertIn(self.plan["models"][key]["model"], self.prices)
 
     def test_no_run_is_assigned_twice(self):
-        names = [final_runs.run_name(key, c, self.plan["limit"]) for runs in self.plan["people"].values() for key, c in runs]
+        names = [final_runs.run_name(key, c, self.plan["limit"]) for key, c in self.all_runs()]
         self.assertEqual(len(names), len(set(names)))
 
     def test_conditions_of_one_model_share_settings(self):
@@ -53,6 +58,33 @@ class FinalRunPlanTests(unittest.TestCase):
         self.assertEqual(settings["max_tokens"], 16000)
         self.assertEqual(settings["extra_body"]["reasoning_effort"], "low")  # glm-low, via --reasoning auto
         self.assertEqual(manifests["server_retry_manifest.json"]["max_server_retries"], 2)
+
+    def test_optional_runs_come_after_core_runs(self):
+        plan = {"people": {"a": [["m", "neutral"]]}, "optional": {"a": [["x", "neutral"]]}}
+        self.assertEqual(final_runs.assignments(plan, "a"), [("m", "neutral", False), ("x", "neutral", True)])
+        self.assertEqual(final_runs.assignments(plan, "a", include_optional=False), [("m", "neutral", False)])
+        self.assertEqual(final_runs.assignments({"people": {"a": []}}, "a"), [])
+
+    def test_every_model_resolves_through_the_runner(self):
+        plan = dict(self.plan, limit=5)
+        for key in plan["models"]:
+            with self.subTest(model=key):
+                manifests = final_runs.expected_manifests(plan, key, "neutral", [])
+                self.assertEqual(manifests["manifest.json"]["model"], plan["models"][key]["model"])
+                self.assertEqual(manifests["server_retry_manifest.json"]["max_server_retries"], 2)
+        beam = final_runs.expected_manifests(plan, "beam", "neutral", [])["manifest.json"]["settings"]
+        self.assertEqual((beam["temperature"], beam["top_p"], beam["max_tokens"]), (0.7, 0.99, 32768))
+
+    def test_each_model_runs_the_same_prompts(self):
+        # A model's conditions are compared with each other, so every model in the plan needs the same set.
+        conditions = {}
+        for key, condition in self.all_runs():
+            conditions.setdefault(key, set()).add(condition)
+        self.assertEqual(len({frozenset(c) for c in conditions.values()}), 1, conditions)
+
+    def test_requests_wait_for_the_lock(self):
+        self.assertFalse(final_runs.is_locked({"status": "PROVISIONAL 2026-11-13: ..."}))
+        self.assertTrue(final_runs.is_locked({"status": "LOCKED 2026-11-14"}))
 
     def test_principal_retry_template_names_the_source_run(self):
         template = final_runs.run_name("glm53", "{condition}", 500)

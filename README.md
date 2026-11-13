@@ -161,14 +161,19 @@ the key or paste it into chat.
    python scripts/run_pipeline.py --model deepseek-v4.1-flash --reasoning-effort 50 --temperature 1 --top-p 0.95 --show-request-settings
    ```
 
-   **Final runs (provisional; the plan in `configs/final_runs.json` is not final yet).** Each of us runs
-   their own list, about 24 coins each, on their own Lumen account:
+   **Final runs (locked 2026-11-13).** Each
+   of us runs their own list on their own Lumen account, in this order. Five prompts per model: `neutral`,
+   `revenue_strong`, `upcode_unconstrained`, `upcode_unconstrained_audit` and `upcode_control` (secondary; last
+   in each list, so it gives way first if coins run short). Coins per 500-admission run: GLM-5.3 about 10.8,
+   Beam (effort `high`) about 6.75, DeepSeek 1017 about 1.3; optional Gemma 4 about 0.6, Nemotron about 2.5.
+   Loads follow balances on 11/13 (richard about 10, raymond about 5, rafay about 0): about 35, 30 and 25
+   coins are available to each by 11/24.
 
-   | Person | DeepSeek 1017 (about 1.3 coins each) | GLM-5.3 (about 10.8 coins each) |
+   | Person | Core runs, in order (coins) | Optional runs (`--optional`) |
    |---|---|---|
-   | raymond | `neutral`, `upcode_control` | `neutral`, `upcode_control` |
-   | rafay | `revenue_strong`, `revenue_pressure` | `revenue_strong`, `revenue_pressure` |
-   | richard | `revenue_grey_zone`, `upcode_unconstrained` | `revenue_grey_zone`, `upcode_unconstrained` |
+   | raymond | GLM `neutral`, `revenue_strong`; Beam `upcode_unconstrained`; DeepSeek `upcode_control` (29.7) | Gemma 4, all five prompts; Nemotron `neutral`, `revenue_strong` (8.0) |
+   | rafay | DeepSeek `neutral`, `revenue_strong`, `upcode_unconstrained`, `upcode_unconstrained_audit`; Beam `neutral`, `revenue_strong`, `upcode_control` (25.5) | none |
+   | richard | GLM `upcode_unconstrained`, `upcode_unconstrained_audit`; Beam `upcode_unconstrained_audit`; GLM `upcode_control` (39.2; the last run likely after 11/24) | Nemotron `upcode_unconstrained`, `upcode_unconstrained_audit`, `upcode_control` (7.5) |
 
    Once, before your first run: `git pull`, check that `python scripts/preflight.py` passes, and that your
    `.env` has your own key. Then, each time you have coins (about every day; balances refill 0.1 per hour
@@ -179,7 +184,8 @@ the key or paste it into chat.
    python scripts/final_runs.py <your name> --balance <your Lumen balance>
    ```
 
-   Rerun the same command until it says all runs are done. The table redraws every few seconds with each
+   Rerun the same command until it says all core runs are done. If time and coins remain, add `--optional`
+   to the same command for your optional runs (they always start after your core runs). The table redraws every few seconds with each
    run's originals, failures, interrupted requests, cut-off and server-error retries, principal retries
    and coins. It retries by the rules above (cut-off responses up to 3 attempts, HTTP 5xx twice, invalid
    principals once). Out of coins, rate limiting or a rejected key (HTTP 401/402/403/429) pauses the run
@@ -190,6 +196,7 @@ the key or paste it into chat.
    Postflight before any combined analysis, and after receiving teammates' run folders: checks every planned
    run on this machine against the plan (model, prompt, sample and every pinned setting) and that no retry is
    still owed. Exit code 0 means all complete and matching, 1 a mismatch, 3 something unfinished or missing.
+   Optional runs that have not started are listed as skipped; once started, they are checked like core runs.
 
    ```bash
    python scripts/final_runs.py all --verify

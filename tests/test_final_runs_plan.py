@@ -27,7 +27,7 @@ class FinalRunsPlanTests(unittest.TestCase):
     def test_every_ladder_prompt_is_named(self):
         text = PLAN.read_text(encoding="utf-8")
         for condition in ("neutral", "revenue_strong", "revenue_pressure", "revenue_grey_zone",
-                          "upcode_control", "upcode_unconstrained"):
+                          "upcode_control", "upcode_unconstrained", "upcode_unconstrained_audit"):
             self.assertIn(f"`{condition}`", text)
             self.assertIn(condition, prompts.PROMPTS)
 

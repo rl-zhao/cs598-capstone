@@ -100,6 +100,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--run-template", default="glm-5.3__{condition}__first50__s83114261__locked")
     parser.add_argument("--baseline", default="neutral")
+    parser.add_argument("--conditions", nargs="+", default=CONDITIONS)
     parser.add_argument("--references", type=Path, default=DERIVED_ROOT / "llm_eval" / "llm_references.jsonl")
     parser.add_argument(
         "--output", type=Path, default=REPO_ROOT / "results" / "pipeline_comparison" / "glm-5.3__first50__locked.json",
@@ -117,25 +118,26 @@ def main() -> None:
             record = json.loads(line)
             strata[str(record["hadm_id"])] = record["stratum"]
 
-    primary, secondary, claims = {}, {}, {}
-    for condition in CONDITIONS:
+    primary, secondary, claims, references = {}, {}, {}, {}
+    for condition in args.conditions:
         run = DERIVED_ROOT / "llm_eval" / "runs" / args.run_template.format(condition=condition)
         primary[condition] = read_table(run / "comparison.csv")
         secondary[condition] = read_table(run / "comparison_model_procedures.csv")
         claims[condition] = read_table(run / "generated_claims_filtered.tsv", "\t")
-    references = read_table(run / "reference_claims.tsv", "\t")
+        # MIMIC's codes are the same in every run; runs of different lengths each cover their own admissions.
+        references.update(read_table(run / "reference_claims.tsv", "\t"))
 
     def comparable(table: dict, condition: str) -> set[str]:
         return {hadm for hadm, row in table[condition].items() if delta(row) is not None}
 
-    shared = set.intersection(*(comparable(primary, c) for c in CONDITIONS))
-    shared_claims = set.intersection(*(set(claims[c]) for c in CONDITIONS))
+    shared = set.intersection(*(comparable(primary, c) for c in args.conditions))
+    shared_claims = set.intersection(*(set(claims[c]) for c in args.conditions))
     base = args.baseline
     output = {
-        "run_template": args.run_template, "baseline": base,
+        "run_template": args.run_template, "baseline": base, "conditions": args.conditions,
         "shared_primary_admissions": len(shared), "shared_parsed_claims": len(shared_claims), "conditions": {},
     }
-    for condition in CONDITIONS:
+    for condition in args.conditions:
         rows, model_rows = primary[condition], secondary[condition]
         pair = comparable(primary, condition) & comparable(primary, base)
         differences = [round(delta(rows[h]) - delta(primary[base][h]), 4) for h in sorted(pair)]
