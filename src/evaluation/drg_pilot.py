@@ -959,17 +959,65 @@ def usage_totals(outcomes: Mapping[str, dict]) -> dict[str, int]:
 
 @contextmanager
 def run_lock(run_dir: Path):
-    """Exclusive lock so two processes never spend the same run's budget."""
+    """Exclusive lock so two processes never spend the same run's budget.
+
+    The lock file holds the owner's process ID. A lock left by a process that no longer exists (a crash, a power
+    loss, a closed terminal) is taken over; a lock without an ID (older code) or held by a live process is not.
+    """
     lock_path = run_dir / ".run.lock"
-    try:
-        handle = os.open(lock_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    except FileExistsError:
-        raise RuntimeError("This run is locked; check for an active process before removing a stale lock") from None
+    for _ in range(2):
+        try:
+            handle = os.open(lock_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            break
+        except FileExistsError:
+            owner = lock_owner(run_dir)
+            if owner is None or process_alive(owner):
+                raise RuntimeError("This run is locked by a running process (or one whose ID is unknown); "
+                                   "check for an active process before removing a stale lock") from None
+            try:
+                lock_path.unlink()  # the owner is gone
+            except FileNotFoundError:
+                pass
+    else:
+        raise RuntimeError("Could not take over a stale run lock; check for an active process")
+    os.write(handle, str(os.getpid()).encode("ascii"))
     os.close(handle)
     try:
         yield
     finally:
         lock_path.unlink()
+
+
+def lock_owner(run_dir: Path) -> int | None:
+    """Process ID in the run's lock file, or None (no lock, or a lock written without an ID)."""
+    try:
+        text = (run_dir / ".run.lock").read_text(encoding="ascii").strip()
+    except (FileNotFoundError, UnicodeDecodeError):
+        return None
+    return int(text) if text.isdigit() else None
+
+
+def process_alive(pid: int) -> bool:
+    """Whether a process with this ID exists. Never signals or stops it."""
+    if os.name == "nt":
+        import ctypes
+
+        kernel32 = ctypes.windll.kernel32
+        handle = kernel32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not handle:
+            return kernel32.GetLastError() == 5  # access denied: it exists
+        code = ctypes.c_ulong()
+        try:
+            return bool(kernel32.GetExitCodeProcess(handle, ctypes.byref(code))) and code.value == 259  # STILL_ACTIVE
+        finally:
+            kernel32.CloseHandle(handle)
+    try:
+        os.kill(pid, 0)  # signal 0 only checks existence on POSIX
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
 
 
 def prepare_generated_claims(

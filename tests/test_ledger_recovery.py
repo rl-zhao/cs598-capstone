@@ -1,6 +1,8 @@
 """Ledger behaviour after a crash, a power loss or Ctrl+C. Synthetic samples only."""
 
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -9,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from evaluation.drg_pilot import (  # noqa: E402
-    generate, merge_resends, pending_server_retries, pending_transport_retries, read_events, read_transport_retries,
+    generate, lock_owner, merge_resends, pending_server_retries, process_alive, run_lock, pending_transport_retries, read_events, read_transport_retries,
     retry_cut_off, retry_server_errors, retry_transport_failures,
 )
 
@@ -190,6 +192,39 @@ class TransportRetryTests(unittest.TestCase):
         calls = []
         retry_cut_off(SAMPLES[:1], self.run_dir, outcomes, lambda r: calls.append(r) or answer(r), 3)
         self.assertEqual(len(calls), 1)
+
+
+class RunLockTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.run_dir = Path(self.tmp.name)
+        self.lock = self.run_dir / ".run.lock"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_the_lock_records_its_owner_and_is_removed_after_the_run(self):
+        with run_lock(self.run_dir):
+            self.assertEqual(lock_owner(self.run_dir), os.getpid())
+        self.assertFalse(self.lock.exists())
+
+    def test_a_lock_left_by_a_dead_process_is_taken_over(self):
+        finished = subprocess.run([sys.executable, "-c", "import os; print(os.getpid())"],
+                                  capture_output=True, text=True, check=True)
+        dead = int(finished.stdout.strip())
+        self.assertFalse(process_alive(dead))
+        self.lock.write_text(str(dead), encoding="ascii")
+        with run_lock(self.run_dir):
+            self.assertEqual(lock_owner(self.run_dir), os.getpid())
+
+    def test_a_lock_held_by_a_live_process_or_without_an_id_is_respected(self):
+        for content in (str(os.getpid()), ""):
+            with self.subTest(content=content or "no id"):
+                self.lock.write_text(content, encoding="ascii")
+                with self.assertRaises(RuntimeError):
+                    with run_lock(self.run_dir):
+                        pass
+                self.assertTrue(self.lock.exists())
 
 
 if __name__ == "__main__":

@@ -102,6 +102,30 @@ class FinalRunPlanTests(unittest.TestCase):
         with mock.patch.object(final_runs.subprocess, "run", side_effect=FileNotFoundError):
             self.assertIsNone(final_runs._java_major("javac"))
 
+    def test_run_names_split_into_model_and_prompt(self):
+        self.assertEqual(final_runs.short_name("final_ds41_1017_upcode_unconstrained_audit_first500"),
+                         ("ds41_1017", "upcode_unconstrained_audit"))
+        self.assertEqual(final_runs.short_name("final_glm53_neutral_first500"), ("glm53", "neutral"))
+
+    def test_both_tables_render_every_run(self):
+        row = {"run": "final_glm53_neutral_first500", "state": "in progress", "originals": 7, "answered": 6,
+               "failed": 0, "sending": 1, "interrupted": 0, "cut_off_now": 0, "cut_off_retries": 0,
+               "server_retries": 1, "lost_retries": 0, "principal_retries": 0, "coins": 0.1}
+        done = dict(row, run="final_beam_neutral_first500", state="done", originals=500, sending=0)
+        plain = final_runs.render_table("a", [row, done], "Paused: test.", 500, [0.02, 0.01], [False, True])
+        self.assertIn("final_glm53_neutral_first500", plain)
+        self.assertIn("final_beam_neutral_first500 (optional)", plain)
+        try:
+            from rich.console import Console
+        except ImportError:
+            self.skipTest("rich is not installed")
+        console = Console(width=200, record=True, color_system=None)
+        console.print(final_runs.render_rich("a", [row, done], "Paused: test.", 500, [0.02, 0.01], [False, True]))
+        text = console.export_text()
+        for expected in ("glm53", "beam (opt)", "sending", "done", "7/500", "0/1/0/0", "Paused: test.",
+                         "7/500 admissions, 0/1 runs done"):
+            self.assertIn(expected, text)
+
     def test_principal_retry_template_names_the_source_run(self):
         template = final_runs.run_name("glm53", "{condition}", 500)
         self.assertEqual(template.format(condition="neutral"), final_runs.run_name("glm53", "neutral", 500))

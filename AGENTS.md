@@ -177,6 +177,7 @@ under Project. A DRG or weight difference alone does not establish upcoding.
 - Ctrl+C during any request appends a `*_released` event with `"reason": "interrupted"`, so the next run sends that
   request again (since 2026-11-13; before, the reservation stayed and the admission was lost). A crash cannot
   record a release; a half-written last ledger line from a power loss is ignored and cut before the next write.
+  A run's `.run.lock` holds its process ID; a lock left by a dead process is taken over (an ID-less lock is not).
 - `--max-coins N` is the normal way to run in batches: it stops before a request whose worst case could
   pass N, with exit code 3, and rerunning the same command continues. Set N to at most the balance
   shown in Lumen. It isn't remembered between invocations. Prices are in `configs/model_prices.json`;

@@ -74,7 +74,7 @@ Python 3.10+ and a JDK 17+ (`java`, `javac`) for the CMS grouper. From the repos
 ```bash
 python -m venv .venv
 source .venv/bin/activate            # Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install pandas numpy openai pytest ipykernel
+python -m pip install pandas numpy openai pytest ipykernel rich   # rich: colored progress table (optional)
 ```
 
 Put your Lumen API key in a `.env` file at the repository root (ignored by git):
@@ -190,8 +190,8 @@ the key or paste it into chat.
 
    Rerun the same command until it says all core runs are done. If time and coins remain, add `--optional`
    to the same command for your optional runs (they always start after your core runs). The table redraws every few seconds with each
-   run's originals, failures, interrupted requests, cut-off, server-error and lost-request retries, principal
-   retries and coins. It retries by the rules above (cut-off responses up to 3 attempts, HTTP 5xx twice, invalid
+   run's originals, failures, the request being sent, interrupted requests (no answer, waiting to be re-sent),
+   cut-off, server-error and lost-request retries, principal retries and coins. It retries by the rules above (cut-off responses up to 3 attempts, HTTP 5xx twice, invalid
    principals once) and re-sends once an original that timed out, lost its connection, or was cut short by a
    crash or shutdown (Lumen may have charged the lost one). Out of coins, rate limiting or a rejected key (HTTP
    401/402/403/429) pauses the run (exit code 3) without using up the admission; rerun later. Ctrl+C is safe:

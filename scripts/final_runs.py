@@ -42,7 +42,8 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from evaluation.code_validation import CodeValidator, load_order_file  # noqa: E402
 from evaluation.drg_pilot import (  # noqa: E402
-    SERVER_RETRY_TRIGGER, TRANSPORT_RETRY_TRIGGER, has_invalid_principal, is_cut_off, load_samples, merge_resends,
+    SERVER_RETRY_TRIGGER, TRANSPORT_RETRY_TRIGGER, has_invalid_principal, is_cut_off, load_samples, lock_owner,
+    merge_resends, process_alive,
     merge_retries, pending_retries, pending_server_retries, pending_transport_retries, read_events, read_retries,
 )
 from evaluation.preflight import sha256_text  # noqa: E402
@@ -80,7 +81,7 @@ def _tokens(event: dict) -> tuple[int, int]:
 def progress(name: str, limit: int, price: tuple[float, float]) -> dict:
     """Counts for one run from its ledgers. Reads row-level files locally and returns counts only."""
     run_dir = RUNS / name
-    row = {"run": name, "originals": 0, "answered": 0, "failed": 0, "interrupted": 0, "cut_off_now": 0,
+    row = {"run": name, "originals": 0, "answered": 0, "failed": 0, "sending": 0, "interrupted": 0, "cut_off_now": 0,
            "cut_off_retries": 0, "server_retries": 0, "lost_retries": 0, "principal_retries": 0, "principal_fixed": 0,
            "coins": 0.0, "state": "not started"}
     if not (run_dir / "generation_events.jsonl").exists():
@@ -97,11 +98,16 @@ def progress(name: str, limit: int, price: tuple[float, float]) -> dict:
     prompt_tokens = sum(_tokens(e)[0] for e in events)
     completion_tokens = sum(_tokens(e)[1] for e in events)
     state = json.loads((run_dir / STATE_FILE).read_text(encoding="utf-8")) if (run_dir / STATE_FILE).exists() else {}
+    # An original without an answer is the request in flight while the run's process holds its lock.
+    owner = lock_owner(run_dir)
+    running = (run_dir / ".run.lock").exists() and (owner is None or process_alive(owner))
+    waiting = sum(sample not in merged for sample in attempts)
     row.update(
         originals=len(attempts),
         answered=sum(o.get("result") is not None for o in merged.values()),
         failed=sum(o.get("result") is None for o in merged.values()),
-        interrupted=sum(sample not in merged for sample in attempts),  # no answer, not yet re-sent
+        sending=min(waiting, 1) if running else 0,
+        interrupted=waiting - (min(waiting, 1) if running else 0),  # no answer and not being sent: not yet re-sent
         cut_off_now=sum(is_cut_off(o) for o in merged.values()),
         cut_off_retries=sum(len(h) for h in retries.values()),
         server_retries=sum(len(h) for h in server.values()),
@@ -115,7 +121,7 @@ def progress(name: str, limit: int, price: tuple[float, float]) -> dict:
 
 def render_table(person: str, rows: list[dict], status: str, limit: int, estimates: list[float],
            optional: list[bool] | None = None) -> str:
-    headers = ("Run", "State", "Originals", "Answered", "Failed", "Interrupted", "Cut off", "Cut-off retries",
+    headers = ("Run", "State", "Originals", "Answered", "Failed", "Sending", "Interrupted", "Cut off", "Cut-off retries",
                "5xx retries", "Lost-request retries", "Principal retries", "Coins", "Est. left")
     table = [headers]
     for index, (row, estimate) in enumerate(zip(rows, estimates)):
@@ -123,7 +129,7 @@ def render_table(person: str, rows: list[dict], status: str, limit: int, estimat
         left = 0.0 if row["state"] == "done" else max(0.0, (limit - row["originals"]) * estimate)
         table.append((
             label, row["state"], f'{row["originals"]}/{limit}', str(row["answered"]), str(row["failed"]),
-            str(row["interrupted"]), str(row["cut_off_now"]), str(row["cut_off_retries"]),
+            str(row["sending"]), str(row["interrupted"]), str(row["cut_off_now"]), str(row["cut_off_retries"]),
             str(row["server_retries"]), str(row["lost_retries"]), str(row["principal_retries"]), f'{row["coins"]:.2f}', f"{left:.2f}",
         ))
     widths = [max(len(line[i]) for line in table) for i in range(len(headers))]
@@ -140,9 +146,126 @@ def render_table(person: str, rows: list[dict], status: str, limit: int, estimat
     return "\n".join(lines)
 
 
-def redraw(text: str) -> None:
-    sys.stdout.write("\x1b[2J\x1b[H" + text + "\n")
-    sys.stdout.flush()
+def short_name(run: str) -> tuple[str, str]:
+    """('glm53', 'neutral') from 'final_glm53_neutral_first500'."""
+    body = run.removeprefix("final_").rsplit("_first", 1)[0]
+    for key in ("ds41_1017", "glm53", "beam", "gemma4", "nemotron"):
+        if body.startswith(key + "_"):
+            return key, body[len(key) + 1:]
+    return body, ""
+
+
+RETRY_KEYS = ("cut_off_retries", "server_retries", "lost_retries", "principal_retries")
+
+
+def render_rich(person: str, rows: list[dict], status: str, limit: int, estimates: list[float],
+                optional: list[bool] | None = None):
+    """The progress table with colors and progress bars (needs the `rich` package)."""
+    from rich import box
+    from rich.console import Group
+    from rich.progress_bar import ProgressBar
+    from rich.table import Table
+    from rich.text import Text
+
+    def count(value: int, style: str) -> Text:
+        return Text(str(value), style=style if value else "dim")
+
+    table = Table(box=box.SIMPLE_HEAD, header_style="bold", pad_edge=False, expand=False)
+    table.add_column("Model", no_wrap=True)
+    table.add_column("Prompt", no_wrap=True)
+    table.add_column("State", no_wrap=True)
+    table.add_column("Originals", no_wrap=True)
+    for header in ("Answered", "Failed", "Inter-\nrupted", "Cut\noff"):
+        table.add_column(header, justify="right")
+    table.add_column("Retries\ncut/5xx/lost/pdx", justify="center", no_wrap=True)
+    table.add_column("Coins", justify="right")
+    table.add_column("Est.\nleft", justify="right")
+    states = {"done": "[green]done[/]", "in progress": "[cyan]started[/]", "not started": "[dim]not started[/]"}
+    for index, (row, estimate) in enumerate(zip(rows, estimates)):
+        is_optional = bool(optional and optional[index])
+        model, prompt = short_name(row["run"])
+        left = 0.0 if row["state"] == "done" else max(0.0, (limit - row["originals"]) * estimate)
+        bar = Table.grid(padding=(0, 1))
+        bar.add_row(
+            ProgressBar(total=limit, completed=row["originals"], width=12,
+                        complete_style="green" if row["state"] == "done" else "cyan", finished_style="green"),
+            Text(f'{row["originals"]}/{limit}'),
+        )
+        table.add_row(
+            Text(model + (" (opt)" if is_optional else ""), style="dim" if is_optional else "bold"),
+            Text(prompt, style="dim" if is_optional else ""),
+            "[bold cyan]sending[/]" if row["sending"] else states.get(row["state"], row["state"]), bar,
+            count(row["answered"], "green"), count(row["failed"], "bold red"),
+            count(row["interrupted"], "yellow"), count(row["cut_off_now"], "yellow"),
+            Text("/".join(str(row[k]) for k in RETRY_KEYS), style="" if any(row[k] for k in RETRY_KEYS) else "dim"),
+            Text(f'{row["coins"]:.2f}'), Text(f"{left:.2f}", style="dim"),
+        )
+    core = [row for index, row in enumerate(rows) if not (optional and optional[index])]
+    done = sum(row["state"] == "done" for row in core)
+    sent = sum(row["originals"] for row in core)
+    total_coins = sum(row["coins"] for row in rows)
+    overall = Table.grid(padding=(0, 1))
+    overall.add_row(
+        Text("Core runs", style="bold"), ProgressBar(total=max(1, len(core) * limit), completed=sent, width=30),
+        Text(f"{sent}/{len(core) * limit} admissions, {done}/{len(core)} runs done"),
+    )
+    lowered = status.lower()
+    style = ("bold red" if lowered.startswith("stopped") else "yellow" if lowered.startswith(("paused", "balance"))
+             else "bold green" if "done" in lowered.split(".")[0] else "default")
+    parts = [
+        Text.assemble(("Final runs for ", "bold"), (person, "bold magenta"), (f"   {time.strftime('%H:%M:%S')}", "dim")),
+        table, overall, Text.assemble("Coins spent on these runs so far: ", (f"{total_coins:.2f}", "bold")),
+    ]
+    if optional and any(optional):
+        parts.append(Text("Optional runs start only with --optional, after every core run is done.", style="dim"))
+    parts += [Text(""), Text(status, style=style)]
+    return Group(*parts)
+
+
+def _rich_console():
+    """A rich Console, or None if rich is not installed or disabled (FINAL_RUNS_PLAIN=1) or output is not a terminal."""
+    if os.environ.get("FINAL_RUNS_PLAIN") or not sys.stdout.isatty():
+        return None
+    try:
+        from rich.console import Console
+    except ImportError:
+        return None
+    return Console()
+
+
+class Display:
+    """Draws the table: live in place with rich when available, else the plain table with a screen clear."""
+
+    def __init__(self) -> None:
+        self.console = _rich_console()
+        self.live = None
+
+    def render(self, *args, **kwargs):
+        return render_rich(*args, **kwargs) if self.console else render_table(*args, **kwargs)
+
+    def show(self, content) -> None:
+        if self.console is None:
+            sys.stdout.write(("\x1b[2J\x1b[H" if sys.stdout.isatty() else "") + content + "\n")
+            sys.stdout.flush()
+        elif self.live is not None:
+            self.live.update(content, refresh=True)
+        else:
+            self.console.print(content)
+
+    @contextlib.contextmanager
+    def updating(self):
+        """Redraw in place (no flicker) while the runs go; the last table stays on screen."""
+        if self.console is None:
+            yield
+            return
+        from rich.live import Live
+
+        with Live(console=self.console, auto_refresh=False, transient=False) as live:
+            self.live = live
+            try:
+                yield
+            finally:
+                self.live = None
 
 
 def last_line(log: Path) -> str:
@@ -373,7 +496,12 @@ def check(plan: dict, person: str) -> int:
         import run_pipeline  # noqa: F401  (imports everything a run needs: openai, pandas, ...)
         record("Python packages", True)
     except ImportError as error:
-        record("Python packages", False, f"{error} (python -m pip install pandas numpy openai pytest)")
+        record("Python packages", False, f"{error} (python -m pip install pandas numpy openai pytest rich)")
+    try:
+        import rich  # noqa: F401
+        record("rich (colored progress table)", True)
+    except ImportError:
+        record("rich (colored progress table)", True, "not installed: plain table (optional: python -m pip install rich)")
 
     git = subprocess.run(["git", "status", "--porcelain", "--", "src", "scripts", "configs", "reference"],
                          cwd=REPO_ROOT, capture_output=True, text=True)
@@ -481,11 +609,14 @@ def main() -> None:
     def rows() -> list[dict]:
         return [progress(name, limit, price[key]) for key, _, name, _ in shown]
 
-    def table(status: str) -> str:
-        return render_table(args.person, rows(), status, limit, estimates, flags)
+    display = Display()
 
+    def table(status: str):
+        return display.render(args.person, rows(), status, limit, estimates, flags)
+
+    redraw = display.show
     if args.status:
-        print(table(plan["status"]))
+        redraw(table(plan["status"]))
         return
     if not is_locked(plan):
         parser.error("the plan is not locked yet (configs/final_runs.json status starts with PROVISIONAL); "
@@ -494,6 +625,12 @@ def main() -> None:
         parser.error("--balance is required: the coins you can spend now, at most your Lumen balance")
 
     keep_awake()
+    with display.updating():
+        run_all(args, plan, assigned, flags, limit, price, rows, table, redraw)
+
+
+def run_all(args, plan, assigned, flags, limit, price, rows, table, redraw) -> None:
+    """Run each assigned run in order (coding, then the principal retry), redrawing the table as they go."""
     spent_before = sum(row["coins"] for row in rows())
     message = "Starting."
 
@@ -532,7 +669,8 @@ def main() -> None:
         partial.write_text(json.dumps({"done": True, "finished": time.strftime("%Y-%m-%d %H:%M")}) + "\n",
                            encoding="utf-8")
         os.replace(partial, RUNS / name / STATE_FILE)
-    done = "All assigned runs are done." if args.optional or not any(flags) else         "All core runs are done. If time and coins allow, rerun with --optional for your optional runs."
+    done = "All assigned runs are done." if args.optional or not any(flags) else (
+        "All core runs are done. If time and coins allow, rerun with --optional for your optional runs.")
     redraw(table(f"{done} Share the run folders as AGENTS.md describes."))
 
 
