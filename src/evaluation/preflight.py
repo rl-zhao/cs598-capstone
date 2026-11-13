@@ -119,14 +119,24 @@ def display_path(path: Path, repo_root: Path) -> str:
         return Path(path).as_posix()
 
 
+def sample_key(count: int, inputs_path: Path | None = None) -> str:
+    """Fingerprint key: ``first<N>`` for the main sample, ``<folder>/first<N>`` for any other sample set."""
+    folder = inputs_path.parent.name if inputs_path is not None else "llm_eval"
+    return f"first{count}" if folder == "llm_eval" else f"{folder}/first{count}"
+
+
 def sample_checks(
     repo_root: Path,
     samples: list[dict],
     inputs_path: Path | None = None,
     references_path: Path | None = None,
 ) -> list[Check]:
-    """The first-N sample against its pinned fingerprints, naming the file each part was read from."""
-    expected = _config(repo_root, "sample_fingerprints.json").get(f"first{len(samples)}", {})
+    """The first-N sample against its pinned fingerprints, naming the file each part was read from.
+
+    The main sample lives directly in ``llm_eval/`` and is pinned as ``first<N>``. Another sample set, such
+    as the validation-split pilot sample in ``llm_eval/val_pilot/``, is pinned as ``<folder>/first<N>``.
+    """
+    expected = _config(repo_root, "sample_fingerprints.json").get(sample_key(len(samples), inputs_path), {})
     actual = sample_fingerprints(samples)
     sources = {"inputs": inputs_path, "references": references_path}
     checks = []

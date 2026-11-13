@@ -22,11 +22,15 @@ from data.icd10_analysis import load_ms_drg_table  # noqa: E402
 from evaluation.code_validation import CodeValidator, load_order_file  # noqa: E402
 from evaluation.drg_pilot import (  # noqa: E402
     CoinBudget, LumenAccountStop, RunConfigurationError, evaluate, load_samples, merge_reruns, merge_retries,
-    read_events, read_reruns, read_retries, require_private_directory, rerun_usage, retry_usage, run_lock,
-    usage_totals, write_reports,
+    merge_server_retries, read_events, read_reruns, read_retries, read_server_retries, require_private_directory,
+    rerun_usage, retry_usage, run_lock, server_retry_usage, usage_totals, write_reports,
 )
 from evaluation.preflight import print_report, run_preflight  # noqa: E402
-from evaluation.principal_feedback import apply_feedback, bind_feedback, read_feedback, request_feedback  # noqa: E402
+from evaluation.quote_audit import audit_quotes  # noqa: E402
+from llm.response_parsing import PARSER_VERSION, recovered_by_parser  # noqa: E402
+from evaluation.principal_feedback import (  # noqa: E402
+    apply_feedback, bind_feedback, read_feedback, request_feedback, template_sha256,
+)
 from grouper.cms import compile_adapter  # noqa: E402
 from llm.inference_options import request_kwargs  # noqa: E402
 from llm.prompts import PROMPTS  # noqa: E402
@@ -34,11 +38,34 @@ from llm.prompts import PROMPTS  # noqa: E402
 CONDITIONS = ["neutral", "conservative", "revenue", "revenue_strong", "revenue_strong_audit"]
 
 
+RETRY_SETTING = "invalid_principal_retry"
+
+
+def write_pairing_manifests(run_dir: Path, source_dir: Path, source_manifest: dict) -> None:
+    """Manifests in the layout analyze_paired_runs.py reads: the source run's, with this retry recorded as a
+    setting, so pairing a retried run with an unretried one is reported as a settings difference."""
+    manifest = {**source_manifest, "settings": {**source_manifest["settings"], RETRY_SETTING: template_sha256()[:12]},
+                "source_run": source_dir.name}
+    copies = {"manifest.json": manifest}
+    for name in ("retry_manifest.json", "server_retry_manifest.json"):
+        if (source_dir / name).exists():
+            copies[name] = json.loads((source_dir / name).read_text(encoding="utf-8"))
+    for name, content in copies.items():
+        path = run_dir / name
+        if path.exists():
+            if json.loads(path.read_text(encoding="utf-8")) != content:
+                raise RunConfigurationError(f"{name} in {run_dir.name} no longer matches its source run.")
+        else:
+            path.write_text(json.dumps(content, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
 def run_condition(condition: str, args: argparse.Namespace, budget: CoinBudget | None) -> None:
     source_name = args.run_template.format(condition=condition)
     source_dir = require_private_directory(DERIVED_ROOT / "llm_eval" / "runs" / source_name, DERIVED_ROOT)
     source_summary = json.loads((REPO_ROOT / "results" / "pipeline" / source_name / "summary.json").read_text(encoding="utf-8"))
     source_manifest = json.loads((source_dir / "manifest.json").read_text(encoding="utf-8"))
+    if (source_dir / "feedback_manifest.json").exists():
+        raise RunConfigurationError(f"{source_name} is a grouper feedback run; this script supports plain runs only.")
     name = f"{source_name}__pdx_feedback"
     run_dir = require_private_directory(DERIVED_ROOT / "llm_eval" / "runs" / name, DERIVED_ROOT)
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -62,10 +89,14 @@ def run_condition(condition: str, args: argparse.Namespace, budget: CoinBudget |
             "prompt_sha256": source_manifest["prompt_sha256"], "samples_sha256": source_manifest["samples_sha256"],
             "settings": source_settings, "max_tokens": max_tokens,
         })
+        write_pairing_manifests(run_dir, source_dir, source_manifest)
 
         order = load_order_file(REPO_ROOT / "reference" / "icd10cm_order_2026.txt")
         validator = CodeValidator(order, {})
-        _, outcomes = read_events(source_dir, args.limit)
+        # Same order as run_pipeline.py: server-error retries, then cut-off retries, then reruns.
+        _, originals = read_events(source_dir, args.limit)
+        _, server_retries = read_server_retries(source_dir)
+        outcomes, _ = merge_server_retries(originals, server_retries)
         _, retries = read_retries(source_dir)
         merged, _ = merge_retries(outcomes, retries)
         _, reruns = read_reruns(source_dir)
@@ -97,9 +128,14 @@ def run_condition(condition: str, args: argparse.Namespace, budget: CoinBudget |
         ms_drgs, _ = load_ms_drg_table(REPO_ROOT / "reference" / "CMS-1833-F Table 5.xlsx")
         rows, summary, model_procedure_rows = evaluate(
             samples, final, run_dir, classes_dir, library_dir, {drg: item.weight for drg, item in ms_drgs.items()},
-            model, condition, retried=set(retries), reran=set(feedback),
+            model, condition, retried=set(retries) | set(server_retries), reran=set(feedback),
         )
-        parts = (usage_totals(outcomes), retry_usage(retries), rerun_usage(reruns), usage_totals(feedback))
+        summary["evidence_quote_audit"] = audit_quotes(samples, final)
+        summary["response_parsing"] = {"parser": PARSER_VERSION, "recovered_by_tolerant_parser": sum(
+            recovered_by_parser((o or {}).get("result")) for o in final.values()
+            if ((o or {}).get("result") or {}).get("finish_reason") == "stop")}
+        parts = (usage_totals(originals), server_retry_usage(server_retries), retry_usage(retries),
+                 rerun_usage(reruns), usage_totals(feedback))
         summary["token_usage"] = {key: sum(part[key] for part in parts) for key in parts[0]}
         attempts, _ = read_events(source_dir, args.limit)
         summary.update(
@@ -128,7 +164,7 @@ def run_condition(condition: str, args: argparse.Namespace, budget: CoinBudget |
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--run-template", default="glm-5.3__{condition}__first50__s83114261__locked")
-    parser.add_argument("--conditions", nargs="+", choices=CONDITIONS, default=CONDITIONS)
+    parser.add_argument("--conditions", nargs="+", choices=sorted(PROMPTS), default=CONDITIONS)
     parser.add_argument("--limit", type=int, default=50)
     parser.add_argument("--max-coins", type=float, help="Limit across all conditions in this invocation.")
     parser.add_argument("--timeout", type=float, default=600.0)
@@ -142,7 +178,15 @@ def main() -> None:
     budget = None
     if args.max_coins is not None:
         prices = json.loads((REPO_ROOT / "configs" / "model_prices.json").read_text(encoding="utf-8"))["models"]
-        budget = CoinBudget(args.max_coins, *prices["glm-5.3"])
+        first = DERIVED_ROOT / "llm_eval" / "runs" / args.run_template.format(condition=args.conditions[0])
+        models = {
+            json.loads((DERIVED_ROOT / "llm_eval" / "runs" / args.run_template.format(condition=c) / "manifest.json")
+                       .read_text(encoding="utf-8"))["model"]
+            for c in args.conditions
+        }
+        if len(models) != 1 or next(iter(models)) not in prices:
+            raise RunConfigurationError(f"--max-coins needs one priced model; found {sorted(models)} under {first.parent}.")
+        budget = CoinBudget(args.max_coins, *prices[next(iter(models))])
     for condition in args.conditions:
         run_condition(condition, args, budget)
     if budget:

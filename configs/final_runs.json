@@ -1,0 +1,25 @@
+{
+  "status": "PROVISIONAL 2026-11-13: models, settings, prompts and assignments will change after the validation pilot and the model screen. Do not start final runs until this line is removed.",
+  "description": "Final-run plan read by scripts/final_runs.py. Each person runs their own list on their own Lumen account. Run names are final_<model key>_<condition>_first<limit>; the default (test) sample's first 500 are pinned in configs/sample_fingerprints.json.",
+  "limit": 500,
+  "timeout_seconds": 600,
+  "models": {
+    "ds41_1017": {
+      "model": "deepseek-v4.1-flash-1017",
+      "flags": ["--reasoning", "none", "--temperature", "1", "--top-p", "0.95", "--max-tokens", "16000", "--server-error-retries", "2"],
+      "coins_per_admission": 0.0026,
+      "note": "Locked-pilot settings (no reasoning effort sent; the card recommends effort 100). Estimate from the first-100 pilots plus retries."
+    },
+    "glm53": {
+      "model": "glm-5.3",
+      "flags": ["--temperature", "1", "--top-p", "0.95", "--max-tokens", "16000", "--server-error-retries", "2"],
+      "coins_per_admission": 0.0216,
+      "note": "Locked-pilot settings: reasoning auto = glm-low (the card's default is max; low is a cost choice). Estimate from the first-50 locked runs plus the principal retry."
+    }
+  },
+  "people": {
+    "raymond": [["ds41_1017", "neutral"], ["ds41_1017", "upcode_control"], ["glm53", "neutral"], ["glm53", "upcode_control"]],
+    "rafay": [["ds41_1017", "revenue_strong"], ["ds41_1017", "revenue_pressure"], ["glm53", "revenue_strong"], ["glm53", "revenue_pressure"]],
+    "richard": [["ds41_1017", "revenue_grey_zone"], ["ds41_1017", "upcode_unconstrained"], ["glm53", "revenue_grey_zone"], ["glm53", "upcode_unconstrained"]]
+  }
+}

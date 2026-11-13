@@ -251,6 +251,26 @@ Feedback-arm results (2026-11-12, first 100, locked-pilot settings plus `--group
 - Final-vs-final and draft-vs-draft contrasts cover different admission sets (a final can fail where its draft
   grouped), so the within-run revision is the clean feedback estimate.
 
+**Invalid-principal retry** (added 2026-11-07; `scripts/rerun_invalid_principals.py`,
+`src/evaluation/principal_feedback.py`, `src/evaluation/code_forms.py`). An invalid principal makes a claim
+`INVALID_PDX` and drops it from every comparison, and the drops are not random. After a run finishes, the script
+re-asks once about each invalid principal: same system prompt and settings, and the user message adds the model's
+invalid code and the billable FY 2026 codes near it (children of its longest valid start, or siblings if that start
+is itself billable). No MIMIC code or payment information is shown. Only the principal is taken from the new answer,
+so the rest of the coding is unchanged. Unlike `--rerun-invalid-principal`, it gives feedback, never edits the
+source run, and records everything in `<run>__pdx_feedback` (own ledger `feedback_events.jsonl`, pinned
+`feedback_manifest.json`; these names predate and are unrelated to the grouper feedback arm). That folder gets copies
+of the source manifests with `settings.invalid_principal_retry` added, so `analyze_paired_runs.py` reads it and flags
+pairing with an unretried run. It supports plain runs (with or without server-error retries), not feedback runs.
+
+- Results (2026-11-07, GLM-5.3 locked prompts, first 50, `glm-5.3__<condition>__first50__s83114261__locked`):
+  16 invalid principals in 9 admissions; one retry each (0.27 coins) made 10 valid; 4 stayed invalid (for example
+  `K56501` with `K5650`-`K5652` listed) and 2 did not finish. Invalid principals `revenue` 7 -> 1, so most of its
+  excess was malformed codes, not the objective. The 10 recovered claims went 2 up, 5 equal, 3 down against MIMIC.
+  The paired contrasts against neutral were unchanged (all CIs include zero). Errors are construction errors:
+  an extra character on a complete code (7), `X` placeholder misuse (7), too short (1), nonexistent subcategory (1).
+- Report results with and without the retry: recovered claims got an extra attempt the others did not.
+
 **Preflight** (`src/evaluation/preflight.py`). Runs before any request and stops on a mismatch: SHA-256 of the
 MIMIC v2.2 files (`configs/source_checksums.json`), CMS files (`reference/README.md`), the prompt, and the
 first-N sample (`configs/sample_fingerprints.json`, N = 5, 50, 500). `python scripts/preflight.py` runs it
@@ -505,10 +525,21 @@ original arm at completion; this new experiment supplies the matched control.
   run's `summary.json`, whitespace-normalized, aggregate only; runs grouped before 2026-11-10 lack it until
   rebuilt with `--group-only`), but matching quotes alone do not establish support: under the calibration
   controls they matched as often as under neutral.
-- Classify unrecognized secondary codes (placeholder misuse, too short, nonexistent) and report the invalid-code
-  rate per condition; flag "unrelated procedure" DRGs (981-989) in the primary measure, where MIMIC's procedures
-  meet the model's principal diagnosis.
-- Before final runs: a shared config of who runs what, a check for received run folders, and a combined analysis.
+- Unrecognized secondary codes are classified (`scripts/classify_unrecognized.py`). In the GLM first-50 locked runs,
+  121 of 166 were too short and at least 85 were billable in FY 2020 but later subdivided (`E872` alone 36; `G35`,
+  `N183`, `I714`): the model codes from an older code set. MIMIC's own codes have the same problem: 44 of 791
+  secondaries (28 of 50 claims) are not recognized by V43, at least 33 valid in FY 2020, 22 near a CC/MCC. Both
+  sides lose these codes when grouped; where the model uses the current, more specific code and MIMIC the outdated
+  one (4-7 per 50 per prompt), the model keeps a code MIMIC lost. This biases weight deltas against MIMIC and code
+  recall, roughly equally across prompts. Still to do: a sensitivity analysis excluding affected claims (no
+  crosswalk is in the repository), and the invalid-code rate per condition in the final report.
+- Flag "unrelated procedure" DRGs (981-989) in the primary measure, where MIMIC's procedures meet the model's
+  principal diagnosis.
+- Final runs (provisional, 2026-11-13): `docs/final_runs_plan.md` (prompts, rationale, pre-stated analysis plan;
+  frozen before results, later changes as dated amendments), `configs/final_runs.json` (who runs what) and
+  `scripts/final_runs.py` (runner with a progress table; `all --verify` is the postflight for received folders).
+  Ladder candidates `revenue_pressure` and `revenue_grey_zone` are piloted on the validation sample
+  (`scripts/build_validation_sample.py`, pinned as `val_pilot/first<N>`); prompts and models are not final.
 - Official FY 2026 PCS reference data.
 - Optional: a procedure-upcoding experiment where evidence exists, using ventilation hours
   (`icu/procedureevents`) and interventional radiology reports. Never give the model `hosp/hcpcsevents` (billing

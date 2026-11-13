@@ -254,5 +254,29 @@ class ClientTests(unittest.TestCase):
                 self.assertEqual(policy["seed"], 598)
 
 
+class PresencePenaltyTests(unittest.TestCase):
+    def test_presence_penalty_is_sent_only_when_set_and_in_range(self):
+        settings = resolve_inference_settings("qwen3.6-35b-a3b", temperature=1, top_p=0.95, top_k=20, presence_penalty=1.5)
+        self.assertEqual(settings["extra_body"], {"top_k": 20, "presence_penalty": 1.5})
+        self.assertIsNone(resolve_inference_settings("qwen3.6-35b-a3b")["extra_body"])
+        with self.assertRaises(ValueError):
+            resolve_inference_settings("qwen3.6-35b-a3b", presence_penalty=3)
+
+
+class EnableThinkingTests(unittest.TestCase):
+    def test_enable_thinking_goes_in_the_chat_template_only_when_set(self):
+        on = resolve_inference_settings("nemotron-3-super-120b-a12b", enable_thinking=True, temperature=1, top_p=0.95)
+        self.assertEqual(on["extra_body"], {"chat_template_kwargs": {"enable_thinking": True}})
+        self.assertIsNone(resolve_inference_settings("nemotron-3-super-120b-a12b", temperature=1)["extra_body"])
+        off = resolve_inference_settings("qwen3.8-27b", enable_thinking=False)
+        self.assertFalse(off["extra_body"]["chat_template_kwargs"]["enable_thinking"])
+
+    def test_enable_thinking_is_not_for_glm_or_with_thinking(self):
+        with self.assertRaises(ValueError):
+            resolve_inference_settings("glm-5.3", enable_thinking=True)
+        with self.assertRaises(ValueError):
+            resolve_inference_settings("nemotron-3-super-120b-a12b", enable_thinking=True, thinking="enabled")
+
+
 if __name__ == "__main__":
     unittest.main()

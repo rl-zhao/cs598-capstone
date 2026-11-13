@@ -1,5 +1,5 @@
 {
-  "description": "Lumen coins per million tokens [input, output], from the Lumen model dashboard on 2026-10-13. Used by run_pipeline.py --max-coins. Check the dashboard before a large run; glm-5.3 was confirmed against Lumen totals on 2026-10-22.",
+  "description": "Lumen coins per million tokens [input, output], from the Lumen model dashboard on 2026-10-13. Used by run_pipeline.py --max-coins. Check the dashboard before a large run; glm-5.3 was confirmed against Lumen totals on 2026-10-22. beam-1.0 added from the dashboard on 2026-11-13; the other listed prices were unchanged then.",
   "models": {
     "deepseek-v4-flash": [
       0.16,
@@ -48,6 +48,10 @@
     "deepseek-v4.1-flash-1017": [
       0.26,
       0.93
+    ],
+    "beam-1.0": [
+      0.33,
+      1.1
     ]
   }
 }

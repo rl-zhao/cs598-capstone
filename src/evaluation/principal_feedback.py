@@ -1,5 +1,8 @@
 """Re-ask, once, about a principal diagnosis that is not a valid code, showing real codes near it.
 
+Not the grouper feedback arm (``evaluation.grouper_feedback``), which shows every draft its MS-DRG. This one
+shows nothing about payment: only the invalid code and the real FY 2026 codes near it.
+
 This supplements a finished run without changing it: the source run's ledger is only read, and requests
 are recorded in a separate run folder. The model chooses the new code; nothing is repaired for it, and it
 never sees MIMIC's codes. Only the principal diagnosis is taken from the new answer, so the rest of the
@@ -15,11 +18,14 @@ from typing import Callable, Mapping
 
 from evaluation.code_forms import Order, valid_options
 from evaluation.code_validation import CodeValidator, extract_coding
+from llm.response_parsing import parsed_answer
 from evaluation.drg_pilot import (
     RunConfigurationError, _account_stop, _append_event, _FailureBreaker, _jsonl, _model_record,
     has_invalid_principal, is_account_stop,
 )
 
+# Kept apart from the source run: own folder, own ledger file. The names predate the grouper feedback arm,
+# whose events live in a run's generation_events.jsonl; changing them would orphan existing ledgers.
 EVENTS_FILE = "feedback_events.jsonl"
 MAX_OPTIONS = 200
 FEEDBACK_TEMPLATE = (
@@ -99,7 +105,7 @@ def request_feedback(
         sample_id = sample["input_record"]["sample_id"]
         if sample_id in reserved or not has_invalid_principal(scored.get(sample_id), validator):
             continue
-        code = extract_coding(scored[sample_id]["result"].get("parsed")).principal
+        code = extract_coding(parsed_answer(scored[sample_id]["result"])).principal
         record = _model_record({**sample, "code_reference": feedback_text(code, order)})
         _append_event(path, {"event": "feedback_reserved", "sample_id": sample_id})
         reserved.add(sample_id)
@@ -128,12 +134,12 @@ def apply_feedback(
     completed = now_valid = 0
     for sample_id, outcome in feedback.items():
         result = outcome.get("result") or {}
-        parsed = result.get("parsed")
+        parsed = parsed_answer(result)
         if result.get("finish_reason") != "stop" or not extract_coding(parsed).principal:
             continue
         completed += 1
         original = scored[sample_id]
-        new_parsed = {**original["result"]["parsed"], "principal_diagnosis": parsed["principal_diagnosis"]}
+        new_parsed = {**parsed_answer(original["result"]), "principal_diagnosis": parsed["principal_diagnosis"]}
         merged[sample_id] = {**original, "result": {**original["result"], "parsed": new_parsed}}
         now_valid += not has_invalid_principal(merged[sample_id], validator)
     return merged, {

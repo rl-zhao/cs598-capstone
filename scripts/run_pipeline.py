@@ -78,8 +78,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                              "Backend-dependent; GLM-5.3 cannot disable thinking.")
     parser.add_argument("--clear-thinking", action=argparse.BooleanOptionalAction, default=None,
                         help="GLM: pass clear_thinking true/false in chat_template_kwargs; omitted by default.")
+    parser.add_argument("--enable-thinking", action=argparse.BooleanOptionalAction, default=None,
+                        help="Nemotron/Qwen-style templates: pass enable_thinking true/false in chat_template_kwargs; "
+                             "omitted by default (server default).")
     parser.add_argument("--temperature", type=float, default=0, help="Sampling temperature, 0-2 (legacy default: 0).")
     parser.add_argument("--top-p", type=float, help="Nucleus sampling, greater than 0 and at most 1; omitted by default.")
+    parser.add_argument("--presence-penalty", type=float,
+                        help="Presence penalty (-2 to 2), sent in extra_body; omitted by default.")
     parser.add_argument("--top-k", type=int, help="Positive top-k, sent in extra_body; requires backend support.")
     parser.add_argument("--seed", type=int, help="Optional sampling seed (0-4294967295); backend determinism is not guaranteed.")
     parser.add_argument("--show-request-settings", action="store_true",
@@ -138,8 +143,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         args.inference_settings = resolve_inference_settings(
             args.model, reasoning=args.reasoning, reasoning_effort=args.reasoning_effort,
             reasoning_effort_location=args.reasoning_effort_location, thinking=args.thinking,
-            clear_thinking=args.clear_thinking, temperature=args.temperature,
-            top_p=args.top_p, top_k=args.top_k, seed=args.seed,
+            clear_thinking=args.clear_thinking, enable_thinking=args.enable_thinking, temperature=args.temperature,
+            top_p=args.top_p, top_k=args.top_k, presence_penalty=args.presence_penalty, seed=args.seed,
         )
     except ValueError as error:
         parser.error(str(error))  # configuration errors only; no clinical files or keys have been read

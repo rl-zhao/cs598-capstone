@@ -38,9 +38,11 @@ def resolve_inference_settings(
     reasoning_effort_location: str = "request",
     thinking: str | None = None,
     clear_thinking: bool | None = None,
+    enable_thinking: bool | None = None,
     temperature: float = 0,
     top_p: float | None = None,
     top_k: int | None = None,
+    presence_penalty: float | None = None,
     seed: int | None = None,
 ) -> dict[str, Any]:
     """Explicit controls override the preset; unspecified controls stay unspecified.
@@ -98,8 +100,17 @@ def resolve_inference_settings(
             body["thinking"] = {"type": thinking}
     if clear_thinking is not None:
         body.setdefault("chat_template_kwargs", {})["clear_thinking"] = clear_thinking
+    if enable_thinking is not None:
+        # Nemotron and Qwen-style chat templates switch reasoning on or off with this flag.
+        if is_glm or thinking is not None:
+            raise ValueError("--enable-thinking is a chat-template switch; do not combine it with GLM or --thinking")
+        body.setdefault("chat_template_kwargs", {})["enable_thinking"] = enable_thinking
     if top_k is not None:
         body["top_k"] = top_k
+    if presence_penalty is not None:
+        # Sent through extra_body (merged into the request JSON); Qwen3.6's thinking-mode recommendation uses it.
+        _in_range("Presence penalty", presence_penalty, -2, 2)
+        body["presence_penalty"] = presence_penalty
     effective_effort = body.get("reasoning_effort")
     if effective_effort is None:
         effective_effort = body.get("chat_template_kwargs", {}).get("reasoning_effort")

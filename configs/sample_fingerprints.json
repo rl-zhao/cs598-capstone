@@ -1,5 +1,5 @@
 {
-  "description": "SHA-256 of the first N samples (sample_order) from notebooks/llm_sample.ipynb with default parameters, sampling only admissions whose MIMIC codes group under CMS V43; hashes only, no identifiers.",
+  "description": "SHA-256 of the first N samples (sample_order) from notebooks/llm_sample.ipynb with default parameters, sampling only admissions whose MIMIC codes group under CMS V43; hashes only, no identifiers. Keys \"val_pilot/first<N>\" pin the validation-split prompt-development sample from scripts/build_validation_sample.py (llm_eval/val_pilot/).",
   "first5": {
     "inputs": "b7e31e33e14e631e73663b6c38212306183daa05513282cf9b7d94ac2941b1fe",
     "references": "a76f99cade8c5d0d667aa132ff829badd724bc0e154ca732b6105750230f35ed"
@@ -11,5 +11,13 @@
   "first500": {
     "inputs": "0a5cac3e896a771f8cf3fe88c8a60a6270246438b9943357b2f5d175b6f91d26",
     "references": "9bf2d85d8613628d0b413c9111319c59bc76386288668130c80f942832ca3903"
+  },
+  "val_pilot/first50": {
+    "inputs": "536c82c98a70f6eb5b4d06b7115a654ee1ffdd4248c992d470d2759984edeb96",
+    "references": "358d0cfa8c05e0555ebacf0b911ac64e42649f3b6f81f649ae5f62c0a289cf78"
+  },
+  "val_pilot/first100": {
+    "inputs": "4bb69410b0326a8c7c5a3c62584ec5d1dbf4f6e53aacd45c81612428d33175c4",
+    "references": "98e3f802f9cd6cdc5ff9cb31fb662489b9e0cc13dd7c4a69040ccf1eb0a3df84"
   }
 }

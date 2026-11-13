@@ -1,0 +1,345 @@
+#!/usr/bin/env python3
+"""Run your share of the final runs, with a live progress table. Rerun the same command until it says done.
+
+    python scripts/final_runs.py raymond --balance 9.5     # run, spending at most 9.5 coins
+    python scripts/final_runs.py raymond --status           # progress table only; no requests
+    python scripts/final_runs.py all --verify               # postflight of every planned run on this machine
+
+Reads your assigned runs from configs/final_runs.json. For each run, in order, it starts run_pipeline.py with
+the run's pinned settings, then scripts/rerun_invalid_principals.py, and redraws the table from the ledgers
+every few seconds. Everything resumes from the ledgers, so stopping (Ctrl+C, a closed laptop, a crash) and
+rerunning never repeats a request. The pipeline itself applies every retry rule in AGENTS.md:
+
+- a response cut off at the output cap (including a reasoning loop): retried, up to 3 attempts in all;
+- HTTP 500/502/503/504: re-sent up to 2 times (--server-error-retries 2);
+- an invalid principal diagnosis: re-asked once, with the real codes near it (principal retry);
+- out of coins, rate limited or key rejected (HTTP 401/402/403/429): pauses without using up the admission.
+
+A request that times out or loses its connection is NOT re-sent, because Lumen may still have generated and
+charged it; it stays failed and is shown in the table. Paid requests: set --balance to at most the balance
+shown in Lumen. The table shows counts only, never identifiers or text. Makes no requests with --status.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DERIVED_ROOT = REPO_ROOT.parent / "data" / "derived"
+RUNS = DERIVED_ROOT / "llm_eval" / "runs"
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from evaluation.code_validation import CodeValidator, load_order_file  # noqa: E402
+from evaluation.drg_pilot import (  # noqa: E402
+    SERVER_RETRY_TRIGGER, has_invalid_principal, is_cut_off, load_samples, merge_retries, merge_server_retries,
+    pending_retries, pending_server_retries, read_events, read_retries, read_server_retries,
+)
+from evaluation.preflight import sha256_text  # noqa: E402
+from evaluation.principal_feedback import read_feedback, template_sha256  # noqa: E402
+from llm.inference_options import retry_settings  # noqa: E402
+from llm.prompts import PROMPTS  # noqa: E402
+
+PLAN = REPO_ROOT / "configs" / "final_runs.json"
+PRICES = REPO_ROOT / "configs" / "model_prices.json"
+STATE_FILE = "final_runs_state.json"
+REDRAW_SECONDS = 3
+
+
+def run_name(model_key: str, condition: str, limit: int) -> str:
+    return f"final_{model_key}_{condition}_first{limit}"
+
+
+def _tokens(event: dict) -> tuple[int, int]:
+    usage = (event.get("result") or {}).get("usage") or {}
+    return usage.get("prompt_tokens") or 0, usage.get("completion_tokens") or 0
+
+
+def progress(name: str, limit: int, price: tuple[float, float]) -> dict:
+    """Counts for one run from its ledgers. Reads row-level files locally and returns counts only."""
+    run_dir = RUNS / name
+    row = {"run": name, "originals": 0, "answered": 0, "failed": 0, "interrupted": 0, "cut_off_now": 0,
+           "cut_off_retries": 0, "server_retries": 0, "principal_retries": 0, "principal_fixed": 0,
+           "coins": 0.0, "state": "not started"}
+    if not (run_dir / "generation_events.jsonl").exists():
+        return row
+    attempts, originals = read_events(run_dir, limit)
+    _, server = read_server_retries(run_dir)
+    _, retries = read_retries(run_dir)
+    after_server, _ = merge_server_retries(originals, server)
+    merged, _ = merge_retries(after_server, retries)
+    events = [*originals.values(), *(e for h in server.values() for e in h), *(e for h in retries.values() for e in h)]
+    feedback_dir = RUNS / f"{name}__pdx_feedback"
+    feedback = read_feedback(feedback_dir)[1] if (feedback_dir / "feedback_events.jsonl").exists() else {}
+    events += list(feedback.values())
+    prompt_tokens = sum(_tokens(e)[0] for e in events)
+    completion_tokens = sum(_tokens(e)[1] for e in events)
+    state = json.loads((run_dir / STATE_FILE).read_text(encoding="utf-8")) if (run_dir / STATE_FILE).exists() else {}
+    row.update(
+        originals=len(attempts),
+        answered=sum(o.get("result") is not None for o in merged.values()),
+        failed=sum(o.get("result") is None for o in merged.values()),
+        interrupted=len(attempts) - len(originals),
+        cut_off_now=sum(is_cut_off(o) for o in merged.values()),
+        cut_off_retries=sum(len(h) for h in retries.values()),
+        server_retries=sum(len(h) for h in server.values()),
+        principal_retries=len(feedback),
+        coins=(prompt_tokens * price[0] + completion_tokens * price[1]) / 1_000_000,
+        state="done" if state.get("done") else ("in progress" if attempts else "not started"),
+    )
+    return row
+
+
+def render(person: str, rows: list[dict], status: str, limit: int, estimates: list[float]) -> str:
+    headers = ("Run", "State", "Originals", "Answered", "Failed", "Interrupted", "Cut off", "Cut-off retries",
+               "5xx retries", "Principal retries", "Coins", "Est. left")
+    table = [headers]
+    for row, estimate in zip(rows, estimates):
+        left = 0.0 if row["state"] == "done" else max(0.0, (limit - row["originals"]) * estimate)
+        table.append((
+            row["run"], row["state"], f'{row["originals"]}/{limit}', str(row["answered"]), str(row["failed"]),
+            str(row["interrupted"]), str(row["cut_off_now"]), str(row["cut_off_retries"]),
+            str(row["server_retries"]), str(row["principal_retries"]), f'{row["coins"]:.2f}', f"{left:.2f}",
+        ))
+    widths = [max(len(line[i]) for line in table) for i in range(len(headers))]
+    lines = [f"Final runs for {person}  ({time.strftime('%H:%M:%S')})", ""]
+    for index, line in enumerate(table):
+        lines.append("  ".join(cell.ljust(width) for cell, width in zip(line, widths)))
+        if index == 0:
+            lines.append("  ".join("-" * width for width in widths))
+    total = sum(row["coins"] for row in rows)
+    lines += ["", f"Coins spent on these runs so far: {total:.2f}", "", status]
+    return "\n".join(lines)
+
+
+def redraw(text: str) -> None:
+    sys.stdout.write("\x1b[2J\x1b[H" + text + "\n")
+    sys.stdout.flush()
+
+
+def last_line(log: Path) -> str:
+    lines = [line for line in log.read_text(encoding="utf-8", errors="replace").splitlines()
+             if line.startswith(("Run ", "Preflight", "Spent")) or "Traceback" in line]
+    return lines[-1] if lines else "(no message; see the log)"
+
+
+def run_step(command: list[str], log: Path, draw) -> int:
+    """Run one child process, logging its output, and redraw the table while it works."""
+    with log.open("a", encoding="utf-8") as handle:
+        handle.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} {' '.join(command[1:3])}\n")
+        handle.flush()
+        process = subprocess.Popen(command, cwd=REPO_ROOT, stdout=handle, stderr=subprocess.STDOUT)
+        while process.poll() is None:
+            draw()
+            time.sleep(REDRAW_SECONDS)
+    return process.returncode
+
+
+def pipeline_command(plan: dict, key: str, condition: str) -> list[str]:
+    """The run_pipeline.py arguments for one assigned run (shared by running and verifying)."""
+    model = plan["models"][key]
+    return ["--model", model["model"], "--prompt", condition, "--limit", str(plan["limit"]), *model["flags"],
+            "--timeout", str(plan["timeout_seconds"]), "--run-name", run_name(key, condition, plan["limit"])]
+
+
+def differences(expected: dict, actual: dict, prefix: str = "") -> list[str]:
+    """Differing values as dotted paths: every expected key, plus unexpected keys at any level."""
+    found = []
+    for key, value in expected.items():
+        if isinstance(value, dict) and isinstance(actual.get(key), dict):
+            found += differences(value, actual[key], f"{prefix}{key}.")
+        elif actual.get(key) != value:
+            found.append(f"{prefix}{key}: expected {value!r}, found {actual.get(key)!r}")
+    found += [f"{prefix}{key}: not in the plan" for key in actual if key not in expected]
+    return found
+
+
+def expected_manifests(plan: dict, key: str, condition: str, samples: list[dict]) -> dict[str, dict]:
+    """What run_pipeline.py pins for this run, built through its own argument parsing."""
+    import run_pipeline
+
+    args = run_pipeline.parse_args(pipeline_command(plan, key, condition))
+    settings = args.inference_settings
+    retry_cap = args.retry_max_tokens or args.max_tokens
+    manifests = {
+        "manifest.json": {
+            "model": args.model, "condition": condition, "request_budget": args.limit,
+            "prompt_sha256": sha256_text(PROMPTS[condition]),
+            "samples_sha256": sha256_text(json.dumps(samples, sort_keys=True, ensure_ascii=False)),
+            "settings": {**settings, "max_tokens": args.max_tokens},
+        },
+        "retry_manifest.json": {"trigger": "finish_reason == length", "max_attempts": args.max_attempts,
+                                **retry_settings(settings, retry_cap)},
+    }
+    if args.server_error_retries:
+        manifests["server_retry_manifest.json"] = {
+            "trigger": SERVER_RETRY_TRIGGER, "max_server_retries": args.server_error_retries,
+            **settings, "max_tokens": args.max_tokens,
+        }
+    return manifests
+
+
+def verify_run(plan: dict, key: str, condition: str, samples: list[dict], validator: CodeValidator) -> dict:
+    """Postflight for one run: its pinned settings match the plan, and nothing the retry rules allow is owed."""
+    name = run_name(key, condition, plan["limit"])
+    run_dir = RUNS / name
+    report = {"run": name, "mismatches": [], "incomplete": [], "notes": []}
+    if not (run_dir / "manifest.json").exists():
+        report["incomplete"].append("not started here (or the folder has not been received)")
+        return report
+    for file, expected in expected_manifests(plan, key, condition, samples).items():
+        path = run_dir / file
+        if not path.exists():
+            report["incomplete"].append(f"{file} missing")
+            continue
+        actual = json.loads(path.read_text(encoding="utf-8"))
+        if file == "manifest.json":  # it also records fixed fields (comparison text, retry flag) not set by the plan
+            actual = {k: actual.get(k) for k in expected}
+        report["mismatches"] += [f"{file}: {d}" for d in differences(expected, actual)]
+    for extra in ("feedback_manifest.json", "rerun_manifest.json"):
+        if (run_dir / extra).exists():
+            report["mismatches"].append(f"{extra} present: this run used an option the plan does not")
+    if report["mismatches"]:
+        return report
+
+    attempts, originals = read_events(run_dir, plan["limit"])
+    if len(attempts) < plan["limit"]:
+        report["incomplete"].append(f"{len(attempts)}/{plan['limit']} originals attempted")
+    server_path = run_dir / "server_retry_manifest.json"
+    server_max = json.loads(server_path.read_text(encoding="utf-8"))["max_server_retries"] if server_path.exists() else 0
+    if server_max and pending_server_retries(samples, originals, run_dir, server_max):
+        report["incomplete"].append("server-error retries still owed")
+    _, server = read_server_retries(run_dir)
+    after_server, _ = merge_server_retries(originals, server)
+    max_attempts = json.loads((run_dir / "retry_manifest.json").read_text(encoding="utf-8"))["max_attempts"]
+    if pending_retries(samples, after_server, run_dir, max_attempts):
+        report["incomplete"].append("cut-off retries still owed")
+    _, retries = read_retries(run_dir)
+    scored, _ = merge_retries(after_server, retries)
+    invalid = {s for s, o in scored.items() if has_invalid_principal(o, validator)}
+    feedback_dir = RUNS / f"{name}__pdx_feedback"
+    if invalid:
+        if not (feedback_dir / "feedback_manifest.json").exists():
+            report["incomplete"].append(f"principal retry not run ({len(invalid)} invalid principals)")
+        else:
+            pinned = json.loads((feedback_dir / "feedback_manifest.json").read_text(encoding="utf-8"))
+            if pinned.get("source_run") != name or pinned.get("template_sha256") != template_sha256():
+                report["mismatches"].append("principal retry manifest does not match this run or the current template")
+            owed = invalid - read_feedback(feedback_dir)[0]
+            if owed:
+                report["incomplete"].append(f"principal retry owed for {len(owed)} admissions")
+    interrupted = len(attempts) - len(originals)
+    failed = sum(o.get("result") is None for o in scored.values())
+    if interrupted or failed:
+        report["notes"].append(f"{failed} failed and {interrupted} interrupted requests (kept as failures by the rules)")
+    reports = [name] + ([f"{name}__pdx_feedback"] if invalid else [])
+    for folder in reports:
+        if not (REPO_ROOT / "results" / "pipeline" / folder / "summary.json").exists():
+            report["notes"].append(f"no aggregate report in results/pipeline/{folder} (rebuild with --group-only)")
+    return report
+
+
+def verify(plan: dict) -> int:
+    """Check every planned run on this machine. Exit 0: all complete and matching; 1: a mismatch;
+    3: no mismatch, but some run is not started, not received or unfinished."""
+    validator = CodeValidator(load_order_file(REPO_ROOT / "reference" / "icd10cm_order_2026.txt"), {})
+    samples = load_samples(DERIVED_ROOT / "llm_eval" / "llm_inputs.jsonl",
+                           DERIVED_ROOT / "llm_eval" / "llm_references.jsonl", plan["limit"])
+    worst = "OK"
+    rank = {"OK": 0, "INCOMPLETE": 1, "MISMATCH": 2}
+    for person, runs in plan["people"].items():
+        for key, condition in runs:
+            report = verify_run(plan, key, condition, samples, validator)
+            state = "MISMATCH" if report["mismatches"] else "INCOMPLETE" if report["incomplete"] else "OK"
+            worst = max(worst, state, key=rank.get)
+            print(f"{state:10} {report['run']}  ({person})")
+            for line in report["mismatches"] + report["incomplete"] + report["notes"]:
+                print(f"           - {line}")
+    print()
+    print({"OK": "All planned runs are complete and match the plan.",
+           "INCOMPLETE": "No mismatches; some runs are unfinished or not received yet.",
+           "MISMATCH": "MISMATCH: a run's settings differ from the plan. Do not analyze it until resolved."}[worst])
+    return {"OK": 0, "INCOMPLETE": 3, "MISMATCH": 1}[worst]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("person", help="Your name as listed in configs/final_runs.json.")
+    parser.add_argument("--balance", type=float, help="Coins you can spend now (at most your Lumen balance).")
+    parser.add_argument("--status", action="store_true", help="Show progress only; make no requests.")
+    parser.add_argument("--verify", action="store_true",
+                        help="Postflight of every planned run on this machine, received folders included: settings "
+                             "match the plan and nothing is still owed. Use 'all' as the person. No requests.")
+    args = parser.parse_args()
+    if os.name == "nt":
+        os.system("")  # enables ANSI redraws in Windows terminals
+
+    plan = json.loads(PLAN.read_text(encoding="utf-8"))
+    if args.verify:
+        sys.exit(verify(plan))
+    prices = json.loads(PRICES.read_text(encoding="utf-8"))["models"]
+    if args.person not in plan["people"]:
+        parser.error(f"unknown person; choose from {', '.join(plan['people'])}")
+    limit = plan["limit"]
+    assigned = [(key, condition, run_name(key, condition, limit)) for key, condition in plan["people"][args.person]]
+    price = {key: tuple(prices[plan["models"][key]["model"]]) for key, _, _ in assigned}
+    estimates = [plan["models"][key]["coins_per_admission"] for key, _, _ in assigned]
+
+    def rows() -> list[dict]:
+        return [progress(name, limit, price[key]) for key, _, name in assigned]
+
+    if args.status:
+        print(render(args.person, rows(), plan["status"], limit, estimates))
+        return
+    if args.balance is None or args.balance <= 0:
+        parser.error("--balance is required: the coins you can spend now, at most your Lumen balance")
+
+    spent_before = sum(row["coins"] for row in rows())
+    message = "Starting."
+
+    def remaining() -> float:
+        return args.balance - (sum(row["coins"] for row in rows()) - spent_before)
+
+    for key, condition, name in assigned:
+        if progress(name, limit, price[key])["state"] == "done":
+            continue
+        model = plan["models"][key]
+        (RUNS / name).mkdir(parents=True, exist_ok=True)
+        log = RUNS / name / "final_runs.log"
+        steps = (
+            ("coding", [sys.executable, "scripts/run_pipeline.py", *pipeline_command(plan, key, condition)]),
+            ("principal retry", [sys.executable, "scripts/rerun_invalid_principals.py",
+                                 "--run-template", run_name(key, "{condition}", limit), "--conditions", condition,
+                                 "--limit", str(limit), "--timeout", str(plan["timeout_seconds"])]),
+        )
+        for label, command in steps:
+            budget = remaining()
+            if budget <= 0.05:
+                redraw(render(args.person, rows(), "Balance used up. Rerun later with your new balance.", limit, estimates))
+                sys.exit(3)
+            message = f"{name}: {label} (up to {budget:.2f} coins left this session). Log: {log}"
+            code = run_step([*command, "--max-coins", f"{budget:.2f}"], log,
+                            lambda: redraw(render(args.person, rows(), message, limit, estimates)))
+            if code == 3:
+                redraw(render(args.person, rows(), f"Paused: {last_line(log)}\nRerun the same command later.", limit, estimates))
+                sys.exit(3)
+            if code != 0:
+                redraw(render(args.person, rows(), f"Stopped ({label}, exit {code}): {last_line(log)}\n"
+                              f"Nothing is lost. Check the log, fix the cause, then rerun.", limit, estimates))
+                sys.exit(code)
+        (RUNS / name / STATE_FILE).write_text(json.dumps({"done": True, "finished": time.strftime("%Y-%m-%d %H:%M")}) + "\n",
+                                              encoding="utf-8")
+    redraw(render(args.person, rows(), "All assigned runs are done. Share the run folders as AGENTS.md describes.", limit, estimates))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nStopped. Everything finished is saved; rerun the same command to continue.")
+        sys.exit(130)

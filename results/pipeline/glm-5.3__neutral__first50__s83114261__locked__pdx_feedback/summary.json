@@ -62,6 +62,19 @@
     "completion_tokens": 198977,
     "total_tokens": 444989
   },
+  "evidence_quote_audit": {
+    "responses_audited": 48,
+    "responses_unavailable": 2,
+    "diagnoses_audited": 549,
+    "diagnoses_missing_evidence": 0,
+    "quotes_checked": 1073,
+    "quotes_matched": 932,
+    "quotes_unmatched": 141
+  },
+  "response_parsing": {
+    "parser": "strict_then_single_object_v2",
+    "recovered_by_tolerant_parser": 0
+  },
   "request_attempts": 50,
   "run_name": "glm-5.3__neutral__first50__s83114261__locked__pdx_feedback",
   "source_run": "glm-5.3__neutral__first50__s83114261__locked",

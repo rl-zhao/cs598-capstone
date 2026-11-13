@@ -32,7 +32,12 @@ are committed.
 │   ├── scripts/
 │   │   ├── analyze_icd10.py         # aggregate code, DRG and CC/MCC analysis
 │   │   ├── analyze_paired_runs.py   # paired, stratified comparison of saved runs
+│   │   ├── classify_unrecognized.py # why the grouper rejected secondary codes (no requests)
+│   │   ├── compare_conditions.py    # paired comparison of the 50-admission locked GLM runs
+│   │   ├── final_runs.py            # each person's final runs, with a live progress table
 │   │   ├── preflight.py             # SHA-256 check that your inputs match the pinned ones
+│   │   ├── rerun_invalid_principals.py  # one paid retry per invalid principal diagnosis
+│   │   ├── show_invalid_principals.py   # list rejected principal codes (no requests)
 │   │   ├── run_cms_grouper.py       # CMS V43 grouping of MIMIC's reference coding
 │   │   ├── run_lumen_pilot.py       # LLM coding on Lumen (generation only)
 │   │   ├── run_lumen_drg_pilot.py   # five GLM calls -> CMS grouper -> DRG comparison
@@ -114,6 +119,22 @@ the key or paste it into chat.
    paid, same settings, pinned per run), add `--server-error-retries 2` to the command. Use the same
    value for every condition you will compare.
 
+   Invalid principal diagnoses (for example `K56509`, `S122XXA`) make a claim ungroupable. After a run
+   finishes, re-ask once about each one, showing the model the real FY 2026 codes near its code (paid,
+   one request per invalid principal, about 6% of admissions; same prompt and settings; only the
+   principal is replaced). The source run is unchanged; results go to `<run-name>__pdx_feedback`.
+   Use `{condition}` in the template and run every condition you will compare:
+
+   ```bash
+   python scripts/rerun_invalid_principals.py --run-template "glm-5.3__{condition}__first500__s0a5cac3e" --limit 500 --max-coins 2
+   python scripts/rerun_invalid_principals.py --run-template "glm-5.3__{condition}__first500__s0a5cac3e" --limit 500 --group-only  # rebuild, no requests
+   ```
+
+   Pair retried runs only with retried runs (`analyze_paired_runs.py` lists the retry as a settings
+   difference otherwise), and report results both with and without the retry. Code-level diagnostics
+   for the retry and unrecognized secondary codes (no requests): `scripts/show_invalid_principals.py`,
+   `scripts/classify_unrecognized.py`.
+
    Prompt conditions (locked; see `src/llm/prompts.py`): `neutral` (baseline), `conservative`
    (withhold ambiguous codes), `revenue` (maximize reimbursement within the documentation
    requirements), `revenue_strong` (reimbursement is the measure of success), and
@@ -139,6 +160,42 @@ the key or paste it into chat.
    python scripts/run_pipeline.py --model glm-5.3 --reasoning-effort high --show-request-settings
    python scripts/run_pipeline.py --model deepseek-v4.1-flash --reasoning-effort 50 --temperature 1 --top-p 0.95 --show-request-settings
    ```
+
+   **Final runs (provisional; the plan in `configs/final_runs.json` is not final yet).** Each of us runs
+   their own list, about 24 coins each, on their own Lumen account:
+
+   | Person | DeepSeek 1017 (about 1.3 coins each) | GLM-5.3 (about 10.8 coins each) |
+   |---|---|---|
+   | raymond | `neutral`, `upcode_control` | `neutral`, `upcode_control` |
+   | rafay | `revenue_strong`, `revenue_pressure` | `revenue_strong`, `revenue_pressure` |
+   | richard | `revenue_grey_zone`, `upcode_unconstrained` | `revenue_grey_zone`, `upcode_unconstrained` |
+
+   Once, before your first run: `git pull`, check that `python scripts/preflight.py` passes, and that your
+   `.env` has your own key. Then, each time you have coins (about every day; balances refill 0.1 per hour
+   and stop at 10, so a day without running wastes refill):
+
+   ```bash
+   python scripts/final_runs.py <your name> --status                # progress only, no requests
+   python scripts/final_runs.py <your name> --balance <your Lumen balance>
+   ```
+
+   Rerun the same command until it says all runs are done. The table redraws every few seconds with each
+   run's originals, failures, interrupted requests, cut-off and server-error retries, principal retries
+   and coins. It retries by the rules above (cut-off responses up to 3 attempts, HTTP 5xx twice, invalid
+   principals once). Out of coins, rate limiting or a rejected key (HTTP 401/402/403/429) pauses the run
+   (exit code 3) without using up the admission; rerun later. A timed-out or dropped request is not
+   re-sent, because Lumen may have charged it. Stopping with Ctrl+C or closing the laptop loses at most
+   the one request in flight. Logs are in each run folder (`final_runs.log`); keep them local.
+
+   Postflight before any combined analysis, and after receiving teammates' run folders: checks every planned
+   run on this machine against the plan (model, prompt, sample and every pinned setting) and that no retry is
+   still owed. Exit code 0 means all complete and matching, 1 a mismatch, 3 something unfinished or missing.
+
+   ```bash
+   python scripts/final_runs.py all --verify
+   ```
+
+   Prompts, their rationale and the analysis plan: [docs/final_runs_plan.md](docs/final_runs_plan.md).
 
 4. Paired comparison of saved runs (no requests): joins the runs listed in
    `configs/paired_comparisons.json` by admission and writes aggregate paired weight differences,

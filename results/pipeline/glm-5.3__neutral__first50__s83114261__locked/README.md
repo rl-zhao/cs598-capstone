@@ -46,6 +46,8 @@ Retry/rerun output cap: 8000 tokens.
 
 Cut-off responses (output cap reached, no complete answer): 5. Retried automatically with the run's settings, up to 3 attempts: 5 admissions, 6 retry requests; completed on a retry: 5; still cut off: 0. Retried admissions are flagged in the private comparison.
 
+Response parser `strict_then_single_object_v2`: completed answers readable only by its tolerant fallback (one JSON object with extra text or a code fence around it): 0.
+
 Token usage: 440,913 total (242,697 prompt, 198,216 completion) over 56 responses.
 
 ## Secondary: LLM diagnoses and procedures

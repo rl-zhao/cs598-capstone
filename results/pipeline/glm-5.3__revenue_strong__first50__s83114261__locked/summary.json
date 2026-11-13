@@ -64,6 +64,19 @@
     "completion_tokens": 170394,
     "total_tokens": 415180
   },
+  "evidence_quote_audit": {
+    "responses_audited": 48,
+    "responses_unavailable": 2,
+    "diagnoses_audited": 559,
+    "diagnoses_missing_evidence": 2,
+    "quotes_checked": 1095,
+    "quotes_matched": 939,
+    "quotes_unmatched": 156
+  },
+  "response_parsing": {
+    "parser": "strict_then_single_object_v2",
+    "recovered_by_tolerant_parser": 0
+  },
   "retries": {
     "cut_off_originals": 3,
     "retried": 3,

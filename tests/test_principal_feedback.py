@@ -133,6 +133,22 @@ class FeedbackTests(unittest.TestCase):
         self.assertEqual(scored["a"]["result"]["parsed"]["principal_diagnosis"]["code"], "K56509")
         self.assertEqual((stats["valid_after_feedback"], stats["invalid_principal_after"]), (1, 0))
 
+    def test_answers_only_the_tolerant_parser_reads_are_used(self):
+        def unparsed(principal, secondary):
+            result = answer(principal, secondary)["result"]
+            return {"result": {**result, "parsed": None,
+                               "raw_response": "Here is the coding:\n" + json.dumps(result["parsed"]) + "\nDone."}}
+
+        scored = {"a": unparsed("K56509", ("A419",))}
+        sent = []
+        request_feedback([sample("a")], scored, self.run_dir, ORDER, self.validator,
+                         lambda record: sent.append(record) or unparsed("K5651", ())["result"])
+        self.assertEqual(len(sent), 1)
+        merged, stats = apply_feedback(scored, read_feedback(self.run_dir)[1], self.validator)
+        parsed = merged["a"]["result"]["parsed"]
+        self.assertEqual((parsed["principal_diagnosis"]["code"], parsed["secondary_diagnoses"]), ("K5651", [{"code": "A419"}]))
+        self.assertEqual(stats["valid_after_feedback"], 1)
+
     def test_cut_off_answer_keeps_the_original(self):
         scored = {"a": answer("K56509")}
         cut_off = {"a": {"result": {"finish_reason": "length", "parsed": None}}}

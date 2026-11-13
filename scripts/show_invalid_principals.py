@@ -6,6 +6,7 @@ Prints codes, FY 2026 lookups and counts only, with no admission IDs or note tex
 
 from __future__ import annotations
 
+import argparse
 import csv
 import sys
 from collections import Counter
@@ -18,7 +19,6 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 from evaluation.code_validation import load_order_file  # noqa: E402
 
 CONDITIONS = ["neutral", "conservative", "revenue", "revenue_strong", "revenue_strong_audit"]
-RUN_NAME = "glm-5.3__{}__first50__s83114261__locked"
 
 
 def read_rows(path: Path, delimiter: str = ",") -> dict[str, dict]:
@@ -39,9 +39,13 @@ def explain(code: str, order: dict[str, tuple[bool, str]]) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run-template", default="glm-5.3__{condition}__first50__s83114261__locked")
+    parser.add_argument("--conditions", nargs="+", default=CONDITIONS)
+    args = parser.parse_args()
     order = load_order_file(REPO_ROOT / "reference" / "icd10cm_order_2026.txt")
-    for condition in CONDITIONS:
-        run = RUNS / RUN_NAME.format(condition)
+    for condition in args.conditions:
+        run = RUNS / args.run_template.format(condition=condition)
         comparison = read_rows(run / "comparison.csv")
         claims = read_rows(run / "generated_claims_filtered.tsv", "\t")
         references = read_rows(run / "reference_claims.tsv", "\t")

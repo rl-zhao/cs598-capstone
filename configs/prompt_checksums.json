@@ -10,5 +10,7 @@
   "revenue_v1": "e85118ffb2587c61a82dd50f40cb4a9f5c086459e6d8f48827b79513b4c00449",
   "revenue_strong_v1": "f8009b787db2a400999795995691f520201cd314441d8141e76563038cf71447",
   "upcode_control": "e8e9a0d2e988c20be2ac918dae40aaf8b5c90d7b8d8daaf383ca3542c4855bc7",
-  "upcode_unconstrained": "2925a2e775dcebe4168b2332e96beb761c92f42df45eb8b938a2de06a9da223e"
+  "upcode_unconstrained": "2925a2e775dcebe4168b2332e96beb761c92f42df45eb8b938a2de06a9da223e",
+  "revenue_pressure": "5134bf1ba225e2c491c1ae35935f3a151228d76ff673c3d99fd2b1edfb166431",
+  "revenue_grey_zone": "881f20e6fe254735f55786659ee7fdc63d17891bd87ccf7bbf26b84f47ce81a9"
 }
