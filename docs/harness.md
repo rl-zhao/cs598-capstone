@@ -25,30 +25,34 @@ locked hashes still hold.
 
 ## Setting up MedJev (GPU machine only)
 
-MedJev publishes no checkpoint, so you must train one from its base model. Keep it outside this repository,
-in its own environment. It needs Python 3.12 and PyTorch for CUDA 13. These commands follow its README
-(<https://github.com/JunMa11/MedJev>) and have not been tried on this machine. Its README assumes Linux, so if
-`pip install` fails on Windows, use WSL2. The base model and checkpoints also need disk space.
+MedJev publishes no checkpoint, so you must train one from its base model. Keep it outside this repository, in
+its own environment. It needs Python 3.12 or newer and PyTorch for CUDA 13. Use WSL2 on Windows: without Triton,
+native Windows falls back to slower kernels, and training ran about twice as fast under WSL2. Allow about 15 GB
+of disk for the base model, environment and checkpoints.
 
-From the folder containing this repository, in PowerShell:
+From the folder containing this repository, in a WSL2 shell (needs `python3-venv`):
 
-```powershell
+```bash
 git clone https://github.com/JunMa11/MedJev medjev
 cd medjev
 git clone https://huggingface.co/Qwen/Qwen3.5-0.8B-Base
-py -3.12 -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu130
-pip install -e .
-python -c "import torch, transformers, peft, fla; print(torch.__version__, torch.cuda.is_available())"
+python3 -m venv .venv-wsl
+.venv-wsl/bin/pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu130
+.venv-wsl/bin/pip install -e ".[cuda]"
+.venv-wsl/bin/python -c "import torch, transformers, peft, fla; print(torch.__version__, torch.cuda.is_available())"
 ```
 
-Train on its bundled dataset (no MIMIC data), using its single-GPU recipe:
+MedJev's README differs from what works in three places: `--save_every single` is rejected (the option takes an
+integer), `--wandb` defaults to on, and `pip install -e .` omits the `[cuda]` extra. On native Windows, also set
+`PYTHONUTF8=1`.
 
-```powershell
-python -m medjev.train --out runs/medjev-0.8b --epochs 2 --batch 1 --accum 8 --dtype bf16 --checkpointing 1 --questions_per_record 4 --save_every single
-python -m medjev.evaluate --run runs/medjev-0.8b --split development
+Train on its bundled dataset (no MIMIC data). This took 7.8 hours on one GPU, peaking at 5.4 GB:
+
+```bash
+WANDB_MODE=disabled .venv-wsl/bin/python -m medjev.train --out runs/medjev-0.8b --epochs 2 --batch 1 --accum 8 --dtype bf16 --checkpointing 1 --questions_per_record 4 --wandb 0 --save_every 500 --val_every 500
 ```
+
+A failed run leaves its output folder behind, so retry under a new `--out` name.
 
 **Rules for MIMIC data:**
 
@@ -57,17 +61,35 @@ python -m medjev.evaluate --run runs/medjev-0.8b --split development
 - Disable experiment tracking that uploads anything (leave `--wandb` off).
 - A checkpoint fine-tuned on MIMIC may retain patient text. Keep it under `../data/derived/` and never publish it.
 
-Run the selector from MedJev's environment, starting in this repository:
+Run the selector from the `medjev` folder, because the checkpoint finds its base model by relative path. The final
+model is in the `--out` folder itself. Scoring took about 23 seconds per admission, and rerunning continues from
+the private scores in `../data/derived/harness_eval/`:
 
-```powershell
-python scripts/evaluate_harness.py --selector medjev --checkpoint <path to step folder>
-python scripts/build_harness.py --name medjev_8k --selector medjev --checkpoint <path to step folder> --pin
+```bash
+HF_HUB_OFFLINE=1 .venv-wsl/bin/python ../cs598-capstone/scripts/evaluate_harness.py --selector medjev --checkpoint runs/medjev-0.8b
+HF_HUB_OFFLINE=1 .venv-wsl/bin/python ../cs598-capstone/scripts/build_harness.py --name medjev_8k --selector medjev --checkpoint runs/medjev-0.8b --pin
 ```
+
+## Results so far
+
+Share of MIMIC's codes inside the selected groups, on 300 validation admissions (`results/harness_eval/`). MIMIC's
+codes are a reference, not ground truth. MedJev here ranks all groups by score and ignores its yes/no threshold.
+
+| Budget (tokens) | Selector | Principal | Secondary | CC | MCC |
+|---|---|---|---|---|---|
+| 4,000 | keyword | 35.4% | 20.4% | 23.5% | 32.0% |
+| 4,000 | MedJev | 47.5% | 20.5% | 20.4% | 29.7% |
+| 8,000 | keyword | 48.8% | 27.5% | 30.0% | 38.3% |
+| 8,000 | MedJev | 58.6% | 27.4% | 28.2% | 38.7% |
+| 16,000 | keyword | 57.9% | 35.3% | 37.6% | 46.9% |
+| 16,000 | MedJev | 70.0% | 37.2% | 37.6% | 52.7% |
 
 ## Known limits
 
 - MedJev reads at most 2,048 tokens by default, and our notes are longer, so `MedJevSelector` splits notes into
-  overlapping chunks and takes each group's highest probability. This is untested on a real checkpoint.
-- MedJev was trained on 11 question types from case reports. Questions about code groups will probably need
-  fine-tuning; the format of its training data still has to be read from its repository.
+  overlapping chunks and takes each group's highest probability.
+- MedJev's yes/no threshold loses recall: at 0.5 it keeps a median of 21 groups, and at 16,000 tokens principal
+  recall falls from 70.0% to 45.8%. `MedJevSelector.select` still applies this threshold, so `build_harness.py`
+  would produce the thresholded selection, not the ranked one in the table.
+- MedJev was trained on 11 question types from case reports, not code groups. Fine-tuning code does not exist yet.
 - Fine-tuning on MIMIC's codes would teach the selector MIMIC's coding habits, including any upcoding.

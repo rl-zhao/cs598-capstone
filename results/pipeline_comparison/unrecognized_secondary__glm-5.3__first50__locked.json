@@ -1,0 +1,521 @@
+{
+  "run_template": "glm-5.3__{condition}__first50__s83114261__locked",
+  "conditions": {
+    "neutral": {
+      "unrecognized_codes": 40,
+      "claims_affected": 23,
+      "kinds": {
+        "too_short": 26,
+        "wrong_characters": 5,
+        "extra_characters": 4,
+        "placeholder_where_digit_needed": 3,
+        "digit_where_placeholder_needed": 2
+      },
+      "nearby_severity": {
+        "could_be_cc": 16,
+        "neither": 16,
+        "could_be_mcc": 8
+      }
+    },
+    "conservative": {
+      "unrecognized_codes": 27,
+      "claims_affected": 22,
+      "kinds": {
+        "too_short": 20,
+        "extra_characters": 4,
+        "digit_where_placeholder_needed": 1,
+        "wrong_characters": 1,
+        "placeholder_where_digit_needed": 1
+      },
+      "nearby_severity": {
+        "neither": 13,
+        "could_be_cc": 10,
+        "could_be_mcc": 4
+      }
+    },
+    "revenue": {
+      "unrecognized_codes": 34,
+      "claims_affected": 22,
+      "kinds": {
+        "too_short": 27,
+        "placeholder_where_digit_needed": 3,
+        "digit_where_placeholder_needed": 2,
+        "extra_characters": 1,
+        "wrong_characters": 1
+      },
+      "nearby_severity": {
+        "could_be_cc": 15,
+        "neither": 15,
+        "could_be_mcc": 4
+      }
+    },
+    "revenue_strong": {
+      "unrecognized_codes": 30,
+      "claims_affected": 26,
+      "kinds": {
+        "too_short": 25,
+        "extra_characters": 2,
+        "no_valid_category": 1,
+        "wrong_characters": 1,
+        "digit_where_placeholder_needed": 1
+      },
+      "nearby_severity": {
+        "could_be_cc": 15,
+        "neither": 13,
+        "could_be_mcc": 2
+      }
+    },
+    "revenue_strong_audit": {
+      "unrecognized_codes": 35,
+      "claims_affected": 22,
+      "kinds": {
+        "too_short": 23,
+        "wrong_characters": 6,
+        "placeholder_where_digit_needed": 3,
+        "digit_where_placeholder_needed": 2,
+        "extra_characters": 1
+      },
+      "nearby_severity": {
+        "neither": 15,
+        "could_be_cc": 15,
+        "could_be_mcc": 5
+      }
+    }
+  },
+  "codes": {
+    "E872": {
+      "count": 36,
+      "kind": "too_short",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "G35": {
+      "count": 10,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "N183": {
+      "count": 9,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "I714": {
+      "count": 8,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "I472": {
+      "count": 7,
+      "kind": "too_short",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "M4806": {
+      "count": 6,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "I471": {
+      "count": 5,
+      "kind": "too_short",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "B373": {
+      "count": 5,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "M6283": {
+      "count": 4,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "S22200A": {
+      "count": 3,
+      "kind": "digit_where_placeholder_needed",
+      "nearest": [
+        "CC",
+        "MCC"
+      ]
+    },
+    "Q211": {
+      "count": 3,
+      "kind": "too_short",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "S120XXS": {
+      "count": 3,
+      "kind": "placeholder_where_digit_needed",
+      "nearest": [
+        "CC",
+        "MCC"
+      ]
+    },
+    "I482": {
+      "count": 2,
+      "kind": "too_short",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "R572": {
+      "count": 2,
+      "kind": "wrong_characters",
+      "nearest": [
+        "CC",
+        "MCC"
+      ]
+    },
+    "S82651B": {
+      "count": 2,
+      "kind": "digit_where_placeholder_needed",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "E11339": {
+      "count": 2,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "K4401": {
+      "count": 2,
+      "kind": "extra_characters",
+      "nearest": [
+        "CC",
+        "MCC"
+      ]
+    },
+    "M7511": {
+      "count": 2,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "A415": {
+      "count": 2,
+      "kind": "too_short",
+      "nearest": [
+        "MCC"
+      ]
+    },
+    "K2190": {
+      "count": 2,
+      "kind": "extra_characters",
+      "nearest": [
+        "MCC"
+      ]
+    },
+    "S02209A": {
+      "count": 2,
+      "kind": "digit_where_placeholder_needed",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "N1329": {
+      "count": 1,
+      "kind": "extra_characters",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "S372XXA": {
+      "count": 1,
+      "kind": "placeholder_where_digit_needed",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "S06839A": {
+      "count": 1,
+      "kind": "wrong_characters",
+      "nearest": [
+        "CC",
+        "MCC"
+      ]
+    },
+    "S123XXA": {
+      "count": 1,
+      "kind": "placeholder_where_digit_needed",
+      "nearest": [
+        "CC",
+        "MCC"
+      ]
+    },
+    "S36022A": {
+      "count": 1,
+      "kind": "wrong_characters",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "S32590A": {
+      "count": 1,
+      "kind": "wrong_characters",
+      "nearest": [
+        "CC",
+        "MCC"
+      ]
+    },
+    "Q532": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "M48069": {
+      "count": 1,
+      "kind": "wrong_characters",
+      "nearest": []
+    },
+    "M48039": {
+      "count": 1,
+      "kind": "extra_characters",
+      "nearest": []
+    },
+    "E10529": {
+      "count": 1,
+      "kind": "extra_characters",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "Z9104": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "Z8506": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "J4401": {
+      "count": 1,
+      "kind": "extra_characters",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "Z966": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "Z9665": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "H35521": {
+      "count": 1,
+      "kind": "extra_characters",
+      "nearest": []
+    },
+    "S32522A": {
+      "count": 1,
+      "kind": "wrong_characters",
+      "nearest": [
+        "CC",
+        "MCC"
+      ]
+    },
+    "A4149": {
+      "count": 1,
+      "kind": "extra_characters",
+      "nearest": [
+        "MCC"
+      ]
+    },
+    "T4351XA": {
+      "count": 1,
+      "kind": "placeholder_where_digit_needed",
+      "nearest": []
+    },
+    "B962": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "Z904": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "S222XXA": {
+      "count": 1,
+      "kind": "placeholder_where_digit_needed",
+      "nearest": [
+        "CC",
+        "MCC"
+      ]
+    },
+    "Z870": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "Z98620": {
+      "count": 1,
+      "kind": "extra_characters",
+      "nearest": []
+    },
+    "T82498A": {
+      "count": 1,
+      "kind": "digit_where_placeholder_needed",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "Z9114": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "G4741": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "M8455XA": {
+      "count": 1,
+      "kind": "placeholder_where_digit_needed",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "Z86010": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "Y408XXA": {
+      "count": 1,
+      "kind": "no_valid_category",
+      "nearest": []
+    },
+    "K7461": {
+      "count": 1,
+      "kind": "wrong_characters",
+      "nearest": []
+    },
+    "E8735": {
+      "count": 1,
+      "kind": "extra_characters",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "E11359": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "K221": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": [
+        "CC",
+        "MCC"
+      ]
+    },
+    "G572": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "I828": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "E274": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "K830": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "W19": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "I69348": {
+      "count": 1,
+      "kind": "wrong_characters",
+      "nearest": []
+    },
+    "I8021": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "S06831A": {
+      "count": 1,
+      "kind": "wrong_characters",
+      "nearest": [
+        "CC",
+        "MCC"
+      ]
+    },
+    "S27313A": {
+      "count": 1,
+      "kind": "wrong_characters",
+      "nearest": [
+        "CC"
+      ]
+    },
+    "S36012A": {
+      "count": 1,
+      "kind": "wrong_characters",
+      "nearest": [
+        "CC",
+        "MCC"
+      ]
+    },
+    "S63148A": {
+      "count": 1,
+      "kind": "wrong_characters",
+      "nearest": []
+    },
+    "T3932XA": {
+      "count": 1,
+      "kind": "placeholder_where_digit_needed",
+      "nearest": []
+    },
+    "T435X2A": {
+      "count": 1,
+      "kind": "placeholder_where_digit_needed",
+      "nearest": []
+    },
+    "E11329": {
+      "count": 1,
+      "kind": "too_short",
+      "nearest": []
+    },
+    "N3973": {
+      "count": 1,
+      "kind": "wrong_characters",
+      "nearest": [
+        "CC"
+      ]
+    }
+  }
+}

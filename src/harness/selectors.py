@@ -154,6 +154,7 @@ class MedJevSelector:
 
     def _predict(self, chunk: str, prefixes: list[str]) -> list[float]:
         probabilities: list[float] = []
+        cached_state = None  # the chunk is encoded once; later batches only run their questions
         for start in range(0, len(prefixes), self.batch_questions):
             batch = prefixes[start:start + self.batch_questions]
             request = {"state": chunk, "questions": {p: group_question(self.tree, p) for p in batch}}
@@ -161,16 +162,22 @@ class MedJevSelector:
                 self.tokenizer, self.materialize(request), max_state=self.max_state, max_branch=self.max_branch,
             )
             with self.torch.no_grad():
-                results, _ = self.model.probs_and_prefix(encoded)
+                if cached_state is None:
+                    results, cached_state = self.model.probs_and_prefix(encoded)
+                else:
+                    results = self.model.probs_with_prefix(encoded, cached_state)
             probabilities += [float(result[1]) for result in results]  # [P(false), P(true)]
         return probabilities
 
-    def select(self, note: str) -> list[str]:
+    def scores(self, note: str) -> dict[str, float]:
         tokens = self.tokenizer.encode(note, add_special_tokens=False)
+        # Decoding and re-encoding can change the count slightly; the margin avoids truncating a chunk.
         chunks = [
             self.tokenizer.decode(chunk)
-            for chunk in chunk_tokens(tokens, self.max_state, self.overlap)
+            for chunk in chunk_tokens(tokens, self.max_state - 16, self.overlap)
         ]
-        scores = highest_across_chunks(chunks, sorted(self.leaves), self._predict)
-        kept = {prefix: score for prefix, score in scores.items() if score >= self.threshold}
+        return highest_across_chunks(chunks, sorted(self.leaves), self._predict)
+
+    def select(self, note: str) -> list[str]:
+        kept = {prefix: score for prefix, score in self.scores(note).items() if score >= self.threshold}
         return select_within_budget(kept, self.leaves, self.tree, self.max_tokens)

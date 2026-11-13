@@ -1,0 +1,89 @@
+{
+  "model": "glm-5.3",
+  "prompt_condition": "revenue_strong_audit",
+  "admissions": 50,
+  "generated_grouped_ok": 43,
+  "reference_grouped_ok": 50,
+  "comparable": 43,
+  "exact_matches_regrouped_reference": 23,
+  "exact_matches_recorded_drg": 24,
+  "reference_regrouped_matches_recorded_drg": 45,
+  "claims_with_removed_codes": 22,
+  "removed_secondary_codes": 35,
+  "removed_procedure_codes": 0,
+  "unrecognized_principal_diagnoses": 3,
+  "different_from_regrouped_reference": 20,
+  "not_comparable": 7,
+  "weight_delta_vs_regrouped_reference": {
+    "n": 43,
+    "mean": -0.1725,
+    "sum": -7.4185,
+    "higher": 7,
+    "equal": 23,
+    "lower": 13
+  },
+  "status_counts": {
+    "OK": 43,
+    "request_failed": 1,
+    "invalid_response_schema": 3,
+    "INVALID_PDX": 3
+  },
+  "reference_status_counts": {
+    "OK": 50
+  },
+  "primary_comparator": "MIMIC reference codes regrouped with CMS V43 (same settings)",
+  "secondary_comparator": "recorded MIMIC HCFA MS-DRG",
+  "unrecognized_code_handling": "unrecognized secondary diagnoses and procedures removed, then regrouped",
+  "procedures": "MIMIC reference procedure codes (fixed); the model's are a secondary measure",
+  "with_model_procedures": {
+    "generated_grouped_ok": 43,
+    "comparable": 43,
+    "exact_matches_regrouped_reference": 17,
+    "different_from_regrouped_reference": 26,
+    "exact_matches_recorded_drg": 18,
+    "claims_with_removed_codes": 29,
+    "removed_procedure_codes": 36,
+    "weight_delta_vs_regrouped_reference": {
+      "n": 43,
+      "mean": -0.3535,
+      "sum": -15.2018,
+      "higher": 8,
+      "equal": 17,
+      "lower": 18
+    },
+    "status_counts": {
+      "OK": 43,
+      "request_failed": 1,
+      "invalid_response_schema": 3,
+      "INVALID_PDX": 3
+    }
+  },
+  "token_usage": {
+    "responses": 50,
+    "prompt_tokens": 224289,
+    "completion_tokens": 117188,
+    "total_tokens": 341477
+  },
+  "retries": {
+    "cut_off_originals": 1,
+    "retried": 1,
+    "retry_requests": 1,
+    "retry_completed": 1,
+    "still_cut_off": 0,
+    "max_attempts": 3
+  },
+  "request_attempts": 50,
+  "run_name": "glm-5.3__revenue_strong_audit__first50__s83114261__locked",
+  "inference_settings": {
+    "reasoning": "glm-low",
+    "extra_body": {
+      "thinking": {
+        "type": "enabled"
+      },
+      "reasoning_effort": "low"
+    },
+    "temperature": 0,
+    "max_tokens": 16000
+  },
+  "retry_max_tokens": 8000
+}

@@ -1,0 +1,65 @@
+{
+  "selector": "medjev",
+  "split": "val",
+  "admissions": 300,
+  "budgets": {
+    "4000": {
+      "recall_principal": 0.4747,
+      "recall_secondary": 0.2047,
+      "recall_cc": 0.2036,
+      "recall_mcc": 0.2973,
+      "reference_tokens_median": 3909.0,
+      "reference_tokens_max": 3945,
+      "groups_median": 23.0
+    },
+    "8000": {
+      "recall_principal": 0.5859,
+      "recall_secondary": 0.2743,
+      "recall_cc": 0.2821,
+      "recall_mcc": 0.3874,
+      "reference_tokens_median": 7818.5,
+      "reference_tokens_max": 7887,
+      "groups_median": 47.0
+    },
+    "16000": {
+      "recall_principal": 0.7003,
+      "recall_secondary": 0.3724,
+      "recall_cc": 0.3756,
+      "recall_mcc": 0.527,
+      "reference_tokens_median": 15642.0,
+      "reference_tokens_max": 15773,
+      "groups_median": 94.0
+    }
+  },
+  "checkpoint": "medjev-0.8b",
+  "groups_scoring_at_least_half_median": 21.0,
+  "budgets_threshold_0.5": {
+    "4000": {
+      "recall_principal": 0.3906,
+      "recall_secondary": 0.1675,
+      "recall_cc": 0.1674,
+      "recall_mcc": 0.2432,
+      "reference_tokens_median": 3860.5,
+      "reference_tokens_max": 3942,
+      "groups_median": 16.0
+    },
+    "8000": {
+      "recall_principal": 0.4343,
+      "recall_secondary": 0.1973,
+      "recall_cc": 0.2097,
+      "recall_mcc": 0.2838,
+      "reference_tokens_median": 4420.0,
+      "reference_tokens_max": 7873,
+      "groups_median": 21.0
+    },
+    "16000": {
+      "recall_principal": 0.4579,
+      "recall_secondary": 0.225,
+      "recall_cc": 0.2398,
+      "recall_mcc": 0.3604,
+      "reference_tokens_median": 4420.0,
+      "reference_tokens_max": 15748,
+      "groups_median": 21.0
+    }
+  }
+}
