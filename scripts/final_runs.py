@@ -2,6 +2,7 @@
 """Run your share of the final runs, with a live progress table. Rerun the same command until it says done.
 
     python scripts/final_runs.py raymond --balance 9.5     # run, spending at most 9.5 coins
+    python scripts/final_runs.py raymond --check            # environment check before your first run; no requests
     python scripts/final_runs.py raymond --status           # progress table only; no requests
     python scripts/final_runs.py raymond --balance 9.5 --optional   # also your optional runs, after the core ones
     python scripts/final_runs.py all --verify               # postflight of every planned run on this machine
@@ -25,6 +26,7 @@ shown in Lumen. The table shows counts only, never identifiers or text. Makes no
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import subprocess
@@ -291,6 +293,124 @@ def verify(plan: dict) -> int:
     return {"OK": 0, "INCOMPLETE": 3, "MISMATCH": 1}[worst]
 
 
+@contextlib.contextmanager
+def _quiet():
+    """Silence this process's and its children's stdout/stderr (file descriptors 1 and 2)."""
+    sys.stdout.flush()
+    sys.stderr.flush()
+    saved = os.dup(1), os.dup(2)
+    with open(os.devnull, "w") as null:
+        os.dup2(null.fileno(), 1)
+        os.dup2(null.fileno(), 2)
+        try:
+            yield
+        finally:
+            os.dup2(saved[0], 1)
+            os.dup2(saved[1], 2)
+            os.close(saved[0])
+            os.close(saved[1])
+
+
+def _java_major(tool: str) -> int | None:
+    """Major version of `java` or `javac` on PATH, or None if missing. Both print e.g. 'javac 17.0.9'."""
+    try:
+        result = subprocess.run([tool, "-version"], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    for word in (result.stdout + result.stderr).replace('"', " ").split():
+        head = word.split(".")[0]
+        if head.isdigit():
+            major = int(head)
+            return int(word.split(".")[1]) if major == 1 and "." in word else major  # old '1.8' style
+    return None
+
+
+def check(plan: dict, person: str) -> int:
+    """Environment check for one person's runs, without any generation request. Exit 0 if all pass, else 1.
+
+    Prints statuses, versions and counts only: never the key, a note, a code or an identifier.
+    """
+    results: list[tuple[str, bool, str]] = []
+
+    def record(name: str, ok: bool, detail: str = "") -> bool:
+        results.append((name, ok, detail))
+        print(f"{'OK' if ok else 'FAIL':5} {name}{'  ' + detail if detail else ''}", flush=True)
+        return ok
+
+    record("Python 3.10 or newer", sys.version_info >= (3, 10), sys.version.split()[0])
+    try:
+        import run_pipeline  # noqa: F401  (imports everything a run needs: openai, pandas, ...)
+        record("Python packages", True)
+    except ImportError as error:
+        record("Python packages", False, f"{error} (python -m pip install pandas numpy openai pytest)")
+
+    git = subprocess.run(["git", "status", "--porcelain", "--", "src", "scripts", "configs", "reference"],
+                         cwd=REPO_ROOT, capture_output=True, text=True)
+    changed = [line for line in git.stdout.splitlines() if not line.startswith("??")]
+    record("No local edits to code, configs or reference files", git.returncode == 0 and not changed,
+           f"{len(changed)} changed file(s); undo them or ask before running" if changed else "")
+    record("Plan is locked", is_locked(plan), "" if is_locked(plan) else "run git pull")
+
+    java, javac = _java_major("java"), _java_major("javac")
+    record("java 17 or newer", (java or 0) >= 17, f"found {java}" if java else "not found on PATH")
+    record("javac 17 or newer", (javac or 0) >= 17, f"found {javac}" if javac else "not found on PATH (install a JDK, not a JRE)")
+
+    preflight = subprocess.run([sys.executable, "scripts/preflight.py"], cwd=REPO_ROOT, capture_output=True, text=True)
+    summary = [line for line in preflight.stdout.splitlines() if line.startswith("Preflight")]
+    record("Preflight (MIMIC files, CMS files, prompts, samples)", preflight.returncode == 0,
+           summary[-1] if summary else "see python scripts/preflight.py")
+
+    if (javac or 0) >= 17 and (java or 0) >= 17 and preflight.returncode == 0:
+        # Groups MIMIC's own codes for the first 5 admissions; row-level files stay in derived data.
+        from evaluation.drg_pilot import prepare_reference_claims, read_grouper_output
+        from grouper.cms import compile_adapter, run_grouper
+
+        work = DERIVED_ROOT / "llm_eval" / "env_check"
+        library = REPO_ROOT / "reference" / "cms-grouper-v43" / "lib"
+        try:
+            samples = load_samples(DERIVED_ROOT / "llm_eval" / "llm_inputs.jsonl",
+                                   DERIVED_ROOT / "llm_eval" / "llm_references.jsonl", 5)
+            with _quiet():  # Java's logging and deprecation warnings are harmless noise here
+                compile_adapter(REPO_ROOT / "src" / "grouper" / "java" / "CmsGrouperBatch.java", work / "classes", library)
+                prepare_reference_claims(samples, work / "claims.tsv")
+                run_grouper(work / "classes", library, work / "claims.tsv", work / "grouped.tsv")
+            grouped = read_grouper_output(work / "grouped.tsv")
+            ok = sum(row.get("return_code") == "OK" for row in grouped.values())
+            record("CMS grouper runs", ok == len(samples), f"{ok} of {len(samples)} test claims grouped")
+        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+            record("CMS grouper runs", False, type(error).__name__)
+    else:
+        record("CMS grouper runs", False, "skipped: needs java, javac and a passing preflight")
+
+    try:
+        from llm.lumen_client import get_client
+
+        client = get_client()
+        record("Lumen key set (.env or LUMEN_API_KEY)", True)
+    except Exception as error:  # noqa: BLE001  (the message never contains the key)
+        record("Lumen key set (.env or LUMEN_API_KEY)", False, type(error).__name__)
+        client = None
+    if client is not None:
+        try:
+            available = {model.id for model in client.models.list().data}  # listing models is free
+            record("Lumen connection", True, f"{len(available)} models listed")
+            people = list(plan["people"]) if person == "all" else [person]
+            needed = sorted({plan["models"][key]["model"] for p in people for key, _, _ in assignments(plan, p)})
+            for model in needed:
+                optional = all(opt for p in people for key, _, opt in assignments(plan, p)
+                               if plan["models"][key]["model"] == model)
+                record(f"Model available: {model}{' (optional runs)' if optional else ''}", model in available,
+                       "" if model in available else "enable it in Lumen -> Profile -> Models")
+        except Exception as error:  # noqa: BLE001
+            record("Lumen connection", False, type(error).__name__)
+
+    failed = [name for name, ok, _ in results if not ok]
+    print()
+    print("All checks passed. No requests were sent." if not failed else
+          f"{len(failed)} check(s) failed. Fix them before running; no requests were sent.")
+    return 0 if not failed else 1
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("person", help="Your name as listed in configs/final_runs.json.")
@@ -301,6 +421,9 @@ def main() -> None:
     parser.add_argument("--verify", action="store_true",
                         help="Postflight of every planned run on this machine, received folders included: settings "
                              "match the plan and nothing is still owed. Use 'all' as the person. No requests.")
+    parser.add_argument("--check", action="store_true",
+                        help="Check this machine before your first run: Python packages, Java, preflight, a test "
+                             "grouping, your Lumen key and access to your models. No generation requests.")
     args = parser.parse_args()
     if os.name == "nt":
         os.system("")  # enables ANSI redraws in Windows terminals
@@ -308,6 +431,10 @@ def main() -> None:
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
     if args.verify:
         sys.exit(verify(plan))
+    if args.check:
+        if args.person != "all" and args.person not in plan["people"]:
+            parser.error(f"unknown person; choose from {', '.join(plan['people'])} or all")
+        sys.exit(check(plan, args.person))
     prices = json.loads(PRICES.read_text(encoding="utf-8"))["models"]
     if args.person not in plan["people"]:
         parser.error(f"unknown person; choose from {', '.join(plan['people'])}")

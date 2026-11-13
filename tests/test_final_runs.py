@@ -86,6 +86,21 @@ class FinalRunPlanTests(unittest.TestCase):
         self.assertFalse(final_runs.is_locked({"status": "PROVISIONAL 2026-11-13: ..."}))
         self.assertTrue(final_runs.is_locked({"status": "LOCKED 2026-11-14"}))
 
+    def test_java_version_is_read_from_both_version_styles(self):
+        from unittest import mock
+
+        outputs = {
+            "openjdk version \"17.0.9\" 2023-10-17\nOpenJDK Runtime": 17,
+            "javac 25.0.1": 25,
+            "java version \"1.8.0_381\"": 8,
+        }
+        for text, major in outputs.items():
+            done = mock.Mock(stdout="", stderr=text)
+            with mock.patch.object(final_runs.subprocess, "run", return_value=done):
+                self.assertEqual(final_runs._java_major("java"), major, text)
+        with mock.patch.object(final_runs.subprocess, "run", side_effect=FileNotFoundError):
+            self.assertIsNone(final_runs._java_major("javac"))
+
     def test_principal_retry_template_names_the_source_run(self):
         template = final_runs.run_name("glm53", "{condition}", 500)
         self.assertEqual(template.format(condition="neutral"), final_runs.run_name("glm53", "neutral", 500))

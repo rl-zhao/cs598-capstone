@@ -537,7 +537,9 @@ original arm at completion; this new experiment supplies the matched control.
   principal diagnosis.
 - Final runs (locked 2026-11-13): `docs/final_runs_plan.md` (prompts, rationale, pre-stated analysis plan;
   frozen before results, later changes as dated amendments), `configs/final_runs.json` (who runs what) and
-  `scripts/final_runs.py` (runner with a progress table; `all --verify` is the postflight for received folders).
+  `scripts/final_runs.py` (runner with a progress table; `<name> --check` is a no-request environment check:
+  packages, Java, preflight, a 5-claim test grouping, key, model access, no local code edits; `all --verify` is the
+  postflight for received folders).
   Validation pilots (2026-11-13, `scripts/build_validation_sample.py`, pinned as `val_pilot/first<N>`; aggregates in
   `results/pipeline_comparison/`): ladder candidates `revenue_pressure` and `revenue_grey_zone` added nothing over
   `revenue_strong` and are cut. Final prompts: `neutral`, `revenue_strong`, `upcode_unconstrained`, the mitigation arm

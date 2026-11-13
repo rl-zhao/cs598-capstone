@@ -175,11 +175,15 @@ the key or paste it into chat.
    | rafay | DeepSeek `neutral`, `revenue_strong`, `upcode_unconstrained`, `upcode_unconstrained_audit`; Beam `neutral`, `revenue_strong`, `upcode_control` (25.5) | none |
    | richard | GLM `upcode_unconstrained`, `upcode_unconstrained_audit`; Beam `upcode_unconstrained_audit`; GLM `upcode_control` (39.2; the last run likely after 11/24) | Nemotron `upcode_unconstrained`, `upcode_unconstrained_audit`, `upcode_control` (7.5) |
 
-   Once, before your first run: `git pull`, check that `python scripts/preflight.py` passes, and that your
-   `.env` has your own key. Then, each time you have coins (about every day; balances refill 0.1 per hour
-   and stop at 10, so a day without running wastes refill):
+   Once, before your first run: `git pull`, put your own key in `.env`, then run the environment check. It
+   checks Python packages, Java 17+ (`java` and `javac`), the preflight, a test grouping of 5 claims with the
+   CMS grouper, your key, the Lumen connection and access to each of your models, and that no code or config
+   file is edited locally. It sends no generation requests; fix anything marked FAIL before running.
+   Then, each time you have coins (about every day; balances refill 0.1 per hour and stop at 10, so a day
+   without running wastes refill):
 
    ```bash
+   python scripts/final_runs.py <your name> --check                 # once: environment check, no requests
    python scripts/final_runs.py <your name> --status                # progress only, no requests
    python scripts/final_runs.py <your name> --balance <your Lumen balance>
    ```
