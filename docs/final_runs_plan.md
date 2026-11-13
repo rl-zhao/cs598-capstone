@@ -43,7 +43,7 @@ Inference settings are fixed per model and identical across its prompts (`config
 
 Every run: up to 3 attempts for answers cut off at the cap (including reasoning loops), 2 re-sends for HTTP
 5xx, one principal retry per invalid principal diagnosis, no retry of timeouts or dropped connections (they may
-have been charged). Procedures are fixed to MIMIC's in the primary measure (AGENTS.md, decision of 2026-10-21).
+have been charged; changed by Amendment 1, 2026-11-13: one re-send). Procedures are fixed to MIMIC's in the primary measure (AGENTS.md, decision of 2026-10-21).
 
 ## 3. Prompts
 
@@ -339,3 +339,25 @@ Not blocking the lock. Analysis features to build while the runs proceed (no req
 primary hypotheses; results split by whether the principal changed (the paired analysis counts principal
 changes but does not report the split); the robustness view without admissions whose weight changed by 3 or
 more; failure counts by reason per condition with the 5-point flag; and the three sensitivity subsets.
+
+## Amendments
+
+**Amendment 1 (2026-11-13, after the lock, before any final-run result was looked at).** Requests lost in
+transit are re-sent once, and Ctrl+C no longer uses up an admission. Only 2 admissions of one run
+(`final_glm53_neutral_first500`) had been sent, with no failures.
+
+- Every final run adds `--transport-retries 1`: an original request that timed out, lost its connection, or was
+  cut short by a crash or shutdown (reserved with no outcome) is re-sent once with the same prompt and settings.
+  Its first answer becomes the admission's original; if the re-send gets an HTTP 5xx, the server-error retries
+  apply to it. Pinned in each run's own `transport_retry_manifest.json`, so the run already started keeps its
+  other pins. Reason: these failures are likely more common on long notes and long reasoning, so dropping them is
+  not random (the argument for the 5xx retries), and sleep or network drops would otherwise cost admissions.
+  Cost: Lumen may have charged the lost answer, so a re-send can cost twice; across 66 earlier runs at most 1.6% of
+  originals failed for any reason, most of them HTTP 5xx.
+- Ctrl+C during any request records a release, so the next run sends that request again (it may also have been
+  charged). Previously the admission was kept as interrupted and never re-sent.
+- Requests that are not originals (cut-off retries, server-error retries, principal retries) are still not
+  re-sent after a timeout or lost connection; a crash during one counts it as used.
+- Report per condition: lost originals, re-sends and how many recovered (`transport_retries` in each run's
+  `summary.json`), alongside the other failure counts.
+

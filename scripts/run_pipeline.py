@@ -34,6 +34,8 @@ from evaluation.drg_pilot import (  # noqa: E402
     pending_reruns, pending_retries, pending_server_retries, read_events, read_reruns, read_retries,
     read_server_retries, require_private_directory, rerun_invalid_principal, rerun_usage, retry_cut_off,
     retry_server_errors, retry_usage, run_lock, server_retry_usage, usage_totals, write_reports,
+    bind_transport_retry, merge_transport_retries, pending_transport_retries, read_transport_retries,
+    retry_transport_failures, transport_retry_usage,
 )
 from evaluation.grouper_feedback import (  # noqa: E402
     FEEDBACK_VERSION, bind_feedback, draft_feedback, draft_to_final, feedback_usage, merge_feedback,
@@ -103,6 +105,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="Opt-in: re-send an original request that failed with HTTP 500/502/503/504 up to N "
                              "times (paid requests; same prompt and settings; pinned in server_retry_manifest.json). "
                              "Default 0: failed requests are never re-sent. Use the same N for every condition.")
+    parser.add_argument("--transport-retries", type=int, default=0, metavar="N",
+                        help="Opt-in: re-send an original request whose answer never arrived (timeout, lost "
+                             "connection, or a crash or shutdown mid-request) up to N times (paid; Lumen may have "
+                             "charged the lost answer; pinned in transport_retry_manifest.json). Default 0.")
     parser.add_argument("--retry-max-tokens", type=int,
                         help="Output cap for retries (default: --max-tokens).")
     parser.add_argument("--rerun-invalid-principal", metavar="CONDITION", choices=sorted(PROMPTS),
@@ -128,6 +134,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                 raise ValueError(f"--{name.replace('_', '-')} must be positive")
         if args.server_error_retries < 0:
             raise ValueError("--server-error-retries must be 0 or more")
+        if args.transport_retries < 0:
+            raise ValueError("--transport-retries must be 0 or more")
         if args.grouper_feedback and args.rerun_invalid_principal:
             raise ValueError("--grouper-feedback cannot be combined with --rerun-invalid-principal")
         if not math.isfinite(args.timeout) or args.timeout <= 0:
@@ -166,6 +174,7 @@ def main() -> None:
             "original_request_options": request_kwargs(settings, args.max_tokens),
             "retry_request_options": request_kwargs(settings, retry_max_tokens),
             "max_attempts": args.max_attempts, "server_error_retries": args.server_error_retries,
+            "transport_retries": args.transport_retries,
             "timeout_seconds": args.timeout, "grouper_feedback": args.grouper_feedback,
             "note": "Requested controls only; backend support/effective values are not verified. No requests sent.",
         }, indent=2))
@@ -227,6 +236,8 @@ def main() -> None:
             bind_retry(run_dir, {"max_attempts": args.max_attempts, **retry_settings(settings, retry_max_tokens)})
             if args.server_error_retries:
                 bind_server_retry(run_dir, args.server_error_retries, {**settings, "max_tokens": args.max_tokens})
+            if args.transport_retries:
+                bind_transport_retry(run_dir, args.transport_retries, {**settings, "max_tokens": args.max_tokens})
             if args.grouper_feedback:
                 bind_feedback(run_dir, 1 + args.server_error_retries, {**settings, "max_tokens": args.max_tokens})
             if args.rerun_invalid_principal:
@@ -264,10 +275,31 @@ def main() -> None:
             finally:
                 client.close()
 
-        # Opt-in: originals that failed with a server error are re-sent with the original settings.
+        # Opt-in: originals whose answer never arrived are re-sent with the original settings, then server errors.
         originals = outcomes
+        attempts, _ = read_events(run_dir, args.limit)
+        if not args.group_only and args.transport_retries:
+            to_resend = pending_transport_retries(samples, attempts, originals, run_dir, args.transport_retries)
+            if to_resend:
+                print(f"Up to {to_resend} retry requests for lost requests (timeouts, lost connections).", flush=True)
+                from llm.lumen_client import code_encounter, get_client
+
+                client = get_client(env_file=args.env_file).with_options(max_retries=0, timeout=args.timeout)
+                try:
+                    retry_transport_failures(
+                        samples, run_dir, attempts, originals,
+                        within_budget(lambda record: code_encounter(
+                            record, max_retries=1, model=args.model, client=client,
+                            system_prompt=prompt, **request_kwargs(settings, args.max_tokens),
+                        ), prompt, args.max_tokens),
+                        args.transport_retries,
+                    )
+                finally:
+                    client.close()
+        _, transport_retries = read_transport_retries(run_dir)
+        after_transport, transport_stats = merge_transport_retries(attempts, originals, transport_retries)
         if not args.group_only and args.server_error_retries:
-            to_resend = pending_server_retries(samples, originals, run_dir, args.server_error_retries)
+            to_resend = pending_server_retries(samples, after_transport, run_dir, args.server_error_retries)
             if to_resend:
                 print(f"Up to {to_resend} retry requests for server errors.", flush=True)
                 from llm.lumen_client import code_encounter, get_client
@@ -275,7 +307,7 @@ def main() -> None:
                 client = get_client(env_file=args.env_file).with_options(max_retries=0, timeout=args.timeout)
                 try:
                     retry_server_errors(
-                        samples, run_dir, originals,
+                        samples, run_dir, after_transport,
                         within_budget(lambda record: code_encounter(
                             record, max_retries=1, model=args.model, client=client,
                             system_prompt=prompt, **request_kwargs(settings, args.max_tokens),
@@ -285,7 +317,7 @@ def main() -> None:
                 finally:
                     client.close()
         _, server_retries = read_server_retries(run_dir)
-        outcomes, server_stats = merge_server_retries(originals, server_retries)
+        outcomes, server_stats = merge_server_retries(after_transport, server_retries)
 
         # Automatic retries: a response cut off at the cap is retried with the
         # run's own settings until one completes or --max-attempts is reached.
@@ -320,7 +352,7 @@ def main() -> None:
             draft_dir.mkdir(exist_ok=True)
             draft_report = evaluate(
                 samples, merged, draft_dir, classes_dir, library_dir, weights, args.model, condition,
-                retried=set(retries) | set(server_retries),
+                retried=set(retries) | set(server_retries) | set(transport_retries),
             )
             messages = draft_feedback(samples, draft_dir, weights)
             to_send = pending_feedback(samples, messages, run_dir, 1 + args.server_error_retries)
@@ -375,13 +407,14 @@ def main() -> None:
 
         rows, summary, model_procedure_rows = evaluate(
             samples, scored, run_dir, classes_dir, library_dir, weights, args.model, condition,
-            retried=set(retries) | set(server_retries), reran=set(reruns),
+            retried=set(retries) | set(server_retries) | set(transport_retries), reran=set(reruns),
         )
         from evaluation.quote_audit import audit_quotes
         summary["evidence_quote_audit"] = audit_quotes(samples, scored)
         summary["response_parsing"] = parsing_stats(scored)
         # Token usage counts every paid response: originals and retries.
-        draft_parts = (usage_totals(originals), server_retry_usage(server_retries), retry_usage(retries))
+        draft_parts = (usage_totals(originals), transport_retry_usage(transport_retries),
+                       server_retry_usage(server_retries), retry_usage(retries))
         parts = (*draft_parts, rerun_usage(reruns), feedback_usage(feedback))
         summary["token_usage"] = {key: sum(part[key] for part in parts) for key in parts[0]}
         if reruns:
@@ -394,6 +427,11 @@ def main() -> None:
         if server_policy.exists():
             server_stats["max_server_retries"] = json.loads(server_policy.read_text(encoding="utf-8"))["max_server_retries"]
             summary["server_retries"] = server_stats
+        transport_policy = run_dir / "transport_retry_manifest.json"
+        if transport_policy.exists():
+            transport_stats["max_transport_retries"] = json.loads(
+                transport_policy.read_text(encoding="utf-8"))["max_transport_retries"]
+            summary["transport_retries"] = transport_stats
         attempts, _ = read_events(run_dir, args.limit)
         summary["request_attempts"] = len(attempts)
         summary["run_name"] = run_name
@@ -409,7 +447,7 @@ def main() -> None:
             manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
             (draft_dir / "manifest.json").write_text(json.dumps({**manifest, "stage": "draft"}, indent=2) + "\n",
                                                      encoding="utf-8", newline="\n")
-            for name in ("retry_manifest.json", "server_retry_manifest.json"):
+            for name in ("retry_manifest.json", "server_retry_manifest.json", "transport_retry_manifest.json"):
                 if (run_dir / name).exists():
                     (draft_dir / name).write_text((run_dir / name).read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
             draft_summary.update({

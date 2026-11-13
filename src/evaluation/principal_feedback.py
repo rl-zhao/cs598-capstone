@@ -21,6 +21,7 @@ from evaluation.code_validation import CodeValidator, extract_coding
 from llm.response_parsing import parsed_answer
 from evaluation.drg_pilot import (
     RunConfigurationError, _account_stop, _append_event, _FailureBreaker, _jsonl, _model_record,
+    released_on_interrupt,
     has_invalid_principal, is_account_stop,
 )
 
@@ -111,7 +112,9 @@ def request_feedback(
         reserved.add(sample_id)
         print("Feedback request started.", flush=True)
         try:
-            event = {"event": "feedback_outcome", "sample_id": sample_id, "result": call(record)}
+            with released_on_interrupt(path, {"event": "feedback_released", "sample_id": sample_id}):
+                result = call(record)
+            event = {"event": "feedback_outcome", "sample_id": sample_id, "result": result}
         except Exception as error:
             if is_account_stop(error):
                 _append_event(path, {"event": "feedback_released", "sample_id": sample_id,

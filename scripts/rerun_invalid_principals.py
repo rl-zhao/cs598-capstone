@@ -22,8 +22,8 @@ from data.icd10_analysis import load_ms_drg_table  # noqa: E402
 from evaluation.code_validation import CodeValidator, load_order_file  # noqa: E402
 from evaluation.drg_pilot import (  # noqa: E402
     CoinBudget, LumenAccountStop, RunConfigurationError, evaluate, load_samples, merge_reruns, merge_retries,
-    merge_server_retries, read_events, read_reruns, read_retries, read_server_retries, require_private_directory,
-    rerun_usage, retry_usage, run_lock, server_retry_usage, usage_totals, write_reports,
+    merge_resends, read_events, read_reruns, read_retries, require_private_directory,
+    rerun_usage, retry_usage, run_lock, server_retry_usage, transport_retry_usage, usage_totals, write_reports,
 )
 from evaluation.preflight import print_report, run_preflight  # noqa: E402
 from evaluation.quote_audit import audit_quotes  # noqa: E402
@@ -47,7 +47,7 @@ def write_pairing_manifests(run_dir: Path, source_dir: Path, source_manifest: di
     manifest = {**source_manifest, "settings": {**source_manifest["settings"], RETRY_SETTING: template_sha256()[:12]},
                 "source_run": source_dir.name}
     copies = {"manifest.json": manifest}
-    for name in ("retry_manifest.json", "server_retry_manifest.json"):
+    for name in ("retry_manifest.json", "server_retry_manifest.json", "transport_retry_manifest.json"):
         if (source_dir / name).exists():
             copies[name] = json.loads((source_dir / name).read_text(encoding="utf-8"))
     for name, content in copies.items():
@@ -93,10 +93,10 @@ def run_condition(condition: str, args: argparse.Namespace, budget: CoinBudget |
 
         order = load_order_file(REPO_ROOT / "reference" / "icd10cm_order_2026.txt")
         validator = CodeValidator(order, {})
-        # Same order as run_pipeline.py: server-error retries, then cut-off retries, then reruns.
-        _, originals = read_events(source_dir, args.limit)
-        _, server_retries = read_server_retries(source_dir)
-        outcomes, _ = merge_server_retries(originals, server_retries)
+        # Same order as run_pipeline.py: lost-request and server-error retries, cut-off retries, then reruns.
+        attempts, originals = read_events(source_dir, args.limit)
+        outcomes, resends = merge_resends(source_dir, attempts, originals)
+        server_retries, transport_retries = resends["server"], resends["transport"]
         _, retries = read_retries(source_dir)
         merged, _ = merge_retries(outcomes, retries)
         _, reruns = read_reruns(source_dir)
@@ -128,14 +128,14 @@ def run_condition(condition: str, args: argparse.Namespace, budget: CoinBudget |
         ms_drgs, _ = load_ms_drg_table(REPO_ROOT / "reference" / "CMS-1833-F Table 5.xlsx")
         rows, summary, model_procedure_rows = evaluate(
             samples, final, run_dir, classes_dir, library_dir, {drg: item.weight for drg, item in ms_drgs.items()},
-            model, condition, retried=set(retries) | set(server_retries), reran=set(feedback),
+            model, condition, retried=set(retries) | set(server_retries) | set(transport_retries), reran=set(feedback),
         )
         summary["evidence_quote_audit"] = audit_quotes(samples, final)
         summary["response_parsing"] = {"parser": PARSER_VERSION, "recovered_by_tolerant_parser": sum(
             recovered_by_parser((o or {}).get("result")) for o in final.values()
             if ((o or {}).get("result") or {}).get("finish_reason") == "stop")}
-        parts = (usage_totals(originals), server_retry_usage(server_retries), retry_usage(retries),
-                 rerun_usage(reruns), usage_totals(feedback))
+        parts = (usage_totals(originals), server_retry_usage(server_retries), transport_retry_usage(transport_retries),
+                 retry_usage(retries), rerun_usage(reruns), usage_totals(feedback))
         summary["token_usage"] = {key: sum(part[key] for part in parts) for key in parts[0]}
         attempts, _ = read_events(source_dir, args.limit)
         summary.update(

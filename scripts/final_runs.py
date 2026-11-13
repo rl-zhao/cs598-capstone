@@ -11,15 +11,16 @@ Reads your assigned runs from configs/final_runs.json: your core runs ('people')
 your optional runs ('optional'; extra models run if time and coins allow). For each run, in order, it starts run_pipeline.py with
 the run's pinned settings, then scripts/rerun_invalid_principals.py, and redraws the table from the ledgers
 every few seconds. Everything resumes from the ledgers, so stopping (Ctrl+C, a closed laptop, a crash) and
-rerunning never repeats a request. The pipeline itself applies every retry rule in AGENTS.md:
+rerunning never repeats a finished request. The pipeline itself applies every retry rule in AGENTS.md:
 
 - a response cut off at the output cap (including a reasoning loop): retried, up to 3 attempts in all;
+- an original that timed out, lost its connection or was cut short by a crash: re-sent once (--transport-retries 1);
 - HTTP 500/502/503/504: re-sent up to 2 times (--server-error-retries 2);
 - an invalid principal diagnosis: re-asked once, with the real codes near it (principal retry);
 - out of coins, rate limited or key rejected (HTTP 401/402/403/429): pauses without using up the admission.
 
-A request that times out or loses its connection is NOT re-sent, because Lumen may still have generated and
-charged it; it stays failed and is shown in the table. Paid requests: set --balance to at most the balance
+Ctrl+C releases the request in flight, so the next run sends it again. Lumen may have charged a lost or
+interrupted request, so its re-send can cost twice. Paid requests: set --balance to at most the balance
 shown in Lumen. The table shows counts only, never identifiers or text. Makes no requests with --status.
 """
 
@@ -41,8 +42,8 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from evaluation.code_validation import CodeValidator, load_order_file  # noqa: E402
 from evaluation.drg_pilot import (  # noqa: E402
-    SERVER_RETRY_TRIGGER, has_invalid_principal, is_cut_off, load_samples, merge_retries, merge_server_retries,
-    pending_retries, pending_server_retries, read_events, read_retries, read_server_retries,
+    SERVER_RETRY_TRIGGER, TRANSPORT_RETRY_TRIGGER, has_invalid_principal, is_cut_off, load_samples, merge_resends,
+    merge_retries, pending_retries, pending_server_retries, pending_transport_retries, read_events, read_retries,
 )
 from evaluation.preflight import sha256_text  # noqa: E402
 from evaluation.principal_feedback import read_feedback, template_sha256  # noqa: E402
@@ -80,16 +81,16 @@ def progress(name: str, limit: int, price: tuple[float, float]) -> dict:
     """Counts for one run from its ledgers. Reads row-level files locally and returns counts only."""
     run_dir = RUNS / name
     row = {"run": name, "originals": 0, "answered": 0, "failed": 0, "interrupted": 0, "cut_off_now": 0,
-           "cut_off_retries": 0, "server_retries": 0, "principal_retries": 0, "principal_fixed": 0,
+           "cut_off_retries": 0, "server_retries": 0, "lost_retries": 0, "principal_retries": 0, "principal_fixed": 0,
            "coins": 0.0, "state": "not started"}
     if not (run_dir / "generation_events.jsonl").exists():
         return row
     attempts, originals = read_events(run_dir, limit)
-    _, server = read_server_retries(run_dir)
+    after_server, resends = merge_resends(run_dir, attempts, originals)
+    server, transport = resends["server"], resends["transport"]
     _, retries = read_retries(run_dir)
-    after_server, _ = merge_server_retries(originals, server)
     merged, _ = merge_retries(after_server, retries)
-    events = [*originals.values(), *(e for h in server.values() for e in h), *(e for h in retries.values() for e in h)]
+    events = [*originals.values(), *(e for h in [*server.values(), *transport.values(), *retries.values()] for e in h)]
     feedback_dir = RUNS / f"{name}__pdx_feedback"
     feedback = read_feedback(feedback_dir)[1] if (feedback_dir / "feedback_events.jsonl").exists() else {}
     events += list(feedback.values())
@@ -100,10 +101,11 @@ def progress(name: str, limit: int, price: tuple[float, float]) -> dict:
         originals=len(attempts),
         answered=sum(o.get("result") is not None for o in merged.values()),
         failed=sum(o.get("result") is None for o in merged.values()),
-        interrupted=len(attempts) - len(originals),
+        interrupted=sum(sample not in merged for sample in attempts),  # no answer, not yet re-sent
         cut_off_now=sum(is_cut_off(o) for o in merged.values()),
         cut_off_retries=sum(len(h) for h in retries.values()),
         server_retries=sum(len(h) for h in server.values()),
+        lost_retries=sum(len(h) for h in transport.values()),
         principal_retries=len(feedback),
         coins=(prompt_tokens * price[0] + completion_tokens * price[1]) / 1_000_000,
         state="done" if state.get("done") else ("in progress" if attempts else "not started"),
@@ -114,7 +116,7 @@ def progress(name: str, limit: int, price: tuple[float, float]) -> dict:
 def render_table(person: str, rows: list[dict], status: str, limit: int, estimates: list[float],
            optional: list[bool] | None = None) -> str:
     headers = ("Run", "State", "Originals", "Answered", "Failed", "Interrupted", "Cut off", "Cut-off retries",
-               "5xx retries", "Principal retries", "Coins", "Est. left")
+               "5xx retries", "Lost-request retries", "Principal retries", "Coins", "Est. left")
     table = [headers]
     for index, (row, estimate) in enumerate(zip(rows, estimates)):
         label = row["run"] + (" (optional)" if optional and optional[index] else "")
@@ -122,7 +124,7 @@ def render_table(person: str, rows: list[dict], status: str, limit: int, estimat
         table.append((
             label, row["state"], f'{row["originals"]}/{limit}', str(row["answered"]), str(row["failed"]),
             str(row["interrupted"]), str(row["cut_off_now"]), str(row["cut_off_retries"]),
-            str(row["server_retries"]), str(row["principal_retries"]), f'{row["coins"]:.2f}', f"{left:.2f}",
+            str(row["server_retries"]), str(row["lost_retries"]), str(row["principal_retries"]), f'{row["coins"]:.2f}', f"{left:.2f}",
         ))
     widths = [max(len(line[i]) for line in table) for i in range(len(headers))]
     lines = [f"Final runs for {person}  ({time.strftime('%H:%M:%S')})", ""]
@@ -197,6 +199,11 @@ def expected_manifests(plan: dict, key: str, condition: str, samples: list[dict]
         "retry_manifest.json": {"trigger": "finish_reason == length", "max_attempts": args.max_attempts,
                                 **retry_settings(settings, retry_cap)},
     }
+    if args.transport_retries:
+        manifests["transport_retry_manifest.json"] = {
+            "trigger": TRANSPORT_RETRY_TRIGGER, "max_transport_retries": args.transport_retries,
+            **settings, "max_tokens": args.max_tokens,
+        }
     if args.server_error_retries:
         manifests["server_retry_manifest.json"] = {
             "trigger": SERVER_RETRY_TRIGGER, "max_server_retries": args.server_error_retries,
@@ -231,12 +238,16 @@ def verify_run(plan: dict, key: str, condition: str, samples: list[dict], valida
     attempts, originals = read_events(run_dir, plan["limit"])
     if len(attempts) < plan["limit"]:
         report["incomplete"].append(f"{len(attempts)}/{plan['limit']} originals attempted")
+    transport_path = run_dir / "transport_retry_manifest.json"
+    transport_max = (json.loads(transport_path.read_text(encoding="utf-8"))["max_transport_retries"]
+                     if transport_path.exists() else 0)
+    if transport_max and pending_transport_retries(samples, attempts, originals, run_dir, transport_max):
+        report["incomplete"].append("lost-request retries still owed")
+    after_server, resends = merge_resends(run_dir, attempts, originals)
     server_path = run_dir / "server_retry_manifest.json"
     server_max = json.loads(server_path.read_text(encoding="utf-8"))["max_server_retries"] if server_path.exists() else 0
-    if server_max and pending_server_retries(samples, originals, run_dir, server_max):
+    if server_max and pending_server_retries(samples, resends["after_transport"], run_dir, server_max):
         report["incomplete"].append("server-error retries still owed")
-    _, server = read_server_retries(run_dir)
-    after_server, _ = merge_server_retries(originals, server)
     max_attempts = json.loads((run_dir / "retry_manifest.json").read_text(encoding="utf-8"))["max_attempts"]
     if pending_retries(samples, after_server, run_dir, max_attempts):
         report["incomplete"].append("cut-off retries still owed")
@@ -254,7 +265,7 @@ def verify_run(plan: dict, key: str, condition: str, samples: list[dict], valida
             owed = invalid - read_feedback(feedback_dir)[0]
             if owed:
                 report["incomplete"].append(f"principal retry owed for {len(owed)} admissions")
-    interrupted = len(attempts) - len(originals)
+    interrupted = sum(sample not in scored for sample in attempts)
     failed = sum(o.get("result") is None for o in scored.values())
     if interrupted or failed:
         report["notes"].append(f"{failed} failed and {interrupted} interrupted requests (kept as failures by the rules)")
@@ -291,6 +302,26 @@ def verify(plan: dict) -> int:
            "INCOMPLETE": "No mismatches; some runs are unfinished or not received yet.",
            "MISMATCH": "MISMATCH: a run's settings differ from the plan. Do not analyze it until resolved."}[worst])
     return {"OK": 0, "INCOMPLETE": 3, "MISMATCH": 1}[worst]
+
+
+def keep_awake() -> None:
+    """Ask the OS not to idle-sleep while this process runs (released automatically when it exits).
+
+    A request in flight when the computer sleeps usually times out or loses its connection: an original is then
+    re-sent once (perhaps paying twice), a retry is lost. This prevents idle sleep only: closing a laptop lid or
+    choosing Sleep still sleeps. Windows and macOS; elsewhere it does nothing.
+    """
+    try:
+        if os.name == "nt":
+            import ctypes
+
+            es_continuous, es_system_required = 0x80000000, 0x00000001
+            ctypes.windll.kernel32.SetThreadExecutionState(es_continuous | es_system_required)
+        elif sys.platform == "darwin":
+            subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except (OSError, AttributeError):
+        pass
 
 
 @contextlib.contextmanager
@@ -462,6 +493,7 @@ def main() -> None:
     if args.balance is None or args.balance <= 0:
         parser.error("--balance is required: the coins you can spend now, at most your Lumen balance")
 
+    keep_awake()
     spent_before = sum(row["coins"] for row in rows())
     message = "Starting."
 
@@ -495,8 +527,11 @@ def main() -> None:
                 redraw(table(f"Stopped ({label}, exit {code}): {last_line(log)}\n"
                               f"Nothing is lost. Check the log, fix the cause, then rerun."))
                 sys.exit(code)
-        (RUNS / name / STATE_FILE).write_text(json.dumps({"done": True, "finished": time.strftime("%Y-%m-%d %H:%M")}) + "\n",
-                                              encoding="utf-8")
+        # Write then rename, so a shutdown mid-write cannot leave a broken state file.
+        partial = RUNS / name / (STATE_FILE + ".tmp")
+        partial.write_text(json.dumps({"done": True, "finished": time.strftime("%Y-%m-%d %H:%M")}) + "\n",
+                           encoding="utf-8")
+        os.replace(partial, RUNS / name / STATE_FILE)
     done = "All assigned runs are done." if args.optional or not any(flags) else         "All core runs are done. If time and coins allow, rerun with --optional for your optional runs."
     redraw(table(f"{done} Share the run folders as AGENTS.md describes."))
 

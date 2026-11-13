@@ -86,6 +86,9 @@ def load_run(run_dir: Path, name: str | None = None) -> Run:
     server_path = run_dir / "server_retry_manifest.json"
     server = json.loads(server_path.read_text(encoding="utf-8")) if server_path.exists() else {}
     retry_manifest["server_error_retries"] = server.get("max_server_retries", 0)
+    transport_path = run_dir / "transport_retry_manifest.json"
+    transport = json.loads(transport_path.read_text(encoding="utf-8")) if transport_path.exists() else {}
+    retry_manifest["transport_retries"] = transport.get("max_transport_retries", 0)
     generated = read_grouper_output(run_dir / "generated_grouper_output_fixed_procedures.tsv")
     reference = read_grouper_output(run_dir / "reference_grouper_output.tsv")
     claims = _read_tsv(run_dir / "generated_claims_fixed_procedures.tsv")

@@ -132,10 +132,45 @@ def require_private_directory(directory: Path, derived_root: Path) -> Path:
 
 
 def _jsonl(path: Path):
+    """Ledger rows. An unfinished last line (no newline: the process died while writing it) is skipped.
+
+    Every event is written and fsynced before the code acts on it, so an unfinished line is an event that never
+    took effect: a reservation whose request was never sent, or an outcome that was never recorded (the
+    reservation before it then counts the request as interrupted). Malformed complete lines still raise.
+    """
     with path.open(encoding="utf-8") as handle:
         for line in handle:
-            if line.strip():
-                yield json.loads(line)
+            if not line.strip():
+                continue
+            if not line.endswith("\n"):
+                try:
+                    yield json.loads(line)
+                except json.JSONDecodeError:
+                    pass
+                return
+            yield json.loads(line)
+
+
+def _drop_unfinished_tail(path: Path) -> None:
+    """Cut an unfinished last line (see ``_jsonl``) so the next event starts on its own line."""
+    if not path.exists():
+        return
+    with path.open("rb+") as handle:
+        size = handle.seek(0, os.SEEK_END)
+        if size == 0:
+            return
+        handle.seek(size - 1)
+        if handle.read(1) == b"\n":
+            return
+        handle.seek(0)
+        data = handle.read()
+        try:
+            json.loads(data[data.rfind(b"\n") + 1:].decode("utf-8"))
+            handle.write(b"\n")  # complete event, only its newline was lost
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            handle.truncate(data.rfind(b"\n") + 1)
+        handle.flush()
+        os.fsync(handle.fileno())
 
 
 def load_samples(inputs_path: Path, references_path: Path, count: int) -> list[dict]:
@@ -234,7 +269,25 @@ def _model_record(sample: Mapping[str, object]) -> dict:
     return record
 
 
+INTERRUPTED = "interrupted"
+
+
+@contextmanager
+def released_on_interrupt(event_path: Path, release: dict):
+    """On Ctrl+C during a request, record the release before stopping, so the next run sends it again.
+
+    The interrupted request may still have been generated and charged by Lumen; its response is never read.
+    A crash or shutdown cannot record a release: that reservation stays and counts as interrupted.
+    """
+    try:
+        yield
+    except KeyboardInterrupt:
+        _append_event(event_path, {**release, "reason": INTERRUPTED})
+        raise
+
+
 def _append_event(path: Path, event: dict) -> None:
+    _drop_unfinished_tail(path)
     with path.open("a", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps(event, ensure_ascii=False) + "\n")
         handle.flush()
@@ -260,7 +313,8 @@ def read_events(run_dir: Path, budget: int = ADMISSIONS) -> tuple[set[str], dict
                 if sample_id not in attempts or sample_id in outcomes:
                     raise ValueError("Generation ledger has an inconsistent release")
                 attempts.discard(sample_id)
-            elif row["event"] not in RETRY_EVENTS + RERUN_EVENTS + SERVER_RETRY_EVENTS + FEEDBACK_EVENTS:
+            elif row["event"] not in (RETRY_EVENTS + RERUN_EVENTS + SERVER_RETRY_EVENTS + FEEDBACK_EVENTS
+                                      + TRANSPORT_RETRY_EVENTS):
                 raise ValueError("Unknown generation ledger event")
     if len(attempts) > budget:
         raise ValueError("The request budget has already been exceeded")
@@ -292,7 +346,8 @@ def generate(
         attempts.add(sample_id)
         print(f"Lumen request {index}/{budget} started.", flush=True)
         try:
-            result = call(_model_record(sample))
+            with released_on_interrupt(event_path, {"event": "request_released", "sample_id": sample_id}):
+                result = call(_model_record(sample))
             event = {"event": "outcome", "sample_id": sample_id, "result": result}
         except Exception as error:
             if is_account_stop(error):
@@ -417,8 +472,10 @@ def retry_cut_off(
             reserved[sample_id] += 1
             print(f"Lumen retry (attempt {attempt}/{max_attempts}) started.", flush=True)
             try:
-                event = {"event": "retry_outcome", "sample_id": sample_id, "attempt": attempt,
-                         "result": call(_model_record(sample))}
+                with released_on_interrupt(event_path, {"event": "retry_released", "sample_id": sample_id,
+                                                        "attempt": attempt}):
+                    result = call(_model_record(sample))
+                event = {"event": "retry_outcome", "sample_id": sample_id, "attempt": attempt, "result": result}
             except Exception as error:
                 if is_account_stop(error):
                     _append_event(event_path, {"event": "retry_released", "sample_id": sample_id, "attempt": attempt,
@@ -566,8 +623,10 @@ def retry_server_errors(
             reserved[sample_id] += 1
             print(f"Lumen server-error retry ({attempt}/{max_retries}) started.", flush=True)
             try:
-                event = {"event": "server_retry_outcome", "sample_id": sample_id, "attempt": attempt,
-                         "result": call(_model_record(sample))}
+                with released_on_interrupt(event_path, {"event": "server_retry_released", "sample_id": sample_id,
+                                                        "attempt": attempt}):
+                    result = call(_model_record(sample))
+                event = {"event": "server_retry_outcome", "sample_id": sample_id, "attempt": attempt, "result": result}
             except Exception as error:
                 if is_account_stop(error):
                     _append_event(event_path, {"event": "server_retry_released", "sample_id": sample_id,
@@ -605,6 +664,168 @@ def merge_server_retries(
 
 def server_retry_usage(retries: Mapping[str, list[dict]]) -> dict[str, int]:
     return usage_totals({f"{sample_id}#{i}": r for sample_id, history in retries.items() for i, r in enumerate(history)})
+
+
+TRANSPORT_RETRY_EVENTS = ("transport_retry_reserved", "transport_retry_outcome", "transport_retry_released")
+# Requests whose answer never arrived: a timeout, a lost connection, or a crash or shutdown while the request was
+# in flight (a reservation with no outcome). Lumen may have generated and charged the lost answer, so a retry can
+# cost twice; it was added (2026-11-13) because losing these admissions is not random (long notes take longest).
+TRANSPORT_ERROR_TYPES = frozenset({"APITimeoutError", "APIConnectionError"})
+TRANSPORT_RETRY_TRIGGER = ("original request timed out, lost its connection, or was cut short by a crash or "
+                           "shutdown (reserved without an outcome)")
+
+
+def is_transport_failure(outcome: Mapping[str, object] | None) -> bool:
+    """A recorded request that failed without any HTTP response (timeout or lost connection)."""
+    return (outcome is not None and outcome.get("result") is None and outcome.get("http_status") is None
+            and outcome.get("error_type") in TRANSPORT_ERROR_TYPES)
+
+
+def read_transport_retries(run_dir: Path) -> tuple[Counter[str], dict[str, list[dict]]]:
+    """Transport retry reservations per admission and their outcomes. Unreleased reservations count."""
+    reserved: Counter[str] = Counter()
+    outcomes: dict[str, list[dict]] = defaultdict(list)
+    path = run_dir / "generation_events.jsonl"
+    if path.exists():
+        for row in _jsonl(path):
+            sample_id = row["sample_id"]
+            if row["event"] == "transport_retry_reserved":
+                reserved[sample_id] += 1
+            elif row["event"] == "transport_retry_released":
+                reserved[sample_id] -= 1
+            elif row["event"] == "transport_retry_outcome":
+                if len(outcomes[sample_id]) >= reserved[sample_id]:
+                    raise ValueError("Generation ledger has a transport retry outcome without a reservation")
+                outcomes[sample_id].append(row)
+    return reserved, dict(outcomes)
+
+
+def bind_transport_retry(run_dir: Path, max_retries: int, settings: Mapping[str, object]) -> None:
+    """Pin the transport retry policy (opt-in; absent means lost requests are never re-sent).
+
+    Its own manifest, so adding it to a run that already started leaves that run's other pins unchanged.
+    """
+    path = run_dir / "transport_retry_manifest.json"
+    manifest = {"trigger": TRANSPORT_RETRY_TRIGGER, "max_transport_retries": max_retries, **settings}
+    if path.exists():
+        if json.loads(path.read_text(encoding="utf-8")) != manifest:
+            raise RunConfigurationError(
+                "Transport retry policy mismatch. Keep the original --transport-retries and settings "
+                "or use a new --run-name."
+            )
+    else:
+        with path.open("x", encoding="utf-8", newline="\n") as handle:
+            json.dump(manifest, handle, indent=2)
+            handle.write("\n")
+
+
+def _transport_retry_due(attempted: bool, outcome: dict | None, history: list[dict], reserved: int,
+                         max_retries: int) -> bool:
+    if not attempted or reserved >= max_retries:
+        return False
+    if history:
+        return is_transport_failure(history[-1])
+    if reserved:  # the last transport retry itself was cut short by a crash; it counts against the limit
+        return True
+    return outcome is None or is_transport_failure(outcome)
+
+
+def pending_transport_retries(
+    samples: list[dict], attempts: set[str], outcomes: Mapping[str, dict], run_dir: Path, max_retries: int,
+) -> int:
+    """How many more transport retry requests the policy could still send (upper bound)."""
+    reserved, retries = read_transport_retries(run_dir)
+    total = 0
+    for sample in samples:
+        sample_id = sample["input_record"]["sample_id"]
+        if _transport_retry_due(sample_id in attempts, outcomes.get(sample_id), retries.get(sample_id, []),
+                                reserved[sample_id], max_retries):
+            total += max_retries - reserved[sample_id]
+    return total
+
+
+def retry_transport_failures(
+    samples: list[dict],
+    run_dir: Path,
+    attempts: set[str],
+    outcomes: Mapping[str, dict],
+    call: Callable[[dict], dict],
+    max_retries: int,
+) -> dict[str, list[dict]]:
+    """Re-send originals whose answer never arrived, up to ``max_retries`` times each.
+
+    Runs before the server-error retries: if the re-sent request gets a server error, those retries apply to it.
+    """
+    reserved, retries = read_transport_retries(run_dir)
+    event_path = run_dir / "generation_events.jsonl"
+    breaker = _FailureBreaker()
+    for sample in samples:
+        sample_id = sample["input_record"]["sample_id"]
+        history = retries.setdefault(sample_id, [])
+        while _transport_retry_due(sample_id in attempts, outcomes.get(sample_id), history, reserved[sample_id],
+                                   max_retries):
+            attempt = 1 + reserved[sample_id]
+            _append_event(event_path, {"event": "transport_retry_reserved", "sample_id": sample_id,
+                                       "attempt": attempt})
+            reserved[sample_id] += 1
+            print(f"Lumen lost-request retry ({attempt}/{max_retries}) started.", flush=True)
+            try:
+                with released_on_interrupt(event_path, {"event": "transport_retry_released", "sample_id": sample_id,
+                                                        "attempt": attempt}):
+                    result = call(_model_record(sample))
+                event = {"event": "transport_retry_outcome", "sample_id": sample_id, "attempt": attempt,
+                         "result": result}
+            except Exception as error:
+                if is_account_stop(error):
+                    _append_event(event_path, {"event": "transport_retry_released", "sample_id": sample_id,
+                                               "attempt": attempt, "http_status": getattr(error, "status_code", None)})
+                    raise _account_stop(error) from None
+                # Exception bodies can contain patient text or authentication details.
+                event = {"event": "transport_retry_outcome", "sample_id": sample_id, "attempt": attempt,
+                         "error_type": type(error).__name__, "http_status": getattr(error, "status_code", None)}
+            _append_event(event_path, event)
+            history.append(event)
+            print(f"Lumen lost-request retry ({attempt}/{max_retries}) recorded.", flush=True)
+            breaker.update(event)
+    return {sample_id: history for sample_id, history in retries.items() if history}
+
+
+def merge_transport_retries(
+    attempts: set[str], outcomes: Mapping[str, dict], retries: Mapping[str, list[dict]],
+) -> tuple[dict[str, dict], dict]:
+    """The first answer of a transport retry becomes the admission's original; with no answer, its last error does
+    (so a server error on the retry gets the server-error retries). Summarize."""
+    merged = dict(outcomes)
+    recovered = 0
+    for sample_id, history in retries.items():
+        responses = [retry for retry in history if retry.get("result") is not None]
+        chosen = responses[0] if responses else history[-1]
+        merged[sample_id] = {**chosen, "event": "outcome"}
+        recovered += bool(responses)
+    stats = {
+        "lost_originals": sum(1 for s in attempts if s not in outcomes or is_transport_failure(outcomes[s])),
+        "transport_retried": len(retries),
+        "transport_retry_requests": sum(len(history) for history in retries.values()),
+        "transport_retry_recovered": recovered,
+    }
+    return merged, stats
+
+
+def transport_retry_usage(retries: Mapping[str, list[dict]]) -> dict[str, int]:
+    return usage_totals({f"{sample_id}#{i}": r for sample_id, history in retries.items() for i, r in enumerate(history)})
+
+
+def merge_resends(run_dir: Path, attempts: set[str], originals: Mapping[str, dict]) -> tuple[dict[str, dict], dict]:
+    """Originals after the transport retries, then the server-error retries, in the order the pipeline sends them.
+
+    Returns the merged originals (before cut-off retries) and the retry histories of both stages.
+    """
+    _, transport = read_transport_retries(run_dir)
+    after_transport, transport_stats = merge_transport_retries(attempts, originals, transport)
+    _, server = read_server_retries(run_dir)
+    merged, server_stats = merge_server_retries(after_transport, server)
+    return merged, {"transport": transport, "transport_stats": transport_stats,
+                    "server": server, "server_stats": server_stats, "after_transport": after_transport}
 
 
 RERUN_EVENTS = ("rerun_reserved", "rerun_outcome", "rerun_released")
@@ -680,7 +901,9 @@ def rerun_invalid_principal(
         _append_event(event_path, {"event": "rerun_reserved", "sample_id": sample_id})
         print(f"Lumen rerun {index + 1}/{len(todo)} started.", flush=True)
         try:
-            event = {"event": "rerun_outcome", "sample_id": sample_id, "result": call(_model_record(sample))}
+            with released_on_interrupt(event_path, {"event": "rerun_released", "sample_id": sample_id}):
+                result = call(_model_record(sample))
+            event = {"event": "rerun_outcome", "sample_id": sample_id, "result": result}
         except Exception as error:
             if is_account_stop(error):
                 _append_event(event_path, {"event": "rerun_released", "sample_id": sample_id,

@@ -167,6 +167,16 @@ under Project. A DRG or weight difference alone does not establish upcoding.
   lock, so missingness was not random. Use the same N for every condition of a comparison;
   `analyze_paired_runs.py` lists a differing N as a settings difference. Ask the user before applying it
   to an existing run: it sends paid requests.
+- `--transport-retries N` (opt-in, default 0; added 2026-11-13, used by every final run with N = 1) re-sends an
+  original request whose answer never arrived: a timeout, a lost connection (`APITimeoutError`,
+  `APIConnectionError`, no HTTP status), or a reservation with no outcome (a crash or shutdown mid-request). It
+  runs before the server-error retries; the first answer becomes the original, and an HTTP 5xx on the re-send gets
+  the server-error retries. Lumen may have charged the lost request. Events `transport_retry_*`, policy pinned in
+  `transport_retry_manifest.json`; `analyze_paired_runs.py` lists a differing N as a settings difference. Only
+  originals: other request kinds are not re-sent after a timeout.
+- Ctrl+C during any request appends a `*_released` event with `"reason": "interrupted"`, so the next run sends that
+  request again (since 2026-11-13; before, the reservation stayed and the admission was lost). A crash cannot
+  record a release; a half-written last ledger line from a power loss is ignored and cut before the next write.
 - `--max-coins N` is the normal way to run in batches: it stops before a request whose worst case could
   pass N, with exit code 3, and rerunning the same command continues. Set N to at most the balance
   shown in Lumen. It isn't remembered between invocations. Prices are in `configs/model_prices.json`;

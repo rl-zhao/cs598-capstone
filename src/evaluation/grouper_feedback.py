@@ -28,6 +28,7 @@ from typing import Callable, Mapping
 from data.icd10_analysis import normalize_drg
 from evaluation.drg_pilot import (
     FEEDBACK_EVENTS, RunConfigurationError, _FailureBreaker, _account_stop, _append_event, _jsonl, _model_record,
+    released_on_interrupt,
     is_account_stop, is_server_error, read_grouper_output, usage_totals,
 )
 
@@ -196,8 +197,11 @@ def request_feedback(
             hashes[sample_id] = _sha(message)
             print(f"Lumen feedback request {index}/{len(todo)} (attempt {attempt}) started.", flush=True)
             try:
+                with released_on_interrupt(event_path, {"event": "feedback_released", "sample_id": sample_id,
+                                                        "attempt": attempt}):
+                    result = call(feedback_record(sample, drafts[sample_id], message))
                 event = {"event": "feedback_outcome", "sample_id": sample_id, "attempt": attempt,
-                         "message": message, "result": call(feedback_record(sample, drafts[sample_id], message))}
+                         "message": message, "result": result}
             except Exception as error:
                 if is_account_stop(error):
                     _append_event(event_path, {"event": "feedback_released", "sample_id": sample_id,

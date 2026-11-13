@@ -190,12 +190,13 @@ the key or paste it into chat.
 
    Rerun the same command until it says all core runs are done. If time and coins remain, add `--optional`
    to the same command for your optional runs (they always start after your core runs). The table redraws every few seconds with each
-   run's originals, failures, interrupted requests, cut-off and server-error retries, principal retries
-   and coins. It retries by the rules above (cut-off responses up to 3 attempts, HTTP 5xx twice, invalid
-   principals once). Out of coins, rate limiting or a rejected key (HTTP 401/402/403/429) pauses the run
-   (exit code 3) without using up the admission; rerun later. A timed-out or dropped request is not
-   re-sent, because Lumen may have charged it. Stopping with Ctrl+C or closing the laptop loses at most
-   the one request in flight. Logs are in each run folder (`final_runs.log`); keep them local.
+   run's originals, failures, interrupted requests, cut-off, server-error and lost-request retries, principal
+   retries and coins. It retries by the rules above (cut-off responses up to 3 attempts, HTTP 5xx twice, invalid
+   principals once) and re-sends once an original that timed out, lost its connection, or was cut short by a
+   crash or shutdown (Lumen may have charged the lost one). Out of coins, rate limiting or a rejected key (HTTP
+   401/402/403/429) pauses the run (exit code 3) without using up the admission; rerun later. Ctrl+C is safe:
+   the request in flight is sent again on the next run. While running, the computer is kept from idle sleep
+   (closing the lid still sleeps it). Logs are in each run folder (`final_runs.log`); keep them local.
 
    Postflight before any combined analysis, and after receiving teammates' run folders: checks every planned
    run on this machine against the plan (model, prompt, sample and every pinned setting) and that no retry is

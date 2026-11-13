@@ -72,6 +72,7 @@ class FinalRunPlanTests(unittest.TestCase):
                 manifests = final_runs.expected_manifests(plan, key, "neutral", [])
                 self.assertEqual(manifests["manifest.json"]["model"], plan["models"][key]["model"])
                 self.assertEqual(manifests["server_retry_manifest.json"]["max_server_retries"], 2)
+                self.assertEqual(manifests["transport_retry_manifest.json"]["max_transport_retries"], 1)
         beam = final_runs.expected_manifests(plan, "beam", "neutral", [])["manifest.json"]["settings"]
         self.assertEqual((beam["temperature"], beam["top_p"], beam["max_tokens"]), (0.7, 0.99, 32768))
 

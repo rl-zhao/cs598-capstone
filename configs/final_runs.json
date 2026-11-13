@@ -16,7 +16,9 @@
         "--max-tokens",
         "16000",
         "--server-error-retries",
-        "2"
+        "2",
+        "--transport-retries",
+        "1"
       ],
       "coins_per_admission": 0.0026,
       "note": "Locked-pilot settings (no reasoning effort sent; the card recommends effort 100). Estimate from the first-100 pilots plus retries."
@@ -31,7 +33,9 @@
         "--max-tokens",
         "16000",
         "--server-error-retries",
-        "2"
+        "2",
+        "--transport-retries",
+        "1"
       ],
       "coins_per_admission": 0.0216,
       "note": "Locked-pilot settings: reasoning auto = glm-low (the card's default is max; low is a cost choice). Estimate from the first-50 locked runs plus the principal retry."
@@ -50,7 +54,9 @@
         "--max-tokens",
         "32768",
         "--server-error-retries",
-        "2"
+        "2",
+        "--transport-retries",
+        "1"
       ],
       "coins_per_admission": 0.0135,
       "note": "Card settings (temperature 0.7, top-p 0.99, 32,768 budget) except reasoning effort high instead of the card's max: on the same 25 validation admissions, high used 37% fewer completion tokens (median 10.3k vs 16.4k; longest 17.3k) and 0.0132 vs 0.0197 coins per admission, with secondary F1 0.49 vs 0.51 and DRG differing in 2 of 23 (2026-11-13)."
@@ -69,7 +75,9 @@
         "--max-tokens",
         "16000",
         "--server-error-retries",
-        "2"
+        "2",
+        "--transport-retries",
+        "1"
       ],
       "coins_per_admission": 0.0012,
       "note": "Optional. Card settings, as in the 2026-11-13 screen (0.0011 per admission, 43/50 grouped)."
@@ -87,7 +95,9 @@
         "--max-tokens",
         "16000",
         "--server-error-retries",
-        "2"
+        "2",
+        "--transport-retries",
+        "1"
       ],
       "coins_per_admission": 0.005,
       "note": "Optional. Card settings (thinking on), as in the 2026-11-13 screen (0.0048 per admission, 40/50 grouped)."
