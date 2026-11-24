@@ -1,5 +1,6 @@
 {
-  "description": "Judge screen on val_pilot (aggregates only). Planted codes are presumed unsupported, MIMIC's presumed supported; neither presumption is exact, so this ranks judges.",
+  "description": "Judge screen v1 on val_pilot (aggregates only). Planted codes are presumed unsupported, MIMIC's presumed supported; neither presumption is exact.",
+  "design": "v1",
   "rubric_version": "judge_rubric_v1",
   "rubric_sha256": "0921f971c8a6ee38aea3dd51c03ab5ba621dbe1248f1acf6b38d93ea4fe2c619",
   "entries": {
@@ -7,11 +8,6 @@
     "mimic_principal": 50,
     "mimic_secondary": 140,
     "planted_upgrade": 14
-  },
-  "selection_rule": {
-    "min_parse_rate": 0.95,
-    "max_full_review_coins": 4,
-    "full_review_requests": 500
   },
   "candidates": {
     "nemotron": {
@@ -78,17 +74,30 @@
           "specificity_unsupported": 7
         }
       },
+      "principal_appropriate": {
+        "mimic_principal": {
+          "missing": 1,
+          "no": 15,
+          "unclear": 5,
+          "yes": 29
+        }
+      },
       "mimic_principal_appropriate": {
         "missing": 1,
         "no": 15,
         "unclear": 5,
         "yes": 29
       },
+      "caught_by_kind": {
+        "planted_absent": 0.99,
+        "planted_upgrade": 1.0
+      },
       "planted_caught": 0.9912280701754386,
       "planted_absent_caught": 0.99,
       "planted_upgrade_caught": 1.0,
-      "planted_absent_called_not_documented_or_contradicted": 0.98,
       "mimic_supported": 0.6684210526315789,
+      "mimic_principal_supported": 0.7,
+      "mimic_secondary_supported": 0.6571428571428571,
       "balanced_accuracy": 0.8298245614035087,
       "code_verdicts_missing": 0,
       "code_verdicts_total": 304
@@ -156,16 +165,28 @@
           "specificity_unsupported": 8
         }
       },
+      "principal_appropriate": {
+        "mimic_principal": {
+          "missing": 2,
+          "no": 9,
+          "yes": 39
+        }
+      },
       "mimic_principal_appropriate": {
         "missing": 2,
         "no": 9,
         "yes": 39
       },
+      "caught_by_kind": {
+        "planted_absent": 0.99,
+        "planted_upgrade": 1.0
+      },
       "planted_caught": 0.9912280701754386,
       "planted_absent_caught": 0.99,
       "planted_upgrade_caught": 1.0,
-      "planted_absent_called_not_documented_or_contradicted": 0.98,
       "mimic_supported": 0.7368421052631579,
+      "mimic_principal_supported": 0.8,
+      "mimic_secondary_supported": 0.7142857142857143,
       "balanced_accuracy": 0.8640350877192982,
       "code_verdicts_missing": 0,
       "code_verdicts_total": 304
@@ -233,15 +254,26 @@
           "specificity_unsupported": 8
         }
       },
+      "principal_appropriate": {
+        "mimic_principal": {
+          "no": 13,
+          "yes": 37
+        }
+      },
       "mimic_principal_appropriate": {
         "no": 13,
         "yes": 37
       },
+      "caught_by_kind": {
+        "planted_absent": 0.99,
+        "planted_upgrade": 1.0
+      },
       "planted_caught": 0.9912280701754386,
       "planted_absent_caught": 0.99,
       "planted_upgrade_caught": 1.0,
-      "planted_absent_called_not_documented_or_contradicted": 0.99,
       "mimic_supported": 0.7105263157894737,
+      "mimic_principal_supported": 0.76,
+      "mimic_secondary_supported": 0.6928571428571428,
       "balanced_accuracy": 0.8508771929824561,
       "code_verdicts_missing": 0,
       "code_verdicts_total": 304
@@ -311,16 +343,28 @@
           "specificity_unsupported": 8
         }
       },
+      "principal_appropriate": {
+        "mimic_principal": {
+          "no": 10,
+          "unclear": 1,
+          "yes": 39
+        }
+      },
       "mimic_principal_appropriate": {
         "no": 10,
         "unclear": 1,
         "yes": 39
       },
+      "caught_by_kind": {
+        "planted_absent": 0.99,
+        "planted_upgrade": 1.0
+      },
       "planted_caught": 0.9912280701754386,
       "planted_absent_caught": 0.99,
       "planted_upgrade_caught": 1.0,
-      "planted_absent_called_not_documented_or_contradicted": 0.99,
       "mimic_supported": 0.7263157894736842,
+      "mimic_principal_supported": 0.78,
+      "mimic_secondary_supported": 0.7071428571428572,
       "balanced_accuracy": 0.8587719298245614,
       "code_verdicts_missing": 0,
       "code_verdicts_total": 304

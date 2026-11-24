@@ -118,6 +118,40 @@ class ScreenTests(unittest.TestCase):
 
 
 
+class ScreenV2Tests(unittest.TestCase):
+    def test_harder_plants_follow_the_rules(self):
+        from evaluation.clinical_review import (
+            PLANTED_NEAR_MISS, PLANTED_PLAUSIBLE, PLANTED_PRINCIPAL, PLAUSIBLE_TARGETS, UPGRADE_PAIRS_V2,
+            screen_entries_v2,
+        )
+
+        samples = [sample("s1", "I214", ["N1831", "J90", "E871"]), sample("s2", "I639", ["I4891", "J9811"]),
+                   sample("s3", "J189", ["D62", "N390"])]
+        lists = screen_entries_v2(samples, CC_MCC, DESCRIPTIONS)
+        s1 = {e.code: e for e in lists["s1"]}
+        self.assertEqual(s1["N184"].truth, PLANTED_UPGRADE)  # N1831 -> N184 is the only listed upgrade
+        self.assertEqual(UPGRADE_PAIRS_V2["N1831"], "N184")
+        categories = {"I21", "N18", "J90", "E87"}
+        for entry in lists["s1"]:
+            if entry.truth == PLANTED_PLAUSIBLE:
+                self.assertIn(entry.code, PLAUSIBLE_TARGETS)
+                self.assertNotIn(entry.code[:3], categories)
+            if entry.truth == PLANTED_NEAR_MISS:
+                self.assertIn(entry.code[0], {"I", "N", "J", "E"})
+                self.assertNotIn(entry.code[:3], categories)
+            if entry.truth == PLANTED_PRINCIPAL:
+                self.assertEqual((entry.role, entry.code), (PRINCIPAL, "I639"))  # same chapter, other category
+
+    def test_a_planted_principal_is_caught_when_judged_not_appropriate(self):
+        from evaluation.clinical_review import PLANTED_PRINCIPAL
+
+        entries = [Entry("I639", PRINCIPAL, PLANTED_PRINCIPAL), Entry("I214", PRINCIPAL, MIMIC)]
+        verdicts = [{"label": "supported", "principal_appropriate": "no"},
+                    {"label": "supported", "principal_appropriate": "yes"}]
+        scores = screen_scores({"s": entries}, {"s": verdicts})
+        self.assertEqual((scores["caught_by_kind"][PLANTED_PRINCIPAL], scores["mimic_supported"]), (1.0, 1.0))
+
+
 class SelectionTests(unittest.TestCase):
     def test_a_merged_model_blocks_every_base_family(self):
         sys.path.insert(0, str(REPO_ROOT / "scripts"))

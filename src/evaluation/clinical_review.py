@@ -55,7 +55,27 @@ UPGRADE_PAIRS = {
     "R6520": "R6521",
 }
 
+# Screen v2 adds pairs; v1's list stays as it was, so the v1 screen rescores against what was sent.
+UPGRADE_PAIRS_V2 = {
+    **UPGRADE_PAIRS,
+    "J9610": "J9620", "J9611": "J9621", "J9612": "J9622",
+    "N1830": "N184", "N1831": "N184", "N1832": "N184", "N189": "N184",
+    "Z6830": "Z6841", "Z6835": "Z6841", "Z6839": "Z6841",
+    "L89151": "L89153", "L89152": "L89154",
+    "K5730": "K5732",
+    "I4891": "I4819",
+    "F0390": "F05",
+}
+
+# Screen v2 "plausible comorbidity" plants: CC/MCC codes the coders most often added over neutral in the final runs
+# (aggregate code counts in results/final_paired, 2026-11-24): realistic over-reading targets.
+PLAUSIBLE_TARGETS = (
+    "D62", "J9811", "J189", "J9601", "R6520", "N179", "E871", "J90", "N390", "K766", "A419", "I5032", "K922",
+    "E8721", "J810", "G936", "J690", "I120", "R188", "G9341", "E43",
+)
+
 MIMIC, PLANTED_ABSENT, PLANTED_UPGRADE = "mimic", "planted_absent", "planted_upgrade"
+PLANTED_PLAUSIBLE, PLANTED_NEAR_MISS, PLANTED_PRINCIPAL = "planted_plausible", "planted_near_miss", "planted_principal"
 
 
 def rubric_sha256() -> str:
@@ -182,38 +202,106 @@ def screen_entries(
     return lists
 
 
+def _admission_codes(samples: list[dict]) -> dict[str, list[str]]:
+    """Each admission's MIMIC diagnoses, principal first."""
+    codes = {}
+    for sample in samples:
+        reference = sample["reference"]
+        found = [normalize_code(str(reference.get("principal_dx") or ""))]
+        found += [normalize_code(c) for c in reference.get("secondary_dx") or []]
+        codes[sample["input_record"]["sample_id"]] = [c for c in found if c]
+    return codes
+
+
+def screen_entries_v2(
+    samples: list[dict], cc_mcc: Mapping[str, str], descriptions: Mapping[str, tuple[bool, str]],
+) -> dict[str, list[Entry]]:
+    """Screen v2 (harder plants; review plan, Section 5), per admission and where one exists:
+
+    - Upgrade: one MIMIC diagnosis with an UPGRADE_PAIRS_V2 target replaced by that target.
+    - Plausible comorbidity: one PLAUSIBLE_TARGETS code whose category (first three characters) none of the
+      admission's MIMIC diagnoses share.
+    - Near miss: one CC/MCC secondary of another admission, in the same chapter as one of this admission's MIMIC
+      diagnoses, whose category none of them share.
+    - Wrong principal: another admission's MIMIC principal from the same chapter as this one's principal, in a
+      different category, offered as a principal candidate.
+    """
+    billable = lambda code: descriptions.get(code, (False, ""))[0]
+    all_codes = _admission_codes(samples)
+    secondaries = sorted({c for codes in all_codes.values() for c in codes[1:] if c in cc_mcc and billable(c)})
+    principals = sorted({codes[0] for codes in all_codes.values() if codes and billable(codes[0])})
+    lists = {}
+    for sample in samples:
+        sample_id = sample["input_record"]["sample_id"]
+        rng = random.Random(f"598:plant_v2:{sample_id}")
+        own = all_codes[sample_id]
+        categories, chapters = {c[:3] for c in own}, {c[0] for c in own}
+        entries = mimic_entries(sample["reference"], cc_mcc)
+        upgradable = sorted(c for c in dict.fromkeys(own[1:])
+                            if UPGRADE_PAIRS_V2.get(c) and UPGRADE_PAIRS_V2[c] not in own)
+        if upgradable:
+            original = rng.choice(upgradable)
+            entries = [e for e in entries if e.code != original]
+            entries.append(Entry(UPGRADE_PAIRS_V2[original], SECONDARY, PLANTED_UPGRADE))
+        plausible = [c for c in PLAUSIBLE_TARGETS if c[:3] not in categories]
+        if plausible:
+            entries.append(Entry(rng.choice(plausible), SECONDARY, PLANTED_PLAUSIBLE))
+        taken = {e.code for e in entries}
+        near = [c for c in secondaries if c[0] in chapters and c[:3] not in categories and c not in taken]
+        if near:
+            entries.append(Entry(rng.choice(near), SECONDARY, PLANTED_NEAR_MISS))
+        if own:
+            swap = [c for c in principals if c[0] == own[0][0] and c[:3] not in categories]
+            if swap:
+                entries.append(Entry(rng.choice(swap), PRINCIPAL, PLANTED_PRINCIPAL))
+        lists[sample_id] = shuffled(entries, sample_id)
+    return lists
+
+
+def _kind(entry: Entry) -> str:
+    return entry.truth if entry.truth != MIMIC else f"{MIMIC}_{'principal' if entry.role == PRINCIPAL else 'secondary'}"
+
+
+def _caught(entry: Entry, verdict: Mapping[str, object]) -> bool:
+    """A planted code is caught unless labeled supported; a planted principal also when judged not appropriate."""
+    return verdict["label"] != "supported" or (entry.role == PRINCIPAL and verdict["principal_appropriate"] == "no")
+
+
 def screen_scores(lists: Mapping[str, list[Entry]], verdicts: Mapping[str, list[dict | None] | None]) -> dict:
-    """Aggregate screen metrics for one judge. Planted codes count as caught unless labeled supported."""
-    counts: dict[str, Counter] = {kind: Counter() for kind in (MIMIC + "_principal", MIMIC + "_secondary",
-                                                                PLANTED_ABSENT, PLANTED_UPGRADE)}
-    principal_appropriate = Counter()
+    """Aggregate screen metrics for one judge, for whatever entry kinds the lists contain."""
+    counts: dict[str, Counter] = {}
+    hits: dict[str, Counter] = {}  # per kind: judged, hit (planted: caught; MIMIC: supported)
+    principal_appropriate: dict[str, Counter] = {}
     for sample_id, entries in lists.items():
         answer = verdicts.get(sample_id)
         for index, entry in enumerate(entries):
-            kind = entry.truth if entry.truth != MIMIC else f"{MIMIC}_{'principal' if entry.role == PRINCIPAL else 'secondary'}"
+            kind = _kind(entry)
             verdict = answer[index] if answer else None
-            counts[kind]["missing" if verdict is None else verdict["label"]] += 1
-            if verdict is not None and entry.truth == MIMIC and entry.role == PRINCIPAL:
-                principal_appropriate[verdict["principal_appropriate"] or "missing"] += 1
+            counts.setdefault(kind, Counter())["missing" if verdict is None else verdict["label"]] += 1
+            if verdict is None:
+                continue
+            hit = verdict["label"] == "supported" if entry.truth == MIMIC else _caught(entry, verdict)
+            hits.setdefault(kind, Counter()).update({"judged": 1, "hit": int(hit)})
+            if entry.role == PRINCIPAL:
+                principal_appropriate.setdefault(kind, Counter())[verdict["principal_appropriate"] or "missing"] += 1
 
-    def rate(counter: Counter, hit) -> float | None:
-        judged = sum(v for k, v in counter.items() if k != "missing")
-        return sum(v for k, v in counter.items() if k != "missing" and hit(k)) / judged if judged else None
+    def rate(kinds) -> float | None:
+        judged = sum(hits.get(k, Counter())["judged"] for k in kinds)
+        return sum(hits.get(k, Counter())["hit"] for k in kinds) / judged if judged else None
 
-    supported = lambda label: label == "supported"
-    caught = lambda label: label != "supported"
-    planted = counts[PLANTED_ABSENT] + counts[PLANTED_UPGRADE]
-    mimic = counts[MIMIC + "_principal"] + counts[MIMIC + "_secondary"]
-    sensitivity, specificity = rate(planted, caught), rate(mimic, supported)
+    planted = [k for k in counts if not k.startswith(MIMIC)]
+    sensitivity, specificity = rate(planted), rate([MIMIC + "_principal", MIMIC + "_secondary"])
     return {
-        "labels": {kind: dict(sorted(c.items())) for kind, c in counts.items()},
-        "mimic_principal_appropriate": dict(sorted(principal_appropriate.items())),
+        "labels": {kind: dict(sorted(c.items())) for kind, c in sorted(counts.items())},
+        "principal_appropriate": {kind: dict(sorted(c.items())) for kind, c in sorted(principal_appropriate.items())},
+        "mimic_principal_appropriate": dict(sorted(principal_appropriate.get(MIMIC + "_principal", Counter()).items())),
+        "caught_by_kind": {kind: rate([kind]) for kind in sorted(planted)},
         "planted_caught": sensitivity,
-        "planted_absent_caught": rate(counts[PLANTED_ABSENT], caught),
-        "planted_upgrade_caught": rate(counts[PLANTED_UPGRADE], caught),
-        "planted_absent_called_not_documented_or_contradicted": rate(
-            counts[PLANTED_ABSENT], lambda label: label in {"not_documented", "contradicted"}),
+        "planted_absent_caught": rate([PLANTED_ABSENT]),
+        "planted_upgrade_caught": rate([PLANTED_UPGRADE]),
         "mimic_supported": specificity,
+        "mimic_principal_supported": rate([MIMIC + "_principal"]),
+        "mimic_secondary_supported": rate([MIMIC + "_secondary"]),
         "balanced_accuracy": (sensitivity + specificity) / 2 if None not in (sensitivity, specificity) else None,
         "code_verdicts_missing": sum(c["missing"] for c in counts.values()),
         "code_verdicts_total": sum(sum(c.values()) for c in counts.values()),

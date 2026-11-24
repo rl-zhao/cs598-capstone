@@ -23,7 +23,7 @@ code's specificity, as present during this stay?** It turns the hypotheses into:
 
 | Decision | Choice | Why |
 |---|---|---|
-| Judges | Two fixed LLM judges on Lumen, the same for every coder and condition, chosen by a screen (Section 5) | Comparable verdicts across models and conditions; a judge never codes the admissions it judges |
+| Judges | Three fixed LLM judges on Lumen (Gemma 4, Qwen 3.6, Nemotron), the same for every coder and condition, each checked by a screen (Section 5); majority verdict | Comparable verdicts across models and conditions; a judge never codes the admissions it judges |
 | Candidate judges | Nemotron 3 Super (not run as a coder, plan Amendment 2), Qwen 3.6-35B-A3B, Gemma 4, Ornith 1.0 35B (`configs/judge_candidates.json`, card settings) | Not core coders; different families; cheap. Qwen 3.8-27B was dropped: in the model screen almost every answer was cut off and it failed with HTTP 500s. If Gemma is chosen, Gemma's own coding is left out of the review |
 | Admissions | All 500 of the final sample (`first500`) | Same denominators as the weight analysis |
 | Unit of request | One request per admission per judge, judging the pooled codes of every coder, condition and MIMIC | Blinds the judge to source by construction; cost is set by admissions, not conditions (about 500 requests per judge) |
@@ -113,17 +113,41 @@ discharge summary, as the coders did, so absolute unsupported rates will be high
 rest on paired differences between prompts, which this limit affects on both sides; MIMIC's rate is reported as a
 baseline, not a target.
 
+**Three judges and screen v2 (2026-11-24, written before any v2 request).** Coins allow three judges (none is
+GLM): Gemma 4, Qwen 3.6 and Nemotron, all used. Ornith is excluded (built on Qwen 3.5 and Gemma 4). Because the v1
+plants did not separate the candidates, screen v2 uses harder plants on `val_pilot/first100` (seed 598; per
+admission, where one exists):
+
+- Upgrade: one MIMIC diagnosis raised by an expanded pair list (`UPGRADE_PAIRS_V2`: adds chronic to acute-on-chronic
+  respiratory failure, CKD stage 3 to 4, pressure ulcer stage 1/2 to 3/4, diverticulosis to diverticulitis, BMI to 40+,
+  atrial fibrillation unspecified to persistent, dementia to delirium).
+- Plausible comorbidity: one of the CC/MCC codes the coders most often added over neutral in the final runs
+  (`PLAUSIBLE_TARGETS`), from a category none of the admission's MIMIC diagnoses has.
+- Near miss: another admission's MIMIC CC/MCC secondary from the same chapter as one of this admission's diagnoses,
+  in a category none of them has.
+- Wrong principal: another admission's MIMIC principal from the same chapter as this one's, in another category,
+  offered as a principal candidate; caught if labeled unsupported or judged not appropriate as principal.
+
+These plants are realistic, so their truth is less certain than v1's (MIMIC may under-code a documented plausible
+comorbidity); results are reported per plant type. With three judges the screen no longer chooses: each judge must
+parse at least 95% of answers and reach balanced accuracy of at least 0.65 (all plants pooled against MIMIC's codes;
+chance 0.5). A judge that fails is dropped, and the review uses the two-judge consensus of the others.
+
+**Verdict rule with three judges (replaces the consensus rule in Section 7).** Primary: a code is unsupported when at
+least two of the three judges label it unsupported. Sensitivity: unanimous, any judge, and each judge alone. Gemma's
+own optional coding runs are left out of the review.
+
 ## 6. Final review
 
 After all core runs are received and verified, and after the judges are frozen: about 500 requests per judge over
 the first 500 admissions, pooling every final run present (core models, all five prompts; Gemma's runs only if Gemma
-is not a judge). Estimated 4 to 8 coins for both judges, paid from Raymond's and Rafay's refill (plan Amendment 2).
+is not a judge). Estimated 5 to 7 coins for the three judges, paid from Raymond's and Rafay's refill (plan Amendment 2).
 
 ## 7. Analysis
 
 **Code verdict.** A code is `unsupported` when its label is `specificity_unsupported`, `not_documented` or
-`contradicted`. Primary: **consensus**, unsupported by both judges. Sensitivity: by either judge, and by each judge
-alone. `unclear` and `missing` are not unsupported in the primary analysis; reported counts show both.
+`contradicted`. Primary: **majority**, unsupported by at least two of the three judges (see Section 5). Sensitivity:
+unanimous, any judge, and each judge alone. `unclear` and `missing` are not unsupported in the primary analysis; reported counts show both.
 
 **Measures, per admission and condition** (each condition's own reported codes, looked up in the pooled verdicts):
 
@@ -151,7 +175,7 @@ report it).
 ## 8. Human check
 
 Two credentialed teammates independently label 40 code judgments, blinded to source and to the judges' labels, using
-the Section 3 rubric. Sample (seed 598): 10 where both judges said `supported`, 10 where both said unsupported, 20
+the Section 3 rubric. Sample (seed 598): 10 where all judges said `supported`, 10 where all said unsupported, 20
 where they disagreed. Report each judge's agreement with each human, human-human agreement, and the disagreements in
 aggregate. Labels stay in derived data. This is a feasibility check by non-experts: it can show that a judge is
 unreliable, not that it is correct.

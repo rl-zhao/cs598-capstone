@@ -4,6 +4,13 @@
   "full_review_requests": 500,
   "max_full_review_coins": 4,
   "min_parse_rate": 0.95,
+  "designs": {
+    "v1": {"sample": 50, "candidates": ["nemotron", "gemma4", "qwen36", "ornith"],
+           "note": "Unrelated-chapter and upgrade plants; picks two judges (min_parse_rate, max_full_review_coins, families)."},
+    "v2": {"sample": 100, "candidates": ["nemotron", "gemma4", "qwen36"],
+           "rule": {"min_parse_rate": 0.95, "min_balanced_accuracy": 0.65},
+           "note": "Harder plants; all three judges are used (majority verdict), so each must only pass the minimum. Stated 2026-11-24 before any v2 request."}
+  },
   "candidates": {
     "nemotron": {
       "model": "nemotron-3-super-120b-a12b",
