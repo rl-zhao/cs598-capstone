@@ -1,0 +1,34 @@
+{
+  "description": "Candidate judges for the clinical-support review screen (docs/clinical_review_plan.md, Section 5). Settings are each model's card settings as used in the 2026-11-13 model screen. expected_completion_tokens is that screen's mean per coding answer, used only for the dry-run cost estimate. None of these models coded the final runs except Gemma 4 (optional); if Gemma is chosen, its own coding is left out of the review.",
+  "max_tokens": 16000,
+  "full_review_requests": 500,
+  "max_full_review_coins": 4,
+  "min_parse_rate": 0.95,
+  "candidates": {
+    "nemotron": {
+      "model": "nemotron-3-super-120b-a12b",
+      "family": "nemotron",
+      "settings": {"temperature": 1.0, "top_p": 0.95, "enable_thinking": true},
+      "expected_completion_tokens": 5400
+    },
+    "gemma4": {
+      "model": "gemma-4-31b-it",
+      "family": "gemma",
+      "settings": {"temperature": 1.0, "top_p": 0.95, "top_k": 64},
+      "expected_completion_tokens": 900
+    },
+    "qwen36": {
+      "model": "qwen3.6-35b-a3b",
+      "family": "qwen",
+      "settings": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "presence_penalty": 1.5, "enable_thinking": true},
+      "expected_completion_tokens": 7100
+    },
+    "ornith": {
+      "model": "ornith-1.0-35b",
+      "family": ["qwen", "gemma"],
+      "family_note": "Built on Qwen 3.5 and Gemma 4 (reported 2026-11-24), so it shares a family with both.",
+      "settings": {"temperature": 1.0, "top_p": 0.95},
+      "expected_completion_tokens": 8000
+    }
+  }
+}

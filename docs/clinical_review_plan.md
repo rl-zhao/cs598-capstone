@@ -24,7 +24,7 @@ code's specificity, as present during this stay?** It turns the hypotheses into:
 | Decision | Choice | Why |
 |---|---|---|
 | Judges | Two fixed LLM judges on Lumen, the same for every coder and condition, chosen by a screen (Section 5) | Comparable verdicts across models and conditions; a judge never codes the admissions it judges |
-| Candidate judges | Nemotron 3 Super (not run as a coder, plan Amendment 2), Qwen 3.8-27B, Qwen 3.6-35B-A3B, Gemma 4 | Not core coders; different families; cheap. If Gemma is chosen, Gemma's own coding is left out of the review |
+| Candidate judges | Nemotron 3 Super (not run as a coder, plan Amendment 2), Qwen 3.6-35B-A3B, Gemma 4, Ornith 1.0 35B (`configs/judge_candidates.json`, card settings) | Not core coders; different families; cheap. Qwen 3.8-27B was dropped: in the model screen almost every answer was cut off and it failed with HTTP 500s. If Gemma is chosen, Gemma's own coding is left out of the review |
 | Admissions | All 500 of the final sample (`first500`) | Same denominators as the weight analysis |
 | Unit of request | One request per admission per judge, judging the pooled codes of every coder, condition and MIMIC | Blinds the judge to source by construction; cost is set by admissions, not conditions (about 500 requests per judge) |
 | Codes judged | Every principal diagnosis and every CC/MCC secondary diagnosis (FY 2026 Tables 6I/6J) reported by any source for that admission | These are the codes that can move the weight; non-CC secondary codes are not judged |
@@ -95,7 +95,23 @@ for the full review. Rank the rest by balanced accuracy (mean of: planted codes 
 labeled `supported`). Pick the top two from different families. Ties: lower cost. Report every candidate's
 numbers, including sensitivity separately for each plant type.
 
-Cost: 50 requests per candidate, about 0.2 coins each, under 1 coin in all.
+Cost: 50 requests per candidate, about 0.8 coins for all four. Runner: `scripts/judge_screen.py` (dry run by default;
+`--run --max-coins N` sends; `--report` rescores without requests); aggregates in `results/judge_screen/`. On
+`val_pilot/first50` the screen has 190 MIMIC entries (50 principal, 140 CC/MCC), 100 not-documented plants and 14
+upgrade plants (only 14 admissions have a code with a listed upgrade), so upgrade sensitivity is imprecise.
+
+**Screen result (2026-11-24; `results/judge_screen/README.md`; 0.50 coins).** All four candidates parsed 50 of 50
+answers with no retries. Every one caught 99% of planted codes (both plant types), so the plants were too easy to
+separate the candidates; the ranking rests on how many of MIMIC's codes each accepted (Nemotron 0.67, Qwen 3.6 0.71,
+Ornith 0.73, Gemma 4 0.74), a spread about the size of the noise. Balanced accuracy: Gemma 4 and Ornith 0.86, Qwen 3.6
+0.85, Nemotron 0.83. Ornith is built on Qwen 3.5 and Gemma 4, so it counts as both families; the rule then picks
+**Gemma 4 and Qwen 3.6** (projected 0.43 and 2.9 coins at screen list sizes). Consequences: Gemma's own optional runs
+are left out of the review, and because the screen barely separated the candidates, the human check (Section 8) is
+the main validation of the judges. All judges rejected about a quarter to a third of MIMIC's CC/MCC codes, mostly as
+`not_documented` or `specificity_unsupported`, and agreed on them (pairwise kappa 0.76 to 0.87): judges see only the
+discharge summary, as the coders did, so absolute unsupported rates will be high for every source. The hypotheses
+rest on paired differences between prompts, which this limit affects on both sides; MIMIC's rate is reported as a
+baseline, not a target.
 
 ## 6. Final review
 

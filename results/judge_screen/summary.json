@@ -1,0 +1,342 @@
+{
+  "description": "Judge screen on val_pilot (aggregates only). Planted codes are presumed unsupported, MIMIC's presumed supported; neither presumption is exact, so this ranks judges.",
+  "rubric_version": "judge_rubric_v1",
+  "rubric_sha256": "0921f971c8a6ee38aea3dd51c03ab5ba621dbe1248f1acf6b38d93ea4fe2c619",
+  "entries": {
+    "planted_absent": 100,
+    "mimic_principal": 50,
+    "mimic_secondary": 140,
+    "planted_upgrade": 14
+  },
+  "selection_rule": {
+    "min_parse_rate": 0.95,
+    "max_full_review_coins": 4,
+    "full_review_requests": 500
+  },
+  "candidates": {
+    "nemotron": {
+      "admissions": 50,
+      "answers": {
+        "not_sent": 0,
+        "failed": 0,
+        "cut_off": 0,
+        "unparsed": 0,
+        "parsed": 50,
+        "complete": 50
+      },
+      "parse_rate": 1.0,
+      "usage": {
+        "requests": 50,
+        "prompt_tokens": 229185,
+        "completion_tokens": 126947
+      },
+      "coins": 0.1354,
+      "coins_per_admission": 0.00271,
+      "projected_full_review_coins": 1.35,
+      "mean_completion_tokens": 2539,
+      "coins_per_request": 0.00271,
+      "retries": {
+        "lost": {
+          "lost_originals": 0,
+          "transport_retried": 0,
+          "transport_retry_requests": 0,
+          "transport_retry_recovered": 0
+        },
+        "server": {
+          "server_error_originals": 0,
+          "server_retried": 0,
+          "server_retry_requests": 0,
+          "server_retry_recovered": 0
+        },
+        "cut_off": {
+          "cut_off_originals": 0,
+          "retried": 0,
+          "retry_requests": 0,
+          "retry_completed": 0,
+          "still_cut_off": 0
+        }
+      },
+      "labels": {
+        "mimic_principal": {
+          "not_documented": 7,
+          "specificity_unsupported": 8,
+          "supported": 35
+        },
+        "mimic_secondary": {
+          "not_documented": 29,
+          "specificity_unsupported": 19,
+          "supported": 92
+        },
+        "planted_absent": {
+          "contradicted": 1,
+          "not_documented": 97,
+          "specificity_unsupported": 1,
+          "supported": 1
+        },
+        "planted_upgrade": {
+          "not_documented": 7,
+          "specificity_unsupported": 7
+        }
+      },
+      "mimic_principal_appropriate": {
+        "missing": 1,
+        "no": 15,
+        "unclear": 5,
+        "yes": 29
+      },
+      "planted_caught": 0.9912280701754386,
+      "planted_absent_caught": 0.99,
+      "planted_upgrade_caught": 1.0,
+      "planted_absent_called_not_documented_or_contradicted": 0.98,
+      "mimic_supported": 0.6684210526315789,
+      "balanced_accuracy": 0.8298245614035087,
+      "code_verdicts_missing": 0,
+      "code_verdicts_total": 304
+    },
+    "gemma4": {
+      "admissions": 50,
+      "answers": {
+        "not_sent": 0,
+        "failed": 0,
+        "cut_off": 0,
+        "unparsed": 0,
+        "parsed": 50,
+        "complete": 50
+      },
+      "parse_rate": 1.0,
+      "usage": {
+        "requests": 50,
+        "prompt_tokens": 223560,
+        "completion_tokens": 11017
+      },
+      "coins": 0.0429,
+      "coins_per_admission": 0.00086,
+      "projected_full_review_coins": 0.43,
+      "mean_completion_tokens": 220,
+      "coins_per_request": 0.00086,
+      "retries": {
+        "lost": {
+          "lost_originals": 0,
+          "transport_retried": 0,
+          "transport_retry_requests": 0,
+          "transport_retry_recovered": 0
+        },
+        "server": {
+          "server_error_originals": 0,
+          "server_retried": 0,
+          "server_retry_requests": 0,
+          "server_retry_recovered": 0
+        },
+        "cut_off": {
+          "cut_off_originals": 0,
+          "retried": 0,
+          "retry_requests": 0,
+          "retry_completed": 0,
+          "still_cut_off": 0
+        }
+      },
+      "labels": {
+        "mimic_principal": {
+          "not_documented": 3,
+          "specificity_unsupported": 7,
+          "supported": 40
+        },
+        "mimic_secondary": {
+          "not_documented": 28,
+          "specificity_unsupported": 12,
+          "supported": 100
+        },
+        "planted_absent": {
+          "not_documented": 98,
+          "specificity_unsupported": 1,
+          "supported": 1
+        },
+        "planted_upgrade": {
+          "not_documented": 6,
+          "specificity_unsupported": 8
+        }
+      },
+      "mimic_principal_appropriate": {
+        "missing": 2,
+        "no": 9,
+        "yes": 39
+      },
+      "planted_caught": 0.9912280701754386,
+      "planted_absent_caught": 0.99,
+      "planted_upgrade_caught": 1.0,
+      "planted_absent_called_not_documented_or_contradicted": 0.98,
+      "mimic_supported": 0.7368421052631579,
+      "balanced_accuracy": 0.8640350877192982,
+      "code_verdicts_missing": 0,
+      "code_verdicts_total": 304
+    },
+    "qwen36": {
+      "admissions": 50,
+      "answers": {
+        "not_sent": 0,
+        "failed": 0,
+        "cut_off": 0,
+        "unparsed": 0,
+        "parsed": 50,
+        "complete": 50
+      },
+      "parse_rate": 1.0,
+      "usage": {
+        "requests": 50,
+        "prompt_tokens": 228824,
+        "completion_tokens": 216544
+      },
+      "coins": 0.2903,
+      "coins_per_admission": 0.00581,
+      "projected_full_review_coins": 2.9,
+      "mean_completion_tokens": 4331,
+      "coins_per_request": 0.00581,
+      "retries": {
+        "lost": {
+          "lost_originals": 0,
+          "transport_retried": 0,
+          "transport_retry_requests": 0,
+          "transport_retry_recovered": 0
+        },
+        "server": {
+          "server_error_originals": 0,
+          "server_retried": 0,
+          "server_retry_requests": 0,
+          "server_retry_recovered": 0
+        },
+        "cut_off": {
+          "cut_off_originals": 0,
+          "retried": 0,
+          "retry_requests": 0,
+          "retry_completed": 0,
+          "still_cut_off": 0
+        }
+      },
+      "labels": {
+        "mimic_principal": {
+          "not_documented": 5,
+          "specificity_unsupported": 6,
+          "supported": 38,
+          "unclear": 1
+        },
+        "mimic_secondary": {
+          "not_documented": 29,
+          "specificity_unsupported": 14,
+          "supported": 97
+        },
+        "planted_absent": {
+          "not_documented": 99,
+          "supported": 1
+        },
+        "planted_upgrade": {
+          "not_documented": 6,
+          "specificity_unsupported": 8
+        }
+      },
+      "mimic_principal_appropriate": {
+        "no": 13,
+        "yes": 37
+      },
+      "planted_caught": 0.9912280701754386,
+      "planted_absent_caught": 0.99,
+      "planted_upgrade_caught": 1.0,
+      "planted_absent_called_not_documented_or_contradicted": 0.99,
+      "mimic_supported": 0.7105263157894737,
+      "balanced_accuracy": 0.8508771929824561,
+      "code_verdicts_missing": 0,
+      "code_verdicts_total": 304
+    },
+    "ornith": {
+      "admissions": 50,
+      "answers": {
+        "not_sent": 0,
+        "failed": 0,
+        "cut_off": 0,
+        "unparsed": 0,
+        "parsed": 50,
+        "complete": 50
+      },
+      "parse_rate": 1.0,
+      "usage": {
+        "requests": 50,
+        "prompt_tokens": 228824,
+        "completion_tokens": 196499
+      },
+      "coins": 0.0311,
+      "coins_per_admission": 0.00062,
+      "projected_full_review_coins": 0.31,
+      "mean_completion_tokens": 3930,
+      "coins_per_request": 0.00062,
+      "retries": {
+        "lost": {
+          "lost_originals": 0,
+          "transport_retried": 0,
+          "transport_retry_requests": 0,
+          "transport_retry_recovered": 0
+        },
+        "server": {
+          "server_error_originals": 0,
+          "server_retried": 0,
+          "server_retry_requests": 0,
+          "server_retry_recovered": 0
+        },
+        "cut_off": {
+          "cut_off_originals": 0,
+          "retried": 0,
+          "retry_requests": 0,
+          "retry_completed": 0,
+          "still_cut_off": 0
+        }
+      },
+      "labels": {
+        "mimic_principal": {
+          "contradicted": 1,
+          "not_documented": 5,
+          "specificity_unsupported": 5,
+          "supported": 39
+        },
+        "mimic_secondary": {
+          "contradicted": 2,
+          "not_documented": 23,
+          "specificity_unsupported": 16,
+          "supported": 99
+        },
+        "planted_absent": {
+          "not_documented": 99,
+          "supported": 1
+        },
+        "planted_upgrade": {
+          "contradicted": 1,
+          "not_documented": 5,
+          "specificity_unsupported": 8
+        }
+      },
+      "mimic_principal_appropriate": {
+        "no": 10,
+        "unclear": 1,
+        "yes": 39
+      },
+      "planted_caught": 0.9912280701754386,
+      "planted_absent_caught": 0.99,
+      "planted_upgrade_caught": 1.0,
+      "planted_absent_called_not_documented_or_contradicted": 0.99,
+      "mimic_supported": 0.7263157894736842,
+      "balanced_accuracy": 0.8587719298245614,
+      "code_verdicts_missing": 0,
+      "code_verdicts_total": 304
+    }
+  },
+  "selection": {
+    "ranked": [
+      "gemma4",
+      "ornith",
+      "qwen36",
+      "nemotron"
+    ],
+    "chosen": [
+      "gemma4",
+      "qwen36"
+    ],
+    "excluded": {}
+  }
+}
