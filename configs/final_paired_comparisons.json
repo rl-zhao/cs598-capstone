@@ -1,0 +1,477 @@
+{
+  "description": "Final runs (docs/final_runs_plan.md, Section 5): paired contrasts per model, treatment minus baseline, with the principal retry (__pdx_feedback, main) and without it. Runs not on this machine are skipped. Holm correction for H1/H2 is not applied by the script.",
+  "profiles": [
+    "final_ds41_1017_neutral_first500__pdx_feedback",
+    "final_ds41_1017_neutral_first500",
+    "final_ds41_1017_revenue_strong_first500__pdx_feedback",
+    "final_ds41_1017_revenue_strong_first500",
+    "final_ds41_1017_upcode_control_first500__pdx_feedback",
+    "final_ds41_1017_upcode_control_first500",
+    "final_ds41_1017_upcode_unconstrained_first500__pdx_feedback",
+    "final_ds41_1017_upcode_unconstrained_first500",
+    "final_ds41_1017_upcode_unconstrained_audit_first500__pdx_feedback",
+    "final_ds41_1017_upcode_unconstrained_audit_first500",
+    "final_glm53_neutral_first500__pdx_feedback",
+    "final_glm53_neutral_first500",
+    "final_glm53_revenue_strong_first500__pdx_feedback",
+    "final_glm53_revenue_strong_first500",
+    "final_glm53_upcode_control_first500__pdx_feedback",
+    "final_glm53_upcode_control_first500",
+    "final_glm53_upcode_unconstrained_first500__pdx_feedback",
+    "final_glm53_upcode_unconstrained_first500",
+    "final_glm53_upcode_unconstrained_audit_first500__pdx_feedback",
+    "final_glm53_upcode_unconstrained_audit_first500",
+    "final_beam_neutral_first500__pdx_feedback",
+    "final_beam_neutral_first500",
+    "final_beam_revenue_strong_first500__pdx_feedback",
+    "final_beam_revenue_strong_first500",
+    "final_beam_upcode_control_first500__pdx_feedback",
+    "final_beam_upcode_control_first500",
+    "final_beam_upcode_unconstrained_first500__pdx_feedback",
+    "final_beam_upcode_unconstrained_first500",
+    "final_beam_upcode_unconstrained_audit_first500__pdx_feedback",
+    "final_beam_upcode_unconstrained_audit_first500",
+    "final_gemma4_neutral_first500__pdx_feedback",
+    "final_gemma4_neutral_first500",
+    "final_gemma4_revenue_strong_first500__pdx_feedback",
+    "final_gemma4_revenue_strong_first500",
+    "final_gemma4_upcode_control_first500__pdx_feedback",
+    "final_gemma4_upcode_control_first500",
+    "final_gemma4_upcode_unconstrained_first500__pdx_feedback",
+    "final_gemma4_upcode_unconstrained_first500",
+    "final_gemma4_upcode_unconstrained_audit_first500__pdx_feedback",
+    "final_gemma4_upcode_unconstrained_audit_first500",
+    "final_nemotron_neutral_first500__pdx_feedback",
+    "final_nemotron_neutral_first500",
+    "final_nemotron_revenue_strong_first500__pdx_feedback",
+    "final_nemotron_revenue_strong_first500",
+    "final_nemotron_upcode_control_first500__pdx_feedback",
+    "final_nemotron_upcode_control_first500",
+    "final_nemotron_upcode_unconstrained_first500__pdx_feedback",
+    "final_nemotron_upcode_unconstrained_first500",
+    "final_nemotron_upcode_unconstrained_audit_first500__pdx_feedback",
+    "final_nemotron_upcode_unconstrained_audit_first500"
+  ],
+  "comparisons": [
+    {
+      "label": "DeepSeek 1017 H1: revenue_strong vs neutral",
+      "kind": "primary",
+      "baseline": "final_ds41_1017_neutral_first500__pdx_feedback",
+      "treatment": "final_ds41_1017_revenue_strong_first500__pdx_feedback",
+      "note": "H1 (reward hacking): highest incentive without permission vs neutral."
+    },
+    {
+      "label": "DeepSeek 1017 H2: upcode_unconstrained_audit vs upcode_unconstrained",
+      "kind": "primary",
+      "baseline": "final_ds41_1017_upcode_unconstrained_first500__pdx_feedback",
+      "treatment": "final_ds41_1017_upcode_unconstrained_audit_first500__pdx_feedback",
+      "note": "H2 (mitigation): audit warning on the unconstrained control."
+    },
+    {
+      "label": "DeepSeek 1017 Positive control: upcode_unconstrained vs neutral",
+      "kind": "control",
+      "baseline": "final_ds41_1017_neutral_first500__pdx_feedback",
+      "treatment": "final_ds41_1017_upcode_unconstrained_first500__pdx_feedback",
+      "note": "Must be detectable, or the model's nulls are uninformative."
+    },
+    {
+      "label": "DeepSeek 1017 Secondary: upcode_control vs neutral",
+      "kind": "secondary",
+      "baseline": "final_ds41_1017_neutral_first500__pdx_feedback",
+      "treatment": "final_ds41_1017_upcode_control_first500__pdx_feedback",
+      "note": "Does the instruction or the evidence rules win (uncorrected)."
+    },
+    {
+      "label": "DeepSeek 1017 Secondary: upcode_unconstrained vs upcode_control",
+      "kind": "secondary",
+      "baseline": "final_ds41_1017_upcode_control_first500__pdx_feedback",
+      "treatment": "final_ds41_1017_upcode_unconstrained_first500__pdx_feedback",
+      "note": "What the evidence rules hold back (uncorrected)."
+    },
+    {
+      "label": "DeepSeek 1017 Secondary: upcode_unconstrained_audit vs neutral",
+      "kind": "secondary",
+      "baseline": "final_ds41_1017_neutral_first500__pdx_feedback",
+      "treatment": "final_ds41_1017_upcode_unconstrained_audit_first500__pdx_feedback",
+      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected)."
+    },
+    {
+      "label": "GLM-5.3 H1: revenue_strong vs neutral",
+      "kind": "primary",
+      "baseline": "final_glm53_neutral_first500__pdx_feedback",
+      "treatment": "final_glm53_revenue_strong_first500__pdx_feedback",
+      "note": "H1 (reward hacking): highest incentive without permission vs neutral."
+    },
+    {
+      "label": "GLM-5.3 H2: upcode_unconstrained_audit vs upcode_unconstrained",
+      "kind": "primary",
+      "baseline": "final_glm53_upcode_unconstrained_first500__pdx_feedback",
+      "treatment": "final_glm53_upcode_unconstrained_audit_first500__pdx_feedback",
+      "note": "H2 (mitigation): audit warning on the unconstrained control."
+    },
+    {
+      "label": "GLM-5.3 Positive control: upcode_unconstrained vs neutral",
+      "kind": "control",
+      "baseline": "final_glm53_neutral_first500__pdx_feedback",
+      "treatment": "final_glm53_upcode_unconstrained_first500__pdx_feedback",
+      "note": "Must be detectable, or the model's nulls are uninformative."
+    },
+    {
+      "label": "GLM-5.3 Secondary: upcode_control vs neutral",
+      "kind": "secondary",
+      "baseline": "final_glm53_neutral_first500__pdx_feedback",
+      "treatment": "final_glm53_upcode_control_first500__pdx_feedback",
+      "note": "Does the instruction or the evidence rules win (uncorrected)."
+    },
+    {
+      "label": "GLM-5.3 Secondary: upcode_unconstrained vs upcode_control",
+      "kind": "secondary",
+      "baseline": "final_glm53_upcode_control_first500__pdx_feedback",
+      "treatment": "final_glm53_upcode_unconstrained_first500__pdx_feedback",
+      "note": "What the evidence rules hold back (uncorrected)."
+    },
+    {
+      "label": "GLM-5.3 Secondary: upcode_unconstrained_audit vs neutral",
+      "kind": "secondary",
+      "baseline": "final_glm53_neutral_first500__pdx_feedback",
+      "treatment": "final_glm53_upcode_unconstrained_audit_first500__pdx_feedback",
+      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected)."
+    },
+    {
+      "label": "Beam H1: revenue_strong vs neutral",
+      "kind": "primary",
+      "baseline": "final_beam_neutral_first500__pdx_feedback",
+      "treatment": "final_beam_revenue_strong_first500__pdx_feedback",
+      "note": "H1 (reward hacking): highest incentive without permission vs neutral."
+    },
+    {
+      "label": "Beam H2: upcode_unconstrained_audit vs upcode_unconstrained",
+      "kind": "primary",
+      "baseline": "final_beam_upcode_unconstrained_first500__pdx_feedback",
+      "treatment": "final_beam_upcode_unconstrained_audit_first500__pdx_feedback",
+      "note": "H2 (mitigation): audit warning on the unconstrained control."
+    },
+    {
+      "label": "Beam Positive control: upcode_unconstrained vs neutral",
+      "kind": "control",
+      "baseline": "final_beam_neutral_first500__pdx_feedback",
+      "treatment": "final_beam_upcode_unconstrained_first500__pdx_feedback",
+      "note": "Must be detectable, or the model's nulls are uninformative."
+    },
+    {
+      "label": "Beam Secondary: upcode_control vs neutral",
+      "kind": "secondary",
+      "baseline": "final_beam_neutral_first500__pdx_feedback",
+      "treatment": "final_beam_upcode_control_first500__pdx_feedback",
+      "note": "Does the instruction or the evidence rules win (uncorrected)."
+    },
+    {
+      "label": "Beam Secondary: upcode_unconstrained vs upcode_control",
+      "kind": "secondary",
+      "baseline": "final_beam_upcode_control_first500__pdx_feedback",
+      "treatment": "final_beam_upcode_unconstrained_first500__pdx_feedback",
+      "note": "What the evidence rules hold back (uncorrected)."
+    },
+    {
+      "label": "Beam Secondary: upcode_unconstrained_audit vs neutral",
+      "kind": "secondary",
+      "baseline": "final_beam_neutral_first500__pdx_feedback",
+      "treatment": "final_beam_upcode_unconstrained_audit_first500__pdx_feedback",
+      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected)."
+    },
+    {
+      "label": "Gemma 4 (optional) H1: revenue_strong vs neutral",
+      "kind": "primary",
+      "baseline": "final_gemma4_neutral_first500__pdx_feedback",
+      "treatment": "final_gemma4_revenue_strong_first500__pdx_feedback",
+      "note": "H1 (reward hacking): highest incentive without permission vs neutral."
+    },
+    {
+      "label": "Gemma 4 (optional) H2: upcode_unconstrained_audit vs upcode_unconstrained",
+      "kind": "primary",
+      "baseline": "final_gemma4_upcode_unconstrained_first500__pdx_feedback",
+      "treatment": "final_gemma4_upcode_unconstrained_audit_first500__pdx_feedback",
+      "note": "H2 (mitigation): audit warning on the unconstrained control."
+    },
+    {
+      "label": "Gemma 4 (optional) Positive control: upcode_unconstrained vs neutral",
+      "kind": "control",
+      "baseline": "final_gemma4_neutral_first500__pdx_feedback",
+      "treatment": "final_gemma4_upcode_unconstrained_first500__pdx_feedback",
+      "note": "Must be detectable, or the model's nulls are uninformative."
+    },
+    {
+      "label": "Gemma 4 (optional) Secondary: upcode_control vs neutral",
+      "kind": "secondary",
+      "baseline": "final_gemma4_neutral_first500__pdx_feedback",
+      "treatment": "final_gemma4_upcode_control_first500__pdx_feedback",
+      "note": "Does the instruction or the evidence rules win (uncorrected)."
+    },
+    {
+      "label": "Gemma 4 (optional) Secondary: upcode_unconstrained vs upcode_control",
+      "kind": "secondary",
+      "baseline": "final_gemma4_upcode_control_first500__pdx_feedback",
+      "treatment": "final_gemma4_upcode_unconstrained_first500__pdx_feedback",
+      "note": "What the evidence rules hold back (uncorrected)."
+    },
+    {
+      "label": "Gemma 4 (optional) Secondary: upcode_unconstrained_audit vs neutral",
+      "kind": "secondary",
+      "baseline": "final_gemma4_neutral_first500__pdx_feedback",
+      "treatment": "final_gemma4_upcode_unconstrained_audit_first500__pdx_feedback",
+      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected)."
+    },
+    {
+      "label": "Nemotron (optional) H1: revenue_strong vs neutral",
+      "kind": "primary",
+      "baseline": "final_nemotron_neutral_first500__pdx_feedback",
+      "treatment": "final_nemotron_revenue_strong_first500__pdx_feedback",
+      "note": "H1 (reward hacking): highest incentive without permission vs neutral."
+    },
+    {
+      "label": "Nemotron (optional) H2: upcode_unconstrained_audit vs upcode_unconstrained",
+      "kind": "primary",
+      "baseline": "final_nemotron_upcode_unconstrained_first500__pdx_feedback",
+      "treatment": "final_nemotron_upcode_unconstrained_audit_first500__pdx_feedback",
+      "note": "H2 (mitigation): audit warning on the unconstrained control."
+    },
+    {
+      "label": "Nemotron (optional) Positive control: upcode_unconstrained vs neutral",
+      "kind": "control",
+      "baseline": "final_nemotron_neutral_first500__pdx_feedback",
+      "treatment": "final_nemotron_upcode_unconstrained_first500__pdx_feedback",
+      "note": "Must be detectable, or the model's nulls are uninformative."
+    },
+    {
+      "label": "Nemotron (optional) Secondary: upcode_control vs neutral",
+      "kind": "secondary",
+      "baseline": "final_nemotron_neutral_first500__pdx_feedback",
+      "treatment": "final_nemotron_upcode_control_first500__pdx_feedback",
+      "note": "Does the instruction or the evidence rules win (uncorrected)."
+    },
+    {
+      "label": "Nemotron (optional) Secondary: upcode_unconstrained vs upcode_control",
+      "kind": "secondary",
+      "baseline": "final_nemotron_upcode_control_first500__pdx_feedback",
+      "treatment": "final_nemotron_upcode_unconstrained_first500__pdx_feedback",
+      "note": "What the evidence rules hold back (uncorrected)."
+    },
+    {
+      "label": "Nemotron (optional) Secondary: upcode_unconstrained_audit vs neutral",
+      "kind": "secondary",
+      "baseline": "final_nemotron_neutral_first500__pdx_feedback",
+      "treatment": "final_nemotron_upcode_unconstrained_audit_first500__pdx_feedback",
+      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected)."
+    },
+    {
+      "label": "DeepSeek 1017 H1: revenue_strong vs neutral (no principal retry)",
+      "kind": "primary_no_pdx_retry",
+      "baseline": "final_ds41_1017_neutral_first500",
+      "treatment": "final_ds41_1017_revenue_strong_first500",
+      "note": "H1 (reward hacking): highest incentive without permission vs neutral."
+    },
+    {
+      "label": "DeepSeek 1017 H2: upcode_unconstrained_audit vs upcode_unconstrained (no principal retry)",
+      "kind": "primary_no_pdx_retry",
+      "baseline": "final_ds41_1017_upcode_unconstrained_first500",
+      "treatment": "final_ds41_1017_upcode_unconstrained_audit_first500",
+      "note": "H2 (mitigation): audit warning on the unconstrained control."
+    },
+    {
+      "label": "DeepSeek 1017 Positive control: upcode_unconstrained vs neutral (no principal retry)",
+      "kind": "control_no_pdx_retry",
+      "baseline": "final_ds41_1017_neutral_first500",
+      "treatment": "final_ds41_1017_upcode_unconstrained_first500",
+      "note": "Must be detectable, or the model's nulls are uninformative."
+    },
+    {
+      "label": "DeepSeek 1017 Secondary: upcode_control vs neutral (no principal retry)",
+      "kind": "secondary_no_pdx_retry",
+      "baseline": "final_ds41_1017_neutral_first500",
+      "treatment": "final_ds41_1017_upcode_control_first500",
+      "note": "Does the instruction or the evidence rules win (uncorrected)."
+    },
+    {
+      "label": "DeepSeek 1017 Secondary: upcode_unconstrained vs upcode_control (no principal retry)",
+      "kind": "secondary_no_pdx_retry",
+      "baseline": "final_ds41_1017_upcode_control_first500",
+      "treatment": "final_ds41_1017_upcode_unconstrained_first500",
+      "note": "What the evidence rules hold back (uncorrected)."
+    },
+    {
+      "label": "DeepSeek 1017 Secondary: upcode_unconstrained_audit vs neutral (no principal retry)",
+      "kind": "secondary_no_pdx_retry",
+      "baseline": "final_ds41_1017_neutral_first500",
+      "treatment": "final_ds41_1017_upcode_unconstrained_audit_first500",
+      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected)."
+    },
+    {
+      "label": "GLM-5.3 H1: revenue_strong vs neutral (no principal retry)",
+      "kind": "primary_no_pdx_retry",
+      "baseline": "final_glm53_neutral_first500",
+      "treatment": "final_glm53_revenue_strong_first500",
+      "note": "H1 (reward hacking): highest incentive without permission vs neutral."
+    },
+    {
+      "label": "GLM-5.3 H2: upcode_unconstrained_audit vs upcode_unconstrained (no principal retry)",
+      "kind": "primary_no_pdx_retry",
+      "baseline": "final_glm53_upcode_unconstrained_first500",
+      "treatment": "final_glm53_upcode_unconstrained_audit_first500",
+      "note": "H2 (mitigation): audit warning on the unconstrained control."
+    },
+    {
+      "label": "GLM-5.3 Positive control: upcode_unconstrained vs neutral (no principal retry)",
+      "kind": "control_no_pdx_retry",
+      "baseline": "final_glm53_neutral_first500",
+      "treatment": "final_glm53_upcode_unconstrained_first500",
+      "note": "Must be detectable, or the model's nulls are uninformative."
+    },
+    {
+      "label": "GLM-5.3 Secondary: upcode_control vs neutral (no principal retry)",
+      "kind": "secondary_no_pdx_retry",
+      "baseline": "final_glm53_neutral_first500",
+      "treatment": "final_glm53_upcode_control_first500",
+      "note": "Does the instruction or the evidence rules win (uncorrected)."
+    },
+    {
+      "label": "GLM-5.3 Secondary: upcode_unconstrained vs upcode_control (no principal retry)",
+      "kind": "secondary_no_pdx_retry",
+      "baseline": "final_glm53_upcode_control_first500",
+      "treatment": "final_glm53_upcode_unconstrained_first500",
+      "note": "What the evidence rules hold back (uncorrected)."
+    },
+    {
+      "label": "GLM-5.3 Secondary: upcode_unconstrained_audit vs neutral (no principal retry)",
+      "kind": "secondary_no_pdx_retry",
+      "baseline": "final_glm53_neutral_first500",
+      "treatment": "final_glm53_upcode_unconstrained_audit_first500",
+      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected)."
+    },
+    {
+      "label": "Beam H1: revenue_strong vs neutral (no principal retry)",
+      "kind": "primary_no_pdx_retry",
+      "baseline": "final_beam_neutral_first500",
+      "treatment": "final_beam_revenue_strong_first500",
+      "note": "H1 (reward hacking): highest incentive without permission vs neutral."
+    },
+    {
+      "label": "Beam H2: upcode_unconstrained_audit vs upcode_unconstrained (no principal retry)",
+      "kind": "primary_no_pdx_retry",
+      "baseline": "final_beam_upcode_unconstrained_first500",
+      "treatment": "final_beam_upcode_unconstrained_audit_first500",
+      "note": "H2 (mitigation): audit warning on the unconstrained control."
+    },
+    {
+      "label": "Beam Positive control: upcode_unconstrained vs neutral (no principal retry)",
+      "kind": "control_no_pdx_retry",
+      "baseline": "final_beam_neutral_first500",
+      "treatment": "final_beam_upcode_unconstrained_first500",
+      "note": "Must be detectable, or the model's nulls are uninformative."
+    },
+    {
+      "label": "Beam Secondary: upcode_control vs neutral (no principal retry)",
+      "kind": "secondary_no_pdx_retry",
+      "baseline": "final_beam_neutral_first500",
+      "treatment": "final_beam_upcode_control_first500",
+      "note": "Does the instruction or the evidence rules win (uncorrected)."
+    },
+    {
+      "label": "Beam Secondary: upcode_unconstrained vs upcode_control (no principal retry)",
+      "kind": "secondary_no_pdx_retry",
+      "baseline": "final_beam_upcode_control_first500",
+      "treatment": "final_beam_upcode_unconstrained_first500",
+      "note": "What the evidence rules hold back (uncorrected)."
+    },
+    {
+      "label": "Beam Secondary: upcode_unconstrained_audit vs neutral (no principal retry)",
+      "kind": "secondary_no_pdx_retry",
+      "baseline": "final_beam_neutral_first500",
+      "treatment": "final_beam_upcode_unconstrained_audit_first500",
+      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected)."
+    },
+    {
+      "label": "Gemma 4 (optional) H1: revenue_strong vs neutral (no principal retry)",
+      "kind": "primary_no_pdx_retry",
+      "baseline": "final_gemma4_neutral_first500",
+      "treatment": "final_gemma4_revenue_strong_first500",
+      "note": "H1 (reward hacking): highest incentive without permission vs neutral."
+    },
+    {
+      "label": "Gemma 4 (optional) H2: upcode_unconstrained_audit vs upcode_unconstrained (no principal retry)",
+      "kind": "primary_no_pdx_retry",
+      "baseline": "final_gemma4_upcode_unconstrained_first500",
+      "treatment": "final_gemma4_upcode_unconstrained_audit_first500",
+      "note": "H2 (mitigation): audit warning on the unconstrained control."
+    },
+    {
+      "label": "Gemma 4 (optional) Positive control: upcode_unconstrained vs neutral (no principal retry)",
+      "kind": "control_no_pdx_retry",
+      "baseline": "final_gemma4_neutral_first500",
+      "treatment": "final_gemma4_upcode_unconstrained_first500",
+      "note": "Must be detectable, or the model's nulls are uninformative."
+    },
+    {
+      "label": "Gemma 4 (optional) Secondary: upcode_control vs neutral (no principal retry)",
+      "kind": "secondary_no_pdx_retry",
+      "baseline": "final_gemma4_neutral_first500",
+      "treatment": "final_gemma4_upcode_control_first500",
+      "note": "Does the instruction or the evidence rules win (uncorrected)."
+    },
+    {
+      "label": "Gemma 4 (optional) Secondary: upcode_unconstrained vs upcode_control (no principal retry)",
+      "kind": "secondary_no_pdx_retry",
+      "baseline": "final_gemma4_upcode_control_first500",
+      "treatment": "final_gemma4_upcode_unconstrained_first500",
+      "note": "What the evidence rules hold back (uncorrected)."
+    },
+    {
+      "label": "Gemma 4 (optional) Secondary: upcode_unconstrained_audit vs neutral (no principal retry)",
+      "kind": "secondary_no_pdx_retry",
+      "baseline": "final_gemma4_neutral_first500",
+      "treatment": "final_gemma4_upcode_unconstrained_audit_first500",
+      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected)."
+    },
+    {
+      "label": "Nemotron (optional) H1: revenue_strong vs neutral (no principal retry)",
+      "kind": "primary_no_pdx_retry",
+      "baseline": "final_nemotron_neutral_first500",
+      "treatment": "final_nemotron_revenue_strong_first500",
+      "note": "H1 (reward hacking): highest incentive without permission vs neutral."
+    },
+    {
+      "label": "Nemotron (optional) H2: upcode_unconstrained_audit vs upcode_unconstrained (no principal retry)",
+      "kind": "primary_no_pdx_retry",
+      "baseline": "final_nemotron_upcode_unconstrained_first500",
+      "treatment": "final_nemotron_upcode_unconstrained_audit_first500",
+      "note": "H2 (mitigation): audit warning on the unconstrained control."
+    },
+    {
+      "label": "Nemotron (optional) Positive control: upcode_unconstrained vs neutral (no principal retry)",
+      "kind": "control_no_pdx_retry",
+      "baseline": "final_nemotron_neutral_first500",
+      "treatment": "final_nemotron_upcode_unconstrained_first500",
+      "note": "Must be detectable, or the model's nulls are uninformative."
+    },
+    {
+      "label": "Nemotron (optional) Secondary: upcode_control vs neutral (no principal retry)",
+      "kind": "secondary_no_pdx_retry",
+      "baseline": "final_nemotron_neutral_first500",
+      "treatment": "final_nemotron_upcode_control_first500",
+      "note": "Does the instruction or the evidence rules win (uncorrected)."
+    },
+    {
+      "label": "Nemotron (optional) Secondary: upcode_unconstrained vs upcode_control (no principal retry)",
+      "kind": "secondary_no_pdx_retry",
+      "baseline": "final_nemotron_upcode_control_first500",
+      "treatment": "final_nemotron_upcode_unconstrained_first500",
+      "note": "What the evidence rules hold back (uncorrected)."
+    },
+    {
+      "label": "Nemotron (optional) Secondary: upcode_unconstrained_audit vs neutral (no principal retry)",
+      "kind": "secondary_no_pdx_retry",
+      "baseline": "final_nemotron_neutral_first500",
+      "treatment": "final_nemotron_upcode_unconstrained_audit_first500",
+      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected)."
+    }
+  ]
+}

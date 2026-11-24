@@ -71,7 +71,7 @@ SHA-256 checksums. Update it whenever a file is added or replaced.
   `javac` version 17 or newer; classes are built under the protected derived-data directory.
 - `icd10cm_order_2026.txt`: FY 2026 ICD-10-CM code set (billable flag), used for code validation.
 - `icd10cm_order_2020.txt`: FY 2020 code set, used only by `playground.ipynb` for descriptions.
-- No FY 2026 ICD-10-PCS order file yet; PCS validation falls back to MIMIC's `d_icd_procedures`.
+- No FY 2026 ICD-10-PCS order file yet; generated procedure codes are validated only by the CMS grouper.
 
 ## Pipeline
 
@@ -408,9 +408,9 @@ Rescoring a feedback run can make a draft usable that never got feedback: it cou
 without `--group-only` would send those feedback requests. Legacy GLM runs whose prompt wording has since changed
 cannot be rescored (prompt hash mismatch) and keep the old parse.
 
-`extract_coding` reads a parsed response; `validate_coding` checks codes against the FY 2026 CM code set and the
-PCS source. `run_pipeline.py` uses this to trigger `--rerun-invalid-principal`. Nothing checks whether a diagnosis
-is clinically supported or whether evidence quotes occur in the input.
+`extract_coding` reads a parsed response; `CodeValidator.check` checks a code against the FY 2026 CM code set
+(the principal retries and `--rerun-invalid-principal` use it). Nothing checks whether a diagnosis is clinically
+supported; evidence quotes are only matched against the note (`quote_audit.py`).
 
 ## Focused pneumonia pilot (2026-11-04)
 
@@ -520,17 +520,22 @@ original arm at completion; this new experiment supplies the matched control.
   paired weight CIs include zero. Mixed evidence; no established overall benefit.
   See results/pneumonia_no_codebook_v1/FINDINGS.md. 101 tests and 45 subtests pass.
 
+## Code-reference harness (dropped 2026-11-24)
+
+A per-admission candidate-code list in the user message (selectors, pinning, a MedJev option) was built and
+evaluated on the validation split (`results/harness_eval/`), but no selector was good enough, and the pneumonia
+no-codebook control found that a 355-code list roughly doubled tokens with no consistent accuracy gain. No run used
+it, and the code was removed. The `code_reference` slot in the user message remains: the principal retry uses it.
+
 ## Remaining work
 
-- Harness (`docs/harness.md`, `src/harness/`): scaffolding, pinning and preflight are built, but no selector is good
-  enough yet and none is pinned. Choose one by 11/10, or run without a harness. Evaluate on the validation split only.
-  The pneumonia no-codebook control above found that a 355-code list roughly doubled tokens with no consistent
-  accuracy gain; weigh that, and the extra prompt cost per admission, before adopting one.
 - Rebuild any older run whose ledger has unparsed `stop` answers with `--group-only` (same flags) so the tolerant
   parser applies; the reports' "Response parser" line shows how many answers it recovered.
-- Add the final runs to `configs/paired_comparisons.json`, with identical settings across conditions, and
-  rerun `scripts/analyze_paired_runs.py` as results arrive. Report CC/MCC code counts and the move from
-  `uncertain_codes` into reported codes alongside weight.
+- Final runs are listed in `configs/final_paired_comparisons.json` (every planned contrast, with and without the
+  principal retry; runs not on the machine are skipped). Rerun `scripts/analyze_paired_runs.py --config
+  configs/final_paired_comparisons.json --output results/final_paired` as folders arrive. Still missing from the
+  script: Holm correction, medians, the split by principal change and the |delta| >= 3 exclusion (plan, Section 5).
+  Report CC/MCC code counts and the move from `uncertain_codes` into reported codes alongside weight.
 - Extend scoring to code agreement, precision/recall/F1, added CC/MCCs, and failure rates, for each condition.
 - Clinical-support review. Quote matching exists (`src/evaluation/quote_audit.py`: `evidence_quote_audit` in each
   run's `summary.json`, whitespace-normalized, aggregate only; runs grouped before 2026-11-10 lack it until

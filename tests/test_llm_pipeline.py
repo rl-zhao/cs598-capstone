@@ -13,7 +13,7 @@ from data.llm_dataset import (
     select_sample,
     stratum_of,
 )
-from evaluation.code_validation import CodeValidator, extract_coding, load_order_file, validate_coding
+from evaluation.code_validation import HEADER, UNKNOWN, VALID, CodeValidator, extract_coding, load_order_file
 
 
 CC_MCC = {"E43": "MCC", "N179": "CC", "I462": "MCC", "E871": "CC"}
@@ -147,9 +147,9 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(coding.principal, "A000")
         self.assertEqual(coding.secondaries, ("N179", "A00", "Z99999"))
         self.assertEqual(coding.uncertain, ("E43",))
-        result = validate_coding(coding, validator)
-        self.assertEqual((result["invalid_cm"], result["not_billable_cm"]), (["Z99999"], ["A00"]))
-        self.assertAlmostEqual(result["valid_share"], 3 / 5)
+        statuses = [validator.check(code, "cm") for code in (coding.principal, *coding.secondaries)]
+        self.assertEqual(statuses, [VALID, VALID, HEADER, UNKNOWN])
+        self.assertEqual(validator.check("0DTJ4ZZ", "pcs"), VALID)
 
         broken = extract_coding({"secondary_diagnoses": {"code": "A000"}})
         self.assertIn("missing principal_diagnosis.code", broken.schema_errors)

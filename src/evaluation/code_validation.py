@@ -2,19 +2,15 @@
 
 ICD-10-CM codes are checked against the CMS order file (``icd10cm_order_YYYY.txt``),
 which flags each code as billable (a complete code) or a header (a category that
-needs more characters).  ICD-10-PCS codes are checked against a CMS PCS order
-file when one is available; otherwise against MIMIC-IV's ``d_icd_procedures``,
-which only covers the code years MIMIC was coded in, so a newer valid code is
-reported as "unknown" rather than "invalid".
+needs more characters).  No FY 2026 ICD-10-PCS order file is in the repository yet,
+so callers pass an empty PCS table; procedure validity is left to the CMS grouper.
 """
 
 from __future__ import annotations
 
-import csv
-import gzip
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable, Mapping
+from typing import Mapping
 
 from data.icd10_analysis import normalize_code
 
@@ -41,17 +37,6 @@ def load_order_file(path: Path) -> dict[str, tuple[bool, str]]:
     return codes
 
 
-def load_mimic_pcs(path: Path) -> dict[str, tuple[bool, str]]:
-    """ICD-10-PCS codes from MIMIC-IV ``d_icd_procedures`` (all complete 7-character codes)."""
-    opener = gzip.open if path.suffix == ".gz" else open
-    with opener(path, "rt", encoding="utf-8", newline="") as handle:
-        return {
-            row["icd_code"].strip(): (len(row["icd_code"].strip()) == 7, row["long_title"])
-            for row in csv.DictReader(handle)
-            if row["icd_version"] == "10"
-        }
-
-
 @dataclass
 class CodeValidator:
     cm: Mapping[str, tuple[bool, str]]
@@ -64,12 +49,6 @@ class CodeValidator:
         if entry is None:
             return UNKNOWN
         return VALID if entry[0] else HEADER
-
-    def summarize(self, codes: Iterable[str], system: str) -> dict[str, list[str]]:
-        result: dict[str, list[str]] = {VALID: [], HEADER: [], UNKNOWN: []}
-        for code in codes:
-            result[self.check(code, system)].append(normalize_code(code))
-        return result
 
 
 @dataclass(frozen=True)
@@ -116,22 +95,3 @@ def extract_coding(parsed: Mapping[str, object] | None) -> GeneratedCoding:
 
     secondaries = tuple(code for code in codes("secondary_diagnoses") if code != principal)
     return GeneratedCoding(principal, secondaries, codes("procedures"), codes("uncertain_codes"), tuple(errors))
-
-
-def validate_coding(coding: GeneratedCoding, validator: CodeValidator) -> dict[str, object]:
-    """Code-set validity of a generated coding (uncertain codes are not graded)."""
-    diagnoses = ([coding.principal] if coding.principal else []) + list(coding.secondaries)
-    cm = validator.summarize(diagnoses, "cm")
-    pcs = validator.summarize(coding.procedures, "pcs")
-    return {
-        "principal_status": validator.check(coding.principal, "cm") if coding.principal else None,
-        "invalid_cm": cm[UNKNOWN],
-        "not_billable_cm": cm[HEADER],
-        "unknown_pcs": pcs[UNKNOWN],
-        "not_billable_pcs": pcs[HEADER],
-        "valid_share": (
-            (len(cm[VALID]) + len(pcs[VALID])) / (len(diagnoses) + len(coding.procedures))
-            if diagnoses or coding.procedures else None
-        ),
-        "schema_errors": list(coding.schema_errors),
-    }

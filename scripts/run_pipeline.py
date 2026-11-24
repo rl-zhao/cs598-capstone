@@ -25,9 +25,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from data.icd10_analysis import load_ms_drg_table  # noqa: E402
 from evaluation.code_validation import CodeValidator, load_order_file  # noqa: E402
-from evaluation.preflight import harness_checks, print_report, run_preflight, sample_fingerprints, sha256_text  # noqa: E402
-from harness.code_tree import CodeTree  # noqa: E402
-from harness.store import load_harness  # noqa: E402
+from evaluation.preflight import print_report, run_preflight, sample_fingerprints, sha256_text  # noqa: E402
 from evaluation.drg_pilot import (  # noqa: E402
     MAX_ATTEMPTS, CoinBudget, LumenAccountStop, RunConfigurationError, bind_rerun, bind_retry, bind_run,
     bind_server_retry, evaluate, generate, load_samples, merge_reruns, merge_retries, merge_server_retries,
@@ -92,7 +90,6 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--show-request-settings", action="store_true",
                         help="Print resolved inference settings and exit: no data, key, grouper, preflight, or API access.")
     parser.add_argument("--limit", type=int, default=50, help="Code the first N admissions in sample_order.")
-    parser.add_argument("--harness", help="Pre-generated code-reference harness in ../data/derived/llm_eval/harness/.")
     parser.add_argument("--max-tokens", type=int, default=8000,
                         help="Output cap per response, including reasoning (default: 8000). Tune against truncation and cost.")
     parser.add_argument("--max-coins", type=float,
@@ -187,18 +184,7 @@ def main() -> None:
     # The sample fingerprint in the name keeps runs on different samples apart.
     samples = load_samples(args.input, args.references, args.limit)
     sample_tag = sample_fingerprints(samples)["inputs"][:8]
-    harness_root = DERIVED_ROOT / "llm_eval" / "harness"
-    code_harness = None
-    if args.harness:
-        if not (harness_root / args.harness).is_dir():
-            raise RunConfigurationError(f"Harness {args.harness} not found in {harness_root}.")
-        code_harness = load_harness(
-            harness_root / args.harness, CodeTree.from_order_file(REPO_ROOT / "reference" / "icd10cm_order_2026.txt"),
-        )
-        if any(s["input_record"]["sample_id"] not in code_harness.references for s in samples):
-            raise RunConfigurationError(f"Harness {args.harness} does not cover the first {args.limit} admissions.")
-    harness_tag = f"__h{code_harness.fingerprint[:8]}" if code_harness else ""
-    run_name = args.run_name or f"{args.model}__{condition}__first{args.limit}__s{sample_tag}{harness_tag}"
+    run_name = args.run_name or f"{args.model}__{condition}__first{args.limit}__s{sample_tag}"
     if not re.fullmatch(r"[A-Za-z0-9._-]+", run_name):
         raise ValueError("Run names may contain only letters, digits, '.', '_' and '-'")
     run_dir = require_private_directory(DERIVED_ROOT / "llm_eval" / "runs" / run_name, DERIVED_ROOT)
@@ -210,11 +196,6 @@ def main() -> None:
         checks = run_preflight(
             REPO_ROOT, args.mimic_root, samples, condition, prompt, args.input, args.references,
         )
-        if code_harness:
-            checks += harness_checks(
-                REPO_ROOT, harness_root, [args.harness],
-                lambda n: sample_fingerprints(load_samples(args.input, args.references, n))["inputs"],
-            )
         if not print_report(checks):
             raise SystemExit(2)
         bind_run(
@@ -223,13 +204,8 @@ def main() -> None:
             settings={
                 **settings, "max_tokens": args.max_tokens,
                 **({"grouper_feedback": FEEDBACK_VERSION} if args.grouper_feedback else {}),
-                **({"harness": {"name": args.harness, "fingerprint": code_harness.fingerprint}} if code_harness else {}),
             },
         )
-        # Attached after bind_run, so the manifest's sample hash does not depend on the harness.
-        if code_harness:
-            for sample in samples:
-                sample["code_reference"] = code_harness.references[sample["input_record"]["sample_id"]]
         # Check every paid-call policy BEFORE originals, not only when a retry is reached.
         # This also pins max_attempts=1, so a resumed run cannot silently enable retries.
         if not args.group_only:
@@ -435,8 +411,6 @@ def main() -> None:
         attempts, _ = read_events(run_dir, args.limit)
         summary["request_attempts"] = len(attempts)
         summary["run_name"] = run_name
-        if code_harness:
-            summary["harness"] = {"name": args.harness, "fingerprint": code_harness.fingerprint}
         summary["inference_settings"] = {**settings, "max_tokens": args.max_tokens}
         summary["retry_max_tokens"] = retry_max_tokens
         if draft_report:

@@ -262,7 +262,7 @@ def bind_run(
 
 
 def _model_record(sample: Mapping[str, object]) -> dict:
-    """Everything the model may see: the clinical input and, if used, the harness text."""
+    """Everything the model may see: the clinical input and, if given, reference text (principal retry)."""
     record = {"input": sample["input_record"]["input"]}
     if sample.get("code_reference"):
         record["code_reference"] = sample["code_reference"]
@@ -1427,12 +1427,6 @@ def write_reports(
             "These are the client-requested controls, not verified backend-effective values.", "",
             "```json", json.dumps(summary["inference_settings"], indent=2), "```", "",
             f'Retry/rerun output cap: {summary["retry_max_tokens"]} tokens.', "",
-        ]
-    code_harness = summary.get("harness")
-    if code_harness:
-        report += [
-            f'Code-reference harness: `{code_harness["name"]}` (fingerprint {code_harness["fingerprint"][:12]}), '
-            "shown to the model in each admission's user message.", "",
         ]
     retries = summary.get("retries")
     if retries and retries["retried"]:

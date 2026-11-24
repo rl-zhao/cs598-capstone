@@ -52,7 +52,8 @@ def build_clinical_prompt(record: dict) -> str:
         )
     )
 
-    # The harness goes here, not in the system prompt, so the locked prompt hashes are unaffected.
+    # Extra reference text (the principal retry's candidate codes) goes here, not in the system prompt,
+    # so the locked prompt hashes are unaffected.
     if record.get("code_reference"):
         prompt += "\n\n" + record["code_reference"]
 

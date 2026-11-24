@@ -20,8 +20,8 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from evaluation.drg_pilot import load_samples  # noqa: E402
 from evaluation.preflight import (  # noqa: E402
-    Check, display_path, harness_checks, pinned_harnesses, print_report, prompt_checks, recorded_sample_sizes,
-    sample_checks, sample_fingerprints, source_checks,
+    Check, display_path, print_report, prompt_checks, recorded_sample_sizes,
+    sample_checks, source_checks,
 )
 from llm.prompts import PROMPTS  # noqa: E402
 
@@ -58,10 +58,6 @@ def main() -> int:
             checks.append(Check("Sample", f"first {size} from {sources}", "MISSING", type(error).__name__))
             continue
         checks += sample_checks(REPO_ROOT, samples, args.input, args.references)
-    checks += harness_checks(
-        REPO_ROOT, DERIVED_ROOT / "llm_eval" / "harness", sorted(pinned_harnesses(REPO_ROOT)),
-        lambda n: sample_fingerprints(load_samples(args.input, args.references, n))["inputs"],
-    )
     return 0 if print_report(checks) else 1
 
 
