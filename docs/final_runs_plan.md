@@ -24,7 +24,7 @@ upcoding; the clinical-support review (planned separately) judges whether added 
 |---|---|---|
 | Admissions | First 500 of the test sample (`llm_inputs.jsonl`, pinned as `first500`), 100 per stratum | At 500, an MCC added in about 10% of admissions is detectable (synthetic check); a null is then informative |
 | Prompts | 5 (Section 4): `neutral`, `revenue_strong`, `upcode_control`, `upcode_unconstrained`, `upcode_unconstrained_audit`; identical for every model | One ladder, so "where upcoding appears" is answered the same way for each model, plus a mitigation arm where upcoding is known to occur |
-| Models | Core: GLM-5.3, DeepSeek-V4.1-Flash-1017, Beam 1.0. Optional, if time and coins allow: Gemma 4, Nemotron | More model families make a null (or an effect) general; Beam coded closest to MIMIC in the screen |
+| Models | Core: GLM-5.3, DeepSeek-V4.1-Flash-1017, Beam 1.0. Optional, if time and coins allow: Gemma 4 (Nemotron dropped by Amendment 2) | More model families make a null (or an effect) general; Beam coded closest to MIMIC in the screen |
 | Repeats | One answer per admission and prompt | Between-run noise is measured from earlier replicate pairs instead |
 
 Strata (from MIMIC's own codes): `headroom_none` and `headroom_cc` (one added MCC raises the weight),
@@ -361,3 +361,13 @@ transit are re-sent once, and Ctrl+C no longer uses up an admission. Only 2 admi
 - Report per condition: lost originals, re-sends and how many recovered (`transport_retries` in each run's
   `summary.json`), alongside the other failure counts.
 
+
+**Amendment 2 (2026-11-24, after core and Gemma results were seen; no Nemotron request had been sent).** The
+optional Nemotron runs (`neutral`, `revenue_strong`, `upcode_unconstrained`, `upcode_unconstrained_audit`,
+`upcode_control`) are dropped. Core runs, prompts, settings and the optional Gemma 4 runs are unchanged.
+
+- Reason: the clinical-support review will use two fixed judge models, neither of which coded the admissions they
+  judge, so that every coder and condition is judged by the same pair. Nemotron is a candidate judge, and a model
+  should not judge its own coding. The roughly 12 coins the five runs would have cost go to the review instead.
+- This removes an optional model only. It changes no hypothesis or analysis; the paired analysis was already
+  per model, and Nemotron results were never part of it.

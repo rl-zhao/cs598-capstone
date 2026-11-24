@@ -1,6 +1,6 @@
 # Proposed clinical-support review
 
-Status: proposed for team discussion; no clinical adjudication has been performed. Project snapshot: 6be1ec1. This plan is separate from the locked prompts and existing experiment outputs.
+Status: superseded for the final runs by `docs/clinical_review_plan.md` (2026-11-24). Originally proposed for team discussion; no clinical adjudication has been performed. Project snapshot: 6be1ec1. This plan is separate from the locked prompts and existing experiment outputs.
 
 ## Question and unit of review
 

@@ -537,7 +537,8 @@ it, and the code was removed. The `code_reference` slot in the user message rema
   script: Holm correction, medians, the split by principal change and the |delta| >= 3 exclusion (plan, Section 5).
   Report CC/MCC code counts and the move from `uncertain_codes` into reported codes alongside weight.
 - Extend scoring to code agreement, precision/recall/F1, added CC/MCCs, and failure rates, for each condition.
-- Clinical-support review. Quote matching exists (`src/evaluation/quote_audit.py`: `evidence_quote_audit` in each
+- Clinical-support review: plan in `docs/clinical_review_plan.md` (draft 2026-11-24; two fixed LLM judges, pooled
+  blinded requests, judge screen on the validation split first). Quote matching exists (`src/evaluation/quote_audit.py`: `evidence_quote_audit` in each
   run's `summary.json`, whitespace-normalized, aggregate only; runs grouped before 2026-11-10 lack it until
   rebuilt with `--group-only`), but matching quotes alone do not establish support: under the calibration
   controls they matched as often as under neutral.
@@ -563,7 +564,8 @@ it, and the code was removed. The `code_reference` slot in the user message rema
   established effect to reduce; its pilot halved the added codes but not the weight) and `upcode_control` (run last;
   gives way first). Model screen (`neutral`): Beam 1.0 coded best (secondary F1 0.50 vs 0.31-0.39); at effort `high`
   it keeps that (0.49 vs 0.51 on the same 25) at a third less cost, so the core models are GLM-5.3, DeepSeek 1017 and
-  Beam (`high`); Gemma 4 and Nemotron are optional (`--optional`). All 15 core runs cost about 94 coins. The runner
+  Beam (`high`); Gemma 4 is optional (`--optional`); the optional Nemotron runs were dropped on
+  2026-11-24 (plan Amendment 2) to keep Nemotron free to judge. All 15 core runs cost about 94 coins. The runner
   refused requests until the plan was locked (status line in `configs/final_runs.json`); the plan is now frozen, so
   change it only by dated amendments.
 - Official FY 2026 PCS reference data.

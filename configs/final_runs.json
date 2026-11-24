@@ -100,7 +100,7 @@
         "1"
       ],
       "coins_per_admission": 0.005,
-      "note": "Optional. Card settings (thinking on), as in the 2026-11-13 screen (0.0048 per admission, 40/50 grouped)."
+      "note": "Dropped 2026-11-24 (docs/final_runs_plan.md, Amendment 2): not run, so it can serve as a clinical-support judge. Settings kept for reference: card settings (thinking on), as in the 2026-11-13 screen."
     }
   },
   "people": {
@@ -191,28 +191,6 @@
       ],
       [
         "gemma4",
-        "upcode_control"
-      ],
-      [
-        "nemotron",
-        "neutral"
-      ],
-      [
-        "nemotron",
-        "revenue_strong"
-      ]
-    ],
-    "richard": [
-      [
-        "nemotron",
-        "upcode_unconstrained"
-      ],
-      [
-        "nemotron",
-        "upcode_unconstrained_audit"
-      ],
-      [
-        "nemotron",
         "upcode_control"
       ]
     ]
