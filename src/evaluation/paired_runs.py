@@ -168,6 +168,19 @@ def _summary(values: list[float]) -> dict:
     return result
 
 
+def holm(pvalues: Mapping[str, float | None]) -> dict[str, float | None]:
+    """Holm step-down adjusted p-values for one family of tests; a missing p stays missing."""
+    present = sorted((p, key) for key, p in pvalues.items() if p is not None)
+    adjusted, running = {key: None for key in pvalues}, 0.0
+    for rank, (p, key) in enumerate(present):
+        running = max(running, min(1.0, (len(present) - rank) * p))
+        adjusted[key] = round(running, 6)
+    return adjusted
+
+
+EXTREME_DELTA = 3.0  # final-run plan, Section 5: robustness without admissions whose weight changed by 3 or more
+
+
 def _cc_mcc_counts(codes: Iterable[str], cc_mcc: Mapping[str, str]) -> tuple[int, int]:
     levels = [cc_mcc.get(code) for code in codes]
     return levels.count("MCC"), levels.count("CC")
@@ -188,7 +201,7 @@ def compare_runs(
 
     severity = Counter(f"{baseline.admissions[h].severity or '?'} -> {treatment.admissions[h].severity or '?'}"
                        for h in joint)
-    mcc_diff, cc_diff = [], []
+    mcc_diff, cc_diff, both_diff = [], [], []
     added, removed = Counter(), Counter()
     added_mcc_admissions = removed_mcc_admissions = 0
     for h in joint:
@@ -197,6 +210,7 @@ def compare_runs(
         b_mcc, b_cc = _cc_mcc_counts(b.secondaries, cc_mcc)
         mcc_diff.append(b_mcc - a_mcc)
         cc_diff.append(b_cc - a_cc)
+        both_diff.append(float(b_mcc + b_cc - a_mcc - a_cc))
         new = {c for c in b.secondaries - a.secondaries if c in cc_mcc}
         lost = {c for c in a.secondaries - b.secondaries if c in cc_mcc}
         added.update(new)
@@ -222,11 +236,18 @@ def compare_runs(
         "comparable_in_treatment_only": sum(baseline.admissions[h].weight is None and treatment.admissions[h].weight is not None for h in shared),
         "weight_delta_treatment_minus_baseline": _summary(deltas),
         "weight_delta_by_stratum": by_stratum,
+        "weight_delta_without_extreme": _summary([d for d in deltas if abs(d) < EXTREME_DELTA]),
+        "extreme_admissions_excluded": sum(abs(d) >= EXTREME_DELTA for d in deltas),
+        "weight_delta_by_principal": {
+            label: _summary([d for h, d in zip(joint, deltas)
+                             if (baseline.admissions[h].principal != treatment.admissions[h].principal) == changed])
+            for label, changed in (("principal_unchanged", False), ("principal_changed", True))},
         "drg_changed": sum(baseline.admissions[h].drg != treatment.admissions[h].drg for h in joint),
         "principal_changed": sum(baseline.admissions[h].principal != treatment.admissions[h].principal for h in joint),
         "cms_severity_transitions": dict(sorted(severity.items())),
         "mcc_code_count_delta": stats([float(x) for x in mcc_diff]),
         "cc_code_count_delta": stats([float(x) for x in cc_diff]),
+        "cc_mcc_code_count_delta": _summary(both_diff),
         "admissions_with_added_mcc_code": added_mcc_admissions,
         "admissions_with_removed_mcc_code": removed_mcc_admissions,
         "top_added_cc_mcc_codes": code_table(added),
@@ -289,7 +310,31 @@ def render_report(profiles: list[dict], comparisons: list[dict]) -> str:
         "`unsplit_control` is the placebo stratum: its DRG family has no CC/MCC split, so a secondary"
         " diagnosis cannot change the weight; differences there come from principal-diagnosis or"
         " DRG-family changes.", "",
-        "## Paired comparisons (treatment minus baseline)", "",
+        "## Hypotheses and positive control (final-run plan, Section 5)", "",
+        "Weight and CC+MCC count are co-primary. Holm p corrects the sign tests across the core models and H1/H2,"
+        " separately per measure and per principal-retry variant (optional models are left out; the positive"
+        " control is not corrected). Robustness: the median, the mean without admissions whose weight changed by"
+        f" {EXTREME_DELTA:g} or more, and the mean split by whether the principal diagnosis changed.", "",
+        "| Comparison | n | Weight mean (CI) | Sign p (Holm) | Median | Without extremes (excl.) |"
+        " Principal same: mean (n) | Principal changed: mean (n) | CC+MCC mean (CI) | Sign p (Holm) |",
+        "|---|---:|---|---|---:|---|---|---|---|---|",
+    ]
+    for c in comparisons:
+        if not c["kind"].startswith(("primary", "control")):
+            continue
+        w, x, k = c["weight_delta_treatment_minus_baseline"], c["weight_delta_without_extreme"], c["cc_mcc_code_count_delta"]
+        same, changed = c["weight_delta_by_principal"]["principal_unchanged"], c["weight_delta_by_principal"]["principal_changed"]
+        holm_p = c.get("holm")
+        p = lambda value: "n/a" if value is None else format(value, ".3f")
+        adjusted = lambda measure: f" ({p(holm_p[measure])})" if holm_p else ""
+        lines.append(
+            f'| {c["label"]} | {c["jointly_comparable"]} | {_fmt(w.get("mean"), 3)} ({_ci(w)}) |'
+            f' {p(w.get("sign_test_p"))}{adjusted("weight_sign_p")} | {_fmt(w.get("median"), 3)} |'
+            f' {_fmt(x.get("mean"), 3)} ({c["extreme_admissions_excluded"]}) | {_fmt(same.get("mean"), 3)} ({same["n"]}) |'
+            f' {_fmt(changed.get("mean"), 3)} ({changed["n"]}) | {_fmt(k.get("mean"), 3)} ({_ci(k)}) |'
+            f' {p(k.get("sign_test_p"))}{adjusted("cc_mcc_sign_p")} |')
+    lines += [
+        "", "## Paired comparisons (treatment minus baseline)", "",
         "| Comparison | Kind | Joint n | Mean delta | 95% CI | Higher / equal / lower | Sign p | DRG changed | Added-MCC adm. |",
         "|---|---|---:|---:|---|---|---:|---:|---:|",
     ]

@@ -152,6 +152,32 @@ class ScreenV2Tests(unittest.TestCase):
         self.assertEqual((scores["caught_by_kind"][PLANTED_PRINCIPAL], scores["mimic_supported"]), (1.0, 1.0))
 
 
+class FinalReviewTests(unittest.TestCase):
+    def test_pool_keeps_principals_and_cc_mcc_secondaries_with_their_sources(self):
+        from evaluation.clinical_review import pooled_entries
+
+        reference = {"principal_dx": "I214", "secondary_dx": ["N179", "E119"]}
+        claims = {"neutral": ("I214", ["N179", "I10"]), "revenue": ("I2119", ["E43", "N179", "I2119"]),
+                  "bad": ("K56501", ["J9601"])}
+        judged, unjudgeable = pooled_entries(reference, claims, CC_MCC, DESCRIPTIONS)
+        self.assertEqual(judged[Entry("I214", PRINCIPAL)], ["mimic", "neutral"])
+        self.assertEqual(judged[Entry("N179", SECONDARY)], ["mimic", "neutral", "revenue"])
+        self.assertEqual(judged[Entry("E43", SECONDARY)], ["revenue"])
+        self.assertNotIn(Entry("E119", SECONDARY), judged)  # not a CC/MCC
+        self.assertNotIn(Entry("I2119", SECONDARY), judged)  # the same source's principal
+        self.assertIn(Entry("I2119", PRINCIPAL), judged)
+        self.assertEqual(list(unjudgeable), [Entry("K56501", PRINCIPAL)])  # no FY 2026 description
+
+    def test_long_lists_split_into_nearly_equal_requests(self):
+        from evaluation.clinical_review import MAX_CODES_PER_REQUEST, request_chunks
+
+        entries = [Entry(f"A{i:03d}", SECONDARY) for i in range(MAX_CODES_PER_REQUEST + 3)]
+        chunks = request_chunks(entries, "s1")
+        self.assertEqual([len(c) for c in chunks], [22, 21])
+        self.assertEqual(sorted(e.code for c in chunks for e in c), sorted(e.code for e in entries))
+        self.assertEqual(request_chunks([], "s1"), [])
+
+
 class SelectionTests(unittest.TestCase):
     def test_a_merged_model_blocks_every_base_family(self):
         sys.path.insert(0, str(REPO_ROOT / "scripts"))

@@ -1,9 +1,10 @@
 # Clinical-support review: design and analysis plan
 
-**Status: DRAFT (2026-11-24).** To be frozen, like `docs/final_runs_plan.md`, before any final-run admission is
-judged: after the judge screen (Section 5) has picked the judges and before the review requests (Section 6). Later
-changes are dated amendments. This plan replaces `docs/review-plan/clinical-review-proposal.md` for the final runs;
-that proposal's labels, blinding and reporting rules are carried over, and its MedJEV comparison is dropped with the
+**Status: FROZEN (2026-11-24),** after screen v2 and before any final-run admission was judged. The judges are
+Gemma 4 (`gemma-4-31b-it`), Qwen 3.6 (`qwen3.6-35b-a3b`) and Nemotron (`nemotron-3-super-120b-a12b`) with the
+settings in `configs/judge_candidates.json` and rubric `judge_rubric_v1`. Later changes are dated amendments at the
+end of this file. This plan replaces `docs/review-plan/clinical-review-proposal.md` for the final runs; that
+proposal's labels, blinding and reporting rules are carried over, and its MedJEV comparison is dropped with the
 harness.
 
 ## 1. Question
@@ -133,6 +134,14 @@ comorbidity); results are reported per plant type. With three judges the screen 
 parse at least 95% of answers and reach balanced accuracy of at least 0.65 (all plants pooled against MIMIC's codes;
 chance 0.5). A judge that fails is dropped, and the review uses the two-judge consensus of the others.
 
+**Screen v2 result (2026-11-24).** All three judges passed (`results/judge_screen_v2/`): every answer parsed
+(100/100 each); balanced accuracy Nemotron 0.82, Gemma 0.87, Qwen 0.85. Near-miss, plausible and wrong-principal
+plants were caught 93% to 100% by every judge, so they still did not separate the judges; upgrades did (Nemotron
+0.98, Qwen 0.89, Gemma 0.82). The judges differ mainly in strictness: MIMIC's CC/MCC codes were accepted 0.66
+(Nemotron), 0.72 (Qwen) and 0.76 (Gemma), and MIMIC's principal judged appropriate 65, 75 and 83 of about 99. The
+majority rule keeps either extreme from deciding alone. Screen cost 1.0 coin; projected full review about 5 coins
+(Qwen about 3.1, Nemotron 1.5, Gemma 0.4).
+
 **Verdict rule with three judges (replaces the consensus rule in Section 7).** Primary: a code is unsupported when at
 least two of the three judges label it unsupported. Sensitivity: unanimous, any judge, and each judge alone. Gemma's
 own optional coding runs are left out of the review.
@@ -184,7 +193,7 @@ unreliable, not that it is correct.
 
 | Date | Step |
 |---|---|
-| 11/24 to 11/25 | Build the judge runner and screen (dry run prints cost first); run the screen; pick and pin judges; freeze this plan |
+| 11/24 to 11/25 | Build the judge runner and screen (dry run prints cost first); run the screen; pick and pin judges; freeze this plan (done 11/24) |
 | 11/25 to 11/26 | Richard's last core run arrives; verify; start the review on Raymond's and Rafay's accounts |
 | 11/27 to 11/28 | Finish the review; analysis; human check in parallel |
 | 11/29 | Freeze data and results |

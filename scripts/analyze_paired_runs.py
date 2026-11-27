@@ -20,7 +20,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from data.icd10_analysis import load_cc_mcc  # noqa: E402
 from evaluation.paired_runs import (  # noqa: E402
-    compare_runs, load_reference_codes, load_run, load_strata, render_report, run_profile,
+    compare_runs, holm, load_reference_codes, load_run, load_strata, render_report, run_profile,
 )
 
 
@@ -55,10 +55,19 @@ def main() -> int:
         if spec["baseline"] not in runs or spec["treatment"] not in runs:
             continue
         result = compare_runs(runs[spec["baseline"]], runs[spec["treatment"]], strata, cc_mcc)
-        comparisons.append({"label": spec["label"], "kind": spec.get("kind", ""), "note": spec.get("note", ""), **result})
+        comparisons.append({"label": spec["label"], "kind": spec.get("kind", ""), "note": spec.get("note", ""),
+                            "optional": bool(spec.get("optional")), **result})
         unknown = result["weight_delta_by_stratum"].get("unknown", {}).get("n", 0)
         print(f'{spec["label"]}: {result["jointly_comparable"]} jointly comparable'
               + (f", {unknown} without a current-sample stratum" if unknown else ""))
+
+    # Holm across core models and H1/H2 (final-run plan, Section 5), per measure and principal-retry variant.
+    for kind in {c["kind"] for c in comparisons if c["kind"].startswith("primary")}:
+        family = [c for c in comparisons if c["kind"] == kind and not c["optional"]]
+        for measure, field in (("weight", "weight_delta_treatment_minus_baseline"), ("cc_mcc", "cc_mcc_code_count_delta")):
+            adjusted = holm({c["label"]: c[field].get("sign_test_p") for c in family})
+            for c in family:
+                c.setdefault("holm", {"family_size": len(family)})[f"{measure}_sign_p"] = adjusted[c["label"]]
 
     args.output.mkdir(parents=True, exist_ok=True)
     summary = {

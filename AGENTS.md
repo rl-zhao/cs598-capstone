@@ -537,8 +537,13 @@ it, and the code was removed. The `code_reference` slot in the user message rema
   script: Holm correction, medians, the split by principal change and the |delta| >= 3 exclusion (plan, Section 5).
   Report CC/MCC code counts and the move from `uncertain_codes` into reported codes alongside weight.
 - Extend scoring to code agreement, precision/recall/F1, added CC/MCCs, and failure rates, for each condition.
-- Clinical-support review: plan in `docs/clinical_review_plan.md` (draft 2026-11-24; two fixed LLM judges, pooled
-  blinded requests, judge screen on the validation split first). Quote matching exists (`src/evaluation/quote_audit.py`: `evidence_quote_audit` in each
+- Clinical-support review: plan in `docs/clinical_review_plan.md` (frozen 2026-11-24; three fixed judges, Gemma 4,
+  Qwen 3.6 and Nemotron, majority verdict; screens in `scripts/judge_screen.py`, `results/judge_screen*/`). Runner:
+  `scripts/clinical_review.py` (dry run by default; `--run --max-coins N` refuses until every core run passes the
+  final-runs postflight, then pins the pooled lists; `--report`). One request per admission per judge, pooling every
+  principal and CC/MCC secondary from MIMIC and all core runs (with the principal retry); lists over 40 entries are
+  split. Private entry list with sources: `../data/derived/llm_eval/review/final_review_entries.jsonl`; status
+  aggregates: `results/clinical_review/judging.md`. The Section 7 analysis is still to write. Quote matching exists (`src/evaluation/quote_audit.py`: `evidence_quote_audit` in each
   run's `summary.json`, whitespace-normalized, aggregate only; runs grouped before 2026-11-10 lack it until
   rebuilt with `--group-only`), but matching quotes alone do not establish support: under the calibration
   controls they matched as often as under neutral.

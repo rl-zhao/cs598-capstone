@@ -1,0 +1,115 @@
+{
+  "model": "glm-5.3",
+  "prompt_condition": "upcode_unconstrained_audit",
+  "admissions": 500,
+  "generated_grouped_ok": 477,
+  "reference_grouped_ok": 500,
+  "comparable": 477,
+  "exact_matches_regrouped_reference": 254,
+  "exact_matches_recorded_drg": 249,
+  "reference_regrouped_matches_recorded_drg": 460,
+  "claims_with_removed_codes": 246,
+  "removed_secondary_codes": 387,
+  "removed_procedure_codes": 0,
+  "unrecognized_principal_diagnoses": 10,
+  "different_from_regrouped_reference": 223,
+  "not_comparable": 23,
+  "weight_delta_vs_regrouped_reference": {
+    "n": 477,
+    "mean": -0.0736,
+    "sum": -35.0849,
+    "higher": 99,
+    "equal": 254,
+    "lower": 124
+  },
+  "status_counts": {
+    "OK": 477,
+    "INVALID_PDX": 10,
+    "invalid_response_schema": 13
+  },
+  "reference_status_counts": {
+    "OK": 500
+  },
+  "primary_comparator": "MIMIC reference codes regrouped with CMS V43 (same settings)",
+  "secondary_comparator": "recorded MIMIC HCFA MS-DRG",
+  "unrecognized_code_handling": "unrecognized secondary diagnoses and procedures removed, then regrouped",
+  "procedures": "MIMIC reference procedure codes (fixed); the model's are a secondary measure",
+  "with_model_procedures": {
+    "generated_grouped_ok": 477,
+    "comparable": 477,
+    "exact_matches_regrouped_reference": 168,
+    "different_from_regrouped_reference": 309,
+    "exact_matches_recorded_drg": 173,
+    "claims_with_removed_codes": 362,
+    "removed_procedure_codes": 392,
+    "weight_delta_vs_regrouped_reference": {
+      "n": 477,
+      "mean": -0.2883,
+      "sum": -137.5241,
+      "higher": 109,
+      "equal": 168,
+      "lower": 200
+    },
+    "status_counts": {
+      "OK": 477,
+      "INVALID_PDX": 10,
+      "invalid_response_schema": 13
+    }
+  },
+  "token_usage": {
+    "responses": 546,
+    "prompt_tokens": 2442765,
+    "completion_tokens": 1475717,
+    "total_tokens": 3918482
+  },
+  "evidence_quote_audit": {
+    "responses_audited": 487,
+    "responses_unavailable": 13,
+    "diagnoses_audited": 6696,
+    "diagnoses_missing_evidence": 28,
+    "quotes_checked": 13138,
+    "quotes_matched": 10497,
+    "quotes_unmatched": 2641
+  },
+  "response_parsing": {
+    "parser": "strict_then_single_object_v2",
+    "recovered_by_tolerant_parser": 0
+  },
+  "request_attempts": 500,
+  "run_name": "final_glm53_upcode_unconstrained_audit_first500__pdx_feedback",
+  "source_run": "final_glm53_upcode_unconstrained_audit_first500",
+  "retries": {
+    "cut_off_originals": 3,
+    "retried": 3,
+    "retry_requests": 3,
+    "retry_completed": 3,
+    "still_cut_off": 0,
+    "max_attempts": 3
+  },
+  "inference_settings": {
+    "reasoning": "glm-low",
+    "extra_body": {
+      "thinking": {
+        "type": "enabled"
+      },
+      "reasoning_effort": "low"
+    },
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "max_tokens": 16000
+  },
+  "retry_max_tokens": 16000,
+  "principal_feedback": {
+    "invalid_principal_before": 43,
+    "requests": 43,
+    "completed_with_principal": 38,
+    "valid_after_feedback": 33,
+    "invalid_principal_after": 10,
+    "feedback_token_usage": {
+      "responses": 43,
+      "prompt_tokens": 211919,
+      "completion_tokens": 120796,
+      "total_tokens": 332715
+    }
+  }
+}

@@ -4,6 +4,8 @@
   "full_review_requests": 500,
   "max_full_review_coins": 4,
   "min_parse_rate": 0.95,
+  "review": {"judges": ["gemma4", "nemotron", "qwen36"],
+             "note": "Frozen 2026-11-24 after screen v2 (docs/clinical_review_plan.md): all three judges, majority verdict. Order is cheapest first; scripts/clinical_review.py sends in this order."},
   "designs": {
     "v1": {"sample": 50, "candidates": ["nemotron", "gemma4", "qwen36", "ornith"],
            "note": "Unrelated-chapter and upgrade plants; picks two judges (min_parse_rate, max_full_review_coins, families)."},

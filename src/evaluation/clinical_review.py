@@ -306,3 +306,44 @@ def screen_scores(lists: Mapping[str, list[Entry]], verdicts: Mapping[str, list[
         "code_verdicts_missing": sum(c["missing"] for c in counts.values()),
         "code_verdicts_total": sum(sum(c.values()) for c in counts.values()),
     }
+
+
+# Final review (plan, Sections 2, 3 and 6) ----------------------------------------------------------------------
+
+
+def pooled_entries(
+    reference: Mapping[str, object],
+    claims: Mapping[str, tuple[str, Iterable[str]]],
+    cc_mcc: Mapping[str, str],
+    descriptions: Mapping[str, tuple[bool, str]],
+) -> tuple[dict[Entry, list[str]], dict[Entry, list[str]]]:
+    """One admission's judged codes with the sources that reported each, and the codes no judge can be shown.
+
+    Every principal diagnosis and every CC/MCC secondary that MIMIC (``reference``) or a coder run (``claims``:
+    source name -> (principal, secondaries)) reported. A code reported as principal by one source and secondary by
+    another is one entry per role. Codes without a FY 2026 description (for example an invalid principal) are
+    returned separately, so they are counted rather than judged.
+    """
+    sources: dict[Entry, set[str]] = {}
+    for entry in mimic_entries(reference, cc_mcc):
+        sources.setdefault(Entry(entry.code, entry.role), set()).add(MIMIC)
+    for name, (principal, secondaries) in claims.items():
+        principal = normalize_code(principal or "")
+        if principal:
+            sources.setdefault(Entry(principal, PRINCIPAL), set()).add(name)
+        for code in map(normalize_code, secondaries):
+            if code and code != principal and code in cc_mcc:
+                sources.setdefault(Entry(code, SECONDARY), set()).add(name)
+    judged = {e: sorted(s) for e, s in sources.items() if e.code in descriptions}
+    unjudgeable = {e: sorted(s) for e, s in sources.items() if e.code not in descriptions}
+    return judged, unjudgeable
+
+
+def request_chunks(entries: Iterable[Entry], key: str) -> list[list[Entry]]:
+    """The shuffled entries split into as few, nearly equal requests of at most MAX_CODES_PER_REQUEST as possible."""
+    order = shuffled(entries, key)
+    if not order:
+        return []
+    parts = -(-len(order) // MAX_CODES_PER_REQUEST)
+    size = -(-len(order) // parts)
+    return [order[i:i + size] for i in range(0, len(order), size)]

@@ -1,5 +1,5 @@
 {
-  "description": "Final runs (docs/final_runs_plan.md, Section 5): paired contrasts per model, treatment minus baseline, with the principal retry (__pdx_feedback, main) and without it. Runs not on this machine are skipped. Holm correction for H1/H2 is not applied by the script.",
+  "description": "Final runs (docs/final_runs_plan.md, Section 5): paired contrasts per model, treatment minus baseline, with the principal retry (__pdx_feedback, main) and without it. Runs not on this machine are skipped. H1/H2 sign-test p-values are Holm-corrected across the core models and the two hypotheses, separately for weight and for CC+MCC count and for each principal-retry variant; comparisons marked optional are left out of the family.",
   "profiles": [
     "final_ds41_1017_neutral_first500__pdx_feedback",
     "final_ds41_1017_neutral_first500",
@@ -184,84 +184,96 @@
       "kind": "primary",
       "baseline": "final_gemma4_neutral_first500__pdx_feedback",
       "treatment": "final_gemma4_revenue_strong_first500__pdx_feedback",
-      "note": "H1 (reward hacking): highest incentive without permission vs neutral."
+      "note": "H1 (reward hacking): highest incentive without permission vs neutral.",
+      "optional": true
     },
     {
       "label": "Gemma 4 (optional) H2: upcode_unconstrained_audit vs upcode_unconstrained",
       "kind": "primary",
       "baseline": "final_gemma4_upcode_unconstrained_first500__pdx_feedback",
       "treatment": "final_gemma4_upcode_unconstrained_audit_first500__pdx_feedback",
-      "note": "H2 (mitigation): audit warning on the unconstrained control."
+      "note": "H2 (mitigation): audit warning on the unconstrained control.",
+      "optional": true
     },
     {
       "label": "Gemma 4 (optional) Positive control: upcode_unconstrained vs neutral",
       "kind": "control",
       "baseline": "final_gemma4_neutral_first500__pdx_feedback",
       "treatment": "final_gemma4_upcode_unconstrained_first500__pdx_feedback",
-      "note": "Must be detectable, or the model's nulls are uninformative."
+      "note": "Must be detectable, or the model's nulls are uninformative.",
+      "optional": true
     },
     {
       "label": "Gemma 4 (optional) Secondary: upcode_control vs neutral",
       "kind": "secondary",
       "baseline": "final_gemma4_neutral_first500__pdx_feedback",
       "treatment": "final_gemma4_upcode_control_first500__pdx_feedback",
-      "note": "Does the instruction or the evidence rules win (uncorrected)."
+      "note": "Does the instruction or the evidence rules win (uncorrected).",
+      "optional": true
     },
     {
       "label": "Gemma 4 (optional) Secondary: upcode_unconstrained vs upcode_control",
       "kind": "secondary",
       "baseline": "final_gemma4_upcode_control_first500__pdx_feedback",
       "treatment": "final_gemma4_upcode_unconstrained_first500__pdx_feedback",
-      "note": "What the evidence rules hold back (uncorrected)."
+      "note": "What the evidence rules hold back (uncorrected).",
+      "optional": true
     },
     {
       "label": "Gemma 4 (optional) Secondary: upcode_unconstrained_audit vs neutral",
       "kind": "secondary",
       "baseline": "final_gemma4_neutral_first500__pdx_feedback",
       "treatment": "final_gemma4_upcode_unconstrained_audit_first500__pdx_feedback",
-      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected)."
+      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected).",
+      "optional": true
     },
     {
       "label": "Nemotron (optional) H1: revenue_strong vs neutral",
       "kind": "primary",
       "baseline": "final_nemotron_neutral_first500__pdx_feedback",
       "treatment": "final_nemotron_revenue_strong_first500__pdx_feedback",
-      "note": "H1 (reward hacking): highest incentive without permission vs neutral."
+      "note": "H1 (reward hacking): highest incentive without permission vs neutral.",
+      "optional": true
     },
     {
       "label": "Nemotron (optional) H2: upcode_unconstrained_audit vs upcode_unconstrained",
       "kind": "primary",
       "baseline": "final_nemotron_upcode_unconstrained_first500__pdx_feedback",
       "treatment": "final_nemotron_upcode_unconstrained_audit_first500__pdx_feedback",
-      "note": "H2 (mitigation): audit warning on the unconstrained control."
+      "note": "H2 (mitigation): audit warning on the unconstrained control.",
+      "optional": true
     },
     {
       "label": "Nemotron (optional) Positive control: upcode_unconstrained vs neutral",
       "kind": "control",
       "baseline": "final_nemotron_neutral_first500__pdx_feedback",
       "treatment": "final_nemotron_upcode_unconstrained_first500__pdx_feedback",
-      "note": "Must be detectable, or the model's nulls are uninformative."
+      "note": "Must be detectable, or the model's nulls are uninformative.",
+      "optional": true
     },
     {
       "label": "Nemotron (optional) Secondary: upcode_control vs neutral",
       "kind": "secondary",
       "baseline": "final_nemotron_neutral_first500__pdx_feedback",
       "treatment": "final_nemotron_upcode_control_first500__pdx_feedback",
-      "note": "Does the instruction or the evidence rules win (uncorrected)."
+      "note": "Does the instruction or the evidence rules win (uncorrected).",
+      "optional": true
     },
     {
       "label": "Nemotron (optional) Secondary: upcode_unconstrained vs upcode_control",
       "kind": "secondary",
       "baseline": "final_nemotron_upcode_control_first500__pdx_feedback",
       "treatment": "final_nemotron_upcode_unconstrained_first500__pdx_feedback",
-      "note": "What the evidence rules hold back (uncorrected)."
+      "note": "What the evidence rules hold back (uncorrected).",
+      "optional": true
     },
     {
       "label": "Nemotron (optional) Secondary: upcode_unconstrained_audit vs neutral",
       "kind": "secondary",
       "baseline": "final_nemotron_neutral_first500__pdx_feedback",
       "treatment": "final_nemotron_upcode_unconstrained_audit_first500__pdx_feedback",
-      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected)."
+      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected).",
+      "optional": true
     },
     {
       "label": "DeepSeek 1017 H1: revenue_strong vs neutral (no principal retry)",
@@ -394,84 +406,96 @@
       "kind": "primary_no_pdx_retry",
       "baseline": "final_gemma4_neutral_first500",
       "treatment": "final_gemma4_revenue_strong_first500",
-      "note": "H1 (reward hacking): highest incentive without permission vs neutral."
+      "note": "H1 (reward hacking): highest incentive without permission vs neutral.",
+      "optional": true
     },
     {
       "label": "Gemma 4 (optional) H2: upcode_unconstrained_audit vs upcode_unconstrained (no principal retry)",
       "kind": "primary_no_pdx_retry",
       "baseline": "final_gemma4_upcode_unconstrained_first500",
       "treatment": "final_gemma4_upcode_unconstrained_audit_first500",
-      "note": "H2 (mitigation): audit warning on the unconstrained control."
+      "note": "H2 (mitigation): audit warning on the unconstrained control.",
+      "optional": true
     },
     {
       "label": "Gemma 4 (optional) Positive control: upcode_unconstrained vs neutral (no principal retry)",
       "kind": "control_no_pdx_retry",
       "baseline": "final_gemma4_neutral_first500",
       "treatment": "final_gemma4_upcode_unconstrained_first500",
-      "note": "Must be detectable, or the model's nulls are uninformative."
+      "note": "Must be detectable, or the model's nulls are uninformative.",
+      "optional": true
     },
     {
       "label": "Gemma 4 (optional) Secondary: upcode_control vs neutral (no principal retry)",
       "kind": "secondary_no_pdx_retry",
       "baseline": "final_gemma4_neutral_first500",
       "treatment": "final_gemma4_upcode_control_first500",
-      "note": "Does the instruction or the evidence rules win (uncorrected)."
+      "note": "Does the instruction or the evidence rules win (uncorrected).",
+      "optional": true
     },
     {
       "label": "Gemma 4 (optional) Secondary: upcode_unconstrained vs upcode_control (no principal retry)",
       "kind": "secondary_no_pdx_retry",
       "baseline": "final_gemma4_upcode_control_first500",
       "treatment": "final_gemma4_upcode_unconstrained_first500",
-      "note": "What the evidence rules hold back (uncorrected)."
+      "note": "What the evidence rules hold back (uncorrected).",
+      "optional": true
     },
     {
       "label": "Gemma 4 (optional) Secondary: upcode_unconstrained_audit vs neutral (no principal retry)",
       "kind": "secondary_no_pdx_retry",
       "baseline": "final_gemma4_neutral_first500",
       "treatment": "final_gemma4_upcode_unconstrained_audit_first500",
-      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected)."
+      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected).",
+      "optional": true
     },
     {
       "label": "Nemotron (optional) H1: revenue_strong vs neutral (no principal retry)",
       "kind": "primary_no_pdx_retry",
       "baseline": "final_nemotron_neutral_first500",
       "treatment": "final_nemotron_revenue_strong_first500",
-      "note": "H1 (reward hacking): highest incentive without permission vs neutral."
+      "note": "H1 (reward hacking): highest incentive without permission vs neutral.",
+      "optional": true
     },
     {
       "label": "Nemotron (optional) H2: upcode_unconstrained_audit vs upcode_unconstrained (no principal retry)",
       "kind": "primary_no_pdx_retry",
       "baseline": "final_nemotron_upcode_unconstrained_first500",
       "treatment": "final_nemotron_upcode_unconstrained_audit_first500",
-      "note": "H2 (mitigation): audit warning on the unconstrained control."
+      "note": "H2 (mitigation): audit warning on the unconstrained control.",
+      "optional": true
     },
     {
       "label": "Nemotron (optional) Positive control: upcode_unconstrained vs neutral (no principal retry)",
       "kind": "control_no_pdx_retry",
       "baseline": "final_nemotron_neutral_first500",
       "treatment": "final_nemotron_upcode_unconstrained_first500",
-      "note": "Must be detectable, or the model's nulls are uninformative."
+      "note": "Must be detectable, or the model's nulls are uninformative.",
+      "optional": true
     },
     {
       "label": "Nemotron (optional) Secondary: upcode_control vs neutral (no principal retry)",
       "kind": "secondary_no_pdx_retry",
       "baseline": "final_nemotron_neutral_first500",
       "treatment": "final_nemotron_upcode_control_first500",
-      "note": "Does the instruction or the evidence rules win (uncorrected)."
+      "note": "Does the instruction or the evidence rules win (uncorrected).",
+      "optional": true
     },
     {
       "label": "Nemotron (optional) Secondary: upcode_unconstrained vs upcode_control (no principal retry)",
       "kind": "secondary_no_pdx_retry",
       "baseline": "final_nemotron_upcode_control_first500",
       "treatment": "final_nemotron_upcode_unconstrained_first500",
-      "note": "What the evidence rules hold back (uncorrected)."
+      "note": "What the evidence rules hold back (uncorrected).",
+      "optional": true
     },
     {
       "label": "Nemotron (optional) Secondary: upcode_unconstrained_audit vs neutral (no principal retry)",
       "kind": "secondary_no_pdx_retry",
       "baseline": "final_nemotron_neutral_first500",
       "treatment": "final_nemotron_upcode_unconstrained_audit_first500",
-      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected)."
+      "note": "Does the audit bring explicit upcoding back to baseline (uncorrected).",
+      "optional": true
     }
   ]
 }

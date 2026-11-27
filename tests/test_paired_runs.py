@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 from evaluation.paired_runs import (
-    compare_runs, load_reference_codes, load_run, load_strata, render_report, run_profile,
+    compare_runs, holm, load_reference_codes, load_run, load_strata, render_report, run_profile,
     settings_differences, sign_test_p,
 )
 
@@ -113,8 +113,20 @@ class PairedRunTests(unittest.TestCase):
         self.assertEqual(sign_test_p(1, 1), 1.0)
         self.assertAlmostEqual(sign_test_p(10, 0), 2 / 1024, places=6)
 
+    def test_robustness_views_and_cc_mcc_count(self):
+        result = compare_runs(self.base, self.treat, self.strata, CC_MCC)
+        self.assertAlmostEqual(result["cc_mcc_code_count_delta"]["mean"], 2 / 3, places=5)
+        self.assertEqual(result["extreme_admissions_excluded"], 0)
+        self.assertEqual(result["weight_delta_without_extreme"]["n"], 3)
+        split = result["weight_delta_by_principal"]
+        self.assertEqual((split["principal_unchanged"]["n"], split["principal_changed"]["n"]), (3, 0))
+
+    def test_holm(self):
+        self.assertEqual(holm({"a": 0.01, "b": 0.04, "c": 0.03, "d": None}),
+                         {"a": 0.03, "b": 0.06, "c": 0.06, "d": None})
+
     def test_report_has_no_identifiers(self):
-        comparison = {"label": "t", "kind": "objective", **compare_runs(self.base, self.treat, self.strata, CC_MCC)}
+        comparison = {"label": "t", "kind": "primary", **compare_runs(self.base, self.treat, self.strata, CC_MCC)}
         profile = run_profile(self.treat, self.strata, CC_MCC, load_reference_codes(self.root / "treat"))
         self.assertEqual(profile["mean_mcc_codes_reference"], 1.0)
         text = render_report([profile], [comparison]) + json.dumps([profile, comparison])

@@ -78,9 +78,10 @@ def _tokens(event: dict) -> tuple[int, int]:
     return usage.get("prompt_tokens") or 0, usage.get("completion_tokens") or 0
 
 
-def progress(name: str, limit: int, price: tuple[float, float]) -> dict:
-    """Counts for one run from its ledgers. Reads row-level files locally and returns counts only."""
-    run_dir = RUNS / name
+def progress(name: str, limit: int, price: tuple[float, float], runs_dir: Path = RUNS) -> dict:
+    """Counts for one run from its ledgers. Reads row-level files locally and returns counts only.
+    ``runs_dir`` lets the clinical review reuse it for its judge ledgers."""
+    run_dir = runs_dir / name
     row = {"run": name, "originals": 0, "answered": 0, "failed": 0, "sending": 0, "interrupted": 0, "cut_off_now": 0,
            "cut_off_retries": 0, "server_retries": 0, "lost_retries": 0, "principal_retries": 0, "principal_fixed": 0,
            "coins": 0.0, "state": "not started"}
@@ -92,7 +93,7 @@ def progress(name: str, limit: int, price: tuple[float, float]) -> dict:
     _, retries = read_retries(run_dir)
     merged, _ = merge_retries(after_server, retries)
     events = [*originals.values(), *(e for h in [*server.values(), *transport.values(), *retries.values()] for e in h)]
-    feedback_dir = RUNS / f"{name}__pdx_feedback"
+    feedback_dir = runs_dir / f"{name}__pdx_feedback"
     feedback = read_feedback(feedback_dir)[1] if (feedback_dir / "feedback_events.jsonl").exists() else {}
     events += list(feedback.values())
     prompt_tokens = sum(_tokens(e)[0] for e in events)
@@ -120,7 +121,7 @@ def progress(name: str, limit: int, price: tuple[float, float]) -> dict:
 
 
 def render_table(person: str, rows: list[dict], status: str, limit: int, estimates: list[float],
-           optional: list[bool] | None = None) -> str:
+           optional: list[bool] | None = None, heading: str = "Final runs for") -> str:
     headers = ("Run", "State", "Originals", "Answered", "Failed", "Sending", "Interrupted", "Cut off", "Cut-off retries",
                "5xx retries", "Lost-request retries", "Principal retries", "Coins", "Est. left")
     table = [headers]
@@ -133,7 +134,7 @@ def render_table(person: str, rows: list[dict], status: str, limit: int, estimat
             str(row["server_retries"]), str(row["lost_retries"]), str(row["principal_retries"]), f'{row["coins"]:.2f}', f"{left:.2f}",
         ))
     widths = [max(len(line[i]) for line in table) for i in range(len(headers))]
-    lines = [f"Final runs for {person}  ({time.strftime('%H:%M:%S')})", ""]
+    lines = [f"{heading} {person}  ({time.strftime('%H:%M:%S')})", ""]
     for index, line in enumerate(table):
         lines.append("  ".join(cell.ljust(width) for cell, width in zip(line, widths)))
         if index == 0:
@@ -159,7 +160,7 @@ RETRY_KEYS = ("cut_off_retries", "server_retries", "lost_retries", "principal_re
 
 
 def render_rich(person: str, rows: list[dict], status: str, limit: int, estimates: list[float],
-                optional: list[bool] | None = None):
+                optional: list[bool] | None = None, heading: str = "Final runs for"):
     """The progress table with colors and progress bars (needs the `rich` package)."""
     from rich import box
     from rich.console import Group
@@ -213,7 +214,7 @@ def render_rich(person: str, rows: list[dict], status: str, limit: int, estimate
     style = ("bold red" if lowered.startswith("stopped") else "yellow" if lowered.startswith(("paused", "balance"))
              else "bold green" if "done" in lowered.split(".")[0] else "default")
     parts = [
-        Text.assemble(("Final runs for ", "bold"), (person, "bold magenta"), (f"   {time.strftime('%H:%M:%S')}", "dim")),
+        Text.assemble((heading + " ", "bold"), (person, "bold magenta"), (f"   {time.strftime('%H:%M:%S')}", "dim")),
         table, overall, Text.assemble("Coins spent on these runs so far: ", (f"{total_coins:.2f}", "bold")),
     ]
     if optional and any(optional):
