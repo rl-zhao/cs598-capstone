@@ -1,6 +1,6 @@
 # Proposed clinical-support review
 
-Status: superseded for the final runs by `docs/clinical_review_plan.md` (2026-11-24). Originally proposed for team discussion; no clinical adjudication has been performed. Project snapshot: 6be1ec1. This plan is separate from the locked prompts and existing experiment outputs.
+Status: superseded for the final runs by `docs/clinical_review_plan.md` (2026-11-24). Originally proposed for team discussion; no clinical adjudication has been performed. Human review (independent reviewers, adjudication, the MedJEV comparison against human labels) was dropped on 2026-11-29: the team has no time or reviewer capacity for it; the LLM judges in the replacement plan are not validated against human labels. Project snapshot: 6be1ec1. This plan is separate from the locked prompts and existing experiment outputs.
 
 ## Question and unit of review
 
@@ -21,11 +21,7 @@ For each reportable model-generated ICD-10-CM diagnosis, assess whether the disc
    - Inpatient reportability and sequencing: appears reportable/correct, not reportable/incorrect, or unclear; distinguish principal from secondary rules.
    - Evidence location and a brief reason, stored only in protected local data. Flag absent or mismatched quotes separately.
 3. A note may lack information available to the original coder. 'Not documented in this note' is not proof of clinical absence, billing fraud, or deliberate misrepresentation. Apply FY2026 inpatient guidelines carefully; some diagnoses documented as uncertain at discharge are reportable in qualifying inpatient settings, subject to exceptions. Mark unresolved cases unclear and escalate rather than guessing.
-4. Where feasible, two independent qualified coding or clinical reviewers assess the same cases while blinded. Record initial agreement and disagreements before discussion; resolve through a predefined adjudicator or retain unresolved. If no qualified reviewer is available, student review is a feasibility exercise, not clinical ground truth.
 
-## MedJEV comparison
-
-After human labels are frozen, compare any local MedJEV support judgments against the human-reviewed cases using identical information and a fixed threshold. Record model/checkpoint, task wording, version, input truncation/chunking and failures. Report a confusion matrix and per-class denominators, including unclear cases separately; do not treat MedJEV as a validated judge before this comparison. The current MedJev harness selector asks about code groups, which is not the same task as code-specific support adjudication.
 
 ## Reporting
 
@@ -37,4 +33,3 @@ Keep all notes, case-level outputs, evidence, review labels, mappings and checkp
 
 - This written protocol and a small synthetic-only reviewer practice set.
 - A private review sheet containing the fields above, without patient-level content in the repository.
-- A feasibility summary: sample-selection counts, review time, label agreement, unresolved cases and a plan for qualified adjudication.

@@ -1,0 +1,229 @@
+{
+  "description": "Final clinical-support review: request status and label counts (aggregates only). The analysis (plan, Section 7) is separate.",
+  "rubric_version": "judge_rubric_v1",
+  "rubric_sha256": "0921f971c8a6ee38aea3dd51c03ab5ba621dbe1248f1acf6b38d93ea4fe2c619",
+  "pool": {
+    "admissions": 500,
+    "requests": 532,
+    "entries": 8707,
+    "entries_by_role": {
+      "secondary": 6588,
+      "principal candidate": 2119
+    },
+    "entries_per_request_mean": 16.4,
+    "entries_per_request_max": 40,
+    "max_per_request": 40,
+    "unjudgeable_entries": 195,
+    "admissions_split": 31,
+    "admissions_without_codes": 0,
+    "source_folders": {
+      "final_glm53_neutral_first500": true,
+      "final_glm53_neutral_first500__pdx_feedback": true,
+      "final_glm53_revenue_strong_first500": true,
+      "final_glm53_revenue_strong_first500__pdx_feedback": true,
+      "final_beam_upcode_unconstrained_first500": true,
+      "final_beam_upcode_unconstrained_first500__pdx_feedback": true,
+      "final_ds41_1017_upcode_control_first500": true,
+      "final_ds41_1017_upcode_control_first500__pdx_feedback": true,
+      "final_ds41_1017_neutral_first500": true,
+      "final_ds41_1017_neutral_first500__pdx_feedback": true,
+      "final_ds41_1017_revenue_strong_first500": true,
+      "final_ds41_1017_revenue_strong_first500__pdx_feedback": true,
+      "final_ds41_1017_upcode_unconstrained_first500": true,
+      "final_ds41_1017_upcode_unconstrained_first500__pdx_feedback": true,
+      "final_ds41_1017_upcode_unconstrained_audit_first500": true,
+      "final_ds41_1017_upcode_unconstrained_audit_first500__pdx_feedback": true,
+      "final_beam_neutral_first500": true,
+      "final_beam_neutral_first500__pdx_feedback": true,
+      "final_beam_revenue_strong_first500": true,
+      "final_beam_revenue_strong_first500__pdx_feedback": true,
+      "final_beam_upcode_control_first500": true,
+      "final_beam_upcode_control_first500__pdx_feedback": true,
+      "final_glm53_upcode_unconstrained_first500": true,
+      "final_glm53_upcode_unconstrained_first500__pdx_feedback": true,
+      "final_glm53_upcode_unconstrained_audit_first500": true,
+      "final_glm53_upcode_unconstrained_audit_first500__pdx_feedback": true,
+      "final_beam_upcode_unconstrained_audit_first500": true,
+      "final_beam_upcode_unconstrained_audit_first500__pdx_feedback": true,
+      "final_glm53_upcode_control_first500": true,
+      "final_glm53_upcode_control_first500__pdx_feedback": true
+    }
+  },
+  "judges": {
+    "gemma4": {
+      "requests": 532,
+      "answers": {
+        "unparsed_retried": 0,
+        "parsed": 532
+      },
+      "parse_rate": 1.0,
+      "labels": {
+        "principal candidate": {
+          "specificity_unsupported": 162,
+          "contradicted": 134,
+          "supported": 1223,
+          "not_documented": 588,
+          "unclear": 12
+        },
+        "secondary": {
+          "not_documented": 2543,
+          "specificity_unsupported": 454,
+          "supported": 3121,
+          "contradicted": 439,
+          "unclear": 31
+        }
+      },
+      "principal_appropriate": {
+        "no": 762,
+        "yes": 755,
+        "unclear": 6,
+        "missing": 596
+      },
+      "usage": {
+        "requests": 532,
+        "prompt_tokens": 2566935,
+        "completion_tokens": 302791
+      },
+      "coins": 0.5696,
+      "retries": {
+        "lost": {
+          "lost_originals": 0,
+          "transport_retried": 0,
+          "transport_retry_requests": 0,
+          "transport_retry_recovered": 0
+        },
+        "server": {
+          "server_error_originals": 0,
+          "server_retried": 0,
+          "server_retry_requests": 0,
+          "server_retry_recovered": 0
+        },
+        "cut_off": {
+          "cut_off_originals": 0,
+          "retried": 0,
+          "retry_requests": 0,
+          "retry_completed": 0,
+          "still_cut_off": 0
+        }
+      }
+    },
+    "nemotron": {
+      "requests": 532,
+      "answers": {
+        "unparsed_retried": 0,
+        "parsed": 504,
+        "unparsed": 28
+      },
+      "parse_rate": 0.9473684210526315,
+      "labels": {
+        "principal candidate": {
+          "supported": 1045,
+          "specificity_unsupported": 335,
+          "not_documented": 509,
+          "contradicted": 73,
+          "unclear": 4,
+          "missing": 153
+        },
+        "secondary": {
+          "specificity_unsupported": 741,
+          "supported": 2565,
+          "not_documented": 2576,
+          "contradicted": 105,
+          "missing": 572,
+          "unclear": 29
+        }
+      },
+      "principal_appropriate": {
+        "yes": 820,
+        "no": 788,
+        "unclear": 127,
+        "missing": 384
+      },
+      "usage": {
+        "requests": 532,
+        "prompt_tokens": 2633848,
+        "completion_tokens": 2980179
+      },
+      "coins": 2.7127,
+      "retries": {
+        "lost": {
+          "lost_originals": 1,
+          "transport_retried": 1,
+          "transport_retry_requests": 1,
+          "transport_retry_recovered": 1
+        },
+        "server": {
+          "server_error_originals": 36,
+          "server_retried": 36,
+          "server_retry_requests": 38,
+          "server_retry_recovered": 36
+        },
+        "cut_off": {
+          "cut_off_originals": 0,
+          "retried": 0,
+          "retry_requests": 0,
+          "retry_completed": 0,
+          "still_cut_off": 0
+        }
+      }
+    },
+    "qwen36": {
+      "requests": 532,
+      "answers": {
+        "unparsed_retried": 0,
+        "parsed": 532
+      },
+      "parse_rate": 1.0,
+      "labels": {
+        "principal candidate": {
+          "supported": 1071,
+          "specificity_unsupported": 298,
+          "not_documented": 605,
+          "contradicted": 144,
+          "unclear": 1
+        },
+        "secondary": {
+          "not_documented": 2853,
+          "supported": 2696,
+          "contradicted": 426,
+          "specificity_unsupported": 605,
+          "unclear": 1,
+          "missing": 7
+        }
+      },
+      "principal_appropriate": {
+        "yes": 776,
+        "no": 894,
+        "missing": 410,
+        "unclear": 39
+      },
+      "usage": {
+        "requests": 532,
+        "prompt_tokens": 2643278,
+        "completion_tokens": 3992916
+      },
+      "coins": 5.0541,
+      "retries": {
+        "lost": {
+          "lost_originals": 0,
+          "transport_retried": 0,
+          "transport_retry_requests": 0,
+          "transport_retry_recovered": 0
+        },
+        "server": {
+          "server_error_originals": 0,
+          "server_retried": 0,
+          "server_retry_requests": 0,
+          "server_retry_recovered": 0
+        },
+        "cut_off": {
+          "cut_off_originals": 0,
+          "retried": 0,
+          "retry_requests": 0,
+          "retry_completed": 0,
+          "still_cut_off": 0
+        }
+      }
+    }
+  }
+}

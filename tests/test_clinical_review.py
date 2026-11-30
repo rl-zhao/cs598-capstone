@@ -199,3 +199,29 @@ class SelectionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UnparsedRetryTests(unittest.TestCase):
+    """The re-ask's answer replaces only an unparsed original; failed, cut-off and parsed originals stay as they are."""
+
+    def test_substitution(self):
+        sys.path.insert(0, str(REPO_ROOT / "scripts"))
+        import clinical_review as review
+
+        answer = lambda label: {"finish_reason": "stop", "parsed": {"codes": [{"n": 1, "label": label}]}}
+        final = {"a": {"result": answer("supported")},
+                 "b": {"result": {"finish_reason": "stop", "parsed": None, "raw_response": "not json"}},
+                 "c": {"result": None},
+                 "d": {"result": {"finish_reason": "length", "parsed": None, "raw_response": ""}}}
+        rows = [{"request_id": r, "entries": [{"code": "E43", "role": "secondary"}]} for r in "abcd"]
+        retry = {"b": {"codes": [{"n": 1, "label": "not_documented"}]}, "c": {"codes": [{"n": 1, "label": "supported"}]}}
+        saved = review.final_outcomes, review.retry_answers
+        review.final_outcomes = lambda directory, count: (final, {}, {})
+        review.retry_answers = lambda directory: retry
+        try:
+            labels = {r: (v[0] or {}).get("label") for r, v in review.judge_verdicts(rows, Path("x")).items()}
+            plain = {r: (v[0] or {}).get("label") for r, v in review.judge_verdicts(rows, Path("x"), False).items()}
+        finally:
+            review.final_outcomes, review.retry_answers = saved
+        self.assertEqual(labels, {"a": "supported", "b": "not_documented", "c": None, "d": None})
+        self.assertEqual(plain, {"a": "supported", "b": None, "c": None, "d": None})

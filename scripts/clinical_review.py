@@ -12,6 +12,7 @@ runs are not pooled: Gemma is a judge.
     python scripts/clinical_review.py --run --max-coins 2 --judges gemma4 nemotron
     python scripts/clinical_review.py --status                          # progress table only, no requests
     python scripts/clinical_review.py --report                          # answer states and coins, no requests
+    python scripts/clinical_review.py --retry-unparsed --max-coins 1    # re-ask unreadable answers once (Amendment 1)
 
 --run shows the final runs' progress table (scripts/final_runs.py), one row per judge, redrawn while each judge's
 requests go out in a child process logged to its ledger folder (review.log).
@@ -63,6 +64,7 @@ SCREEN_SUMMARY = REPO_ROOT / "results" / "judge_screen_v2" / "summary.json"
 CLAIMS_FILE = "generated_claims_fixed_procedures.tsv"  # the primary measure's scored codes (unrecognized removed)
 MAX_ATTEMPTS, SERVER_RETRIES, TRANSPORT_RETRIES = judge_screen.MAX_ATTEMPTS, judge_screen.SERVER_RETRIES, \
     judge_screen.TRANSPORT_RETRIES
+UNPARSED_RETRY_SUFFIX = "__unparsed_retry"
 
 
 def parse_args() -> argparse.Namespace:
@@ -73,10 +75,12 @@ def parse_args() -> argparse.Namespace:
     mode.add_argument("--report", action="store_true", help="Summarize saved answers; make no requests.")
     mode.add_argument("--status", action="store_true", help="Show the progress table only; make no requests.")
     mode.add_argument("--send", metavar="JUDGE", help=argparse.SUPPRESS)  # one judge's requests; started by --run
+    mode.add_argument("--retry-unparsed", action="store_true",
+                      help="Re-ask once every completed but unparsed answer (paid; plan Amendment 1). Needs --max-coins.")
     parser.add_argument("--max-coins", type=float, help="Stop before a request that could pass this many coins in total.")
     parser.add_argument("--timeout", type=float, default=600)
     args = parser.parse_args()
-    if (args.run or args.send) and not (args.max_coins and args.max_coins > 0):
+    if (args.run or args.send or args.retry_unparsed) and not (args.max_coins and args.max_coins > 0):
         parser.error("--run needs a positive --max-coins (at most your Lumen balance)")
     return args
 
@@ -168,33 +172,90 @@ def run_dir(key: str, limit: int) -> Path:
     return REVIEW_DIR / f"final_{key}_first{limit}"
 
 
-def score(requests: list[dict], entry_rows: list[dict], directory: Path, price: list[float]) -> dict | None:
-    if not (directory / "manifest.json").exists():
-        return None
-    attempts, originals = read_events(directory, len(requests))
+def final_outcomes(directory: Path, count: int) -> tuple[dict, dict, dict]:
+    """Each request's scored outcome after lost-request, server-error and cut-off retries (as the coding runs)."""
+    attempts, originals = read_events(directory, count)
     merged, resends = merge_resends(directory, attempts, originals)
     _, retries = read_retries(directory)
     final, cut_off_stats = merge_retries(merged, retries)
+    return final, resends, cut_off_stats
+
+
+def answer_state(outcome: dict | None) -> tuple[str, dict | None]:
+    result = outcome.get("result") if outcome else None
+    answer = judge_answer(result)
+    return ("not_sent" if outcome is None else "failed" if result is None else "cut_off"
+            if result.get("finish_reason") != "stop" else "unparsed" if answer is None else "parsed"), answer
+
+
+def unparsed_retry_dir(directory: Path) -> Path:
+    """The separate run that re-asked a judge's completed but unreadable answers once (plan Amendment 1)."""
+    return directory.with_name(directory.name + UNPARSED_RETRY_SUFFIX)
+
+
+def unparsed_requests(requests: list[dict], directory: Path) -> list[dict]:
+    """Requests whose scored answer finished normally but could not be parsed (not failed, cut off or unsent)."""
+    final, _, _ = final_outcomes(directory, len(requests))
+    return [r for r in requests if answer_state(final.get(r["input_record"]["sample_id"]))[0] == "unparsed"]
+
+
+def retry_answers(directory: Path) -> dict[str, dict | None]:
+    """Parsed answers of the unparsed-answer re-ask, by request id (empty when it was never run)."""
+    retry = unparsed_retry_dir(directory)
+    if not (retry / "manifest.json").exists():
+        return {}
+    count = json.loads((retry / "manifest.json").read_text(encoding="utf-8"))["request_budget"]
+    final, _, _ = final_outcomes(retry, count)
+    return {request_id: answer_state(outcome)[1] for request_id, outcome in final.items()}
+
+
+def judge_verdicts(entry_rows: list[dict], directory: Path, use_retry: bool = True) -> dict[str, list[dict | None]]:
+    """One judge's verdicts per request id, in entry order; None for every entry of a request without an answer.
+
+    With ``use_retry``, a request whose answer was unreadable takes the re-ask's answer when that one parsed.
+    """
+    rows = [row for row in entry_rows if row["request_id"]]
+    final, _, _ = final_outcomes(directory, len(rows))
+    retried = retry_answers(directory) if use_retry else {}
+    verdicts = {}
+    for row in rows:
+        entries = [Entry(e["code"], e["role"]) for e in row["entries"]]
+        state, answer = answer_state(final.get(row["request_id"]))
+        if state == "unparsed":
+            answer = retried.get(row["request_id"])
+        verdicts[row["request_id"]] = parse_verdicts(answer, entries) if answer else [None] * len(entries)
+    return verdicts
+
+
+def score(requests: list[dict], entry_rows: list[dict], directory: Path, price: list[float]) -> dict | None:
+    if not (directory / "manifest.json").exists():
+        return None
+    final, resends, cut_off_stats = final_outcomes(directory, len(requests))
     entries = {row["request_id"]: [Entry(e["code"], e["role"]) for e in row["entries"]]
                for row in entry_rows if row["request_id"]}
     states = Counter()
     labels = {PRINCIPAL: Counter(), "secondary": Counter()}
     appropriate = Counter()
+    retried = retry_answers(directory)
     for request in requests:
         request_id = request["input_record"]["sample_id"]
-        outcome = final.get(request_id)
-        result = outcome.get("result") if outcome else None
-        answer = judge_answer(result)
-        states["not_sent" if outcome is None else "failed" if result is None
-               else "cut_off" if result.get("finish_reason") != "stop" else "unparsed" if answer is None else "parsed"] += 1
+        state, answer = answer_state(final.get(request_id))
+        if state == "unparsed" and retried.get(request_id):
+            state, answer = "parsed_on_retry", retried[request_id]
+        states["unparsed_retried"] += state == "parsed_on_retry" or (state == "unparsed" and request_id in retried)
+        states[state] += 1
         verdicts = parse_verdicts(answer, entries[request_id]) if answer else [None] * len(entries[request_id])
         for entry, verdict in zip(entries[request_id], verdicts):
             labels[entry.role][verdict["label"] if verdict else "missing"] += 1
             if entry.role == PRINCIPAL:
                 appropriate[(verdict or {}).get("principal_appropriate") or "missing"] += 1
     usage = judge_screen.ledger_usage(directory)
+    if retried:
+        extra = judge_screen.ledger_usage(unparsed_retry_dir(directory))
+        usage = {k: usage.get(k, 0) + extra.get(k, 0) for k in usage.keys() | extra.keys()}
     coins = (usage["prompt_tokens"] * price[0] + usage["completion_tokens"] * price[1]) / 1_000_000
-    return {"requests": len(requests), "answers": dict(states), "parse_rate": states["parsed"] / len(requests),
+    return {"requests": len(requests), "answers": dict(states),
+            "parse_rate": (states["parsed"] + states["parsed_on_retry"]) / len(requests),
             "labels": {role: dict(c) for role, c in labels.items()}, "principal_appropriate": dict(appropriate),
             "usage": usage, "coins": round(coins, 4),
             "retries": {"lost": resends["transport_stats"], "server": resends["server_stats"], "cut_off": cut_off_stats}}
@@ -253,7 +314,9 @@ def write_report(pool: dict, results: dict, config: dict) -> None:
         unsupported = lambda role: sum(r["labels"][role].get(k, 0) for k in
                                        ("specificity_unsupported", "not_documented", "contradicted"))
         missing = sum(r["labels"][role].get("missing", 0) for role in r["labels"])
-        lines.append(f"| {key} ({config['candidates'][key]['model']}) | {a.get('parsed', 0)} / {r['requests']} | "
+        on_retry = (f" (+{a.get('parsed_on_retry', 0)} of {a['unparsed_retried']} re-asked)"
+                    if a.get("unparsed_retried") else "")
+        lines.append(f"| {key} ({config['candidates'][key]['model']}) | {a.get('parsed', 0)}{on_retry} / {r['requests']} | "
                      f"{a.get('failed', 0)} / {a.get('cut_off', 0)} / {a.get('unparsed', 0)} / {a.get('not_sent', 0)} | "
                      f"{unsupported(PRINCIPAL)}; {unsupported('secondary')} | {missing} | {r['coins']:.3f} |")
     lines += ["", "Labels by role, principal judgments, retries and token usage are in `judging.json`.", ""]
@@ -264,16 +327,52 @@ def send_one(args, config: dict, plan: dict, requests: list[dict], entry_rows: l
     """One judge's requests (the child process --run starts). Exit 3 when paused by coins or the account."""
     key = args.send
     write_entries(entry_rows)  # refuses if the pooled lists changed since --run wrote them
+    return send_requests(key, args, config, run_dir(key, plan["limit"]), requests, prices,
+                         "final clinical-support review: pooled codes of every core run and MIMIC")
+
+
+def retry_unparsed(args, config: dict, plan: dict, keys: list[str], requests: list[dict], entry_rows: list[dict],
+                   prices: dict) -> int:
+    """Plan Amendment 1: re-ask once each request whose answer finished normally but could not be parsed.
+
+    Same rubric, request and settings, in a separate run folder with its own ledger; the judge's run is not edited.
+    The set is fixed once the judge's run is complete, and pinned in the retry run's manifest.
+    """
+    write_entries(entry_rows)
+    code = 0
+    for key in keys:
+        source = run_dir(key, plan["limit"])
+        if not (source / "manifest.json").exists():
+            print(f"{key}: not started; nothing to retry.")
+            continue
+        final, _, _ = final_outcomes(source, len(requests))
+        states = Counter(answer_state(final.get(r["input_record"]["sample_id"]))[0] for r in requests)
+        if states["not_sent"] or states["failed"] or states["cut_off"]:
+            print(f"{key}: run not complete ({dict(states)}); finish it with --run first.")
+            code = code or 3
+            continue
+        subset = unparsed_requests(requests, source)
+        if not subset:
+            print(f"{key}: no unparsed answers.")
+            continue
+        print(f"{key}: re-asking {len(subset)} unparsed answers once.", flush=True)
+        result = send_requests(key, args, config, unparsed_retry_dir(source), subset, prices,
+                               "one re-ask of completed but unparsed judge answers (clinical review plan Amendment 1)")
+        code = code or result
+    return code
+
+
+def send_requests(key: str, args, config: dict, directory: Path, requests: list[dict], prices: dict,
+                  comparison: str) -> int:
     candidate = config["candidates"][key]
     settings = judge_screen.candidate_settings(candidate)
     max_tokens = config["max_tokens"]
-    directory = require_private_directory(run_dir(key, plan["limit"]), DERIVED_ROOT)
+    directory = require_private_directory(directory, DERIVED_ROOT)
     directory.mkdir(parents=True, exist_ok=True)
     budget = CoinBudget(args.max_coins, *prices[candidate["model"]])
     with run_lock(directory):
         bind_run(directory, requests, candidate["model"], RUBRIC, condition=RUBRIC_VERSION, budget=len(requests),
-                 comparison="final clinical-support review: pooled codes of every core run and MIMIC",
-                 settings={**settings, "max_tokens": max_tokens})
+                 comparison=comparison, settings={**settings, "max_tokens": max_tokens})
         bind_retry(directory, {"max_attempts": MAX_ATTEMPTS, **retry_settings(settings, max_tokens)})
         bind_server_retry(directory, SERVER_RETRIES, {**settings, "max_tokens": max_tokens})
         bind_transport_retry(directory, TRANSPORT_RETRIES, {**settings, "max_tokens": max_tokens})
@@ -360,14 +459,21 @@ def main() -> int:
     if missing:
         print(f"Core runs not on this machine ({len(missing)}): {', '.join(missing)}. The pool will grow when they arrive.")
 
-    if not (args.run or args.report or args.status or args.send):
+    if not (args.run or args.report or args.status or args.send or args.retry_unparsed):
         print(f"Dry run, no requests. Rubric {RUBRIC_VERSION} (sha256 {rubric_sha256()[:12]}).")
         estimate(requests, config, keys, prices)
+        for key in keys:
+            if (run_dir(key, plan["limit"]) / "manifest.json").exists():
+                subset = unparsed_requests(requests, run_dir(key, plan["limit"]))
+                if subset:
+                    print(f"  {key}: {len(subset)} unparsed answers (--retry-unparsed re-asks them once)")
         return 0
 
     if args.send:
         return send_one(args, config, plan, requests, entry_rows, prices)
     code = 0
+    if args.retry_unparsed:
+        code = retry_unparsed(args, config, plan, keys, requests, entry_rows, prices)
     if args.run:
         problems = postflight(plan, samples)
         if problems:

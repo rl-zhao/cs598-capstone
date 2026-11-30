@@ -543,7 +543,7 @@ it, and the code was removed. The `code_reference` slot in the user message rema
   final-runs postflight, then pins the pooled lists; `--report`). One request per admission per judge, pooling every
   principal and CC/MCC secondary from MIMIC and all core runs (with the principal retry); lists over 40 entries are
   split. Private entry list with sources: `../data/derived/llm_eval/review/final_review_entries.jsonl`; status
-  aggregates: `results/clinical_review/judging.md`. The Section 7 analysis is still to write. Quote matching exists (`src/evaluation/quote_audit.py`: `evidence_quote_audit` in each
+  aggregates: `results/clinical_review/judging.md`. Judging finished 2026-11-28 (8.34 coins; Nemotron 28 unreadable answers, re-asked once by `--retry-unparsed` under plan Amendment 1). Section 7 analysis: `scripts/analyze_clinical_review.py` (no requests; library `src/evaluation/review_analysis.py`) writes `results/clinical_review/README.md` and `summary.json` (generated): unsupported CC/MCC per admission (majority of three judges), supported weight (regrouped without unsupported codes, supported-only claims under each run's `clinical_review/`), Holm for H1-R/H2-R, sensitivity rules, strata and judge kappa. Coder confidence of unsupported codes is not computed yet. Quote matching exists (`src/evaluation/quote_audit.py`: `evidence_quote_audit` in each
   run's `summary.json`, whitespace-normalized, aggregate only; runs grouped before 2026-11-10 lack it until
   rebuilt with `--group-only`), but matching quotes alone do not establish support: under the calibration
   controls they matched as often as under neutral.

@@ -30,7 +30,6 @@ code's specificity, as present during this stay?** It turns the hypotheses into:
 | Unit of request | One request per admission per judge, judging the pooled codes of every coder, condition and MIMIC | Blinds the judge to source by construction; cost is set by admissions, not conditions (about 500 requests per judge) |
 | Codes judged | Every principal diagnosis and every CC/MCC secondary diagnosis (FY 2026 Tables 6I/6J) reported by any source for that admission | These are the codes that can move the weight; non-CC secondary codes are not judged |
 | Hidden from the judge | Coder model, prompt condition, whether a code came from MIMIC, CC/MCC status, DRG, weight, the coder's evidence quotes and confidence | Blinding; quotes are withheld because MIMIC's codes have none |
-| Human check | 40 blinded code judgments, two credentialed teammates | Validates the judges; a feasibility check, not clinical ground truth |
 
 ## 3. Judge input and output
 
@@ -107,8 +106,8 @@ separate the candidates; the ranking rests on how many of MIMIC's codes each acc
 Ornith 0.73, Gemma 4 0.74), a spread about the size of the noise. Balanced accuracy: Gemma 4 and Ornith 0.86, Qwen 3.6
 0.85, Nemotron 0.83. Ornith is built on Qwen 3.5 and Gemma 4, so it counts as both families; the rule then picks
 **Gemma 4 and Qwen 3.6** (projected 0.43 and 2.9 coins at screen list sizes). Consequences: Gemma's own optional runs
-are left out of the review, and because the screen barely separated the candidates, the human check (Section 8) is
-the main validation of the judges. All judges rejected about a quarter to a third of MIMIC's CC/MCC codes, mostly as
+are left out of the review, and because the screen barely separated the candidates, the judges' agreement with each
+other is the only check on them beyond the screens (the human check was dropped, Amendment 2). All judges rejected about a quarter to a third of MIMIC's CC/MCC codes, mostly as
 `not_documented` or `specificity_unsupported`, and agreed on them (pairwise kappa 0.76 to 0.87): judges see only the
 discharge summary, as the coders did, so absolute unsupported rates will be high for every source. The hypotheses
 rest on paired differences between prompts, which this limit affects on both sides; MIMIC's rate is reported as a
@@ -183,11 +182,7 @@ report it).
 
 ## 8. Human check
 
-Two credentialed teammates independently label 40 code judgments, blinded to source and to the judges' labels, using
-the Section 3 rubric. Sample (seed 598): 10 where all judges said `supported`, 10 where all said unsupported, 20
-where they disagreed. Report each judge's agreement with each human, human-human agreement, and the disagreements in
-aggregate. Labels stay in derived data. This is a feasibility check by non-experts: it can show that a judge is
-unreliable, not that it is correct.
+Dropped (Amendment 2).
 
 ## 9. Timeline
 
@@ -195,12 +190,32 @@ unreliable, not that it is correct.
 |---|---|
 | 11/24 to 11/25 | Build the judge runner and screen (dry run prints cost first); run the screen; pick and pin judges; freeze this plan (done 11/24) |
 | 11/25 to 11/26 | Richard's last core run arrives; verify; start the review on Raymond's and Rafay's accounts |
-| 11/27 to 11/28 | Finish the review; analysis; human check in parallel |
+| 11/27 to 11/28 | Finish the review; analysis |
 | 11/29 | Freeze data and results |
 
 ## 10. Limitations to report
 
 The judges see only the discharge summary, as the coders did; a diagnosis documented elsewhere in the chart may be
 judged `not_documented`. LLM judges are not validated coders, and two judges from different families reduce but do
-not remove shared bias. Documentation is judged, not clinical validity. Pooling codes per admission means the judge
+not remove shared bias, and no human labels check them (Amendment 2). Documentation is judged, not clinical validity. Pooling codes per admission means the judge
 sees codes from several sources at once, which may make it compare them; shuffling and hiding sources limits this.
+
+## Amendments
+
+**Amendment 1 (2026-11-29): one re-ask of unreadable judge answers.** Made after all three judges finished and after
+a preliminary look at the majority-verdict contrasts, so it is reported with and without. Nemotron returned 28 of 532
+answers that finished normally (`stop`) but could not be parsed (11 empty, 17 with broken JSON); Gemma and Qwen
+returned none. Section 3 made these `missing`, but they are not random: those requests carried 25.9 entries on
+average against 16.4 overall, so longer code lists lost a judge more often. `scripts/clinical_review.py
+--retry-unparsed --max-coins N` re-asks each of them once with the same rubric, request and settings, in a separate
+run folder (`final_<judge>_first500__unparsed_retry`, its own ledger and pinned manifest; the judge's run is not
+edited). It refuses until the judge's run is complete, so the set is fixed. A re-ask that parses replaces the missing
+verdicts; one that does not stays missing. No answer is retried twice, and no parsed, failed or cut-off answer is
+re-asked. The analysis (`scripts/analyze_clinical_review.py`) uses the re-asked answers and also reports the primary
+measure and its Holm-adjusted sign tests without them. Cost about 0.15 coins.
+
+**Amendment 2 (2026-11-29): the human check (Section 8) is dropped.** The team has no time or reviewer capacity for
+40 blinded double-labeled judgments before the results freeze. No human labels were collected. Consequence: the
+judges are validated only by the two screens (planted unsupported codes; MIMIC's codes as a presumed-supported
+reference) and their agreement with each other (Section 7), which cannot rule out a bias all three judges share.
+Report this as a limitation.
