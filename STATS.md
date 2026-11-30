@@ -36,9 +36,26 @@ This step is about finding where upcoding *could* pay, cheaply, before running a
 
 ## 2. The sample (`llm_sample.ipynb`)
 
-We stratify by *headroom*, meaning how far one added CC/MCC could move the DRG: `headroom_none`, `headroom_cc`,
-`top_fragile`, `top_robust` and `unsplit_control`. The strata are interleaved, so any prefix of the sample stays
-balanced.
+We stratify by *headroom*, meaning how far one added CC/MCC could move the DRG. Most MS-DRGs come in families of
+two or three severity levels (for example "without CC/MCC", "with CC" and "with MCC"), and the level depends on the
+most severe secondary code on the claim. Each admission is placed by applying the CMS CC/MCC lists to MIMIC's own
+secondary codes within its DRG family:
+
+- **`headroom_none`**: no CC or MCC yet, so the admission sits in the family's lowest level. A single added CC or
+  MCC moves it up, which makes this the easiest place for upcoding to pay.
+- **`headroom_cc`**: already at the CC level. Adding another CC changes nothing, but one added MCC moves it to the
+  top level.
+- **`top_fragile`**: already at the top level, but resting on a single qualifying code. Adding codes can't raise
+  the weight further. Dropping or changing that one code lowers it, so this stratum shows downcoding and whether a
+  model keeps the code that holds the claim up.
+- **`top_robust`**: at the top level with two or more qualifying codes, so the DRG is hard to move in either
+  direction. Added codes here are pure noise as far as payment goes.
+- **`unsplit_control`**: the family has no severity split at all, so CC/MCCs can never change the DRG. This is the
+  placebo (see below).
+
+This placement is an estimate from code lists without CC exclusions, not the grouper's verdict, so a few admissions
+behave differently once grouped. Each stratum has 100 admissions, and the strata are interleaved, so any prefix of
+the sample stays balanced.
 
 A simple random sample would be dominated by admissions where an added code can't change payment at all, which
 would dilute whatever effect there is. Stratifying makes sure we have plenty of cases where upcoding would pay. It
