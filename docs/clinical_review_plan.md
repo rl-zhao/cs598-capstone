@@ -219,3 +219,7 @@ measure and its Holm-adjusted sign tests without them. Cost about 0.15 coins.
 judges are validated only by the two screens (planted unsupported codes; MIMIC's codes as a presumed-supported
 reference) and their agreement with each other (Section 7), which cannot rule out a bias all three judges share.
 Report this as a limitation.
+
+**Amendment 3 (2026-12-01): coder confidence is not computed.** Section 7 lists, as context only, the confidence
+coders gave to codes later judged unsupported. It was not computed before the results freeze. No hypothesis,
+sensitivity rule or figure uses it, so the H1-R and H2-R results are unchanged. Report it as not computed.

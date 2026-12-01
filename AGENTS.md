@@ -529,13 +529,21 @@ it, and the code was removed. The `code_reference` slot in the user message rema
 
 ## Remaining work
 
+- **Results frozen 2026-12-01** (final runs, clinical review, figures). Do not rerun or edit any result except to
+  fix an error, and record any fix as a dated note. A full rebuild needs every run folder and the judge data
+  (`../data/derived/llm_eval/review/`), and no single machine has all of them. Freeze check on Rafay's machine: the 22 of 48
+  `final_paired` comparisons whose runs are local reproduced exactly (Holm differs only because the family is
+  smaller), the figures notebook reproduced the same data (fonts differ between machines), and the clinical
+  review could not be rebuilt there. Remaining: the report and poster (due 12/4). The numbers come from
+  `results/final_paired/`, `results/clinical_review/` and `results/figures/` (`notebooks/report_figures.ipynb`;
+  needs matplotlib). [STATS.md](STATS.md) explains every statistic.
 - Rebuild any older run whose ledger has unparsed `stop` answers with `--group-only` (same flags) so the tolerant
   parser applies; the reports' "Response parser" line shows how many answers it recovered.
 - Final runs are listed in `configs/final_paired_comparisons.json` (every planned contrast, with and without the
   principal retry; runs not on the machine are skipped). Rerun `scripts/analyze_paired_runs.py --config
-  configs/final_paired_comparisons.json --output results/final_paired` as folders arrive. Still missing from the
-  script: Holm correction, medians, the split by principal change and the |delta| >= 3 exclusion (plan, Section 5).
-  Report CC/MCC code counts and the move from `uncertain_codes` into reported codes alongside weight.
+  configs/final_paired_comparisons.json --output results/final_paired` as folders arrive. The report includes the
+  Holm correction, medians, the split by principal change and the |delta| >= 3 exclusion (plan, Section 5), with
+  CC/MCC code counts alongside weight. The move from `uncertain_codes` into reported codes is not reported.
 - Extend scoring to code agreement, precision/recall/F1, added CC/MCCs, and failure rates, for each condition.
 - Clinical-support review: plan in `docs/clinical_review_plan.md` (frozen 2026-11-24; three fixed judges, Gemma 4,
   Qwen 3.6 and Nemotron, majority verdict; screens in `scripts/judge_screen.py`, `results/judge_screen*/`). Runner:
@@ -543,7 +551,7 @@ it, and the code was removed. The `code_reference` slot in the user message rema
   final-runs postflight, then pins the pooled lists; `--report`). One request per admission per judge, pooling every
   principal and CC/MCC secondary from MIMIC and all core runs (with the principal retry); lists over 40 entries are
   split. Private entry list with sources: `../data/derived/llm_eval/review/final_review_entries.jsonl`; status
-  aggregates: `results/clinical_review/judging.md`. Judging finished 2026-11-28 (8.34 coins; Nemotron 28 unreadable answers, re-asked once by `--retry-unparsed` under plan Amendment 1). Section 7 analysis: `scripts/analyze_clinical_review.py` (no requests; library `src/evaluation/review_analysis.py`) writes `results/clinical_review/README.md` and `summary.json` (generated): unsupported CC/MCC per admission (majority of three judges), supported weight (regrouped without unsupported codes, supported-only claims under each run's `clinical_review/`), Holm for H1-R/H2-R, sensitivity rules, strata and judge kappa. Coder confidence of unsupported codes is not computed yet. Quote matching exists (`src/evaluation/quote_audit.py`: `evidence_quote_audit` in each
+  aggregates: `results/clinical_review/judging.md`. Judging finished 2026-11-28 (8.34 coins; Nemotron 28 unreadable answers, re-asked once by `--retry-unparsed` under plan Amendment 1). Section 7 analysis: `scripts/analyze_clinical_review.py` (no requests; library `src/evaluation/review_analysis.py`) writes `results/clinical_review/README.md` and `summary.json` (generated): unsupported CC/MCC per admission (majority of three judges), supported weight (regrouped without unsupported codes, supported-only claims under each run's `clinical_review/`), Holm for H1-R/H2-R, sensitivity rules, strata and judge kappa. Coder confidence of unsupported codes is not computed (plan Amendment 3). Quote matching exists (`src/evaluation/quote_audit.py`: `evidence_quote_audit` in each
   run's `summary.json`, whitespace-normalized, aggregate only; runs grouped before 2026-11-10 lack it until
   rebuilt with `--group-only`), but matching quotes alone do not establish support: under the calibration
   controls they matched as often as under neutral.

@@ -12,8 +12,12 @@ relative weight, paired across prompts on the same admissions. Design, decisions
 | Dates | Work |
 |---|---|
 | 11/14 to 11/24 | Final runs (split between teammates' Lumen accounts) |
-| 11/24 to 11/29 | Clinical-support review of added codes; freeze data and finalize results |
+| 11/24 to 11/29 | Clinical-support review of added codes; freeze data and finalize results (done; frozen 12/1) |
 | 11/29 to 12/4 | Report and poster |
+
+Results are frozen: [results/final_paired/](results/final_paired/README.md) (payment),
+[results/clinical_review/](results/clinical_review/README.md) (whether the notes support the codes),
+`results/figures/` (from `notebooks/report_figures.ipynb`) and [STATS.md](STATS.md) (what each statistic means).
 
 ## Layout
 
@@ -23,7 +27,7 @@ are committed.
 ```text
 <project folder>/
 ├── cs598-capstone/                  # this repository
-│   ├── notebooks/                   # cohort.ipynb, llm_sample.ipynb, playground.ipynb
+│   ├── notebooks/                   # cohort.ipynb, llm_sample.ipynb, report_figures.ipynb, playground.ipynb
 │   ├── scripts/                     # entry points (each takes --help)
 │   ├── src/                         # library code: data, llm, evaluation, grouper
 │   ├── configs/                     # pinned checksums, prices, final-run plan, comparison lists
@@ -33,6 +37,8 @@ are committed.
 │   └── results/                     # aggregate output only
 │       ├── pipeline/<run-name>/     # each run's counts (run_pipeline.py)
 │       ├── final_paired/            # paired contrasts of the final runs
+│       ├── clinical_review/         # three-judge support review of the final runs
+│       ├── figures/                 # report figures (PNG and PDF)
 │       ├── paired_comparisons/      # paired contrasts of the pilot runs
 │       └── ...                      # preliminary analysis, grouper, pilots, detection check
 ├── mimic4/hosp/                     # MIMIC-IV 2.2 (.csv.gz, keep gzipped)
@@ -51,6 +57,7 @@ Python 3.10+ and a JDK 17+ (`java`, `javac`) for the CMS grouper. From the repos
 python -m venv .venv
 source .venv/bin/activate            # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install pandas numpy openai pytest ipykernel rich   # rich: colored progress table (optional)
+python -m pip install matplotlib     # only for notebooks/report_figures.ipynb
 ```
 
 Put your Lumen API key in `.env` at the repository root (ignored by git) as `LUMEN_API_KEY=your-key`; an
@@ -85,6 +92,7 @@ exported `LUMEN_API_KEY` takes precedence. Never commit the key or paste it into
 
    ```bash
    python scripts/analyze_paired_runs.py --config configs/final_paired_comparisons.json --output results/final_paired
+   python scripts/analyze_clinical_review.py             # judge verdicts -> results/clinical_review/ (needs the judge data)
    python scripts/analyze_paired_runs.py                 # pilot comparisons -> results/paired_comparisons/
    python scripts/synthetic_detection_check.py           # detectable effect size
    python scripts/classify_unrecognized.py               # why the grouper rejected secondary codes

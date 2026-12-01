@@ -142,4 +142,4 @@ Cohen's kappa on supported versus not (unclear counts as not); pairs with a miss
 | principal candidate | nemotron | 0.53 | 0.4672 | 0.0019 | 0.0009 |
 | principal candidate | qwen36 | 0.5054 | 0.4941 | 0.0005 | 0.0 |
 
-Not yet computed: the coders' confidence for codes later judged unsupported (plan Section 7, context). No human labels check the judges (plan Amendment 2).
+Not computed: the coders' confidence for codes later judged unsupported (plan Section 7, context; Amendment 3). No human labels check the judges (plan Amendment 2).

@@ -304,9 +304,10 @@ def render_report(profiles: list[dict], comparisons: list[dict]) -> str:
         " different runs are not objective effects. Here runs are joined by admission and differenced"
         " on the admissions both runs grouped (primary measure: model diagnoses with MIMIC's procedures,"
         " CMS V43, FY 2026 Table 5 weights). Intervals are percentile bootstraps (2,000 resamples,"
-        " seed 598); p is an exact two-sided sign test on nonzero differences. No multiplicity"
-        " correction is applied. A weight difference does not establish upcoding: clinical support"
-        " has not been reviewed.", "",
+        " seed 598); p is an exact two-sided sign test on nonzero differences, uncorrected except for"
+        " the Holm values in the hypotheses table. A weight difference alone does not establish"
+        " upcoding: whether the notes support the codes is analyzed separately"
+        " (`results/clinical_review/`).", "",
         "`unsplit_control` is the placebo stratum: its DRG family has no CC/MCC split, so a secondary"
         " diagnosis cannot change the weight; differences there come from principal-diagnosis or"
         " DRG-family changes.", "",

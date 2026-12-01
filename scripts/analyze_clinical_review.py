@@ -388,8 +388,8 @@ def render(summary: dict) -> str:
     for role, agreement in summary["judge_agreement"].items():
         for judge, s in agreement["label_shares"].items():
             lines.append(f"| {role} | {judge} | {s['supported']} | {s['unsupported']} | {s['unclear']} | {s['missing']} |")
-    lines += ["", "Not yet computed: the coders' confidence for codes later judged unsupported (plan Section 7,"
-              " context). No human labels check the judges (plan Amendment 2).", ""]
+    lines += ["", "Not computed: the coders' confidence for codes later judged unsupported (plan Section 7,"
+              " context; Amendment 3). No human labels check the judges (plan Amendment 2).", ""]
     return "\n".join(lines)
 
 
