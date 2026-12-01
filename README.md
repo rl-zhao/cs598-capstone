@@ -96,6 +96,7 @@ exported `LUMEN_API_KEY` takes precedence. Never commit the key or paste it into
    python scripts/analyze_paired_runs.py                 # pilot comparisons -> results/paired_comparisons/
    python scripts/synthetic_detection_check.py           # detectable effect size
    python scripts/classify_unrecognized.py               # why the grouper rejected secondary codes
+   python scripts/supplementary_figures.py               # fig8-fig11 from aggregate results (needs matplotlib)
    ```
 
 Single runs outside the plan: `python scripts/run_pipeline.py --model <model> --prompt <prompt> --limit <n>
