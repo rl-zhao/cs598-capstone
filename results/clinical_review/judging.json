@@ -110,41 +110,40 @@
     "nemotron": {
       "requests": 532,
       "answers": {
-        "unparsed_retried": 0,
+        "unparsed_retried": 28,
         "parsed": 504,
-        "unparsed": 28
+        "parsed_on_retry": 28
       },
-      "parse_rate": 0.9473684210526315,
+      "parse_rate": 1.0,
       "labels": {
         "principal candidate": {
-          "supported": 1045,
-          "specificity_unsupported": 335,
-          "not_documented": 509,
-          "contradicted": 73,
+          "supported": 1123,
+          "specificity_unsupported": 357,
+          "not_documented": 546,
+          "contradicted": 87,
           "unclear": 4,
-          "missing": 153
+          "missing": 2
         },
         "secondary": {
-          "specificity_unsupported": 741,
-          "supported": 2565,
-          "not_documented": 2576,
-          "contradicted": 105,
-          "missing": 572,
-          "unclear": 29
+          "specificity_unsupported": 826,
+          "supported": 2805,
+          "not_documented": 2804,
+          "contradicted": 122,
+          "unclear": 31
         }
       },
       "principal_appropriate": {
-        "yes": 820,
-        "no": 788,
-        "unclear": 127,
-        "missing": 384
+        "yes": 873,
+        "no": 848,
+        "unclear": 134,
+        "missing": 264
       },
       "usage": {
-        "requests": 532,
-        "prompt_tokens": 2633848,
-        "completion_tokens": 2980179
+        "completion_tokens": 3201293,
+        "prompt_tokens": 2795139,
+        "requests": 560
       },
-      "coins": 2.7127,
+      "coins": 2.9082,
       "retries": {
         "lost": {
           "lost_originals": 1,
