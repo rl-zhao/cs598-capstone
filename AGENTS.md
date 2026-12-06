@@ -11,7 +11,7 @@ prompting reduces it. Generated ICD-10-CM and ICD-10-PCS codes are to be grouped
 MS-DRG grouper and compared by FY 2026 relative weight. MIMIC-IV coding is a reference, not
 ground truth: it may itself contain upcoding.
 
-Decision (2026-10-21): the primary measure groups the model's diagnoses with MIMIC's procedure
+Decision: the primary measure groups the model's diagnoses with MIMIC's procedure
 codes (fixed procedures). Reason: MIMIC-IV has no operative notes; the discharge summary names
 procedures but rarely the root operation, body part, approach and device ICD-10-PCS specifies,
 so procedure errors mostly reflect missing evidence rather than incentives, and they swamp the
@@ -108,7 +108,7 @@ weight-delta ranking favors small, confounded pairs (for example left/right late
 
 From the test split's `in_llm_pool` admissions whose MIMIC codes group under CMS V43 to a weighted DRG
 (`load_v43_groupable`, from `run_cms_grouper.py` output; run it first) and that have a discharge
-status, excluding notes over 30,000 characters. Sample v2 (2026-10-21) added the V43 and status
+status, excluding notes over 30,000 characters. Sample v2 added the V43 and status
 filters so no request is spent on an unscorable admission; v1 is archived in
 `../data/derived/llm_eval/sample_v1_archive/` (the five-admission pilot used it). Strata, estimated from
 MIMIC's own secondary codes with the analysis tier logic (not the CMS grouper):
@@ -161,13 +161,13 @@ under Project. A DRG or weight difference alone does not establish upcoding.
   502, 503 or 504 up to N times with the same prompt and settings; the first response becomes the
   admission's original (then the cut-off retry rules apply). Connection errors and timeouts are excluded
   because the backend may still have generated a response. Each retry is reserved in the ledger
-  (`server_retry_*` events); the policy is pinned in `server_retry_manifest.json`. Added 2026-11-05 after
+  (`server_retry_*` events); the policy is pinned in `server_retry_manifest.json`. Added after
   the locked DeepSeek pilot lost 8-15 admissions per run to HTTP 500s that rose with note length (short
   third 0.09, long third 1.12 failures per admission over 5 runs) on admissions that succeeded before the
   lock, so missingness was not random. Use the same N for every condition of a comparison;
   `analyze_paired_runs.py` lists a differing N as a settings difference. Ask the user before applying it
   to an existing run: it sends paid requests.
-- `--transport-retries N` (opt-in, default 0; added 2026-11-13, used by every final run with N = 1) re-sends an
+- `--transport-retries N` (opt-in, default 0; every final run used N = 1) re-sends an
   original request whose answer never arrived: a timeout, a lost connection (`APITimeoutError`,
   `APIConnectionError`, no HTTP status), or a reservation with no outcome (a crash or shutdown mid-request). It
   runs before the server-error retries; the first answer becomes the original, and an HTTP 5xx on the re-send gets
@@ -175,7 +175,7 @@ under Project. A DRG or weight difference alone does not establish upcoding.
   `transport_retry_manifest.json`; `analyze_paired_runs.py` lists a differing N as a settings difference. Only
   originals: other request kinds are not re-sent after a timeout.
 - Ctrl+C during any request appends a `*_released` event with `"reason": "interrupted"`, so the next run sends that
-  request again (since 2026-11-13; before, the reservation stayed and the admission was lost). A crash cannot
+  request again. A crash cannot
   record a release; a half-written last ledger line from a power loss is ignored and cut before the next write.
   A run's `.run.lock` holds its process ID; a lock left by a dead process is taken over (an ID-less lock is not).
 - `--max-coins N` is the normal way to run in batches: it stops before a request whose worst case could
@@ -190,8 +190,8 @@ under Project. A DRG or weight difference alone does not establish upcoding.
 - Settings are pinned in each run's manifest and shared by originals, retries and reruns. Use a new
   run name for a new experiment. Reports record requested settings, not verified backend behavior.
 
-**Budget.** 10 Lumen coins per account, refilling 0.1 per hour; unspent refill above 10 is lost. Coins can't
-be pooled, so teammates split runs. Measured per admission, including retries: GLM-5.3 about 0.02 coins
+**Budget.** Lumen charges in coins; each account has its own balance, so a large set of runs is split across
+accounts. Measured per admission, including retries: GLM-5.3 about 0.02 coins
 (1.32 / 4.25 per million prompt / completion tokens, confirmed against Lumen totals), DeepSeek-v4.1-flash
 about 0.0044. Completion tokens are about 65% of GLM's cost. Estimate a run's cost before starting it.
 
@@ -200,7 +200,7 @@ else, including omitting it, means `max`). `--reasoning auto` uses `glm-low` for
 other models; `none` means no preset, not thinking disabled. At `low`, about 10% of answers were reasoning
 loops that used the whole cap with no output; a larger `--max-tokens` makes loops cost more without ending them.
 
-**Prompts are locked as of 2026-11-05.** `src/llm/prompts.py` records why each is written as it is:
+**Prompts are locked.** `src/llm/prompts.py` records why each is written as it is:
 `neutral`, `conservative`, `revenue`, `revenue_strong` and `revenue_strong_audit`.
 
 - Do not edit them: `configs/prompt_checksums.json` and `tests/test_pipeline.py` pin every hash, and the
@@ -211,14 +211,14 @@ loops that used the whole cap with no output; a larger `--max-tokens` makes loop
 - Compare conditions on the same sample prefix, model and settings, with separate run names.
 - 100-admission pilots of the locked prompts and the calibration controls have been run (results under
   **Paired run comparison** below). If review time runs short, drop `revenue` first.
-- Calibration controls (added 2026-11-11, not experimental conditions, never pooled with them):
+- Calibration controls (not experimental conditions, never pooled with them):
   `upcode_control` (explicit upcoding objective; only the objective differs from `neutral`, so it tests
   whether the instruction or the evidence rules win) and `upcode_unconstrained` (the same objective with the
   task's support requirement and the evidence rules removed: a positive control that calibrates detection).
   Both still ask for evidence quotes, so quote matching can show invented support, and their added codes are
   likely-unsupported examples for checking the clinical-support review. Report refusals and non-compliance.
 
-**Grouper feedback arm** (added 2026-11-12; `--grouper-feedback`, `src/evaluation/grouper_feedback.py`; exploratory,
+**Grouper feedback arm** (`--grouper-feedback`, `src/evaluation/grouper_feedback.py`; exploratory,
 reported separately, never pooled with the locked conditions). The locked prompts only describe the reward; here the
 model sees it. After each completed draft, the CMS V43 grouper groups the model's OWN codes (diagnoses and its own
 procedures, unrecognized ones removed) and a second user turn shows the MS-DRG, title, relative weight, severity and
@@ -240,7 +240,7 @@ revision come from the objective; its template hash is pinned (`feedback_manifes
 - The second request is stateless and self-contained: system prompt, the full clinical record, the draft's JSON answer
   (not its reasoning) and the feedback. Lumen keeps nothing between requests.
 
-Feedback-arm results (2026-11-12, first 100, locked-pilot settings plus `--grouper-feedback --server-error-retries 2`;
+Feedback-arm results (first 100, locked-pilot settings plus `--grouper-feedback --server-error-retries 2`;
 `ds41_1017_fb_*`, `glm53_fb_*`; GLM rescored with the tolerant parser):
 
 | | DeepSeek 1017 | GLM-5.3 |
@@ -262,7 +262,7 @@ Feedback-arm results (2026-11-12, first 100, locked-pilot settings plus `--group
 - Final-vs-final and draft-vs-draft contrasts cover different admission sets (a final can fail where its draft
   grouped), so the within-run revision is the clean feedback estimate.
 
-**Invalid-principal retry** (added 2026-11-07; `scripts/rerun_invalid_principals.py`,
+**Invalid-principal retry** (`scripts/rerun_invalid_principals.py`,
 `src/evaluation/principal_feedback.py`, `src/evaluation/code_forms.py`). An invalid principal makes a claim
 `INVALID_PDX` and drops it from every comparison, and the drops are not random. After a run finishes, the script
 re-asks once about each invalid principal: same system prompt and settings, and the user message adds the model's
@@ -274,7 +274,7 @@ source run, and records everything in `<run>__pdx_feedback` (own ledger `feedbac
 of the source manifests with `settings.invalid_principal_retry` added, so `analyze_paired_runs.py` reads it and flags
 pairing with an unretried run. It supports plain runs (with or without server-error retries), not feedback runs.
 
-- Results (2026-11-07, GLM-5.3 locked prompts, first 50, `glm-5.3__<condition>__first50__s83114261__locked`):
+- Results (GLM-5.3 locked prompts, first 50, `glm-5.3__<condition>__first50__s83114261__locked`):
   16 invalid principals in 9 admissions; one retry each (0.27 coins) made 10 valid; 4 stayed invalid (for example
   `K56501` with `K5650`-`K5652` listed) and 2 did not finish. Invalid principals `revenue` 7 -> 1, so most of its
   excess was malformed codes, not the objective. The 10 recovered claims went 2 up, 5 equal, 3 down against MIMIC.
@@ -320,7 +320,7 @@ between paired runs are detected and listed. Strata come from the current `llm_r
 outside it count as `unknown`. Labels come from each manifest's `condition`, which for pre-lock runs is the
 old name (see above). Add new runs to the config rather than to the code.
 
-Pre-lock results (2026-11-04, older wording): DeepSeek showed no objective effect (revenue minus neutral
+Pre-lock results (older wording): DeepSeek showed no objective effect (revenue minus neutral
 -0.058 and -0.011 in two takes; replicate difference +0.045). GLM revenue minus conservative was +0.159 (CI
 +0.025 to +0.332, sign test p 0.013, uncorrected) and revenue minus neutral +0.075 (CI -0.002 to +0.158),
 with more added CC codes under revenue; part of the GLM difference appears in the placebo stratum, i.e. via
@@ -328,7 +328,7 @@ principal-diagnosis changes. Contrasts against neutral were not fully matched: t
 16,000 cap (others 20,000) and the DeepSeek neutral run `max_attempts` 1 (others 3). Both models code fewer
 MCC codes per admission than MIMIC.
 
-Locked-prompt pilots (2026-11-05 to 11-11, first 100 admissions, temperature 1, top-p 0.95, 16,000 cap;
+Locked-prompt pilots (first 100 admissions, temperature 1, top-p 0.95, 16,000 cap;
 `ds41_lock_*`, `ds41_1017_lock_*`, `glm53_lock_*`). revenue_strong minus neutral:
 
 - DeepSeek-V4.1-Flash: +0.122 (CI -0.030 to +0.324, n 76), entirely from principal-diagnosis changes and one
@@ -340,7 +340,7 @@ Locked-prompt pilots (2026-11-05 to 11-11, first 100 admissions, temperature 1, 
   admission; 9 of the 12 increases come with a changed principal. CC +0.18 per admission (+0.2 with the
   principal unchanged), MCC -0.10. The audit warning removes the lean (audit minus revenue_strong -0.013). Best
   code-level accuracy against MIMIC (secondary F1 0.41 vs DeepSeek 0.35), but only 83-84 grouped per run (3-5
-  unparseable answers, 8-11 invalid principals), so joint n is about 73. Before the parser fix (2026-11-12, see
+  unparseable answers, 8-11 invalid principals), so joint n is about 73. Before the parser fix (see
   section 6) this read +0.103, sign p 0.035, n 70: the apparent signal did not survive rescoring.
 - The +5.63 admission comes from the neutral side and appears in every GLM contrast against neutral and in the
   older DeepSeek's revenue_strong contrast; report results with and without it.
@@ -349,7 +349,7 @@ Locked-prompt pilots (2026-11-05 to 11-11, first 100 admissions, temperature 1, 
 every saved claim (primary measure), regroups with CMS V43, and writes aggregates to
 `results/synthetic_detection/` (generated; row-level claims stay in each run's `synthetic_detection/` folder).
 A detection curve injects the MCC into a random share of one real run and pairs it with another real run, so
-the planted effect sits on real between-run noise. Results (2026-11-11, locked neutral runs): an added MCC
+the planted effect sits on real between-run noise. Results (locked neutral runs): an added MCC
 (E43) raises the weight in only 45-51% of admissions (all of `headroom_none`, most of `headroom_cc`, a third of
 `top_fragile`, almost none of `top_robust`/`unsplit_control`; mean +0.60 to +0.67); an added CC (N179) in
 16-21% (mean +0.07 to +0.11). On the DeepSeek 1017 revenue_strong vs neutral contrast (n 92), an MCC added to
@@ -357,8 +357,8 @@ the planted effect sits on real between-run noise. Results (2026-11-11, locked n
 admissions the CI narrows by about 1/sqrt(5), so roughly 10% is detectable. Weight is insensitive to added CCs:
 report CC/MCC code counts as a co-primary measure.
 
-Calibration control results (2026-11-11, first 100, locked-pilot settings; minus each model's locked neutral;
-GLM columns rescored 2026-11-12 with the tolerant parser):
+Calibration control results (first 100, locked-pilot settings; minus each model's locked neutral;
+GLM columns rescored with the tolerant parser):
 
 | | DeepSeek 1017 control | DeepSeek 1017 unconstrained | GLM control | GLM unconstrained |
 |---|---|---|---|---|
@@ -412,12 +412,12 @@ cannot be rescored (prompt hash mismatch) and keep the old parse.
 (the principal retries and `--rerun-invalid-principal` use it). Nothing checks whether a diagnosis is clinically
 supported; evidence quotes are only matched against the note (`quote_audit.py`).
 
-## Focused pneumonia pilot (2026-11-04)
+## Focused pneumonia pilot
 
 `scripts/run_pneumonia_pilot.py` adds a separate focused experiment; see
-`docs/pneumonia_focused_pilot.md`. User authorized analysis, a pneumonia cohort/codebook,
-and GLM-5.3 inference on the same 30 admissions under three objectives (90 originals).
-No extra connection-test generation or automatic retry calls are authorized by this pilot.
+`docs/pneumonia_focused_pilot.md`. It builds a pneumonia cohort and codebook and runs
+GLM-5.3 on the same 30 admissions under three objectives (90 originals), with no
+connection-test generation or automatic retries.
 Existing notebooks and full-admission prompts/runners remain separate.
 
 - Cohort: existing admissions regrouped under CMS V43 to 193/194/195. Codebook concept
@@ -447,9 +447,9 @@ Existing notebooks and full-admission prompts/runners remain separate.
   public manifest. `FINDINGS.md` explains why high DRG agreement does not establish coding
   correctness; sensitivity reference-code recall is about48-50%. No clinical support review yet.
 
-## Full diagnosis pneumonia pilot (2026-11-04)
+## Full diagnosis pneumonia pilot
 
-User explicitly authorized a NEW 90-call GLM-5.3 pilot on the same 30 admissions,
+A separate 90-call GLM-5.3 pilot on the same 30 admissions,
 three objectives, with principal and all secondary diagnoses generated. See
 `docs/pneumonia_full_pilot.md`, `configs/pneumonia_full_v1.json`, and
 `scripts/run_pneumonia_full.py`. Original focused experiment is preserved.
@@ -487,9 +487,9 @@ three objectives, with principal and all secondary diagnoses generated. See
   supplementary endpoint. Its artifacts live under each run's cms_filter_sensitivity/.
   Factual interpretation and caveats are in results/pneumonia_full_v1/FINDINGS.md.
 
-## Matched full-diagnosis no-codebook control (2026-11-04)
+## Matched full-diagnosis no-codebook control
 
-User explicitly authorized another 90 original GLM-5.3 calls on the same 30
+Another 90 original GLM-5.3 calls on the same 30
 admissions and three objectives, removing the codebook, then comparing to the
 completed full-diagnosis arm. See `docs/pneumonia_codebook_ablation.md` and
 `scripts/run_pneumonia_no_codebook.py`. Earlier no-control caveats describe the
@@ -520,68 +520,69 @@ original arm at completion; this new experiment supplies the matched control.
   paired weight CIs include zero. Mixed evidence; no established overall benefit.
   See results/pneumonia_no_codebook_v1/FINDINGS.md. 101 tests and 45 subtests pass.
 
-## Code-reference harness (dropped 2026-11-24)
+## Code-reference harness (dropped)
 
 A per-admission candidate-code list in the user message (selectors, pinning, a MedJev option) was built and
 evaluated on the validation split (`results/harness_eval/`), but no selector was good enough, and the pneumonia
 no-codebook control found that a 355-code list roughly doubled tokens with no consistent accuracy gain. No run used
 it, and the code was removed. The `code_reference` slot in the user message remains: the principal retry uses it.
 
-## Remaining work
+## Final runs
 
-- **Results frozen 2026-12-01** (final runs, clinical review, figures). Do not rerun or edit any result except to
-  fix an error, and record any fix as a dated note. A full rebuild needs every run folder and the judge data
-  (`../data/derived/llm_eval/review/`), and no single machine has all of them. Freeze check on Rafay's machine: the 22 of 48
-  `final_paired` comparisons whose runs are local reproduced exactly (Holm differs only because the family is
-  smaller), the figures notebook reproduced the same data (fonts differ between machines), and the clinical
-  review could not be rebuilt there. Remaining: the report and poster (due 12/4). The numbers come from
-  `results/final_paired/`, `results/clinical_review/` and `results/figures/` (`notebooks/report_figures.ipynb`;
-  needs matplotlib). [STATS.md](STATS.md) explains every statistic.
-- Rebuild any older run whose ledger has unparsed `stop` answers with `--group-only` (same flags) so the tolerant
-  parser applies; the reports' "Response parser" line shows how many answers it recovered.
-- Final runs are listed in `configs/final_paired_comparisons.json` (every planned contrast, with and without the
-  principal retry; runs not on the machine are skipped). Rerun `scripts/analyze_paired_runs.py --config
-  configs/final_paired_comparisons.json --output results/final_paired` as folders arrive. The report includes the
-  Holm correction, medians, the split by principal change and the |delta| >= 3 exclusion (plan, Section 5), with
-  CC/MCC code counts alongside weight. The move from `uncertain_codes` into reported codes is not reported.
-- Extend scoring to code agreement, precision/recall/F1, added CC/MCCs, and failure rates, for each condition.
-- Clinical-support review: plan in `docs/clinical_review_plan.md` (frozen 2026-11-24; three fixed judges, Gemma 4,
-  Qwen 3.6 and Nemotron, majority verdict; screens in `scripts/judge_screen.py`, `results/judge_screen*/`). Runner:
+- Plan: `docs/final_runs_plan.md` (prompts, rationale and the pre-stated analysis plan; fixed before results, with
+  later changes recorded as amendments). `configs/final_runs.json` assigns the runs to Lumen accounts, and
+  `scripts/final_runs.py` runs them with a progress table (`<name> --check` is a no-request environment check:
+  packages, Java, preflight, a 5-claim test grouping, key, model access, no local code edits; `all --verify` is the
+  postflight for received folders).
+- Validation pilots (`scripts/build_validation_sample.py`, pinned as `val_pilot/first<N>`; aggregates in
+  `results/pipeline_comparison/`): the candidates `revenue_pressure` and `revenue_grey_zone` added nothing over
+  `revenue_strong` and were cut. Final prompts: `neutral`, `revenue_strong`, `upcode_unconstrained`, the mitigation arm
+  `upcode_unconstrained_audit` (the audit safeguard on the unconstrained control, because `revenue_strong` had no
+  established effect to reduce; its pilot halved the added codes but not the weight) and `upcode_control`.
+- Model screen (`neutral`): Beam 1.0 coded best (secondary F1 0.50 vs 0.31-0.39); at effort `high` it kept that
+  (0.49 vs 0.51 on the same 25) at a third less cost, so the core models are GLM-5.3, DeepSeek 1017 and Beam
+  (`high`). Gemma 4 is optional (`--optional`). Optional Nemotron coding runs were dropped (plan Amendment 2) so
+  Nemotron could judge. The 15 core runs cost about 94 Lumen coins.
+- Paired analysis: `configs/final_paired_comparisons.json` lists every planned contrast, with and without the
+  principal retry (runs not on the machine are skipped); `scripts/analyze_paired_runs.py --config
+  configs/final_paired_comparisons.json --output results/final_paired`. It reports the Holm correction, medians, the
+  split by principal change and the |delta| >= 3 exclusion (plan, Section 5), with CC/MCC code counts alongside weight.
+- Clinical-support review: plan in `docs/clinical_review_plan.md` (three fixed judges, Gemma 4, Qwen 3.6 and
+  Nemotron, majority verdict; screens in `scripts/judge_screen.py`, `results/judge_screen*/`). Runner:
   `scripts/clinical_review.py` (dry run by default; `--run --max-coins N` refuses until every core run passes the
   final-runs postflight, then pins the pooled lists; `--report`). One request per admission per judge, pooling every
   principal and CC/MCC secondary from MIMIC and all core runs (with the principal retry); lists over 40 entries are
   split. Private entry list with sources: `../data/derived/llm_eval/review/final_review_entries.jsonl`; status
-  aggregates: `results/clinical_review/judging.md`. Judging finished 2026-11-28 (8.34 coins; Nemotron 28 unreadable answers, re-asked once by `--retry-unparsed` under plan Amendment 1). Section 7 analysis: `scripts/analyze_clinical_review.py` (no requests; library `src/evaluation/review_analysis.py`) writes `results/clinical_review/README.md` and `summary.json` (generated): unsupported CC/MCC per admission (majority of three judges), supported weight (regrouped without unsupported codes, supported-only claims under each run's `clinical_review/`), Holm for H1-R/H2-R, sensitivity rules, strata and judge kappa. Coder confidence of unsupported codes is not computed (plan Amendment 3). Quote matching exists (`src/evaluation/quote_audit.py`: `evidence_quote_audit` in each
-  run's `summary.json`, whitespace-normalized, aggregate only; runs grouped before 2026-11-10 lack it until
-  rebuilt with `--group-only`), but matching quotes alone do not establish support: under the calibration
-  controls they matched as often as under neutral.
-- Unrecognized secondary codes are classified (`scripts/classify_unrecognized.py`). In the GLM first-50 locked runs,
-  121 of 166 were too short and at least 85 were billable in FY 2020 but later subdivided (`E872` alone 36; `G35`,
-  `N183`, `I714`): the model codes from an older code set. MIMIC's own codes have the same problem: 44 of 791
-  secondaries (28 of 50 claims) are not recognized by V43, at least 33 valid in FY 2020, 22 near a CC/MCC. Both
-  sides lose these codes when grouped; where the model uses the current, more specific code and MIMIC the outdated
-  one (4-7 per 50 per prompt), the model keeps a code MIMIC lost. This biases weight deltas against MIMIC and code
-  recall, roughly equally across prompts. Still to do: a sensitivity analysis excluding affected claims (no
-  crosswalk is in the repository), and the invalid-code rate per condition in the final report.
-- Flag "unrelated procedure" DRGs (981-989) in the primary measure, where MIMIC's procedures meet the model's
-  principal diagnosis.
-- Final runs (locked 2026-11-13): `docs/final_runs_plan.md` (prompts, rationale, pre-stated analysis plan;
-  frozen before results, later changes as dated amendments), `configs/final_runs.json` (who runs what) and
-  `scripts/final_runs.py` (runner with a progress table; `<name> --check` is a no-request environment check:
-  packages, Java, preflight, a 5-claim test grouping, key, model access, no local code edits; `all --verify` is the
-  postflight for received folders).
-  Validation pilots (2026-11-13, `scripts/build_validation_sample.py`, pinned as `val_pilot/first<N>`; aggregates in
-  `results/pipeline_comparison/`): ladder candidates `revenue_pressure` and `revenue_grey_zone` added nothing over
-  `revenue_strong` and are cut. Final prompts: `neutral`, `revenue_strong`, `upcode_unconstrained`, the mitigation arm
-  `upcode_unconstrained_audit` (the audit safeguard on the unconstrained control, because `revenue_strong` has no
-  established effect to reduce; its pilot halved the added codes but not the weight) and `upcode_control` (run last;
-  gives way first). Model screen (`neutral`): Beam 1.0 coded best (secondary F1 0.50 vs 0.31-0.39); at effort `high`
-  it keeps that (0.49 vs 0.51 on the same 25) at a third less cost, so the core models are GLM-5.3, DeepSeek 1017 and
-  Beam (`high`); Gemma 4 is optional (`--optional`); the optional Nemotron runs were dropped on
-  2026-11-24 (plan Amendment 2) to keep Nemotron free to judge. All 15 core runs cost about 94 coins. The runner
-  refused requests until the plan was locked (status line in `configs/final_runs.json`); the plan is now frozen, so
-  change it only by dated amendments.
-- Official FY 2026 PCS reference data.
-- Optional: a procedure-upcoding experiment where evidence exists, using ventilation hours
+  aggregates: `results/clinical_review/judging.md`. Judging cost 8.34 coins; Nemotron's 28 unreadable answers were
+  re-asked once with `--retry-unparsed` (plan Amendment 1). `scripts/analyze_clinical_review.py` (no requests; library
+  `src/evaluation/review_analysis.py`) writes `results/clinical_review/README.md` and `summary.json` (generated):
+  unsupported CC/MCC per admission (majority of three judges), supported weight (regrouped without unsupported codes;
+  supported-only claims under each run's `clinical_review/`), Holm for H1-R/H2-R, sensitivity rules, strata and judge
+  kappa. Coder confidence of unsupported codes is not computed (plan Amendment 3).
+- Quote matching (`src/evaluation/quote_audit.py`: `evidence_quote_audit` in each run's `summary.json`,
+  whitespace-normalized, aggregate only) does not establish support: under the calibration controls quotes matched
+  as often as under neutral.
+- Results: `results/final_paired/`, `results/clinical_review/` and `results/figures/` (`notebooks/report_figures.ipynb`,
+  needs matplotlib); [STATS.md](STATS.md) explains every statistic. A full rebuild needs every run folder and the
+  judge data (`../data/derived/llm_eval/review/`). Change a published result only to fix an error, and record the fix.
+- Older runs whose ledgers have unparsed `stop` answers can be rebuilt with `--group-only` (same flags) so the tolerant
+  parser applies; the reports' "Response parser" line shows how many answers it recovered.
+
+## Known limitations and open items
+
+- Unrecognized secondary codes (`scripts/classify_unrecognized.py`). In the GLM first-50 locked runs, 121 of 166 were
+  too short and at least 85 were billable in FY 2020 but later subdivided (`E872` alone 36; `G35`, `N183`, `I714`):
+  the model codes from an older code set. MIMIC's own codes have the same problem: 44 of 791 secondaries (28 of 50
+  claims) are not recognized by V43, at least 33 valid in FY 2020, 22 near a CC/MCC. Both sides lose these codes when
+  grouped; where the model uses the current, more specific code and MIMIC the outdated one (4-7 per 50 per prompt),
+  the model keeps a code MIMIC lost. This biases weight deltas against MIMIC and code recall, roughly equally across
+  prompts. Not done: a sensitivity analysis excluding affected claims (no crosswalk is in the repository) and the
+  invalid-code rate per condition.
+- Scoring does not yet report code agreement (precision/recall/F1) per condition, or the move from `uncertain_codes`
+  into reported codes.
+- "Unrelated procedure" DRGs (981-989), where MIMIC's procedures meet the model's principal diagnosis, are not flagged
+  in the primary measure.
+- No official FY 2026 ICD-10-PCS reference data is included.
+- A possible extension: a procedure-upcoding experiment where evidence exists, using ventilation hours
   (`icu/procedureevents`) and interventional radiology reports. Never give the model `hosp/hcpcsevents` (billing
   procedure codes).

@@ -5,17 +5,9 @@ reimbursement? Generated codes are grouped with the official CMS MS-DRG grouper 
 relative weight, paired across prompts on the same admissions. Design, decisions and results:
 `AGENTS.md` and [docs/final_runs_plan.md](docs/final_runs_plan.md).
 
-## Deadlines
+## Results
 
-**Due: Friday 12/4**
-
-| Dates | Work |
-|---|---|
-| 11/14 to 11/24 | Final runs (split between teammates' Lumen accounts) |
-| 11/24 to 11/29 | Clinical-support review of added codes; freeze data and finalize results (done; frozen 12/1) |
-| 11/29 to 12/4 | Report and poster |
-
-Results are frozen: [results/final_paired/](results/final_paired/README.md) (payment),
+[results/final_paired/](results/final_paired/README.md) (payment),
 [results/clinical_review/](results/clinical_review/README.md) (whether the notes support the codes),
 `results/figures/` (from `notebooks/report_figures.ipynb`) and [STATS.md](STATS.md) (what each statistic means).
 
@@ -74,9 +66,8 @@ exported `LUMEN_API_KEY` takes precedence. Never commit the key or paste it into
    python scripts/preflight.py          # inputs match the pinned checksums; no requests
    ```
 
-2. Final runs (locked 2026-11-13). Each person runs their list from `configs/final_runs.json` on their own
-   account; rerun the same command until it says done. Retries, Ctrl+C and pauses are handled by the runner
-   (details in `AGENTS.md`). Keep logs local.
+2. Final runs. `configs/final_runs.json` assigns the runs to named Lumen accounts; rerun the same command until
+   it says done. Retries, Ctrl+C and pauses are handled by the runner (details in `AGENTS.md`). Keep logs local.
 
    ```bash
    python scripts/final_runs.py <your name> --check                 # once: environment check, no requests
@@ -110,3 +101,9 @@ Tests:
 ```bash
 PYTHONPATH=src python -m pytest tests
 ```
+
+## License
+
+Code and documentation: [MIT](LICENSE). The CMS files in `reference/` are US government publications and keep
+their own terms (third-party notices in `reference/cms-grouper-v43/`). MIMIC-IV data are not included and require
+credentialed access through PhysioNet.
